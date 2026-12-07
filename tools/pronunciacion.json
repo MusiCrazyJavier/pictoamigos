@@ -1,0 +1,41 @@
+{
+  "_notas": "Correcciones de pronunciación por motor. La clave es la palabra EXACTA que usa la app; el valor es una grafía alternativa (lista) o un objeto {\"grafia\": ..., \"velocidad\": ...}. La grafía alternativa se escribe como suena para que el conversor texto->sonido acierte; el punto final cambia la prosodia y suele cerrar mejor la palabra. Se comprueba y se guarda con: python3 tools/generar-audios.py --probar \"palabra\" --aplicar",
+  "kokoro": {
+    "Borrar": [
+      "borrar"
+    ],
+    "El": [
+      "El."
+    ],
+    "Formar Frases": [
+      "Formar frases"
+    ],
+    "Ropa": [
+      "Ropa."
+    ],
+    "agua": [
+      "agua."
+    ],
+    "decidir": {
+      "grafia": "decidir",
+      "velocidad": 0.9
+    },
+    "jabón": [
+      "jabón."
+    ],
+    "niño": {
+      "grafia": "niño",
+      "velocidad": 0.85
+    },
+    "pájaro": {
+      "grafia": "pájaro.",
+      "velocidad": 0.8
+    },
+    "rojo": [
+      "rojo."
+    ],
+    "ropa": [
+      "ropa."
+    ]
+  }
+}
