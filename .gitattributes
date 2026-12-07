@@ -1,0 +1,23 @@
+# ============================================================================
+# GIT-ATTRIBUTOS — lo importante: decirle a git que los recursos de la app son
+# BINARIOS. Sin esto, con 14.079 WebP y 2.042 MP3 `git status` tarda minutos y
+# git intenta aplicar conversiones de fines de linea a ficheros que no son texto.
+# No se toca nada de texto: el proyecto se maneja con sus fines de linea tal cual.
+# ============================================================================
+
+*.png    binary
+*.webp   binary
+*.jpg    binary
+*.jpeg   binary
+*.ico    binary
+*.mp3    binary
+*.wav    binary
+*.onnx   binary
+*.tar.gz binary
+*.zip    binary
+
+# Listas de datos generadas (un ID por linea / una linea por pictograma):
+# tampoco merecen diffs coloreados ni conversión de fines de linea.
+pictos/ids.txt        -text
+pictos/nombres.jsonl  -text
+tools/relevancia.json -diff
