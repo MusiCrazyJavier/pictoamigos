@@ -129,6 +129,33 @@ function audiosMedio() {
   return archivos;
 }
 
+/** MP3 del catálogo COMPLETO (tools/audios-catalogo.txt): solo van en el
+ *  paquete Avanzado. Si no se filtraran, los ~66 MB del catálogo inflarían
+ *  también el paquete Básico, que solo necesita el vocabulario básico. */
+function audiosCatalogo() {
+  const archivos = new Set();
+  const palabras = new Set();
+  for (const l of leer(join(RAIZ, "tools", "audios-catalogo.txt")).split("\n")) {
+    const t = l.trim();
+    if (t && !t.startsWith("#")) palabras.add(t);
+  }
+  if (!palabras.size) return archivos;
+  // Los literales de la app (botones, avisos, cifras) NUNCA se quitan del
+  // paquete Básico: si faltaran, esos botones quedarían mudos.
+  const interfaz = literalesDeLaApp();
+  let conservados = 0;
+  for (const m of leer(join(RAIZ, "js", "data", "sonidos.js"))
+        .matchAll(/"((?:[^"\\]|\\.)*)"\s*:\s*"([^"]+\.mp3)"/g)) {
+    if (!palabras.has(m[1])) continue;
+    if (interfaz.has(m[1])) { conservados++; continue; }
+    archivos.add(m[2]);
+  }
+  if (conservados)
+    console.log(`  (${conservados} audios del catálogo se conservan tambien en el ` +
+                "paquete Basico porque la app los usa en sus botones/avisos)");
+  return archivos;
+}
+
 function tamano(ruta) {
   const st = statSync(ruta);
   if (st.isFile()) return st.size;
@@ -149,6 +176,32 @@ for (const elemento of INCLUIR) {
   }
   cpSync(origen, join(DESTINO, elemento), { recursive: true });
   elementos++;
+}
+
+/* ------ datos que no corresponden al nivel: se quitan del paquete ---------
+   Así la app no ofrece lo que el paquete no lleva (p. ej. el buscador del
+   nivel Avanzado en un paquete Básico, que no tendría sus audios).
+   contenido.js ya comprueba `if (window.CATALOGO)`, así que basta con no
+   servir el fichero: la app degrada sola y no se rompe nada.              */
+const datosSegunNivel = {
+  basico:   ["js/data/niveles-medio.js", "js/data/catalogo.js"],
+  medio:    ["js/data/catalogo.js"],
+  avanzado: []
+};
+const datosQuitar = datosSegunNivel[NIVEL] || [];
+for (const ruta of datosQuitar) {
+  const destino = join(DESTINO, ruta);
+  if (existsSync(destino)) { rmSync(destino); console.log(`  fuera del paquete ${NIVEL}: ${ruta}`); }
+}
+if (datosQuitar.length) {
+  const idx = join(DESTINO, "index.html");
+  let html = readFileSync(idx, "utf8");
+  for (const ruta of datosQuitar) {
+    const basico = ruta.split("/").pop();
+    html = html.replace(new RegExp(`\\s*<script src="${ruta.replace(/\//g, "\\/")}"><\\/script>`), "");
+    html = html.replace(new RegExp(`\\s*<script src="${basico}"><\\/script>`), "");
+  }
+  writeFileSync(idx, html);
 }
 
 /* ------ pictogramas: solo los que hacen falta según el nivel elegido -------
@@ -174,12 +227,16 @@ for (const archivo of readdirSync(join(RAIZ, PICTOS))) {
   imagenes++;
 }
 
-/* ------ audios: en el paquete Básico no van los del nivel Medio ------------ */
+/* ------ audios: se filtran según el nivel elegido -------------------------
+   Básico  -> vocabulario básico (sin Medio ni catálogo)
+   Medio   -> básico + nivel Medio (sin catálogo completo)
+   Avanzado-> todo, incluidos los ~7.200 MP3 del catálogo ARASAAC           */
 const mp3Medio = NIVEL === "basico" ? audiosMedio() : new Set();
+const mp3Catalogo = NIVEL === "avanzado" ? new Set() : audiosCatalogo();
 mkdirSync(join(DESTINO, AUDIO), { recursive: true });
 let audios = 0, audiosOmitidos = 0;
 for (const archivo of readdirSync(join(RAIZ, AUDIO))) {
-  if (mp3Medio.has(archivo)) { audiosOmitidos++; continue; }
+  if (mp3Medio.has(archivo) || mp3Catalogo.has(archivo)) { audiosOmitidos++; continue; }
   copyFileSync(join(RAIZ, AUDIO, archivo), join(DESTINO, AUDIO, archivo));
   audios++;
 }

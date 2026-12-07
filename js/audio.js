@@ -71,13 +71,23 @@ window.Voz = (function () {
   }
 
   /* ---------------- MP3 incluidos ---------------- */
+  /* Índice en minúsculas, construido una vez: con el catálogo completo
+     (~9.300 entradas) recorrer y pasar a minúsculas todas las claves en cada
+     toque resultaba caro. Se reconstruye si llegan audios nuevos. */
+  let indiceMinus = null;
+  let indiceTam = -1;
+
   function ficheroDe(texto) {
     const mapa = window.SONIDOS || {};
     const t = String(texto || "").trim();
     if (mapa[t]) return mapa[t];
-    // tolerancia a mayúsculas/minúsculas
-    const clave = Object.keys(mapa).find(k => k.toLowerCase() === t.toLowerCase());
-    return clave ? mapa[clave] : null;
+    // tolerancia a mayúsculas/minúsculas (índice caché)
+    if (!indiceMinus || indiceTam !== Object.keys(mapa).length) {
+      indiceMinus = {};
+      for (const k in mapa) indiceMinus[k.toLowerCase()] = mapa[k];
+      indiceTam = Object.keys(mapa).length;
+    }
+    return indiceMinus[t.toLowerCase()] || null;
   }
 
   /** Reproduce un MP3 incluido.
@@ -143,16 +153,48 @@ window.Voz = (function () {
     }
   }
 
+  /** ¿Existe MP3 para este texto? (síncrono: decide la fuente ANTES de hablar) */
+  function hayLocal(texto) {
+    return !!ficheroDe(texto);
+  }
+
   /** Pronuncia el texto usando el modo elegido, con respaldo automático. */
+  /** Aviso si de verdad no hay ninguna fuente de voz disponible. */
+  function avisarSinVoz() {
+    window.Diag && Diag("sin voz para pronunciar");
+    if (window.UI && UI.mostrarAviso) {
+      UI.mostrarAviso("Esta palabra aún no tiene voz incluida");
+    }
+  }
+
+  /** Habla con el MP3 incluido; si el fichero no está en este paquete (p. ej.
+   *  el paquete Básico lista más palabras de las que lleva) o falla la carga,
+   *  llama a `alFallar` en vez de quedarse en silencio. hablarLocal es async
+   *  y SIEMPRE devuelve una Promise, así que no se puede comprobar con `if`. */
+  function localConRespaldo(t, alFallar) {
+    let p;
+    try { p = hablarLocal(t); } catch (e) { alFallar(); return; }
+    if (p && typeof p.then === "function") {
+      p.then(ok => { if (!ok) alFallar(); }).catch(alFallar);
+    } else if (!p) {
+      alFallar();
+    }
+  }
+
   function hablar(texto) {
     const t = String(texto || "").trim();
     if (!t || !cfg.activado) return;
+
+    const local = hayLocal(t);          // ¿tenemos MP3 incluido?
+    const sistema = () => hablarSistema(t) || (avisarSinVoz(), false);
 
     // ESCRITORIO: nunca se llama a la voz del sistema, porque en WebKitGTK
     // speechSynthesis puede bloquear la ventana de forma permanente.
     if (EN_ESCRITORIO && cfg.modo !== "sistema") {
       window.Diag && Diag("hablar(local): " + t);
-      if (!hablarLocal(t)) console.warn("[voz] sin MP3 para:", t);
+      if (local) { localConRespaldo(t, avisarSinVoz); return; }
+      window.Diag && Diag("sin MP3 para: " + t);
+      avisarSinVoz();
       return;
     }
     window.Diag && Diag("hablar(" + cfg.modo + "): " + t);
@@ -160,16 +202,18 @@ window.Voz = (function () {
     const haySistema = !!vozEspanola();
 
     if (cfg.modo === "local") {
-      if (!hablarLocal(t)) hablarSistema(t);
+      if (local) localConRespaldo(t, sistema); else sistema();
       return;
     }
     if (cfg.modo === "sistema") {
-      if (!hablarSistema(t)) hablarLocal(t);
+      if (haySistema && hablarSistema(t)) return;
+      if (local) localConRespaldo(t, avisarSinVoz); else avisarSinVoz();
       return;
     }
     // automático: la más fiable de las dos disponibles
-    if (haySistema) { if (!hablarSistema(t)) hablarLocal(t); }
-    else { if (!hablarLocal(t)) hablarSistema(t); }
+    if (haySistema && hablarSistema(t)) return;
+    if (local) { localConRespaldo(t, sistema); return; }
+    sistema();
   }
 
   /** Solo se toca el sistema si antes se usó: en la app de escritorio eso

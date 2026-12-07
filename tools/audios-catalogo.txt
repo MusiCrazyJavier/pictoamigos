@@ -1,0 +1,7223 @@
+# Palabras del catálogo ARASAAC sin MP3 (generadas con generar-audios.py)
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+64
+65
+66
+67
+68
+69
+70
+71
+72
+73
+74
+75
+76
+77
+78
+79
+80
+81
+82
+83
+84
+85
+86
+87
+88
+89
+90
+91
+92
+93
+94
+95
+96
+97
+98
+99
+100
+200
+300
+400
+500
+600
+700
+800
+900
+00:00h
+00:15h
+00:30h
+00:45h
+02:15h
+02:30h
+02:45h
+03:15h
+03:30h
+03:45h
+04:15h
+04:30h
+04:45h
+05:15h
+05:30h
+05:45h
+06:15h
+06:30h
+06:45h
+07:15h
+07:45h
+08:15h
+08:30h
+08:45h
+09:30h
+09:45h
+1 euro
+1 kg
+1-2-3
+1/2 kilo
+1/4 de kilo
+10 céntimos
+10 días
+10 euros
+100 euros
+10:00h
+10:15h
+10:30h
+10:45h
+11:00h
+11:15h
+11:30h
+11:45h
+12:00h
+12:15h
+12:30h
+12:45h
+13:15h
+13:30h
+13:45h
+14:15h
+14:30h
+14:45h
+15:15h
+15:30h
+15:45h
+16:15h
+16:30h
+16:45h
+17:15h
+17:30h
+17:45h
+18:15h
+18:30h
+18:45h
+19:15h
+19:30h
+19:45h
+1:15h
+1:30h
+1:45h
+2 céntimos
+2 euros
+20 céntimos
+20 euros
+200 euros
+20:15h
+20:30h
+20:45h
+21:15h
+21:30h
+21:45h
+22:00h
+22:15h
+22:30h
+22:45h
+23:!5h
+23:00h
+23:30h
+23:45h
+24h
+2:00h
+2:15h
+2:30h
+2:45h
+3:00h
+3:15h
+3:30h
+3:45h
+4 en raya
+4:00h
+4:15h
+4:30h
+4:45h
+5 céntimos
+5 euros
+50 céntimos
+50 euros
+500 euros
+5:15h
+5:30h
+5:45h
+6:00h
+6:15h
+6:30h
+6:45h
+7:00h
+7:15h
+7:30h
+7:45h
+8:00h
+8:15h
+8:30h
+8:45h
+9:00h
+9:15h
+9:30h
+9:45h
+:
+`psicomotricidad
+a mi casa
+a nuestra casa
+a su casa
+a.m.
+abanico
+abdominal
+abogado defensor
+abono
+aborto
+abrebocas
+abrebotellas
+abrir con llave
+abrir el cajetín de la lavadora
+abrir el grifo
+abrir el libro
+abrir el pestillo
+abrir la caja
+abrir la lavadora
+abrir la mochila
+abrir la nevera
+abrir la papelera
+abrir la puerta
+abrir la valla
+abrir la ventana
+abrir la verja
+abrir las manos
+abrir las puertas
+abrir los ojos
+abrir pinza de bolsa de ostomía
+abrir un regalo
+abrochar el cinturón
+abuelos
+abuso
+abuso sexual
+acá
+acabar el papel higiénico
+academia de idiomas
+academia de inglés
+acampada
+accidente cerebrovascular
+accidente de sillas
+accidente doméstico
+acebo
+acelga con papas
+acequia
+acículas
+acidez esofágica
+ácido ortofosfórico
+aclarar el pelo
+ACNUR
+acordeón
+acoso
+acreditar peregrinación
+acrosport
+actividad física
+actividades y fiestas
+actor de doblaje
+acuario
+acueducto
+acuífero
+acupuntura
+acusada
+Adán y Eva
+adaptación curricular
+adaptaciones de acceso
+adjetivos
+administración
+admiración
+admisión
+ADN
+adorno
+adorno de Navidad
+adultos
+Adviento
+aerogenerador
+Afganistán
+africana
+agachada
+agachado
+agarrar la mesa
+agencia de desarrollo
+agencia de modelos
+agencia de viajes
+agente
+agitar la cabeza
+agredir con un palo
+agua bendita
+agua con gas
+agua dulce
+agua no potable
+agua oxigenada
+agua potable
+agua salada
+aguijón
+aguja e hilo
+aguja y bobina
+ahí
+AI
+aire acondicionado
+ajedrez
+ajustar dosis
+ajuste razonable
+al punto
+ala delta
+Álava
+Albacete
+Albania
+alberca
+alcaldesa
+Alcazaba de Badajoz
+Alcazaba de Málaga
+alcoholímetro
+Alemania
+alergia
+aleta
+aletear
+aleteo
+alfabeto
+Alfajería
+alfajor de almendra
+alfajor de dulce de leche
+alfarería
+alfil
+alfombrilla desinfectante
+alfombrilla musical
+alfombrilla sensorial
+algarroba
+algodón de azúcar
+algodón dental
+Alhambra
+Alicante
+alimento saludable
+alimentos de juguete
+alimentos y bebidas
+alitas de pollo
+almacén
+almacén de alimentación
+almacén de canoas
+almacén de educación física
+almacén de la plancha
+almacén de la vajilla
+almacén de lencería
+almacén de limpieza
+almacén de ludoteca
+almacén de papelería
+almacén de ropa
+Almería
+alpinista
+alquiler de bicicletas
+alta voluntaria
+Altamira
+altar
+altavoces
+altavoz inalámbrico
+altura correcta
+alud
+alumna
+alumno
+alzador
+Alzheimer
+amamantar a gemelos o mellizos
+amamantar con sonda
+amazona
+ambigú
+ambulatorio
+amiga
+amigo oculto
+amigos
+ammonite
+amniocentesis
+amniorrexis
+AMPA
+ampolla
+analgésico
+análisis de heces
+análisis de orina
+análisis de sangre
+analista clínica
+analista clínico
+anchura
+anciana con mascarilla
+anciano con mascarilla
+Andalucía
+andar con muletas
+andar de puntillas
+andar en monociclo
+andar hacia atrás
+Andorra
+anemómetro
+anestesiar
+anfibios
+ánfora
+anginas
+Angola
+anguila de fuego
+anillo vaginal
+animales aéreos
+animales marinos
+animales terrestres
+Año Nuevo
+año pasado
+anoche
+Antártida
+antebrazo
+Antequera
+anti atragantamiento
+anticonceptivo
+antigüedades
+anuario
+anudar la mascarilla
+Anunciación
+anzuelo
+apagar el aire acondicionado
+apagar el monitor
+apagar la luz
+aparato
+aparato reproductor
+aparatos y muebles
+aparcamiento de bicicletas
+apartamento turístico
+apellido
+apéndice
+apendicitis
+aplanadora
+apostar
+apóstol
+apóstoles
+aprender a nadar
+apretar el manguito
+apretar el zapato
+apretar la goma
+apretar la tuerca
+apretar la zapatilla
+Arabia Saudí
+arado
+Aragón
+Aragosaurus ischiaticus
+árbitra de boccia
+árbitra de kárate
+árbitro de boccia
+árbitro de kárate
+árbol de invierno
+árbol de Navidad
+árbol de otoño
+árbol de primavera
+árbol frutal
+árbol musical
+Arca de la Alianza
+Arca de Noé
+archipiélago
+archivo general
+arco dental
+arco detector
+arco iris
+arena mágica
+arenero
+arete
+Argelia
+Argentina
+arma
+armadura
+armario de baño
+Armenia
+armería
+armónica
+arowana australiana
+arpa
+arquero
+arrancar flores
+arrastrar el culo
+arriate
+arroba
+arroz al horno
+arroz con almejas
+arroz con leche
+arroz con tomate
+arroz tres delicias
+arteria
+artes marciales
+arteterapia
+ascensor exterior
+aseo personal
+asesoría jurídica
+asignatura
+asilo de ancianos
+asir la botella
+asistenta social
+asistente social
+asma
+asociación cultural
+asociación de empresarios
+asociación de personas con autimo
+asociación de vecinos
+asociación vinícola
+asomar al balcón
+aspersor
+aspirar las flemas
+asta
+asterisco
+astro
+Asturias
+asunto del email
+asuntos económicos
+ataúd
+atay
+ateísmo
+atención al cliente
+atención al paciente
+atención al público
+atención domiciliaria
+atención temprana
+ateo
+Atomium
+atracción de disparo 3D
+atracción de troncomóviles
+atracción inclusiva
+atracción portería de precisión
+atracción saltamontes
+audífono
+audio descripción web
+audioguía
+audiolibro
+audiometría
+aula de acogida
+aula de apoyo
+aula de educación de adultos
+aula de música
+aula de psicomotricidad
+aula de teatro
+aula de tecnología
+aula de TVA
+aula hospitalaria
+aula maker
+aula multisensorial
+auricular
+auriculares
+aurora boreal
+ausencia de lenguaje
+Australia
+Austria
+autentificación
+auto eléctrico
+auto refractómetro
+autobús descapotable
+automensaje
+autopsia
+autorretrato
+autos de choque
+aventura
+aventurero
+avestruz
+Ávila
+avión de papel
+avioneta
+avispa
+axila
+ayuda a domicilio
+ayudas para la movilidad
+ayunar
+ayuntamiento
+azada
+azafata
+azafato
+azafrán
+Azerbaiyán
+azúcar moreno
+azucarar
+azucarero
+azucena
+azulejo
+Azutera
+b
+babear
+babosa
+babuchas
+baca
+bacalao
+bacalao con pimientos
+bacalao con tomate
+Bach
+bache
+bachillerato
+bacón
+bacteria
+Badajoz
+bádminton
+bagel
+Bahamas
+bailador
+bailadora
+bailarina
+baja
+baja médica
+bajar de la trona
+bajar de una atracción
+bajar del micro
+bajar del tren
+bajar el calzoncillo
+bajar el cierre
+bajar el pañal
+bajar el pantalón
+bajar el volumen
+bajar en trineo
+bajar la braga
+bajar la cabeza
+bajar la cama
+bajar la cremallera
+bajar la escalera mecánica
+bajar la falda
+bajar la mascarilla
+bajar la mesa del asiento delantero
+bajar la persiana
+bajar la rampa
+bajar la silla
+bajar la tapa
+bajar las escaleras
+bajar los leotardos
+bajar por el tobogán
+bajar por el tobogán inflable
+bajo en calorías
+bala
+balancear
+balancín
+balanza
+balar
+balcón
+balde lampazo
+baldosa
+Baleares
+ballesta
+ballet
+balón
+balón de balonmano
+balón de fútbol americano
+balón de rugby
+balón de voleybol
+balón prisionero
+baloncesto adaptado
+balonmano
+Baltasar
+bambú
+bañador
+banana
+bañar con manguitos
+bañar en la piscina hinchable
+bañar un animal
+bancal
+banco de alimentos
+banco de iglesia
+Banco Mundial
+bancos de iglesia
+bandada
+bandas torácica y abdominal
+bandeja
+bandeja de horno
+bandeja sensorial
+bandera
+bandera pirata
+banderilla
+banderín
+bandurria
+bañera
+Bangladés
+banjo
+baño árabe
+baño geriátrico
+baños
+banquera
+banquete
+banquillo
+bao
+bao-pao
+baobab
+baquetas
+bar de tapas
+bar Mitzvah
+bar restaurante
+barajar
+barandilla
+barbacoa
+Barbados
+Barbie
+barbilla
+barbo
+barbo hojalata
+barca
+Barcelona
+barco pirata
+Baréin
+barman
+barniz
+barnizar
+barómetro
+barquillo
+barra de helado
+barra española
+barra oblicua
+barra para golpes
+barranco
+barrena
+barreño
+barretina
+barrido
+barrio
+barrita de cereal
+barritar
+barro
+Baryonyx
+báscula
+base 10
+base aérea
+base de pizza
+bastidor
+bastón
+bastón de senderismo
+bastón navideño
+bastoncillo
+bastoncillos
+bastones de esquí
+basura
+basurera
+basurero
+bat Mitzvah
+bata
+batalla
+bate
+bate y pelota
+batear
+batería agotada
+batido
+batido proteico
+batidor
+batidora
+batidora de varillas
+batir
+Batman
+batucada
+baúl de jardín
+baulera
+bautizo
+bayas
+bayeta
+bazar
+beber del biberón
+bebible
+bebida con alcohol
+bebida de almendras
+bebida isotónica
+bebida vegetal
+becerro
+Beethoven
+beis
+belén
+Bélgica
+Belice
+bellota
+bellotas
+bengala
+Benín
+berberecho
+berenjena
+berenjenas con miel
+Berrugón
+besugo
+betún
+biberón
+bibliobús
+biblioteca adaptada
+bibliotecaria
+bibliotecario
+bíceps
+bíceps relajado
+bíceps tenso
+bicicleta de alquiler
+bicicleta de spinning
+bicicleta elíptica
+bicicleta estática
+bicirri
+bicornio
+bidé
+bidón
+Bielorrusia
+bienvenido
+bifaz
+Big Ben
+bigote
+bigotes
+bikini
+billar
+billete de micro
+billete de tren
+bingo
+biografía
+bioimpedancia
+bióloga molecular
+biología
+biólogo molecular
+biombo
+biomoléculas
+biosfera
+bipedestación
+bipedestador
+Birmania
+bisexualidad
+bistec
+bisturí
+bizcocho
+bizcochos
+Blancanieves
+blíster
+bloc
+bloques lógicos
+blusa
+blusón
+BMX
+bobina de cable
+boca llena
+bocadillería
+bocado
+bocarriba
+boceto
+bodega
+bodegón
+body
+bogavante
+bogavante americano
+boina
+boj
+bol
+bol con frutas
+bola de billar
+bola de bolos
+bola de espejos
+bola de nieve
+bola de pinchos
+bola del árbol de navidad
+bola luminosa
+bolas de bochas
+bolas del árbol de navidad
+bolera
+boli
+bólido
+bolígrafos de colores
+bolinches
+Bolivia
+bollería
+bollo
+bollos
+bolo
+bolos
+bolos catalanes
+bolsa
+bolsa con orina
+bolsa de agua caliente
+bolsa de almuerzo
+bolsa de aseo
+bolsa de colostomía
+bolsa de ensalada
+bolsa de hielo
+bolsa de ilestomía
+bolsa de orina pediátrica
+bolsa de urostomía
+bolsa sensorial
+bolso de mano
+bomba
+bomba de perfusión
+bomba nuclear
+bombera
+bombilla
+bombín
+bombo
+bombón
+bombones
+bondad
+bongó
+bongós
+boniato
+bonsái
+boomwhackers
+boquerones
+boquete
+bordillo
+borracha
+borrachera
+borracho
+borrador
+borraja
+borraja con patatas
+Bosnia y Herzegovina
+bosque talado
+bostezar
+bota de montaña
+Botafumeiro
+botas camperas
+botas de esquí
+botas de fútbol
+botas de montaña
+bote de pepinillos
+botella de buceo
+botella de buceo nitrox
+botella de metal
+botella rota
+botella sensorial
+Boticario
+botijo
+botín
+botines
+botiquín
+botiquín árabe
+botiquín judío
+botón abajo
+botón añadir al portapapeles
+botón anterior
+botón arriba
+botón de actualizar
+botón de alarma
+botón de anterior
+botón de apagado
+botón de avance
+botón de bajar volumen
+botón de borrar todo
+botón de borrar último
+botón de buscar
+botón de compartir
+botón de configuración
+botón de editar
+botón de encender
+botón de grabar
+botón de inicio
+botón de lista de reproducción
+botón de pausa
+botón de retroceso
+botón de salir de pantalla completa
+botón de siguiente
+botón de silencio del volumen
+botón de stop
+botón de subir volumen
+botón de volver
+botón gástrico
+botón más
+botón play
+botón siguiente
+Botsuana
+boutique
+bóveda
+box
+boxeador
+boxeadora
+boxeo
+boya
+Brachiosaurus
+brackets
+braga
+braille
+branquias
+Brasil
+braza
+brazalete
+brazo articulado
+brazo con algodón
+brazos abajo
+brazos de dinosaurio
+bretzel
+breua de gambas
+breua de pollo
+brida
+brindar
+Brit Milá
+broca
+brocha
+brocha de maquillaje
+broche
+brocheta
+brocheta de champiñones
+brócoli
+brócoli con patatas
+bronce
+bronceador
+broncear
+bronquitis
+brotes de alfalfa
+brownie
+bruja
+brujo
+brújula
+Brunéi
+buceador
+buceadora
+bucear
+bucear a través del aro
+bucear juntos
+Buda
+budín
+buen
+buena
+buenas noches
+buey
+buey de mar
+búfalo
+buffet libre
+bufón
+buhardilla
+búho
+buitre
+Bulgaria
+Bulldog
+bulto
+bultos genitales
+bumerán
+buñuelos
+buñuelos de bacalao
+buque
+Burgos
+Burkina Faso
+burla
+burlar
+burrito
+Burundi
+bus turístico
+buscar huevos de Pascua
+busto
+butaca
+Bután
+butano
+butifarra
+butrón
+buzo
+buzón
+c
+C-130
+cabalgata
+caballeriza
+caballete
+caballito
+caballo de carreras
+cabaña
+cabaré
+caber
+cabestrillo
+cabezudo
+cabezudos
+cabina audiométrica
+cabina de pasajeros
+cabina de prensa
+cabina de teléfono
+cabina de vuelo
+cabina electoral
+cabina electoral accesible
+cabo
+Cabo Verde
+cabracho
+cacao
+cacao en polvo
+cacarear
+cacatúa
+Cáceres
+cacerola
+cacharrería
+cachopo
+cachucho
+cacito
+caco
+cacto
+Cádiz
+cado
+caducidad
+caer patinando
+caer un diente
+café capuchino
+café con hielo
+café descafeinado
+café moca
+cafetera
+cafetería
+cafetería turronería
+caftán
+caganer
+cagar
+caimán
+caja de ahorros
+caja de fruta
+caja de herramientas
+caja de pañuelos
+caja fuerte
+caja musical
+caja registradora
+cajaro
+cajera
+cajero
+cajero automático
+cajetín
+cala
+calabacín
+calamar
+calamares
+calcetín de Papá Noel
+calcio
+calculadora
+caldera
+caldero
+calefacción
+caleidoscopio
+calendario de Adviento
+calentar
+calima
+calistenia
+cáliz
+calmar
+calsots
+calurosa
+caluroso
+Calvario
+calvo
+calzada
+calzado
+calzar
+calzoncillo desechable
+cama de gatos
+cama de hospital
+cama de partos
+cama elástica
+camaleón
+camán
+camarera
+camarero
+camarón
+camarote
+cambiador
+cambiar de canal
+cambiar de mano
+cambiar el pañal
+cambiar la compresa
+cambio climático
+cambio de marchas
+cambio de tema
+cambio de turno
+cambio postural
+Camboya
+camerino
+Camerún
+camilla hidráulica
+camilla plegable
+caminar a cuatro patas
+caminar con cuerda
+caminar con el andador
+caminar por el agua
+caminar sobre barra de equilibrio
+caminar sobre puntón
+Camino de Santiago
+camino escolar
+camión de bomberos
+camión de juguete
+camión de la basura
+camionero
+camiseta de manga larga
+camiseta del revés
+camisola
+camisón
+campanario
+campanas
+campanas de viento
+campanilla
+cámper
+campesina
+campo de baloncesto
+campo de balonmano
+campo de béisbol
+campo de concentración
+campo de frutales
+campo de golf
+campo de rugby
+campo de tenis
+campo de voleibol
+caña
+Canadá
+canaleta de boccia
+canalón
+cáñamo
+Canarias
+canario
+canas
+canasta
+cancha
+candado
+candelabro
+candidata
+candidatos
+candil
+canela
+canelón
+canica
+canicas
+canoa
+canoa K1
+canoa K2
+cañón
+canoso
+cansada
+cansar
+Cantabria
+cántaro
+cantimplora
+cánula nasal
+capa de peluquería
+caparazón
+capazo
+Caperucita
+capibara
+capilla
+capitana
+capitel
+Capitolio
+cápsula
+cápsulas de café
+capucha
+capullo
+caqui
+cara a cara
+caracola
+carácter
+carbonara
+carbonera
+carcajada
+cardenal
+cardióloga
+cardiólogo
+cardiotocografía
+cardiotocografía interna
+cardo
+careta
+cargador
+cargador USB
+cargar la batería
+cariátide
+caricia
+caridad
+caries
+carillón
+carne de membrillo
+carne envasada de cerdo
+carne envasada de conejo
+carne envasada de cordero
+carne envasada de pavo
+carne envasada de pollo
+carne envasada de ternera
+carne picada
+carnero
+carnet
+carnicera
+carnicería
+carnicería halal
+carnicero
+carnívoro
+carpa
+carpa koi
+carpeta de anillas
+carpintera
+carpintería
+carpintería metálica
+carpintero
+carpo
+carraca
+carrera de relevos
+carrera de sacos
+carrera popular
+carrete
+carretilla
+carril bici
+carro de anestesia
+carro de correo
+carro de ropa sucia
+carrocería
+carromato
+carroza
+carruaje
+carrusel
+carrusel de ponis
+carrusel sauriopark
+carta certificada
+cartas
+cartel
+cartera
+cartero
+cartilla
+cartucho
+cartulina
+cartulinas
+casa cueva
+casa de cultura
+casa de juventud
+casa de la mujer
+casa de muñecas
+casa rural
+casal
+cascada
+cascanueces
+cascar
+cascos
+cascos aislantes
+cascos de cancelación de ruido
+caseta
+caseta de baile
+caseta de feria
+casillero
+casino
+casita de jardín
+casquería
+castaña
+castañas
+castaño
+castañuela
+castañuelas
+castell
+Castellón
+Castilla La Mancha
+Castilla León
+castillo de arena
+castor
+casulla
+catalejo
+catalogar
+catálogo
+catálogo de juguetes
+Cataluña
+catamarán
+catarro
+catástrofe
+Catedral de Burgos
+Catedral de Málaga
+Catedral de Santiago
+catering
+catéter
+causa
+cava
+cavar una tumba
+cavernícola
+caviar
+caza
+cazador prehistórico
+cazadora
+cazo
+cazuela
+CD Rom
+CDU
+cebada
+cebada perlada
+cebolla morada
+cebolleta
+ceda el paso
+ceguera
+ceja
+celador
+celadora
+celo
+célula
+cementerio
+cementerio judío
+cementerio musulmán
+cemento
+cemento dental
+cenachero
+cenar
+cencerro
+cenicero
+Cenicienta
+censura
+censurar
+centauro
+centelleos
+céntimo
+centollo
+central nuclear
+centralita
+centro auditivo
+centro cívico
+centro comercial
+centro de atención a la mujer
+centro de atención temprana
+centro de datos
+centro de día
+centro de educación especial
+centro de estancia temporal de inmigrantes
+centro de fisioterapia
+centro de interpretación
+centro de interpretación de las murallas
+centro de profesores
+centro de reconociminento médico
+centro de rehabilitación
+centro de salud
+centro de salud mental
+centro especial de empleo
+centro histórico
+cepillar al perro
+cepillar el pelo
+cepillar las uñas
+cepillar los dientes
+cepillo de mano
+cepillo de uñas
+cepillo eléctrico
+cepillo y pasta de dientes
+cepo
+cera fría
+cerámica
+cerámica cardial
+ceras
+Cerdito mayor
+Cerdito mediano
+Cerdito pequeño
+cereal
+cereza
+cerezo
+cerilla
+cerillas
+cerradura
+cerrajería
+cerrar bolsa de ostomía
+cerrar con llave
+cerrar el grifo
+cerrar el pestillo
+cerrar la mochila
+cerrar la puerta
+cerrar la ventana
+cerrar las puertas
+cerrar pinza de bolsa de ostomía
+certificado
+certificado de defunción
+certificado de discapacidad
+certificado de nacimiento
+cerumen
+Cervantes
+cervecería
+cerveza negra
+cesar
+César Augusto
+cesárea
+cesto
+cetrería
+Ceuta
+CGAC
+chacolí
+Chad
+chafar
+chaleco de buceo
+chaleco protector
+chaleco salvavidas
+chalet
+champiñón
+champiñón laminado
+champiñones
+chancla
+chancla con velcro
+chanclas
+changurro
+chantajear
+chapa
+chapotear
+chaqueta de cocinero
+chaqueta de payaso
+chaqueta del chándal
+chaquetón
+charca
+charco
+charcutera
+charcutería
+charcutero
+charla
+chasquear
+chata
+chatarra
+chatarrería
+chatear
+chato
+chebakia
+check-in
+chef
+chelo
+chequear
+Chequia
+cherepo
+chía
+chicharrones
+chichón
+chicle
+chifles
+chilaba
+Chile
+chimenea
+chimpancé
+china
+chinche asesino
+chincheta
+chinchetas
+chipá
+chipirón
+chipirones en su tinta
+Chipre
+chiquipark
+chirimoya
+chiringuito
+chiste
+chistera
+chistorra
+chocar contra algo
+chocar los cinco
+chochos
+chocolate a la taza
+chocolate blanco
+chocolate negro
+chocolatería
+chófer
+chopo
+choque de codos
+choque de pecho
+choque de puños
+choripán
+chorizo
+chotis
+choza
+chucrut
+chulapa
+chulapo
+chulapos
+chulería
+chuletón de buey
+chullo
+chupachup
+chupar el dedo
+chupar el juguete
+chupete
+chupinazo
+churrera
+churrería
+churrero
+churro
+churros
+chutar
+ciberacoso
+ciberaula
+ciberestafador
+ciberestafadora
+ciberseguridad
+cicatriz
+ciclido delfín
+cíclido frontosa
+ciclismo
+ciclista
+ciclo formativo
+ciempiés
+ciencias de la naturaleza
+ciencias sociales
+científica
+cierre
+cigala
+cigarra
+Cigarrera
+cigüeña
+cilantro
+cilindro
+cilindro de equilibrio
+cine 3d
+cine 4D
+cine al aire libre
+cinefórum
+cinta adhesiva
+cinta aislante
+cinta de regalo
+cinta de vídeo
+cinta rodante
+cinta rodante con arnés
+cintas
+cinturón de buceo
+cinturón de flotación
+cinturón de seguridad
+ciprés
+circunferencia
+cirio
+ciruela
+ciruela silvestre
+ciruelas
+ciruelo
+cirugía plástica
+cirujana
+cirujana plástica
+cirujano plástico
+cisne
+cita previa
+ciudad amurallada
+Ciudad Real
+CIVIVOX
+cizalla
+clamp dental
+claqueta
+clara
+clarinete
+clase de árabe
+clase de audiovisuales
+clase de ética y valores
+clase de euskera
+clase de gallego
+clase de idiomas
+clase de música
+clase de robótica
+claustrofobia
+clavar
+clave
+clave de do
+clave de fa
+clave de sol
+clavel
+clavel chino
+clavícula
+clavija
+clavo
+clavos
+clic
+clínica de rehabilitación motriz
+clínica dental
+clínica podológica
+clínica veterinaria
+clip
+clítoris
+clorofila
+cloroplasto
+club deportivo
+cobaya
+cobrar
+cobre
+cobro
+coca
+cocear
+coche de juguete
+coche de policía
+coche de rally
+coche deportivo
+coche detenido
+coche fúnebre
+coches detenidos
+cocina de la cafetería
+cocinar al vapor
+cocinera
+coco
+cocotero
+cóctel
+cóctel de gambas
+coctelera
+codera
+código de barras
+código postal
+codo
+codorniz
+coger del lavabo
+coger el cuchillo
+coger el papel
+coger el tenedor
+coger el ticket
+coger un libro
+coger un pañuelo
+coger una toallita
+coito
+cojín
+cojín antiescaras
+cojín sensorial
+cojo
+col
+col de Bruselas
+cola de dinosaurio
+colada de lava
+colador
+colar
+colchón antiescaras
+colchón de agua
+colchoneta
+colchoneta vibradora
+colegio bilingüe
+colegio de abogados
+colegio de enfermería
+colegio de psicólogos
+colegio electoral
+colegio mayor
+coleta
+coletero
+colgante
+colibrí
+coliflor
+coliflor con patata
+colín
+colinas
+colirio
+Coliseo
+collarín
+collarín de rayos x
+colmena
+colmillo
+colocar bolsa de ostomía
+colocar disco de ostomía
+Colombia
+colonoscopia
+color y forma
+colorete
+colorín colorado
+columna de burbujas
+columna vertebral
+columpiar
+columpio inclusivo
+columpio oscilante
+coma
+comadreja
+comba
+comecocos
+comedero
+comedor del personal
+comentarista
+comer con la mano
+comer un bocadillo
+cometa
+comida caliente
+comida con huevo
+comida para gatos
+comida para llevar
+comida para pájaros
+comida para peces
+comida para perros
+comillas
+comité
+comité de honor
+cómoda
+Comoras
+compañera
+compañeros
+compañía
+compañía aérea
+compañía de teatro
+compartir una idea
+compás
+complejo deportivo
+complementos
+completar
+compost
+compostador
+compraventa
+compresa
+compresa higiénica
+compresa higiénica manchada
+comulgar
+comunicación aumentativa
+Comunidad de Madrid
+comunidad educativa
+Comunidad Valenciana
+comunidades autónomas
+comunión
+concejal
+conceptos espaciales
+concesionario
+concha
+concha cardial
+conchas
+condensación
+condensar
+condón
+cóndor
+conducción
+conducto auditivo
+conductor de autobús
+conductora de autobús
+conectar a internet
+conejera
+conejo de Pascua
+confección
+conferenciante
+confesión
+confeti
+confirmar voto
+confusa
+confuso
+conga
+congelación
+congelado
+congelador
+conjuntivitis
+conmigo
+conmutar
+cono
+cono de chocolate
+conocer
+conocimiento del medio
+conquistador
+consagración
+consejo escolar
+consentimiento
+consentimiento informado
+conserje
+conservación y mantenimiento
+conservatorio
+consola
+consolar
+consonantes
+constelación
+constructora
+contacto visual
+contaminación
+contar un secreto
+contenedor
+contenedor de pilas
+contenedor de ropa
+contenedor higiénico
+contenta
+contigo
+continente
+contrabajo
+contracciones uterinas
+contrafuerte
+contratar
+control de enfermería
+control de entorno
+controlador aéreo
+convención
+conversar
+cooperación internacional
+coordinador
+coordinadora del comedor
+coordinar
+copa
+copa de helado
+copa menstrual
+copaneca
+copiloto
+copistería
+copo de nieve
+coral
+Corán
+corbata de payaso
+corchea
+corchera
+corcho
+cordero
+cordillera
+Córdoba
+cordón
+cordón umbilical
+Corea del Norte
+Corea del Sur
+cormorán
+cornamenta
+córnea
+cornear
+corneta
+coro
+corona
+corral
+correa
+corrector líquido
+correduría de seguros
+correfoc
+correr de la mano
+correr la cortina
+corro
+corsé ortopédico
+cortacallos
+cortacésped
+cortador de yeso
+cortafiambres
+cortafríos
+cortapizza
+cortar el pan
+cortar el pelo
+cortar el pollo
+cortar las uñas
+cortar un filete
+cortaúñas
+corte de mangas
+corteza
+cortezas
+cortina
+cortinas
+corzo
+cosechadora
+cosechar
+cosmético
+cosquillas
+cosquilleo
+Costa de Marfil
+Costa Rica
+costillas
+costurero
+cotorra
+coyote
+cpu
+crampones
+cráneo
+cráneo de triceratops
+cráneo de Tyrannosaurus Rex
+creatividad
+credo
+crema corporal
+crema de cacahuete
+crema de cacao
+crema de queso
+crematorio
+crep
+crepería
+cresta
+cría
+criado
+criar
+criba
+criminólogo
+cripta
+crisálida
+cristalino
+cristiana
+Cristobal Colón
+CRMF
+Croacia
+croar
+crol
+croma
+cronometrar
+cronómetro
+croqueta
+crossfit
+crótalo
+crótalos
+croûtons
+cruce
+crucigrama
+crujir los dedos
+Cruz Roja
+cruzar con precaución
+cruzar el puente
+cruzar los brazos
+cs
+cuaderno de comunicación
+cuadraditos de manzana
+cuádriceps
+cuadrícula
+cuadro eléctrico
+cuadrupedía
+cuajada
+cualquier
+cuánto mide
+cuánto pesa
+cuántos días
+cuarentena
+cuarta
+cuarta vez
+cuartel
+cuarto creciente
+cuarto de calderas
+cuarto de cuidadores
+cuarto de la limpieza
+cuarto del café
+cuarto menguante
+cuarzo hematoide
+Cuba
+cubertera
+cubierta
+cubilete
+cubitera
+cúbito
+cubo
+cubo de agua
+cubo de basura
+cubo de fregar
+cubo de imágenes
+cubo de pintura
+cubo de rubik
+cubos apilables
+cubrecalzado
+cucaracha
+cucaracha gigante
+cucha
+cuchara adaptada
+cuchara de madera
+cucharilla de café
+cucharilla de postre
+cucharón
+cuchilla
+cuchillo adaptado
+cuchillo de carnicero
+cuchillo de pan
+cuchillo jamonero
+cucurucho
+cuello de dinosaurio
+Cuenca
+cuentacuentos
+cuentagotas
+cuentakilómetros
+cuentas
+cuerda de escalar
+cuerpo del email
+cuerpos geométricos
+cuervo
+cuidador
+cuidador de zoo
+cuidadora
+cuidadora de zoo
+cuidar
+culebra
+culpabilizar
+cultivador
+cultivar
+cumplimiento
+cuna
+cuna térmica
+Cupido
+cúpula
+cura
+curiosear
+curiyú
+curlin
+curry
+cuscús
+cúter
+CV
+cyclamen
+d
+Dacentrurus armatus
+dados
+dafo
+Dalí
+damas
+damasco
+danzaterapia
+dar crema
+dar crema en la herida
+dar crema en los pies
+dar dinero
+dar el alta
+dar el pecho
+dar golpes con los pies
+dar la pata
+dar la vuelta
+dar limosna
+dar paso
+dar tiempo
+dar una voltereta
+dar vueltas
+dardo
+dardos
+darse crema
+dátil
+datos personales
+de espaldas
+deberes
+decoración
+decorar
+decorar el árbol
+dedal
+defecar en la cuña
+defender el tiro
+defensas
+déjame solo
+dejar en el lavabo
+dejar las llaves
+dejar los zapatos
+del
+delante
+delegación de hacienda
+delegada
+delegado
+delegados
+delfinoterapia
+delito
+delta
+demanda de divorcio
+demencia
+demoler
+denegar
+densitometría ósea
+dentista
+denunciar
+departamento de comunicación
+dependencia
+depilar
+deporte adaptado
+depósito municipal
+depresor
+depuradora
+derbake
+derecha
+derechos humanos
+dermatóloga
+dermatólogo
+derretir
+derrota
+derrumbar
+desabrochar
+desabrochar el cinturón
+desagradar
+desanimada
+desarrollo sostenible
+desatar
+desatar los zapatos
+desatascador
+desatascar
+desayunar
+desbordar
+descalzar
+descalzo
+descampado
+desclavar
+descolgar
+descompresión
+desconectar
+desconectar de internet
+desconocida
+desconocidos
+descorchar
+descorrer la cortina
+desechar
+desembarcar
+desempleada
+desenchufar
+desenroscar
+desenterrar
+desescalada
+desfibrilador
+deshilachar
+desinfección de manos
+desinfectante
+desinfectar
+desinfectar los zapatos
+deslumbrar
+desmayar
+desmayo
+desmenuzar
+desmoldar
+desmontar
+desnuda
+desordenado
+desordenar
+despacho
+despacho de los representantes de los alumnos
+despacho de paquetería
+despegar
+despegar la compresa
+despegue
+despeinada
+despeinado
+despensa
+despierta
+despistada
+despistado
+despistarse
+desplazar por el borde
+destapar
+destinatario del email
+destornillador
+destornillador eléctrico
+destornillar
+destrozar
+detener
+detergente
+detergente lavavajillas
+devolver
+devolver el dinero
+dharma chakra
+Día de la Madre
+Día de los Santos Inocentes
+día de puertas abiertas
+Día de San Jorge
+Día de Santiago
+Día de Todos los Santos
+Día del Padre
+Día del Pilar
+Día Mundial de Concienciación sobre el Autismo
+día parcialmente soleado
+día y noche
+diablo
+diábolo
+Diada
+diadema
+diálisis
+diálisis peritoneal
+diálogo compartido
+diámetro
+diana
+diapasón
+diarrea
+diarrea por ostomía
+dibujante
+dibujo técnico
+dibujos animados
+diccionario
+dictado
+Diego de Marcilla
+diente
+diente de ajo
+diente de tiburón
+dientes de ajo
+dientes de dinosaurio
+diestro
+dificultad en la socialización
+dificultad para aceptar los cambios
+dignidad
+diligencia
+Dinamarca
+dinamita
+dióxido de carbono
+diploma
+diputación permanente
+diputada
+dirección prohibida
+director centro de día
+director de cine
+director de escuela
+director de gabinete
+director de orquesta
+director de prisión
+directora
+directora de orquesta
+directorio telefónico
+discapacidad motriz
+disco
+disco de ostomía
+disco duro
+discoteca
+diseñador de moda
+diseñar
+diseño universal
+disfraz de bruja
+disfraz de diablo
+disfraz de esqueleto
+disfrazar
+dislexia
+disparar
+dispensador
+dispensador de agua
+dispensador de jabón
+display
+dispositivo móvil
+distancia de seguridad
+distraída
+distraído
+disuria
+diu
+divertir
+división
+divorciar
+DJ
+DNI
+doblaje
+documento confidencial
+documentos
+dolencia renal
+dolor de brazo
+dolor de culo
+dolor de espalda
+dolor de garganta
+dolor de mano
+dolor de muela
+dolor de oído
+dolor de pecho
+dolor de pie
+dolor de pierna
+dolor de tripa
+dolor en el culo
+dolor muscular
+domador
+domadora
+domesticar
+domingo pasado
+dominó
+Don Quijote
+dongo-dongo
+dónut
+dorada
+dorar
+dormida en clase
+dormido en clase
+dormir bien
+dormir de lado
+dormir en clase
+dormir en la cuna
+dormir en la silla
+dorsal
+dos cuartos
+dosificar
+dragón
+dreidel
+driblar
+droga
+drogadicción
+droguería
+dromedario
+dron
+duatlón
+ducha caliente
+ducha obligatoria
+duelo
+duende
+dulce de leche
+Dulcinea
+dulzaina
+duplicar
+duración
+duración de la actividad
+durante cuánto tiempo
+durar
+durazno
+durazno en almíbar
+dvd
+DYA
+dz
+dzs
+e
+e-learning
+EBO
+Ebro
+eccema
+echar encima
+echar gotas
+echar jabón
+echar lavavajillas
+echar nata montada
+echar pasta de dientes
+echar salsa
+echar sirope de chocolate
+echar suero
+eclipse
+eco
+ecocardiograma
+ecografía
+ecógrafo
+ecolalia
+ecología
+ecoparque
+Ecuador
+edad
+Edad de Hielo
+Edad de los Metales
+Edad Media
+edema
+edificio abierto
+edificio cerrado
+edificio de oficinas
+edificio oficial
+edredón
+educación artística
+educación física
+educación infantil
+educación plástica y visual
+educación vial
+Egipto
+egoísta
+ejecución
+ejército
+El flautista de Hamelín
+El gato con botas
+El Hierro
+el otro día
+El Salvador
+el tiempo vuela
+elástico
+elecciones
+electricista
+electro
+electrocardiógrafo
+electrocardiograma
+electrocutar
+electrodoméstico
+electrodos
+electrolinera
+electroterapia
+elevadora
+elfa
+elfo
+eliminación de durezas
+ellas
+embalse
+embarazo
+embarcar
+embarrar
+embestir
+emborrachar
+embrague
+embrión
+embudo
+emigrante
+Emiratos Árabes Unidos
+emisora de TV
+emocionado
+empanada
+empanadillas
+empanar
+empatía
+empatizar
+empleado de funeraria
+empresa de distribución
+empresa de limpieza
+empresa de mensajería
+empresaria
+empresario
+empujar la camilla
+EMT
+en medio
+en tu casa
+enamorado
+enamorar
+encajable
+encalar
+encantar
+encargada
+encargado
+encargar
+encender
+encender el aire acondicionado
+encender la luz
+encender la tele
+encender la televisión
+encender una vela
+encendida
+encendido
+encendido del pebetero
+enchufar
+enchufe
+encía
+encierro
+encina
+encolar
+encuadernadora
+encuadernar
+endibia
+endocrinóloga
+endocrinólogo
+endoscopia
+enema
+enemigos
+enemistad
+energía eólica
+energía nuclear
+enfadada
+enfadar
+enferma
+enfermedad celíaca
+enfermera
+enfermera de quirófano
+enfermería
+enfermero de quirófano
+enfriar
+engordar
+enharinar
+enhebrar
+enjabonar el cuerpo
+enjabonar el pelo
+enjabonar la cara
+enjabonar las manos
+enjambre
+enjuagar
+enjuague bucal
+enrollar
+enrollar la compresa
+enroscar
+ensalada de pasta
+ensaladera
+ensartable
+ensartar
+enseñanza saac
+ensobrar
+ensordecer
+entender
+enterrar
+entierro
+Entierro de la Sardina
+entorno
+entrada a canasta
+entrada al hemiciclo
+entrar al agua
+entrar en el túnel
+entrar en la bañera
+entrar sin llamar
+entrecot
+entremés
+entrenador de baloncesto
+entrenadora
+entrenadora de baloncesto
+entrevistar
+entristecer
+envasadora
+envidia
+envoltorio
+envolver
+enyesar
+EPI
+epidemia
+epidural
+epigastralgia
+epilepsia
+episiotomía
+época
+equilibrado
+equilibrio invertido de brazos
+equilibrista
+equinoterapia
+equipaje
+equipo de baloncesto
+equipo de intervención social
+equipo de música
+equipo de orientación
+Equipos de Tratamiento Familiar
+equitación
+Érase una vez
+erección
+Eritrea
+erizo
+erizo de mar
+ermita
+ermitaño
+erosión
+erróneo
+eructar
+erupción
+escala de dolor
+escalada
+escalador
+escaladora
+escalar
+escalera de braquiación
+escalera mecánica
+escamas
+escanciar
+Escandinavia
+escáner
+escáner de maletas
+escáner DEXA
+escaparate
+escarabajo
+escarbar
+escarola
+escarpia
+escenario de un crimen
+escenógrafo
+esclerótica
+escoba
+escoba y recogedor
+escobilla de baño
+Escocia
+escoliosis
+esconder huevo de Pascua
+escondite
+escondite inglés
+escorpión
+escotilla
+escotoma
+escribir el nombre
+escribir el título
+escritora
+escuadra
+escuchar el pitido
+escudo
+escuela de arte
+escuela de diseño gráfico
+escuela de familias
+escuela de música y danza
+escuela infantil
+escuela oficial de idiomas
+escuela taller
+escultista
+escultor
+escultora
+escultura
+escupidera
+escupitajo
+escurreplatos
+escurridor
+escurrir
+escurrir las manos
+escurrir los platos
+esfera
+esfinge
+esgrima
+eslalon adaptado
+Eslovaquia
+Eslovenia
+esmalte
+esos
+espacio amigable
+espacio natural
+espada
+espada láser
+espaguetis
+espaldera
+España
+española
+espantapájaros
+esparadrapo
+espárrago
+espárragos
+espárragos verdes
+esparto
+espátula
+especias
+espectáculo T-Rex
+espéculo vaginal
+espera
+esperar al autobús
+esperar en el autobús
+esperar en fila
+esperar en la fila
+esperar en la parada
+esperar la comida
+esperma
+espermatozoide
+espesante
+espeso
+espiar por la cerradura
+espiga
+espiguilla de avena
+espina
+espinaca
+espinacas
+espinilleras
+espiral
+espirar
+Espíritu Santo
+espirometría
+ESPLAI
+espolvorear
+esposar
+esposas
+espuma
+espuma de afeitar
+espumadera
+espumillón
+esqueleto
+esquí acuático
+esquí nórdico
+esquí nórdico adaptado
+esquiador
+esquiadora
+esquilar
+esquimal
+esquís
+establo
+estación de autobuses
+estación de carga y repostaje
+estación meteorológica
+estados de la materia
+estados parte
+Estados Unidos
+estambre
+estampar
+estanco
+estand
+estandarte
+estante para libros
+estantería escolar
+estar en círculo
+estar sentada
+estar sentado
+estatua
+Estatua de la Libertad
+este cuento se ha acabado
+esterilla
+esternón
+estetoscopio
+estigma
+estilo
+estirar
+estirar de la camiseta
+estofado
+estola
+estómago
+Estonia
+estor
+estornudar
+estornudo
+estoy listo
+estoy regular
+estrabismo
+Estrella de David
+estrella de mar
+Estrella de Navidad
+estreñimiento
+estreñimiento por ostomía
+estrofa
+estropeado
+estuche
+estufa
+esturión
+etapas de la vida
+Etiopía
+etiqueta con nombre
+etiquetar
+Eurocámara
+Europa
+Europelta carbonensis
+euros
+Euskadi
+evacuación
+evaluador
+evaporación
+evaporar
+examen ginecológico
+examen médico
+excavadora
+exceso de velocidad
+exchange
+exclamar
+excursionista
+exhumar
+exoesqueleto
+experimento
+experto en arte
+explicar
+exploración abdominal
+exploración de reflejos
+exploración ginecológica
+explorador
+expresiones
+exprimidor
+exprimir
+expulsar
+expulsar gases
+expulsión
+extender
+extinción
+extintor
+extractor
+Extremadura
+extremidades
+eyaculación
+eyector dental
+f
+fabada
+fábula
+fachada
+facilitador de la comunicación en justicia
+facturar
+fagot
+faja
+fajita
+faláfel
+falanges
+fallera
+fallero
+falta
+falta de contacto visual
+falta de juego simbólico
+faltar
+familia adoptiva
+familia monoparental
+famosa
+fantasear
+FAO
+faquir
+faraón
+faringitis
+farmacéutica
+farmacéutico
+faro
+farola
+faros
+fases lunares
+fatal
+fauces
+FAVI
+fax
+fea
+fecha de nacimiento
+fecundación
+felicitación
+Feliz Cumpleaños
+femenino
+feminismo
+feminista
+fémur
+fénix
+fenómeno atmosférico
+feria de muestras
+fermentar
+ferretera
+ferretería
+ferretero
+ferry
+férula
+férula de dedo
+feto
+fez
+fiambre de pavo
+fibras
+fibroscopia
+fibroscopio
+ficha de puzzle
+fichas
+fichero
+fideos
+fideuá
+fiesta de la espuma
+fiesta junina
+fiestas
+figuras de Pascua
+figuritas
+fila
+fildear
+filete de beicon
+filete de carne
+filete de jamón
+filete de jamón de york
+Filipinas
+film
+film transparente
+filmar
+finalista
+finalistas
+financiar
+finger
+Finlandia
+fino
+fiscal
+fisioterapia
+fisioterapia acuática
+fisioterapia animal
+fisioterapia escolar
+fisioterapia infantil
+fisura
+fiv
+flaca
+flamenco
+flash
+flauta
+flauta de émbolo
+flauta de pan
+flauta de tres agujeros
+flauta travesera
+fleco
+flemón
+flequillo
+flexible
+flexo
+flor de lis
+flor de loto
+florero
+flores
+florista
+floristería
+flotar
+flotar en el agua
+fluorescente
+FMI
+fobia
+focaccia
+foco
+folios
+fondue
+food truck
+Forana
+Forano
+formación profesional
+Formentera
+formón
+foróptero
+fortaleza
+forúnculo
+fosa
+fósil
+fósil de vértebras de dinosaruio
+foso
+foto de perfil
+fotocopia
+fotocopiadora
+fotógrafa
+fotografiar con flash
+fotosíntesis
+foufou
+fractura
+fractura abierta
+fragata
+frágil
+frambuesa
+frambuesas
+Francia
+franciscana
+franciscano
+Frankenstein
+fregar
+fregar con lavavajillas
+fregar la taza
+fregona
+freidora
+freír
+freír carne
+freír un huevo
+freír verduras
+frenar
+frenar la silla
+freno
+freno de mano
+frente
+fresas
+friolera
+friolero
+frisbi
+frito
+frontón
+frotis de uñas
+frotis faríngeo
+frotis nasal
+frotis oral
+frotis vaginal
+frutas de Aragón
+frutera
+frutería
+frutero
+fruto seco
+fuegos artificiales
+fuente de agua
+Fuerteventura
+fumar
+fumigador
+fumigar
+funcionario
+funda
+funda para móvil
+funicular
+furioso
+futbolista
+g
+gabinete de prensa
+Gabón
+gacela
+gafa de seguridad
+gafas de agua
+gafas de bucear
+gafas de esquiar
+gafas de prueba
+gafas de sol
+gafas grises
+gafas rotas
+gafas verdes y rojas
+gaita de boto
+gajo
+galápago europeo
+galeón
+Gales
+galets
+gálibo
+Galicia
+galleta de chocolate
+galleta de jenjibre
+galleta salada
+galleta triturada
+galletas de avena y pasas
+galletas de chocolate
+galletería
+gallinero
+Gallinita ciega
+gallo
+galopar
+gamba
+gambas
+Gambia
+ganadera
+ganadería
+ganadero
+ganado
+ganadora
+ganchitos
+ganso
+ganzá
+garaje
+garbanzo
+garbanzos
+garduña
+garfio
+garganta
+gárgaras
+gari
+garra
+garras de dinosaurio
+gas
+gasa
+gasolinero
+gasometría
+gasometría capilar
+Gaspar
+gastritis
+gastroenteróloga
+gastroenterólogo
+gatito
+gato doméstico
+gaucho
+gauchos
+gavetero
+gaviota
+gay
+gazpacho
+gecko de Madagascar
+gel
+gel de flúor
+gel frío
+gelatina
+gemelas
+gemelos
+genealogía
+generador
+general
+genetista
+geología
+Georgia
+geosfera
+geranio
+gerente
+geriatra
+geriatría
+germinar
+Gerona
+Ghana
+gigantes
+gilda
+gimnasia rítmica
+gimnasta
+ginecóloga
+ginecólogo
+girar a la derecha
+girar a la izquierda
+girar los brazos
+girasol
+giro
+gladiolo
+glaseado de limón
+globo sonda
+globo terráqueo
+globoflexia
+glotón
+glotona
+gluten
+glúteo
+gnomo
+goalball
+gobernanta
+gobernante
+gofre
+gol
+golfista
+golondrina
+golosa
+golosinas
+goloso
+golpear con la cabeza
+golpear el cristal
+golpear el pecho
+golpear la cabeza
+golpear la mesa
+golpear la puerta
+goma
+goma elástica
+gomet
+gomets
+gomita
+gomitas
+góndola
+gong
+gorda
+gorila
+gorrión
+gorro bandana
+gorro de cocina
+gorro de ducha
+gorro de fiesta
+gorro de natación
+gorro de papá noel
+gorro de pastelero
+gorro quirúrgico
+gota
+gotas
+gotear
+gotero
+Goya
+gps
+grabado
+grabar
+grada
+graduación de la vista
+graduado social
+graduar la vista
+gráfica
+grafitero
+grafiti
+gramófono
+Gran Canaria
+grana
+granada
+granadilla
+granado
+granate
+granero
+granizar
+granizo
+granjera
+grapa
+grapadora
+grapadora quirúrgica
+grapar
+grapar una herida
+grapas
+grasa
+gratinar
+gratitud
+graznar
+Grecia
+grelos
+griego
+grietas en el pezón
+grillo
+gripe
+Groenlandia
+grúa
+grulla
+gruñir
+grupo de menores
+grupo de presión
+grupo parlamentario
+guacamol
+Guadalajara
+guante de béisbol
+guante de boxeo
+guante de horno
+guantes
+guantes de boxeo
+guantillas de kárate
+guapa
+guardabosques
+guardar debajo del asiento
+guardar debajo del asiento delantero
+guardar el cepillo
+guardar el peine
+guardar en el cajón
+guardar la mascarilla
+guardar un secreto
+guardarropa
+guardia civil
+guardia civil de tráfico
+Guatemala
+guayaba
+Guayana Francesa
+guepardo
+guerra
+Guerra de la Independencia
+gui
+guía de plantas
+guía en terapias asistidas con animales
+guía naturalista
+guía turístico
+guiar
+guillotina
+guiñar
+Guinea
+Guinea Ecuatorial
+Guinea-Bisáu
+Guipúzcoa
+guirlache
+guirnalda
+güiro
+guitarra eléctrica
+guitarrista
+gurami gigante
+gurami perla
+gusanitos
+guyabano
+Guyana
+gy
+h
+haba
+haba del roscón
+haba seca
+haber una tormenta
+hablar a la vez
+hablar lento
+hablar por teléfono
+hace años
+hace meses
+hace mucho
+hace poco
+hacer aguadillas
+hacer bolitas
+hacer caca
+hacer deporte
+hacer ejercicio
+hacer el espagat
+hacer el puente
+hacer flexiones
+hacer foto
+hacer la cama
+hacer la croqueta
+hacer la maleta
+hacer ruido
+hacer test rápido
+hacer un escáner
+hacer un puzzle
+hacer un selfi
+hacer un TAC
+hacer una lazada
+hacer una radiografía bucal
+hacer viento
+hacer voltereta sobre plano inclinado
+hacha
+hacha de carnicero
+hacienda
+hada
+Haití
+halcón
+hall
+Halloween
+halterofilia
+hamaca
+hamaca colgante
+hambrienta
+hamburguesa vegana
+hamburguesería
+hangar
+Hansel y Gretel
+hardware
+harina de almendras
+harina de maíz
+harira
+harrijasotze
+haz de luz
+heces con sangre
+hechizar
+helada
+heladera
+heladería
+heladería turronería
+heladero
+helecho
+helipuerto
+hematíes
+hematóloga
+hematología
+hematólogo
+hembra
+hemiciclo
+hemisferio norte
+hemisferio sur
+hemorragia
+herbívoro
+herboristería
+Hércules
+herencia
+hermanos
+herradura
+herrar
+herrera
+herrería
+herrero
+hervidor
+hexágono
+hhamburguesa y papas fritas
+hibernar
+hidratación
+hidrato de carbono
+hidrosfera
+hidroterapia
+hiedra
+hiena
+higo
+higo chumbo
+higuera
+hilo de cortar
+hilo dental
+hilvanar
+himnario
+himno
+hinchables
+hinchar
+Hinduismo
+hipertensión
+hipnotizar
+hipo
+hipocampo
+hipopótamo
+historia del arte
+hiyab
+hocico
+hogaza
+hojas secas
+Holanda
+holter
+hombre con mascarilla
+hombre en ropa interior
+hombre lobo
+hombres
+hombro
+homilía
+Homo sapiens
+homofobia
+Honduras
+Hong Kong
+horario
+horca
+horchata
+horizontal
+hormiga
+hormigonera
+hormiguero
+hornillo
+horno de alfarería
+horquilla
+hortaliza
+hortalizas
+hospital de día
+hospital infantil
+hospital psiquiátrico
+hostia
+hot dogs
+hotel accesible
+houska
+hoyetes
+hoz
+hub
+hucha
+huelga
+huella
+huella de dinosaurio
+huellas de dinosaurio
+huellas de zapato
+Huelva
+huérfana
+huérfano
+huerto urbano
+Huesca
+huesecillos
+hueso
+huesos de santo
+huevera
+huevería
+huevo de raya
+huevo de tiburón
+huevo duro
+huevo duro sin yema
+huevo frito
+huevo relleno
+huevos
+huevos de Pascua
+huevos fritos
+huevos fritos con papas
+huevos revueltos
+húmero
+hummus
+hundir
+Hungría
+hurgar
+hurler
+hurling
+hurón
+i
+IA
+íbera
+íbero
+íberos
+Ibiza
+iceberg
+ictericia
+iglú
+igualdad de género
+igualdad de oportunidades
+iguana
+Iguanodón galvensis
+ilegal
+iluminar
+imagen 3d
+imagen personal
+imán
+imitar
+imperdible
+implante anticonceptivo
+implante coclear
+impresión dental
+impresora 3D
+inauguración
+incienso
+inclinar
+inclinar la botella
+inclinar la silla
+inclusión
+incomprensión
+incubadora
+incubar
+india
+indicador
+indiferencia
+indigente
+Indonesia
+infarto
+infectar
+infiel
+infiltrado
+inflador
+inflamación
+inflamación del pecho
+inflar
+informática
+informática y nuevas tecnologías
+informático
+informe
+informe médico
+infusión
+ingeniera
+ingletadora
+ingredientes
+ingurgitación mamaria
+inhalador
+inhalar
+inicio de la ruta
+ininteligible
+Inka Kola
+inmersión
+inmobiliaria
+insano
+inscripción
+insecticida
+insecto hoja
+insignia judía
+insomne
+inspección urbanística
+inspector educativo
+inspectora educativa
+inspirar por la boca
+instrucciones
+instrumental médico
+instrumentos
+instrumentos de cuerda
+instrumentos de percusión
+instrumentos de viento
+insultar
+intacto
+integrador social
+interculturalidad
+intereses restringidos
+interiorismo
+intermitente
+internista
+intérprete
+interrogación
+interrumpir la conversación
+interruptor
+intervención
+intervenir
+interventor
+intestino
+intolerancia alimentaria
+intromisión en la intimidad
+intubado
+intubar
+invasión
+invernadero
+invertebrada
+investigar un crimen
+invidente
+invisible
+inyección
+inyección anticonceptiva
+inyectar insulina
+ir a la compra
+ir de picnic
+ir en bici
+ir en moto
+ir en silla de ruedas
+Irak
+Irán
+iris
+Irlanda
+IRM
+Isabel de Segura
+Isabel y Diego
+Islandia
+Islas Feroe
+Israel
+istmo
+Italia
+izar
+j
+jabador
+jabalí
+jacuzzi
+Jaén
+jaima
+jalá
+jalapeño
+Jamaica
+jamonero
+Jamsa
+Janucá
+Japón
+jarabe
+jardín botánico
+jardín de los sentidos
+jardinera
+jardinería
+jardinero
+jarra
+jarra medidora
+jarrete
+jarrón
+jaula de viaje
+jauría
+jefa de almacén
+jefa de estudios
+jefa de mantenimiento
+jefe de almacén
+jefe de asuntos económicos
+jefe de estudios
+jefe de informática y NNTT
+jefe de mantenimiento
+jefe de prensa
+jefe de protocolo
+jefe de servicio de comunicación y participación
+jefe de ujieres
+jengibre
+jeringa
+jeringa aire-agua
+jeringuilla
+jeroglífico
+Jesús
+jet
+jeta
+jilguero
+jinete
+joëlette
+Jordania
+jorobado
+José
+jota
+jotera
+jotero
+joteros
+jóvenes
+joya
+joyera
+joyería
+joyero
+joystick
+jubilación
+jubilar
+judía
+judías pintas
+judo
+judoka
+juego de dar vueltas
+juego de enroscar
+juego de falda
+juego de la carretilla
+juego de la peonza
+juego de la rana
+juego de las anillas
+juego de las canicas
+juego de las sillas
+juego de los aros
+juego de palmas
+juego de piedra papel o tijera
+juego de salto
+juego del hula hoop
+juego del paracaídas
+juego del pilla pilla
+juego del Stop
+juego del yo-yo
+juego simbólico
+juego y deporte
+juegos de agua
+juegos de madera
+juegos de mesa
+juegos paralímpicos
+Jueves Graso
+Jueves Lardero
+jueves pasado
+juez de paz
+jueza
+jugador de bádminton
+jugador de baloncesto
+jugador de balonmano
+jugador de béisbol
+jugador de fútbol americano
+jugador de hockey hielo
+jugador de hockey hierba
+jugador de rugby
+jugador de voleibol
+jugador de waterpolo
+jugadora
+jugadora de bádminton
+jugadora de baloncesto
+jugadora de balonmano
+jugadora de hockey hierba
+jugadora de rugby
+jugadora de voleibol
+jugadora de waterpolo
+jugar a la pelota
+jugar a la rayuela
+jugar a la videoconsola
+jugar a los bolos
+jugar al ajedrez
+jugar al baloncesto
+jugar al béisbol
+jugar al fútbol
+jugar con el agua
+jugar con el ordenador
+jugar con el tablet
+jugar con la arena
+jugar con la comida
+jugar en el barro
+jugar en el suelo
+juguete adaptado
+juguete de cuerda
+juguetería
+juguetes de baño
+jukebox
+jumping jacks
+junta de portavoces
+juntar
+Júpiter
+justicia social
+juzgado
+juzgado de paz
+juzgar
+k
+karate
+karate katas
+kárate kumite
+kárate saludo
+kárate seiza
+karateka
+katana
+Kazajistán
+kebab
+kefta
+Kenia
+kentia
+ketchup
+kilómetro
+kimono
+kinesio tapes
+kinesiología
+kiosco
+kioskera
+kioskero
+kipá
+Kirguistán
+kiwi
+Klöße
+koala
+kohlrabi
+Kuwait
+l
+la 1
+La Bastilla
+La Bella Durmiente
+La Compostela
+La Coruña
+La Gomera
+La Meca
+La Palma
+La Ratita Presumida
+La Rioja
+La Seo
+laberinto
+laberinto motriz
+labios
+laboratorio de aguas
+labrar
+labriego
+laca
+lacasitos
+lacón
+lactancia
+lácteo
+lactosa
+ladera
+ladrar
+ladrillo de psicomotricidad
+lagarto
+laico
+lámpara de calor
+lámpara dental
+lámpara fotopolimerizadora
+lámpara luminosa
+lana
+lanceta
+lancha
+langosta
+langostino
+lanza
+lanzadora
+lanzamiento de jabalina
+lanzar contra la pared
+lanzar un beso
+lanzar un dardo
+Lanzarote
+Laos
+lápices de colores
+lápida
+lápiz bicolor
+lápiz y papel
+larva
+las 2
+las 3
+las 4
+las 5
+las 6
+las 7
+las 8
+las 9
+Las cuatro esquinas
+lasaña
+lata
+lata de aceite
+lata de almejas
+lata de anchoas
+lata de atún
+lata de berberechos
+lata de chipirones
+lata de espárragos
+lata de mejillones
+lata de olivas
+lata de sardinas
+laurel
+lavacabezas
+lavadero
+lavado de mascotas
+lavadora
+lavanda
+lavandera
+lavandería
+lavar a mano
+lavar con guante
+lavar el coche
+lavar el pelo
+lavar el pie
+lavar la cara
+lavar los dientes
+lavavajillas
+lazo
+lechal
+leche condensada
+leche en polvo
+leche sin lactosa
+leche y galletas
+lecho postural
+lechuga
+lechuza
+lectoescritura
+lector
+lector de huellas
+lectura
+lectura compartida
+lectura del Santo Evangelio
+lectura fácil
+lectura labial
+leer braille
+leer en voz alta
+leer pictogramas
+leer QR
+legionario
+legrado
+legumbre
+lejía
+leñador
+leñadora
+lencería
+lendrera
+lengua de gato
+lengua de signos
+lengua y literatura
+lengua y literatura catalana
+lenguado
+lenguaje
+lenteja
+lentillas
+león marino
+leona
+Leonardo da Vinci
+leopardo
+leotardo
+Lérida
+lesbiana
+Lesoto
+Letonia
+letra
+leucocitos
+levadura
+levadura fresca
+levantar correctamente
+levantar de forma incorrecta
+levantar de la cama
+levantar de la silla
+levantar del suelo
+levantar la lengüeta del cinturón de seguridad
+levantar la mano
+levantar la tapa
+levantar los brazos
+liana
+Líbano
+libélula
+liberarse
+Liberia
+librera
+librería
+librero
+libreta
+libro de familia
+libros de ciencias naturales
+libros de ciencias sociales
+libros de poesía y arte
+licornio
+liebre
+Liechtenstein
+lienzo
+ligadura de trompas
+ligamento
+lija
+lijadora
+lijar
+lima
+limar
+limonero
+limosna
+limpia mamadera
+limpiacristales
+limpiador
+limpiador dental ultrasónico
+limpiaparabrisas
+limpiar con gasa
+limpiar el cepillo de dientes
+limpiar el cristal
+limpiar el culo
+limpiar el estoma
+limpiar el ojo
+limpiar el peine
+limpiar el pis
+limpiar el polvo
+limpiar el váter
+limpiar la boca
+limpiar la suela
+limpiar la ventana
+limpiar las gafas
+limpiar los zapatos
+limpiar oído
+limpiaventanas
+limpieza
+limpieza dental
+lince
+línea curva
+línea ondulada
+línea quebrada
+linier
+link
+lino
+linterna
+linterna para optometría
+líquido
+listo para comer
+listón
+litera
+litro
+Lituania
+llama
+llamar al 016
+llamar al 061
+llamar al 112
+llano
+llanta
+llave fija
+llave grifa
+llave inglesa
+llavero
+llaves
+llevar a cuestas
+llevar al colegio
+llevar en brazos
+llevar en silla de ruedas
+llevar la mochila correctamente
+llevar la mochila de forma incorrecta
+llevar la riñonera
+lloro
+lluvioso
+Loarre
+Lobo Feroz
+loca
+locutorio
+logopeda
+logotipo
+lombriz
+lomo adobado
+lomo de cerdo
+loncha
+loncha de queso
+lonchera
+longaniza
+lonja
+loro
+los
+Los Amantes
+loterías y apuestas
+loto
+lubina
+luces
+luces de Navidad
+lucha canaria
+lucha del garrote
+lucha grecorromana
+luchacos
+luchar
+luciérnaga
+lúcuma
+ludo
+ludoteca
+Lugo
+lumbalgia
+luna llena
+luna nueva
+lunes pasado
+lupa
+luto
+Luxemburgo
+luz de color
+luz negra
+ly
+m
+macarrón
+macarrones carbonara
+macedonia
+Macedonia del Norte
+machete
+machismo
+macho
+Machu Picchu
+Madagascar
+madrastra
+madres
+Madrid
+madrugar
+maduración pulmonar
+maestra
+maestra de audición y lenguaje
+maestra de educación física
+maestro de audición y lenguaje
+maestro de educación física
+maga
+mago
+Maguén David Adom
+maicena
+majar
+makey makey
+mala
+mala suerte
+malabarista
+Málaga
+Malasia
+Malaui
+Maldivas
+malentender
+malestar
+maleta
+maletero
+maletín
+Mali
+mallas
+Mallorca
+Malta
+maltrato
+malva
+Mamá Noel
+Mamá Osa
+mamar
+mamíferos
+mamógrafo
+mampara
+mamut
+manada
+manantial
+mancha
+manchar
+mandala
+mandar besos
+mandarina
+mandíbula
+mando de la consola
+manga de evacuación
+manga pastelera
+mango
+manguera
+manguera de incendios
+manguito
+manguitos
+maníes
+manifestación
+manija
+manillar
+maniobra de Heimlich
+manipulador de alimentos
+manipulados
+manivela
+mano
+mano izquierda
+manómetro
+manopla
+manoplas
+manos a los pies
+manos al culo
+manos arriba
+manos de cerdo
+manos quietas
+mantear
+mantel
+manteleta
+mantis
+mantis orquídea
+manto
+mantón
+manual
+manualidades
+manzana de caramelo
+manzanilla
+manzano
+mapa conceptual
+mapa del tesoro
+mapache
+maqueta
+maquillar
+máquina de afeitar
+máquina de alimentos
+máquina de arcade
+máquina de bebidas
+máquina de café
+máquina de coser
+máquina de votación
+maquinilla
+maquinista
+Mar Menor
+maraca
+maracuyá
+marcapáginas
+marcapasos
+marcar
+marcha nórdica
+marchar
+marchitar
+marchito
+marciano
+marco teórico
+mareada
+mareado
+marear
+maremoto
+mareo
+marfil
+margarina
+Mari Domingui
+María
+marimba
+marinera
+marino
+marioneta de dedo
+mariquita
+marisco
+marmita de bonito
+marmota
+marroquinería
+Marruecos
+Marte
+martes pasado
+martillo de seguridad
+martillo de Taylor
+martillo de zapatero
+Martinica
+más cantidad
+masaje
+masaje sonoro
+masajeador de cabeza
+mascar
+máscaras
+mascarilla
+mascarilla capilar
+mascarilla con nombre
+mascarilla con válvula
+mascarilla de anestesia
+mascarilla en la bolsa
+mascarilla mal colocada
+masticador
+masturbación
+matadero
+matar
+matasuegras
+mate
+materia elaborada
+materia prima
+material de educación física
+material de pileta
+material escolar
+matrón
+matrona
+matzá
+maullar
+Maullido de gato
+Maullido de gato apoyo
+Mauritania
+maxilar superior
+mayonesa
+mayúscula
+maza
+mazapán
+mazo
+me importa
+mearse
+mecánica
+mecedora
+mecer
+mechero
+medalla de bronce
+medalla de plata
+media
+media cucharada
+media luna
+Media Luna Roja
+media pensión
+mediador
+mediador comunicativo
+mediar
+mediateca
+médica
+médica de medicina nuclear
+medicación
+medicación con cámara
+medicación intramuscular
+medicación intravenosa
+medicación vaginal
+médico de familia
+médico de medicina nuclear
+médico especialista
+medida
+medidas de intervención educativa
+medidor de glucosa
+medio limón
+mediodía
+medios de comunicación
+medir
+medir el estoma
+medir la glucosa en sangre
+meditación
+medusa
+megáfono
+mejilla
+mejillón
+mejor amiga
+mejor amigo
+Melchor
+melena
+melenudo
+Melilla
+mellizos
+melocotonero
+melódica
+membrillero
+membrillo
+memoria
+memory
+mendigo
+menear el sonajero
+menestra
+meñique
+menorá
+Menorca
+menores
+menospreciar
+menta
+mentira
+mentirosa
+merceditas
+mercera
+mercería
+mercromina
+Mercurio
+merendar
+merendero
+Mérida
+merluza
+mermelada
+mesa abatible
+mesa adaptada
+mesa baja de salón
+mesa camilla
+mesa con ruedas
+mesa de cocina
+mesa de colegio
+mesa de estudio
+mesa de luz
+mesa de operaciones
+mesa de picnic
+mesa de ping pong
+mesa de restaurante
+mesa de salón
+mesa del congreso
+mesa electoral
+mesa infantil
+mesa ordenada
+mesa plegable
+mesa puesta
+mesa sensorial
+mesa sucia
+mesera
+meseta
+mesilla
+metacarpo
+metalófono
+metatarso
+metegol
+meteorito
+meter el almuerzo
+meter el cuaderno de comunicación
+meter el dedo en el ojo
+meter en el oído
+meter en la mochila
+meter en la nariz
+meter la cabeza
+meter la maleta en el portaequipajes
+meter la mano en el pantalón
+meter la mano en la boca
+meter la ropa
+método
+metodología
+metralleta
+metro de carpintero
+metrónomo
+México
+mezclar
+mezuzá
+micro escolar
+microbús
+microcepillo
+microchip
+microenema
+micrófono
+microondas
+microscopio
+miedo a la guerra
+miedosa
+miedoso
+miércoles pasado
+miga
+migas
+mijo
+milanesa de cerdo
+milanesa de pollo
+milanesa de ternera
+militares
+milpiés
+mimo
+mina
+mindfulness
+minera
+mineral
+mineral del hierro
+minerales
+minero
+Minerva
+minigolf
+minimundo
+ministra
+mirador
+mirar a ambos lados
+mirar por la ventana
+mis
+misa
+misil
+mochila con ruedas
+moción
+moco
+modelar
+módem
+modernismo
+modo avión
+mofeta
+moho
+Moisés
+mojar la esponja
+mojar los labios
+mojón
+Moldavia
+molde
+moldes
+moler
+molinete
+molinillo
+molinillo de café
+molino
+mollete
+molusco
+momia
+Mónaco
+monarquía
+monasterio
+Monasterio de Piedra
+Monasterio de San Juan de la Peña
+Moncayo
+moneda
+monedero
+Mongolia
+monitor de prevención
+monitor de signos vitales
+monitor de transporte
+monitora
+monitores
+monitorizar
+monja
+monoaleta
+monolito
+monopatín
+monovolumen
+montaña rusa
+montañero
+montar a caballo
+montar claras
+montar en coche
+montar en el tiovivo
+montar en patinete
+montar en pony
+montar en tándem
+Monte Fuji
+Montenegro
+Monumento Andrés Guazurari
+mopa
+mora
+moras
+moratón
+morcilla
+morcón
+mordedor
+morena
+moreno
+Morico
+Moros y Cristianos
+morro de cerdo
+morsa
+mortadela
+mortero
+mosca
+mosquetón
+mosquitera
+mostaza
+mostrador
+motilo
+moto de agua
+motobomba
+motorista
+motosierra
+mover
+mover el ratón
+mover la cabeza
+mover la ficha
+mover la silla
+movimiento fetal
+movimiento vecinal
+mozo
+mozzarella
+mp3
+muchísimo
+mucho tiempo
+muda
+mudar
+mudo
+mueble
+muela
+muelle
+muerta
+muerte
+muffin
+mugir
+mujer con mascarilla
+mujer de medio cuerpo
+mujer embarazada
+mujer en ropa interior
+mujeres
+muleta
+muletas
+multar
+multijuego camión
+multijuego de agua
+multijuego tren
+multilingüe
+multiplicación
+muñeco
+muñeco de nieve
+muñequera
+mural
+muralla
+Muralla China
+Murcia
+muro
+músculo
+músculos
+museo escolar
+musgo
+música de órgano
+musicoterapia
+muslo
+muslo de pollo
+mutilación
+muy hecho
+n
+nacer
+nachos
+nacionalidad
+nadador
+nadadora
+nadar con aletas
+nadar con churro
+nafta
+Namibia
+ñandú
+Napoleón
+napolitana
+naranjo
+narciso
+nariz de payaso
+narrar
+nata
+nata agria
+nata líquida
+nata montada
+natilla
+naufragio
+náuseas
+nautilus
+navaja
+Navarra
+navegar
+nazareno
+neblinoso
+nebulizador
+neceser
+nécora
+nectarina
+Nefertiti
+nefróloga
+nefrólogo
+negra
+Neolítico
+neopreno
+Nepal
+Neptuno
+nervios
+nerviosa
+neuróloga
+neurólogo
+neurona
+neuropsicóloga
+neuropsicólogo
+nevada
+nevera
+Nicaragua
+nidada
+nido de dinosaurios
+nieta
+nieto
+Nigeria
+Nilo
+niña con autismo
+niña con estrabismo
+niña con gafas nasales
+niña con mascarilla
+niña con pañal
+niña con pantalla
+niña con parálisis cerebral
+niña con parche
+niña en ropa interior
+niñas
+niñez
+niño con autismo
+niño con estrabismo
+niño con gafas nasales
+niño con mascarilla
+niño con pañal
+niño con pantalla
+niño con parálisis cerebral
+niño con parche
+niño en ropa interior
+niños
+niños con autismo
+níspero
+nísperos
+no necesito ayuda
+no nos entendemos
+no orina
+no sé leer
+no tengo la palabra
+no utilizar el ascensor en caso de incendio
+no veo bien
+nobles
+Nochebuena
+Nochevieja
+Noé
+nogal
+nómada
+nopal
+ñoquis
+noria
+normas
+Noruega
+nos
+nosotras
+nostálgico
+notaria
+noticia
+novias
+novios
+ñu
+nubes
+nublado
+nuboso
+nuca
+nudillo
+nudo
+nuestros
+Nueva Zelanda
+nuez
+nuez moscada
+nuggets
+número de teléfono
+número impar
+número par
+nutria
+nutricionista
+ny
+o
+oasis
+obedecer
+obispado
+objeto litúrgico
+objeto perdido
+obligación
+obligatorio usar gorro de baño
+oboe
+obra
+obra de teatro
+obrero
+observatorio
+observatorio de aves
+obsesión
+obsesionar
+obstrucción de la laringe
+oca
+ocarina
+Océano Atlántico
+ocio
+oclusores
+ocre
+octopus
+oculista
+odiar
+odontología
+ofertorio
+oficina de denuncias
+oficina de empleo
+oficina de turismo
+oficio
+Ofrenda de flores
+oftalmoscopia
+oftalmoscopio
+ogro
+oído
+oír música
+OIT
+ojeras
+ojo
+okra
+Olentzero
+óleo
+oliva
+olivo
+olla
+olla exprés
+olmo
+Omán
+omnívoro
+omoplato
+OMS
+oncóloga
+oncólogo
+onicofagia
+ONU
+opaco
+Ópera de Sídney
+operaciones
+operadora
+operar
+oponer
+oponerse
+óptica
+óptico
+optometría
+optometrista
+orangután
+orar
+orca
+ordenado
+ordenador con pulsador
+ordenanza
+ordenar
+ordenar secuencia
+orégano
+oreja de cerdo
+orejeras
+Orense
+oreos
+organigrama
+organizar
+orientación sexual
+orientador
+orientador laboral
+orientadora
+orientadora laboral
+orientar
+orinal
+orinar en la botella
+orinar en la cuña
+orinar fuera
+orinar sentado
+ornamento
+ornitorrinco
+orquesta
+orquídea
+ortesis
+ortopantógrafo
+ortopantomografía
+ortopedia
+oruga
+os
+osito
+oso hormiguero
+Oso Pequeño
+ostomía
+ostra
+OTAN
+otear
+otitis
+otorrina
+otorrino
+otoscopia
+otoscopio
+otra vez
+otro color
+otros
+óvalo
+ovario
+ovarios
+oveja de chocolate
+ovillo
+ovíparo
+ovni
+óvulo
+p
+p.m.
+pacharán
+paciente embarazada
+pacú negro
+pádel
+padrastro
+padres
+padrón municipal
+paella
+paellera
+pagoda
+pagrer
+paisana
+paja
+pajarera
+pajarería
+pajarita
+paje
+Pakistán
+pala
+pala de frontón
+pala de pádel
+pala medidora
+pala para queso
+palacio de congresos
+Palacio de Congresos de Zaragoza
+Palacio de Ferias y Congresos de Málaga
+paladar
+palanca
+palangana
+palas
+palco
+palé
+Palencia
+Paleolítico
+paleontóloga
+paleontólogo
+Palestina
+paleta
+palillo
+palillos
+palma de Semana Santa
+palmada en la espalda
+palmas
+palmear
+palmera
+palo de golf
+palo de helado
+palo de hockey
+palo de lluvia
+paloma
+palometa
+palote
+paloteado
+palta
+pamela
+pan bao
+pan con tomate
+pan de centeno
+pan de gambas
+pan de hamburguesa
+pan de pipas
+pan de pita
+pan integral
+pan rallado
+panadera
+panadero
+pañal sucio
+Panamá
+pancho
+páncreas
+pandero
+pandoro
+panecillo
+panel de llegadas
+panel de salidas
+panel japonés
+panel táctil
+panellets
+panetone
+panga
+pangolín
+paño de cocina
+panocha
+pantalán
+pantalla completa
+pantalla estropeada
+pantalla rota
+pantalla táctil
+pantalón del chándal
+pantano
+pantera
+pantorrilla
+pantuflas
+pañuelo tubular
+pañuelos
+pañuelos de juego
+Papá Oso
+papas asadas
+papas bravas
+papas con chorizo
+papas con mojo
+papas fritas
+papaya
+papel articular
+papel de aluminio
+papel de cocina
+papel reciclado
+papel vegetal
+papelera
+papelería
+papilas
+papilla
+páprika
+parabrisas
+paracaídas
+paracaidismo
+paracaidista
+parachoques
+parada
+parado
+parados
+parafarmacia
+Paraguay
+paraguayo
+paragüero
+parapente
+parar la bicicleta
+parche anticonceptivo
+parcialmente soleado
+paréntesis
+parir
+Park Güell
+parking de autocaravanas
+paro
+parpadear
+párpado
+parque acuático
+parque biosaludable
+parque canino
+parque de bomberos
+parque de dinosaurios
+parque infantil
+parque tecnológico
+parque temático
+parrilla
+parterre
+partes
+partes del cuerpo
+partículas
+partido
+partido político
+parto
+parto en agua
+pasado mes
+pasador
+pasaje
+pasamontañas
+pasaporte
+pasar a la silla
+pasar al inodoro
+pasar la hoja
+pasar la pelota
+pasar página
+pasar por debajo
+pasas
+pasear al bebé
+pasear al caballo
+pasear al perro
+paseo
+pasillo
+paso de cebra
+pasos laterales
+pasta
+pastar
+pastas de té
+pastel de carne
+pastel de verduras
+pastelera
+pastelería
+pastelero
+pastilla
+pastilla de caldo
+pastillero
+pastor luterano
+pastora
+pata
+pata de palo
+patada
+patalear
+patas de dinosaurio
+patatas en cubos
+patatas fritas
+patatas gajo
+paté
+patear la puerta
+patena
+patente
+patilla
+patín
+patín de pedales
+patinador
+patinadora
+patinaje
+patinar
+patinar sobre hielo
+patinar sobre ruedas
+patines
+patinete
+patinete eléctrico
+patinódromo
+patio interior
+patito de goma
+patrocinador
+patronal
+patronato de deportes
+pava
+pavo asado
+pavo real
+payaso
+PCR
+pda
+PDI
+peatón
+pebetero
+peca
+pecera
+pechina
+pecho
+pechuga
+pectorales
+pedal
+pedalear
+pedalier eléctrico
+peder
+pediatra
+pedir la mano
+pedir un taxi
+pedo
+Pedro de Azagra
+Pedro de Segura
+pegajoso
+pegamento
+pegar con blu-tack
+pegar con velcro
+peinada
+Peine del Viento
+peine para caballos
+peine y tijeras
+peineta
+pelador
+pelar un huevo
+pelar un plátano
+pelar una patata
+peletería
+pelicano
+película en BR
+peligro colegio
+peligro de caída
+peligro de infección
+peligro por materias corrosivas
+pelirroja
+pelirrojo
+pellizcar
+pellizcar la mejilla
+pelo corto
+pelo largo
+pelo rapado
+pelo rizado
+pelota cacahuete
+pelota canguro
+pelota de béisbol
+pelota de golf
+pelota de ping-pong
+pelota de tenis
+pelota terapéutica
+pelota vasca
+pelotari
+peluca
+peluche de dinosaurio
+peludo
+peluquera
+peluquera canina
+peluquería canina
+peluquero canino
+pelvis
+pen
+penalti
+península
+pensamiento
+pentágono
+peón
+peonza
+peor
+pepinillo
+pepinillos
+pepino
+pepitas de chocolate
+pepito de lomo
+pera en almíbar
+pera para enema
+peral
+percebes
+percha
+percusión
+perdido
+peregrina
+peregrinar
+peregrino
+peregrinos
+perejil
+perfumar
+perfumera
+perfumería
+perfumero
+pergamino
+perilla
+perímetro abdominal
+perímetro braquial
+perímetro craneal
+perineo
+periodista
+periquito
+periscopio
+perla
+permitido ir al baño
+peroné
+perro de asistencia
+persiana
+persona con autismo
+persona con gafas nasales
+persona con mascarilla
+persona con movilidad reducida
+persona con pantalla
+persona con parálisis cerebral
+persona de medio cuerpo
+persona indígena de América
+persona indígena de Asia
+persona signando
+personas con autismo
+personas con discapacidad
+Perú
+Pésaj
+pésame
+pesar y medir
+pesas
+pesca de patos
+pescadera
+pescadería
+pescadero
+pescadilla
+pescado a la parrilla
+pescado a la plancha
+pescado en salsa de espárragos
+pescado hervido
+pescado rebozado
+pescador
+pescadora
+pescar
+pesebre
+peso de cocina
+pestaña
+pestañas
+PET
+pétalo
+petanca
+petauro del azúcar
+petit suisse
+petos
+Petra
+petróleo
+pez arlequín
+pez arquero
+pez besucón
+pez cirujano azul
+pez cuchillo payaso
+pez de san Pedro
+pez disco
+pez espada
+pez globo ocelado
+pez martillo
+pez payaso
+pez pulmonado
+pezonera
+pezoneras
+pezuña
+photocall
+piar
+piara
+pica
+picadora
+picante
+picar
+Picasso
+picia
+pickup
+picnic
+pico
+pico para roca
+picor
+picos
+picotas
+pictogramas
+piedra pulida
+piel de plátano
+pierna en alto
+pies de gato
+piezas
+pijama hospitalario
+Pilar
+Pilara
+pilas
+pilas de botón
+pilates
+pileta cubierta
+pillar
+pilota
+pimienta blanca
+pimiento
+piña
+piña en almíbar
+pinar
+piñata
+pincel de cocina
+pinchar
+pinchar el dedo
+pinchar el globo
+pinchar la comida
+pinchazo
+pinchitos
+pincho
+ping-pong
+pingüino
+pingüino emperador
+Pinocho
+piñones
+pintalabios
+pintar con brocha
+pintar con los dedos
+pintar la pared
+pintar las uñas
+pintar los labios
+pintar un grafiti
+pintar un mandala
+pintora
+pinturas
+pinza
+pinza extensible
+pinzas
+piojo
+piolet
+pipa
+pipas
+pipas de calabaza
+pipican
+piragüista
+pirámide
+pirámide alimenticia
+pirámide de cuerdas
+piraña
+pirata
+Pirineos
+pirotecnia
+pirsin
+piruleta
+pisadas
+pisar
+pisar el césped
+piscina de bolas
+piscina hinchable
+piscina natural
+pisotón
+pista de despegue
+pista ecuestre
+pistacho
+pistachos
+pisto
+pistola de silicona
+pitar
+pitido
+pito
+pitón reticulada
+pizarra blanca
+pizca
+pizzero
+placa solar
+placas de dinosaurio
+plaga
+plancha
+plancha de pelo
+planchado
+planeamiento territorial
+planetario
+planificación
+planificar
+plano basculante
+plano urbano
+planta de cruz latina
+planta trepadora
+plantar
+plantas
+plantas aromáticas
+plantilla
+plaquetas
+plástica
+plastificadora
+plastificar
+plataforma colgante
+platanero
+plátano frito
+plátano verde
+plátanos
+platea
+plateado
+platillo
+platillos
+plato de jamón
+plato frío
+plato para macetas
+plato pequeño
+plato sucio
+plato vestibular
+platos
+plaza
+Plaza del Torico
+plaza para personas con movilidad reducida
+plegar
+plinto
+plomera
+plomería
+plomero
+pluma
+pluma de insulina
+pluma y papel
+plumero
+plumífero
+plural
+Plutón
+pluviómetro
+PMA
+poblado
+pocilga
+pócima
+poco hecho
+poco tiempo
+podar
+podio
+podóloga
+podólogo
+podoscopio
+podrido
+poinsetia
+polainas
+polea
+polen
+policía foral
+policía local
+policubos
+polideportivo
+políglota
+polígono industrial
+polilla
+polinización
+polisomnografía
+pollera
+pollería
+pollero
+pollito
+pollo con papas
+pollo frito
+Polo Norte
+Polo Sur
+pololos
+Polonia
+pólvora
+polvorón
+pomelo
+pomo
+pompón
+pompones
+poncho
+poner a
+poner bolsa de ostomía
+poner cubrecalzado
+poner de pie
+poner desodorante
+poner el abrigo
+poner el audífono
+poner el bañador
+poner el calcetín
+poner el casco
+poner el cepillo
+poner el condón
+poner el corpiño
+poner el tampón
+poner el termómetro
+poner electrodos
+poner esparadrapo
+poner gomets
+poner la bata
+poner la bota
+poner la bufanda
+poner la chancla
+poner la comprensa
+poner la fecha
+poner la gorra
+poner la lentilla
+poner la malla
+poner la mascarilla
+poner la media
+poner la mesa
+poner la mochila
+poner la sonda
+poner la toalla
+poner las gafas
+poner pilas
+poner sensor de glucosa
+poner serio
+poner sonda nasogástrica
+poner supositorio
+poner un DVD
+poner un enema
+poner un huevo
+poner un parche
+poner una tirita
+poner velcro
+ponerse la bata
+poni
+Pontevedra
+pop it
+porotos con papas
+porra
+porrón
+Port-a-Cath
+portacelo
+portacepillo de dientes
+portaequipajes
+portaestandarte
+portalámparas
+portamóvil
+portátil
+portavoz
+portera
+portería
+portero
+Portugal
+posar
+posarse
+posición de estrella
+posición de salida
+posición de seguridad
+pósit
+postura
+postura correcta
+postura incorrecta
+potabilizadora
+potar
+potencial evocado
+potenciales evocados visuales
+potito
+pozo
+praxia
+preceder
+preceptos
+precipitaciones
+pregón
+Prehistoria
+premiar
+prenda
+prensa
+preocupar
+preoperatorio
+prepararse
+presa
+presentador
+presentadora
+presente
+presidencia del senado
+presidenta
+presidente de Aragón
+presidente del senado
+presionar
+preso
+prestación municipal
+prestar un libro
+prevenir
+primaria
+primas
+primer plato
+primera
+primera planta
+primera vez
+primos
+Princesa de Burundi
+prisma
+prismáticos
+privacidad
+Proa Valdearinnoensis
+probador
+probeta
+procesión
+procurador
+productos de apoyo
+productos de limpieza
+profesionales
+profesor de taller
+profesora de música
+profesora de taller
+programa de bricolaje
+programa de cocina
+programa del tiempo
+programa deportivo
+prohibidas las drogas
+prohibido
+prohibido andar
+prohibido beber
+prohibido beber durante el embarazo
+prohibido bicicletas
+prohibido comer
+prohibido curiosear
+prohibido dormir bocabajo
+prohibido el alcohol
+prohibido fumar
+prohibido grabar
+prohibido hacer fotos
+prohibido implantes cocleares
+prohibido ir al baño
+prohibido marcapasos
+prohibido mirar
+prohibido mojar el cordón umbilical
+prohibido molestar
+prohibido móviles
+prohibido peatones
+prohibido tirar papeles
+prohibido usar el ascensor
+prohibido usar tampón
+prometer
+promocionar
+Propess
+propiedad intelectual
+prostitución
+Protección Civil
+protector bucal
+protector genital
+protectora de animales
+protectores
+prótesis de brazo
+prótesis de pierna
+prótesis dental
+protocolo
+próxima semana
+próximo año
+próximo domingo
+próximo jueves
+próximo lunes
+próximo martes
+próximo mes
+próximo miércoles
+próximo sábado
+próximo viernes
+proyección
+proyecto de vida
+proyector
+prueba de alcoholemia
+prueba de alergia
+prueba de reflejos
+psicóloga
+psicólogo clínico
+psicólogo educativo
+psicomotricidad
+psicomotricista
+psicopedagogo
+psiquiatra
+psiquiatra infantil
+PT
+ptitim
+púas
+pucho
+pudín
+pudín de chocolate
+puedo?
+Puente de Piedra
+puente levadizo
+puenting
+puerro
+puerros
+puerta batiente
+Puerta de Alcalá
+Puerta de Brandeburgo
+puerta de embarque
+Puerta del Carmen
+puerta oscilobatiente
+puerta trasera
+puerto deportivo
+Puerto Rico
+puesto
+puesto ambulante
+puesto de comida
+puf
+pulga
+pulgar
+Pulgarcito
+pulgón
+pulir
+pullboy
+pulmón
+pulmones
+pulpo
+pulsador para tableta
+pulsar
+pulsar el timbre
+pulsera
+pulsera hospitalaria
+pulsioxímetro
+pulso
+pulverizador
+pulverizar
+puma
+punción
+puño
+puntero cefálico
+punto de encuentro familiar
+punto de recarga
+punto sigre
+punto y coma
+puntos cardinales
+pupila
+pupo
+puré de verdura
+purgatorio
+puro
+purpurina
+puzzle para atar zapatos
+q
+Qatar
+QR
+quad
+quebrantahuesos
+quedar
+quedarse solo
+queimada
+quemar
+quesería
+quesito
+quesitos
+queso azul
+queso brie
+queso de cabra
+queso de oveja
+queso de vaca
+queso Emmental
+queso fresco
+queso rallado
+quiche
+quidditch
+química
+quimioterapia
+quinoa
+quirófano
+quitaesmalte
+quitagrapas
+quitanieves
+quitar
+quitar cubrecalzado
+quitar durezas
+quitar el abrigo
+quitar el audífono
+quitar el bañador
+quitar el calcetín
+quitar el condón
+quitar el corpiño
+quitar el guante
+quitar el tampón
+quitar el yeso
+quitar grapas
+quitar la bata
+quitar la chancla
+quitar la comida
+quitar la compresa
+quitar la gorra
+quitar la malla
+quitar la mascarilla
+quitar la media
+quitar la mesa
+quitar la mochila
+quitar las gafas
+quitar puntos de sutura
+quitar sensor de glucosa
+quitar velcro
+r
+rabanito
+rabanitos
+rábano
+rabino
+ración
+radiador
+radicchio
+radio despertador
+radiografía dental
+radiografiar
+radióloga
+radiología
+radiólogo
+rallador
+rama
+Ramadán
+ramo
+ramo de novia
+rampa de autobús
+rampa mecánica
+rana arborícola
+rana punta de flecha
+rapaces
+rape
+rapidez
+raqueta
+raqueta de ping-pong
+raquetas
+raquetas de nieve
+rascacielos
+rascar
+rascar la herida
+rasera
+rasgar
+raspado
+rasqueta
+rastrillo
+rato
+ratón adaptado
+ratonera
+raviolis
+raya
+rayar
+rayos x
+rayuela
+reacondicionado
+realizador
+reanimador AMBU
+reanimar
+rebajas
+rebanada
+rebanada de pan
+rebanadas
+rebanadas de pan
+rebaño
+rebotear
+rebozar
+rebuznar
+recepción
+recepcionista
+recetar
+recetario
+recibidor
+recibir un email
+recibo
+reciclaje
+reciclar
+recinto ferial
+recio
+reclamación
+reclinar el asiento
+recogedor
+recoger basura
+recoger del colegio
+recoger el correo
+recoger el equipaje
+recoger excrementos
+recoger la basura
+recoger la silla
+recoger los cubiertos
+recoger los juguetes
+recoger los platos
+recoger los vasos
+recoger sangre
+recoger un paquete
+recogida de equipajes
+recordar la contraseña
+recorrer
+recorrido
+recortar
+recreo
+recuerdos
+recursos humanos
+red de precisión
+redonda
+reescribir
+reflujo gástrico
+refresco
+refrigerar
+refugio antiaéreo
+refugio climático
+regadera
+regalar
+regaliz
+regañar
+registro civil
+registro de la propiedad
+regla de retinoscopia
+regla y compás
+reglamento
+regleta
+regletas
+regocijar
+rehabilitación
+rehabilitador
+rehabilitadora
+rehabilitar
+reiki
+Reino Unido
+rejilla para enfriar
+relajar
+relevo de la antorcha
+relieve
+relieve costero
+relinchar
+rellenar
+rellenar la ficha
+reloj de arena
+reloj de lava
+reloj digital
+relojería
+remangarse
+remar
+remendar
+remitente del email
+remo
+remolacha
+remolcador
+remolcar
+remover
+renacuajo
+rencontrar
+rendición de cuentas
+reno
+renovación del DNI
+renovación del pasaporte
+repartidor
+repartidor de pizza
+repartidora
+repartir
+repasar
+repelente de mosquitos
+reponedor
+repostar
+repostería
+reproducción
+reproductor de CD
+reproductor dvd
+reprografía
+reptar
+reptar boca arriba
+reptar debajo de una valla
+reptil
+República Democrática del Congo
+República Dominicana
+resaltado
+resaltar
+resbalar
+resbalar la arena
+rescatar
+reservorio
+resguardar bajo la mesa
+residencia para discapacitados
+residuos
+residuos peligrosos
+resonancia
+respetar
+respiración asistida
+respirar bajo el agua
+respuesta anónima
+resta
+restauración
+restaurante chino
+restaurante de comida rápida
+restaurante italiano
+restaurante japonés
+resucitar
+retablo
+retina
+retinoscopia
+retinoscopio
+retroceder
+retrovisor
+retrovisor interior
+reunión
+reutilizar
+revista pornográfica
+Revolución Francesa
+revuelto de ajetes
+Reyes
+rezar el rosario
+rezo
+rghayif
+rica
+Ricitos de Oro
+ridiculizar
+riego por goteo
+riesgo eléctrico
+riesgo por materiales inflamables
+riesgo por radiaciones
+riesgo químico
+rifle de paintball
+rímel
+rincón
+rincón de la calma
+rincón de lectura
+rincones
+rinoceronte
+riñón
+riñonera
+riñones
+río Amazonas
+Río de Janeiro
+río de lava
+río Mekong
+río Murray
+ríos
+risa
+risoterapia
+rizador
+rizar
+rizos
+Robaculeros
+robar
+robar el balón
+robar la cola
+robo
+robot aspirador
+rocalla
+rocío
+rocódromo
+rodaballo
+rodaja de mortadela
+rodaja de salchichón
+rodaja de tomate
+rodajas de berenjena
+rodajas de chorizo
+rodaje
+rodamiento
+rodar
+rodar por el cilindro
+rodilla
+rodillera
+rodillo
+Rodolfo el Reno
+roedor
+roer
+roll de canela
+rollo de papel
+romántica
+romero
+romper aguas
+romper el cristal
+romper el mobiliario
+romper las gafas
+roncar
+ropa blanca
+ropa de color
+ropa interior
+ropa plegada
+ropa reutilizada
+ropa rota
+ropa y complementos
+rosal
+rosario
+Roscón de Reyes
+rosetón
+rosquilla
+rotación
+rotonda
+rótula
+rotulador para pizarra
+rotulador permanente
+rúa de carnaval
+Ruanda
+rubí
+rubia
+rubio
+rúcula
+rueda de prensa
+rueda de psicomotricidad
+rueda dentada
+ruejos
+rugby
+rugby tag
+rugir
+rugoso
+ruidosa
+ruidoso
+ruleta
+rulo
+Rumanía
+Rusia
+rx
+s
+sábado pasado
+sábana bajera
+sábanas
+Sabbat
+sábila
+sable
+sacacorazones
+sacacorchos
+sacaleches
+sacaminas
+sacar de la mochila
+sacar de la sartén
+sacar del mar
+sacar dinero
+sacar el almuerzo
+sacar el cepillo
+sacar el cuaderno de comunicación
+sacar el peine
+sacar la mascarilla
+sacar los brazos
+sacar punta
+sacar ropa
+sacarina
+sacerdotisa
+saciado
+saco de juguetes
+sacristía
+safari fotográfico
+Sagrada Familia
+sagrario
+sala de aislamiento
+sala de banderas
+sala de curas
+sala de descanso
+sala de dilatación
+sala de donación
+sala de ensayos
+sala de entrevistas
+sala de espera
+sala de estar
+sala de estudio
+sala de estudio y lectura
+sala de exploración
+sala de exploración infantil
+sala de exposiciones
+sala de extracción
+sala de juegos
+sala de juntas
+sala de la televisión
+sala de lactancia
+sala de lectura
+sala de musculación
+sala de observación
+sala de ordenadores
+sala de partos
+sala de ponencias
+sala de preingreso
+sala de prensa
+sala de profesoras
+sala de profesores
+sala de proyecciones
+sala de reanimación
+sala de reanimación neonatal
+sala de rehabilitación
+sala de reuniones
+sala de servidores
+sala de trabajo
+sala de vídeo y TV
+sala de vistas
+sala de yesos
+sala polivalente
+sala taller
+Salamanca
+salamandra
+salar
+salario
+salchichas
+salchichón
+salero
+sales de baño
+salida de emergencia
+salida dependientes
+salidas de emergencia
+salina
+salir de la bañera
+salir del agua
+salir del coche
+salir del túnel
+saliva
+salmo
+salmorejo
+salón de actos
+salpicar
+salsa barbacoa
+salsa boloñesa
+salsa de soja
+salsa pesto
+saltamontes
+saltar a la comba
+saltar a la pata coja
+saltar a pies juntos sobre cuerda
+saltar aros a pata coja
+saltar con los pies juntos
+saltar en la cama elástica
+saltar la valla
+saltar neumáticos a pies juntos
+saltar valla
+saltarín del fango
+salterio
+salto con pértiga
+salto de altura
+salto de longitud
+salto de vallas
+salud e higiene
+saludo
+saludo Scout
+salvaescaleras
+salvamanteles
+salvar
+salvavidas
+San Antón
+San Cristóbal y Nieves
+San Fermín
+San Isidro Labrador
+San Lorenzo
+San Marino
+San Pedro
+San Sebastián
+San Valentín
+San Valero
+San Vicente y las Granadinas
+sana
+Sancho Panza
+sandalia
+sandalias
+sandía
+sándwich
+sandwichera
+sangrado vaginal
+sangría
+sanjacobo
+santa
+Santa Columna
+Santiago de Compostela
+Santiago el Mayor
+santiguar
+Santo Tomé y Príncipe
+sapo
+saquitos
+sarcófago
+sardana
+sardina
+sarrio
+sarro
+sastre
+saturado
+Saturno
+sauce
+sauna
+savia
+saxofón
+saxofonista
+scalextric
+scooter eléctrica
+scout
+secador
+secador de manos
+secador de pelo
+secadora
+secar el estoma
+secar el pie
+secar la ropa
+secreción
+secretaria
+secretaría de la mesa
+secretaría de presidencia
+secretaría de servicios jurídicos
+secretaría del congreso
+secretario
+secuestrador
+secuestrar
+secuestro
+secundaria
+sedación
+sede comarcal
+sede política
+sedentarios
+sedestación
+sedienta
+sediento
+segador
+segar
+Segovia
+seguimiento cefálico
+seguimiento de ojos
+segunda
+segunda planta
+segunda vez
+segundo plato
+seísmo
+seitán
+selfi
+sellar
+sello
+sello de caucho
+selva
+semáforo
+semáforo de las emociones
+semáforo en ámbar
+semáforo rojo
+semáforo verde
+semáforo verde intermitente
+semana pasada
+semicilindro de equilibrio
+semicorchea
+semiesfera de equilibrio
+semilla
+semillero
+sémola
+señal
+señalar
+señalero
+señalización
+señalizar
+Senegal
+senos
+sensaciones y sentimientos
+sensibilización
+sensibilizar
+sentar en corro
+sentar en el asiento de seguridad
+sentar en el banco
+sentar en el borde
+sentar en el suelo
+sentar en el váter
+sentar en la cama
+sentar en la camilla
+sentar en la mesa
+sentar en la silla
+sentar en las rodillas
+sentencia de divorcio
+sentidos
+sentimientos
+sentir alivio
+sentir vergüenza ajena
+sépalo
+separador
+separador de yeso
+sepia
+sepulcro
+séquito
+Serbia
+sereno
+seria
+serio
+serrar
+serrín
+serrucho
+servicio de envío de dinero
+servicio de limpieza
+servicio de orientación
+Servicio de Terapia Ocupacional
+servicio provincial de educación
+servicios sociales
+servilletero
+servir
+sésamo
+seso
+seta
+setas
+Sevilla
+sexo oral
+sexóloga
+sexólogo
+Shavuot
+Shivá
+shofar
+showdown
+siclo
+sicóloga
+sicólogo
+sidra
+sidrería
+siembra
+sierra
+siesta
+signar
+signo de la barra
+signo meníngeo
+signo ortográfico
+sílaba
+silbar
+silla adaptada
+silla balancín
+silla con bipedestador
+silla con comunicador
+silla de cocina
+silla de colegio
+silla de peluqero
+silla de playa adaptada
+silla de ruedas de carreras
+silla de salón
+silla infantil
+silla plegable
+silla todoterreno
+sillín
+sillón
+sillón odontológico
+sillón oftalmológico
+sillón reclinable
+silo
+siluro
+silvicultura
+simbólico
+similar a
+simulador
+sin
+sin gluten
+sinceridad
+sindicato
+síndrome de apnea del sueño
+síndrome de Down
+Síndrome de Down apoyo
+Singapur
+síntomas
+sirena
+Siria
+sirope de caramelo
+sirope de chocolate
+sistema solar
+sistemas auditivos
+skatepark
+skipping
+slime
+slinky
+sliotar
+smartwatch
+smilodon
+snowboard
+sobao
+sobaos
+sobrasada
+sobre de gaseosa
+sobre de gelatina
+sobres de medicina
+sobrina
+sobrino
+socorrista
+soda
+sogatira
+SOI
+soja
+sola
+soldado
+soldado francés
+soldado íbero
+soldador
+soldar
+soledad
+solicitar consentimiento
+solicitar cruzar
+solicitar la parada
+solicitar permiso
+solidaridad
+solidarizar
+sólido
+soltar el vaso
+soltera
+soltero
+Somalia
+sombra
+sombra de ojos
+sombrero australiano
+sombrero de bruja
+sombrero de pirata
+sombrero mejicano
+sombrilla
+someter
+sonaja
+sonajero
+sonda
+sonda de doble balón
+sonda de nutrición
+sonda dental
+sonda gastronasal
+sonda rectal
+sonido
+sopa de carne
+sopa de letras
+sopa de marisco
+sopa de pescado
+sopa de pollo
+sopa wonton
+sopera
+soplar en el agua
+soplete
+sorber
+sorbete
+sorbete de limón
+sorda
+sordera
+sordo
+sordoceguera
+Soria
+sorprender
+sorprendida
+sortear
+SOS
+spa
+Spätzle
+Spiderman
+spinning
+spray
+spray desinfectante
+spray nasal
+squash
+Sri Lanka
+STO
+stop
+suavizante
+Suazilandia
+subir a la bicicleta
+subir a la mesa
+subir a la trona
+subir al caballo
+subir al coche
+subir al micro
+subir al tobogán
+subir al tren
+subir el asiento
+subir el calzoncillo
+subir el cierre
+subir el pañal
+subir el pantalón
+subir el volumen
+subir la braga
+subir la cama
+subir la cremallera
+subir la escalera mecánica
+subir la falda
+subir la mesa del asiento delantero
+subir la persiana
+subir la rampa
+subir la remera
+subir la silla
+subir las escaleras
+subir las piernas
+subir los leotardos
+submarino
+subrayar
+subtítulo
+Sucot
+sucursales
+sudadera
+Sudáfrica
+Sudamérica
+Sudán
+sudar
+Sudeste
+Sudoeste
+sudorosa
+sudoroso
+Suecia
+suela
+suero
+suéter
+suicidio
+Suiza
+sujetar de las piernas
+sujetar el pecho
+sujetar el vaso
+sujetar la mascarilla
+sultán
+suma
+sumergir
+superhéroes
+Supermán
+superponer
+supositorio de glicerina
+surf
+surf de remo
+surfear
+surfista
+Surinam
+surtidor
+sus
+sushi
+sustituir
+susurrar
+suturar
+switch
+sz
+t
+tabaco
+tabla de equilibrio
+tabla de natación
+tabla de planchar
+tabla de surf
+tablero de ajedrez
+tablero de comunicación
+tablero de letras
+tablero de sí o no
+tablet
+tableta efervescente
+tablón
+taburete
+tacaño
+tacatá
+tachar
+taco
+tacos de salida
+taekwondo
+taichí
+Tailandia
+tajín
+taladradora
+taladrar
+talar
+talco
+talit
+tallar
+tallarines
+taller de arquitectura
+taller de baile
+taller de bicicletas
+taller de carpintería
+taller de cerámica
+taller de chapa y pintura
+taller de cuero
+taller de jardinería
+taller de mantenimiento
+taller de memoria
+taller de motos
+taller de textil
+taller mecánico
+tallo
+talo
+talón
+tamaño
+tambor metálico
+tamborrada
+tambú
+tampón
+Tanaj
+tanatorio
+tándem
+tangram
+tantear
+tanto por ciento
+tantos
+Tanzania
+tapa
+tapar
+tapar el bote
+tapar la boca
+tapar la cara
+tapar la nariz
+tapar los oídos
+tapar los ojos
+tapar un ojo
+táper
+tapiz
+tapón
+tapón nasal
+tapón para los oídos
+taponar
+tapones para los oídos
+taquicardia
+taquilla
+taquilla de feria
+taquillero
+tarallo
+tarántula
+tareas del hogar
+tarira
+tarjeta amarilla
+tarjeta bus
+tarjeta de transporte
+tarjeta gráfica
+tarjeta roja
+tarjeta sanitaria
+tarjetas
+taro
+Tarragona
+tarso
+tarta de chocolate
+tarta de nata
+tarta de queso
+tarta de zanahoria
+tarta tofee
+Tarzán
+Tastavinsaurus
+tatami
+tatuaje
+tatuar
+taxidermia
+taxista
+Tayikistán
+tayota
+taza de café
+tazón
+tchoukball
+té helado
+Teacch
+teatro de luz negra
+teatro de marionetas
+teclado
+teclear
+teclista
+técnica de animación sociocultural
+técnicas para hablar en público
+técnico de actividades deportivas
+técnico de animación sociocultural
+técnico de iluminación
+técnico de mantenimiento
+técnico de rayos X
+técnico en atención a personas en situación de dependencia
+técnico jurídico
+Teide
+teja
+tejado
+tejer
+tejón
+tela aérea
+telaraña
+teleasistencia
+telecabina
+teléfono de disco
+teléfono de emergencias
+teléfono de mantenimiento
+teléfono inalámbrico
+teléfono público
+teleoperador
+telesilla
+teletrabajo
+temblar
+temer
+témperas
+templado
+temporizador
+tenaza
+tendedero
+tendera
+tendero
+tendón
+tenedor adaptado
+tener hambre
+tener las piernas en alto
+tener náuseas
+tener pis
+tener tiempo
+Tenerife
+tenia
+teñir
+tenista
+tens
+tensiómetro
+terapeuta ocupacional
+terapia asistida con animales
+terapia CPAP
+terapia de grupo
+terapia de pareja
+terapia I.V.
+terapia ocupacional
+tercer
+tercera edad
+tercera vez
+tercero
+Tereré
+terminal
+termo
+ternera
+terrario
+terraza
+terrorismo
+terrorista
+Teruel
+tesoro
+test de embarazo
+test de hidrógeno espirado
+test del aliento
+test rápido
+testamento
+testículos
+teta
+tetina
+tetrabrik
+tetris
+therasuit
+tibia
+tiburón bala
+tiburón ballena
+tiburón malayo
+ticket
+tiempo y clima
+tienda abierta
+tienda cerrada
+tienda de alquiler de coches
+tienda de apicultura
+tienda de arreglos de ropa
+tienda de artículos de fiesta
+tienda de ayudas técnicas
+tienda de bacalao
+tienda de bebidas
+tienda de bicicletas
+tienda de bolsos
+tienda de bricolaje
+tienda de caramelos
+tienda de cartuchos de tinta
+tienda de caza y pesca
+tienda de climatización
+tienda de colchones
+tienda de complementos
+tienda de congelados
+tienda de cortafiambres
+tienda de cortinas
+tienda de cuadros
+tienda de decoración
+tienda de deportes
+tienda de disfraces
+tienda de electricidad
+tienda de electrodomésticos
+tienda de electrónica
+tienda de electrónica y electricidad
+tienda de escayola
+tienda de esquís
+tienda de estética
+tienda de fotografía
+tienda de fundas para el móvil
+tienda de informática
+tienda de manualidades
+tienda de maquinaria
+tienda de maquinaria agrícola
+tienda de máquinas de coser
+tienda de materiales de construcción
+tienda de menaje
+tienda de minerales
+tienda de moda
+tienda de motos
+tienda de muebles
+tienda de muebles de baño
+tienda de muebles de cocina
+tienda de música
+tienda de objetos funerarios
+tienda de patinaje
+tienda de persianas
+tienda de pinturas
+tienda de productos a granel
+tienda de productos de estética y peluquería
+tienda de productos ecológicos
+tienda de puericultura
+tienda de recambios
+tienda de regalos
+tienda de ropa
+tienda de ropa de casa
+tienda de ropa flamenca
+tienda de ropa infantil
+tienda de rótulos
+tienda de serigrafía
+tienda de sofás
+tienda de tatuajes
+tienda de telas
+tienda de telefonía
+tijera
+tijera de podar
+timbal
+timbales
+Time-Timer
+tímida
+timón
+tinaja
+tinta
+Tió de Nadal
+tíos
+tiovivo
+tipi
+tique
+tira reactiva para glucosa
+tirantes
+tirar a canasta
+tirar a la basura
+tirar a la papelera
+tirar arena
+tirar basura al suelo
+tirar con arco
+tirar con manga pastelera
+tirar de cabeza
+tirar de la cadena
+tirar el dado
+tirar el pañuelo
+tirar el papel al váter
+tirar la compresa
+tirar piedras
+tirarse
+tirarse de los pelos
+tiras de pollo
+tirita
+tirolina
+tirón de pelo
+tiroteo
+tití
+tiza
+tiza y borrador
+tizas
+toallero
+toallitas
+tobillera
+tobillo
+tobogán
+tobogán inflable
+tocadiscos
+tocar el claxon
+tocar el piano
+tocar el tambor
+tocar la batería
+tocar la flauta
+tocar la guitarra
+tocar la mascarilla
+tocar los genitales
+tocino
+todoterreno
+tofu
+Togo
+toka
+toldo
+Toledo
+tolerancia
+toma de temperatura
+tomar conciencia
+tomar el aire
+tomar la esponja
+tomar la fiebre
+tomar la temperatura
+tomar la toalla
+tomate de pera
+tomate frito
+tomate seco
+tomates cherry
+tómbola
+tomillo
+toneles
+top
+topo
+toque
+tora
+torera
+torero
+tormentoso
+tornado
+tornillo y tuerca
+torniquete
+torno
+toro de fuego
+torre de control
+Torre de San Salvador
+Torre del Agua
+torre Eiffel
+torrezno
+torrija
+torso
+torta de azúcar
+torta de maíz
+Torta del Casar
+tortas
+tortazo
+tortícolis
+tortilla de atún
+tortilla de bacalao
+tortita de arroz
+tortitas
+tórtola
+tortuga cuello de serpiente
+Torvosaurus
+tos
+toser
+toser en el codo
+toser en el pañuelo
+toser en la cara
+tostada
+tostadora
+tostones
+tour virtual
+tóxico
+TPV
+trabajar con mampara
+trabajar en el ordenador
+trabajo
+trabajo cooperativo
+trabajo en cadena
+trabajo en grupo
+trabajo uno a uno
+traca
+trackball
+traductor
+traficar
+tráiler
+traineras
+traje austríaco
+traje cortesano
+traje de flamenca
+traje de gala
+traje de neopreno
+tramitar
+trámite
+trampolín
+tranquila
+tranquilizar
+transbordador
+transexual
+transexuales
+transferencia bancaria
+transgénero
+transparente
+tranvía
+trapecio
+trapo
+traqueotomía
+tras
+trasatlántico
+traslación
+trasladarse
+trasplantar
+trastear
+trasvase
+traumatóloga
+traumatólogo
+trazar
+trébol
+tren de aterrizaje
+tren de la bruja
+tren turístico
+trenza
+trepar
+tres cuartos
+triaje
+triatlón
+tribuna de público
+tribunal
+tríceps
+Triceratops
+triciclo
+triciclo adaptado
+tridente
+trikitixa
+trillar
+trilobites
+trinar
+trineo de Papá Noel
+Trinidad y Tobago
+trinquete
+trinxat
+trirreme
+tristeza
+tritón
+trituradora
+trocar
+trocear
+trombón
+trompa
+trompetilla
+trona
+trono
+tropezar
+trozo
+trozo de pizza
+trozo de tarta
+trucha
+truco o trato
+trufa
+trufas de chocolate
+tsunami
+tuba
+tubillón
+tubillones
+tubo de ensayo
+tubo de escape
+tubos sensoriales
+tucán
+Tuerto
+tulipán
+tulipanes
+tumba
+tumbada
+tumbada bocabajo
+tumbada bocarriba
+tumbado
+tumbado bocabajo
+tumbado bocarriba
+tumbar
+tumbar bocabajo
+tumbar en la cama
+tumbar en la mesa
+túnel de tela
+túnel del terror
+túnel sensorial
+Túnez
+túnica
+turaco
+turbante
+turbina dental
+Turiasaurus
+turismo
+turismo familiar
+Turkmenistan
+Turquía
+tus
+Tutankhamon
+tutor
+tutora
+tutoría
+tutorial
+TVA
+twister
+txistu
+ty
+Tyrannosaurus Rex
+u
+ubre
+UCI
+UCI pediátrica
+Ucrania
+ukelele
+última
+última vez
+ultimate
+último piso
+un
+un cuarto
+uña
+unas
+UNESCO
+UNICEF
+unicornio
+unidad de atención a la mujer
+Unidad de Empleo, Igualdad, Cooperación y Comunicación
+unidad de extranjería
+unidad de media estancia
+UNIFOR
+untar
+Urano
+urgencias
+urgente
+urinario
+urna
+urogallo
+uróloga
+urólogo
+urraca
+Uruguay
+uso
+usutas
+utensilio de cocina
+utilizar el cuaderno de comunicación
+utilizar el tablero de comunicación
+uva
+Uvi móvil
+úvula
+Uzbekistán
+v
+vaciadores
+vaciar
+vaciar el recogedor
+vacunación
+vacunar
+vaga
+vagina
+vago
+vaguear
+vainilla
+vajilla
+Valencia
+validar
+validar pulsera
+validar tarjeta
+valiente
+Valladolid
+vallar
+valoración de la discapacidad
+vámonos a casa
+vamos a la tienda
+vapor
+vaquillera
+vaquillero
+varano
+varicela
+varita
+vasectomía
+vasito
+vaso con nombre
+vaso con pipeta
+vaso de agua
+vaso de leche
+váter
+Vaticano
+veces
+vecina
+vecinos
+vegetariana
+vegetariano
+vejez
+vejiga
+velada nocturna
+velcro
+veleta
+Velociraptor
+velódromo
+vena
+venda
+vendar
+vendaval
+vendedor
+vendedor de chuches
+vendedora de chuches
+veneciana
+veneno
+Venezuela
+venoclicis
+ventana saetera
+ventilar
+ventilar la habitación
+ventosa obstétrica
+ventoso
+Venus
+ver los fuegos artificiales
+verdel
+verdulería
+verja
+verso
+vertebrado
+vértebras
+vértebras de dinosaurio
+vertedero
+verter el detergente
+vertical
+vespa
+vestida
+vestuario
+vestuario de la árbitra
+vestuario del árbitro
+vestuario local
+vestuario visitante
+veterinaria
+veterinario
+vez
+vía intravenosa
+viaducto
+viajar en autobús
+viajar en barco
+viajar en bici
+viajar en coche
+viajar en cohete
+viajar en micro
+viajar en transporte público
+viajar en tren
+viajera
+víbora
+vibrador
+vibrar
+vicepresidencia del senado
+víctima
+vicuña
+vid
+vida privada
+vídeo online
+videoclub
+videojuego
+videollamada
+vidriera
+vieira
+Vieja Cuaresma
+viernes pasado
+Viernes Santo
+Vietnam
+viga
+vigas
+vigilante
+vigilar
+VIH
+villancico
+villano
+vinagrera
+vinatería
+vino
+vino blanco
+vino espumoso
+vino rosado
+viola
+violación
+violeta
+violín
+visera
+visión borrosa
+visita escolar
+visitar la tumba
+vitaminas
+vitrina
+vitrocerámica
+viuda
+viudo
+vivero
+vivienda árabe
+vivíparo
+vivo
+Vizcaya
+vocales
+volante
+volar cometas
+volcán
+voleibol
+voleibol adaptado
+volquete
+voltereta
+voluntaria
+volver del colegio
+vómito
+vosotras
+voto
+voto secreto
+voz sintetizada
+vuestro
+vuestros
+w
+walkie-talkie
+walkie-talkies
+waterpolo
+web accesible
+webcam
+whisky
+wi-fi
+wifi
+Wiphala
+wok
+Wonder Woman
+x
+xilofón
+y
+yacimiento
+yacimiento paleontológico
+yam
+yate
+yayos
+yeguada
+yema
+yembé
+Yemen
+yerba mate
+yeso
+Yibuti
+yincana
+yoga
+yogurtera
+yoyó
+yuca
+yunque
+yuyito
+z
+Zambia
+zambomba
+zambullir
+zamburiña
+Zamora
+zancadilla
+zancos
+zapallito
+zapallo
+zapatera
+zapatería
+zapatero
+zapatilla
+Zapatilla por Detrás
+zapatillas
+zapatillas de ballet
+zapato de goma
+zapato de payaso
+zapatos cortesanos
+Zaragoza
+zarzas
+zombi
+zoo
+zorra
+zorro
+zs
+zueco
+zuecos
+zumba
+zumbar
+zumbido
+zumo de durazno
+zumo de manzana
+zumo de naranja
+zumo de piña
+zumo de tomate
+zumo de uva
+zurdo
+¡hace aire!
+¡hace sol!
+¡hay nubes!
+¡llueve!
+¡nieva!
+¿bien o mal?
+¿cuál es el resultado?
+¿cuál es la diferencia?
+¿Cuál es la gravedad?
+¿cuál es tu apellido?
+¿cuál es tu email?
+¿cuál es tu nombre?
+¿de qué sexo es?
+¿dónde vamos?
+¿dónde vives?
+¿en qué trabajas?
+¿estás asustado?
+¿estás contento?
+¿estás enfadado?
+¿estás triste?
+¿hace aire?
+¿hace sol?
+¿hay nubes?
+¿llueve?
+¿lo oyes?
+¿lo ves?
+¿nieva?
+¿puedo ayudarte?
+¿qué curso?
+¿qué es eso?
+¿qué es?
+¿qué estudias?
+¿qué hace?
+¿qué has hecho?
+¿qué juego quieres?
+¿qué lees?
+¿qué miras?
+¿qué modalidad?
+¿qué programa quieres ver?
+¿qué quieres?
+¿qué tienes?
+¿quién es?
+¿quién llama?
+¿quiénes son?
