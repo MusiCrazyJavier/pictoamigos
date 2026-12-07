@@ -1,12 +1,12 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "PictoAmigos",
-  "version": "0.1.7",
+  "version": "0.1.8",
   "identifier": "com.franciscojavier.pictoamigos",
   "build": {
     "frontendDist": "../dist",
     "devUrl": "http://localhost:8137",
-    "beforeBuildCommand": "node tools/preparar-dist.mjs"
+    "beforeBuildCommand": "node tools/preparar-dist.mjs --nivel medio"
   },
   "app": {
     "windows": [
@@ -20,7 +20,7 @@
         "center": true,
         "resizable": true,
         "fullscreen": false,
-        "url": "index.html?v=0.1.7"
+        "url": "index.html?v=0.1.8"
       }
     ],
     "security": {

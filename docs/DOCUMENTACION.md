@@ -378,6 +378,12 @@ cargo tauri dev
   node tools/preparar-dist.mjs --nivel basico   # paquete ligero (solo el Básico)
   ```
 
+  `src-tauri/tauri.conf.json` lleva `beforeBuildCommand: node tools/preparar-dist.mjs
+  --nivel medio` escrito a propósito: así lo que se compila en GitHub Actions (y en
+  cualquier `tauri build`) es siempre el paquete Medio, aunque mañana cambie el valor
+  por defecto de la herramienta. Lo que sale en un release se decide ahí, no en el
+  script.
+
   | Paquete | Pictogramas | Audios MP3 | `dist/` |
   |---|---|---|---|
   | Medio (**por defecto**) | 1.979 (14,3 MB) | 2.042 (19,4 MB) | ~74 MB |

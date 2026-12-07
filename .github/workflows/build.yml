@@ -74,8 +74,8 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
-          tagName: v-app-v0.1.7
-          releaseName: "PictoAmigos v0.1.7 (alpha)"
+          tagName: v-app-v0.1.8
+          releaseName: "PictoAmigos v0.1.8 (alpha)"
           releaseBody: |
             **ESTADO: ALPHA** — versión de prueba, aún inestable.
 
@@ -85,13 +85,17 @@ jobs:
             **Versionado:** mientras esté en alpha la versión es0.x; la1.0.0 será
             el primer release maduro y estable.
 
-            Versión0.1.7: pictogramas incluidos en el paquete, pantalla de
-            carga al abrir y compromiso público (app gratuita y sin anuncios).
+            Versión 0.1.8: ajuste de contenido (Básico · Medio · Avanzado) en
+            Ajustes, con Básico elegido por defecto. El instalador incluye
+            1.979 pictogramas y 2.042 audios, y el nivel Avanzado añade el
+            buscador de las 7.226 palabras restantes del catálogo de ARASAAC.
 
             Conocido en alpha:
             - El micrófono funciona en el NAVEGADOR/PWA y en la app de escritorio
               (desde la0.1.4).
-            - La voz se genera con Piper TTS (es_MX-claude-high).
+            - La voz se genera con Piper TTS (es_MX-claude-high). En el nivel
+              Avanzado, las palabras que no vienen en el paquete las dice la voz
+              del dispositivo.
             Licencia: GPL-3.0-or-later (código) · CC BY-NC-SA (pictogramas ARASAAC).
           releaseDraft: true
           prerelease: true
