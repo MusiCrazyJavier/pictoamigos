@@ -23,17 +23,20 @@ window.UI = (function () {
 
   const CDN = "https://static.arasaac.org/pictograms/";
 
-  /* Pictogramas EMPAQUETADOS (carpeta pictos/): van dentro de la app para que
-     salgan al instante y funcionen sin internet. Si falta alguno (p. ej. una
-     palabra nueva sin regenerar), se intenta el CDN de ARASAAC; si tampoco
-     hay red, queda el texto en su lugar.
+  /* Pictogramas EMPAQUETADOS (carpeta pictos/): WebP sin pérdida generados con
+     tools/preparar-pictos.py. Van dentro de la app para que salgan al instante
+     y funcionen sin internet (~45 % menos peso que PNG y un solo tamaño por
+     tarjeta: 300 px; solo las imágenes grandes de FRASES usan 500 px).
+     Si falta alguno (p. ej. una palabra nueva sin generar), se intenta el CDN
+     de ARASAAC (PNG); si tampoco hay red, queda el texto en su lugar.
      Licencia de estas imágenes: CC BY-NC-SA — © Gobierno de Aragón,
      creadas por Sergio Palao para ARASAAC (ver Ajustes → Créditos). */
   function urlPicto(id, tam = 300) {
     if (!id) return null;
-    return "pictos/" + id + "_" + tam + ".png";
+    return "pictos/" + id + "_" + tam + ".webp";
   }
   function urlCdn(id, tam = 300) {
+    // El CDN sirve tamaños concretos; el proyecto usa 300 y 500 (verificados).
     return CDN + id + "/" + id + "_" + tam + ".png";
   }
 
@@ -48,9 +51,10 @@ window.UI = (function () {
     img.className = "pictograma";
     img.src = src;
     img.alt = texto || "";
-    // Carga inmediata (no "lazy"): son pocas imágenes pequeñas y así quedan
-    // guardadas en la caché para funcionar sin conexión.
+    // Carga diferida: con miles de pictogramas solo se piden los que entran
+    // en pantalla; el resto llega solo y queda en la caché del SW.
     img.decoding = "async";
+    img.loading = "lazy";
     img.draggable = false;
     let intentoCdn = false;
     img.addEventListener("error", function () {
@@ -144,7 +148,10 @@ window.UI = (function () {
 
   /** Tarjeta de nivel del home. */
   function tarjetaNivel(nivel, onClic) {
-    const idPicto = window.PICTOS ? window.PICTOS[nivel.icono] : null;
+    // La miniatura puede ser una palabra del vocabulario de siempre o del nivel
+    // Medio/Avanzado (ver SECCIÓN: NIVEL-DE-CONTENIDO).
+    const idPicto = (window.PICTOS && window.PICTOS[nivel.icono]) ||
+                    (window.Contenido && Contenido.idDe(nivel.icono)) || null;
     const b = construir({
       clase: "tarjeta tarjeta-nivel",
       picto: idPicto,

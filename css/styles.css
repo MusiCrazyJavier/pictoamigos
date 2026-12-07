@@ -370,6 +370,54 @@ button { font-family: inherit; }
 }
 .ficha-modelo .nota-ajustes { margin: 0; }
 
+/* ============ SECCIÓN: NIVEL-DE-CONTENIDO (botón triple + buscador) ==========
+   La pastilla dividida en tres (Básico · Medio · Avanzado) que se toca en
+   Ajustes. La opción elegida se rellena de color: se ve sin leer.            */
+.segmentos {
+  display: flex;
+  width: 100%;
+  padding: 4px;
+  background: #EEF2F7;
+  border: 2px solid #D8E2EE;
+  border-radius: var(--radio-boton);
+}
+.segmento {
+  flex: 1 1 0;
+  min-height: 52px;
+  padding: 8px 6px;
+  background: transparent;
+  border: 0;
+  border-radius: var(--radio-boton);
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--tinta-suave);
+  cursor: pointer;
+  transition: background .15s ease, color .15s ease;
+}
+.segmento + .segmento { margin-left: 4px; }
+.segmento[aria-pressed="true"] {
+  background: var(--tinta);
+  color: #FFFFFF;
+  box-shadow: var(--sombra-alta);
+}
+.segmento:focus-visible { outline: 3px solid #5B9BD5; outline-offset: 2px; }
+
+.tarjeta-buscador { outline: 3px dashed #BFD4EA; outline-offset: 3px; }
+
+.caja-busqueda {
+  width: 100%;
+  min-height: 56px;
+  margin: 6px 0 10px;
+  padding: 12px 18px;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--tinta);
+  background: #FFFFFF;
+  border: 2px solid #D8E2EE;
+  border-radius: var(--radio-boton);
+}
+.caja-busqueda:focus-visible { outline: 3px solid #5B9BD5; outline-offset: 2px; }
+
 /* ================== SECCIÓN RESTRINGIDA (puerta de adulto) ================== */
 .seccion-restringida {
   grid-column: 1 / -1;

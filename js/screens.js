@@ -19,7 +19,10 @@
 window.Pantallas = (function () {
 
   const P = window.PICTOS;
-  const idDe = (clave) => (P && P[clave]) || null;
+  // Una palabra puede estar en el vocabulario de siempre (PICTOS), en el del
+  // nivel Medio (PICTOS_MEDIO) o en el catálogo del nivel Avanzado (CATALOGO).
+  const idDe = (clave) =>
+    (P && P[clave]) || (window.Contenido && Contenido.idDe(clave)) || null;
 
   /** Sub-niveles de la sección restringida que están ACTIVADOS ahora mismo.
    *  Cada sub-nivel declara su grupo: "autocuidado" (Mi cuerpo, Higiene) o
@@ -30,9 +33,18 @@ window.Pantallas = (function () {
     return window.CUERPO_NIVELES.filter(n => Cuerpo.grupoActivo(n.grupo));
   }
 
-  /** Todos los niveles del HOME: los normales + los restringidos activados. */
+  /** Todos los niveles del HOME: los normales + los del nivel Medio + los
+   *  restringidos activados. Ver SECCIÓN: NIVEL-DE-CONTENIDO. */
   function listaNiveles() {
-    return (window.NIVELES || []).concat(nivelesRestringidos());
+    const extra = (window.Contenido && Contenido.nivelesExtra()) || [];
+    return (window.NIVELES || []).concat(extra, nivelesRestringidos());
+  }
+
+  /** Nombre en español del ajuste de contenido (para los textos del HOME). */
+  function nombreNivelContenido() {
+    if (!window.Contenido) return "Medio";
+    const op = Contenido.opciones().find(o => o.id === Contenido.nivel());
+    return op ? op.nombre : "Medio";
   }
 
   /* ==========================================================================
@@ -67,6 +79,29 @@ window.Pantallas = (function () {
     (window.NIVELES || []).forEach(n => {
       rejilla.appendChild(UI.tarjetaNivel(n, () => ctx.irA("nivel", { nivelId: n.id })));
     });
+
+    /* SECCIÓN: NIVEL-DE-CONTENIDO — si el ajuste es Medio o Avanzado aparecen
+       los niveles nuevos generados desde ARASAAC (js/data/niveles-medio.js).  */
+    const extras = (window.Contenido && Contenido.nivelesExtra()) || [];
+    if (extras.length) {
+      const separador = document.createElement("p");
+      separador.className = "seccion-restringida";
+      separador.textContent = "Más palabras (nivel " + nombreNivelContenido() + ")";
+      rejilla.appendChild(separador);
+      extras.forEach(n => {
+        rejilla.appendChild(UI.tarjetaNivel(n, () => ctx.irA("nivel", { nivelId: n.id })));
+      });
+    }
+
+    /* SECCIÓN: BUSCADOR-DE-CATALOGO — solo en el nivel Avanzado: permite buscar
+       cualquier palabra del catálogo de ARASAAC. Ver SECCIÓN: NIVEL-DE-CONTENIDO. */
+    if (window.Contenido && Contenido.conBuscador()) {
+      const tarjetaBuscador = UI.tarjetaNivel(
+        { nombre: "Buscar palabras", icono: "hablar", color: "#EEF3F7" },
+        () => ctx.irA("catalogo", { q: "" }));
+      tarjetaBuscador.classList.add("tarjeta-buscador");
+      rejilla.appendChild(tarjetaBuscador);
+    }
 
     // SECCIÓN: DATOS-CUERPO-Y-SEGURIDAD — solo aparece lo que un adulto activó
     const restringidos = nivelesRestringidos();
@@ -224,6 +259,107 @@ window.Pantallas = (function () {
       volver: () => ctx.volver()
     });
 
+    return raiz;
+  }
+
+  /* ==========================================================================
+     SECCIÓN: BUSCADOR-DE-CATALOGO  (pantalla «catalogo»)
+     --------------------------------------------------------------------------
+     Qué hace: escribes una palabra y enseña los pictogramas del catálogo de
+     ARASAAC que empiezan igual. Solo aparece con el nivel Avanzado
+     (SECCIÓN: NIVEL-DE-CONTENIDO).
+     Esas palabras NO traen MP3: las dice la voz del dispositivo (SECCIÓN:
+     MOTOR-DE-VOZ) y, si su WebP no está en pictos/, la imagen la pide al CDN de
+     ARASAAC y se la queda (SECCIÓN: PWA-OFFLINE). Sin internet y sin WebP local
+     queda el texto en su lugar (SECCIÓN: COMPONENTES-UI → imagenPicto).
+     ======================================================================== */
+  function catalogo(ctx) {
+    const raiz = document.createElement("section");
+    raiz.className = "pantalla pantalla-catalogo";
+
+    const cabecera = document.createElement("div");
+    cabecera.className = "cabecera-nivel";
+    const h2 = document.createElement("h2");
+    h2.textContent = "Buscar palabras";
+    cabecera.appendChild(h2);
+    raiz.appendChild(cabecera);
+
+    const caja = document.createElement("input");
+    caja.type = "search";
+    caja.className = "caja-busqueda";
+    caja.placeholder = "Escribe una palabra…";
+    caja.setAttribute("aria-label", "Buscar palabra en el catálogo");
+    caja.autocomplete = "off";
+    caja.value = ctx.estado.q || "";
+    raiz.appendChild(caja);
+
+    const contador = document.createElement("p");
+    contador.className = "contador";
+    raiz.appendChild(contador);
+
+    const rejilla = document.createElement("div");
+    rejilla.className = "rejilla-pictogramas";
+    raiz.appendChild(rejilla);
+
+    const nota = document.createElement("p");
+    nota.className = "nota-ajustes";
+    nota.textContent = "Estas palabras son del catálogo completo de ARASAAC: las pronuncia " +
+      "la voz del dispositivo y las imágenes que no estén dentro de la app se descargan.";
+    raiz.appendChild(nota);
+
+    const pie = document.createElement("div");
+    pie.className = "acciones";
+    raiz.appendChild(pie);
+
+    let encontradas = [];
+    let mostradas = 0;
+    const POR_VEZ = 24;
+
+    function pintar() {
+      rejilla.innerHTML = "";
+      const puedePracticar = !!(window.Mic && Mic.activo());
+      encontradas.slice(0, mostradas).forEach(({ palabra, id }) => {
+        rejilla.appendChild(UI.tarjetaPictograma({
+          palabra,
+          pictoId: id,
+          onClic: () => { Voz.hablar(palabra); UI.anunciar(palabra); },
+          onMic: puedePracticar ? practicar : null
+        }));
+      });
+      pie.innerHTML = "";
+      if (!encontradas.length) {
+        contador.textContent = caja.value.trim().length < 2
+          ? "Escribe al menos dos letras."
+          : `No hay palabras del catálogo que empiecen por «${caja.value.trim()}».`;
+        return;
+      }
+      contador.textContent = `${Math.min(mostradas, encontradas.length)} de ` +
+        `${encontradas.length} palabras que empiezan por «${caja.value.trim()}»`;
+      if (mostradas < encontradas.length) {
+        pie.appendChild(UI.boton("Mostrar más", "boton-secundario", () => {
+          mostradas += POR_VEZ;
+          pintar();
+        }));
+      }
+    }
+
+    function buscar() {
+      encontradas = window.Contenido ? Contenido.buscar(caja.value, 400) : [];
+      mostradas = POR_VEZ;
+      pintar();
+    }
+
+    let retardo = null;
+    caja.addEventListener("input", () => {
+      clearTimeout(retardo);
+      retardo = setTimeout(buscar, 180);
+    });
+    caja.addEventListener("search", buscar);
+
+    buscar();
+    setTimeout(() => caja.focus(), 60);
+
+    Gestos.actualizar({ volver: () => ctx.volver() });
     return raiz;
   }
 
@@ -406,6 +542,40 @@ window.Pantallas = (function () {
     const ficha = document.createElement("div");
     ficha.className = "ficha-ajustes";
 
+    /* ======================================================================
+       SECCIÓN: AJUSTE-DE-CONTENIDO  (dentro de PANTALLA-AJUSTES)
+       Botón triple (Básico · Medio · Avanzado): cuántas palabras enseña la app.
+       Básico es lo de siempre y viene marcado por defecto.
+       Ver SECCIÓN: NIVEL-DE-CONTENIDO (js/contenido.js).
+       ==================================================================== */
+    const filasContenido = [];
+    if (window.Contenido) {
+      const notaContenido = document.createElement("p");
+      notaContenido.className = "nota-ajustes";
+      notaContenido.textContent = Contenido.resumen();
+
+      const filaContenido = document.createElement("div");
+      filaContenido.className = "fila-ajuste";
+      const tituloContenido = document.createElement("span");
+      tituloContenido.textContent = "Contenido";
+      const ayudaContenido = document.createElement("span");
+      ayudaContenido.className = "nota-ajustes";
+      const opciones = Contenido.opciones();
+      const segmentos = crearSegmentos(
+        opciones.map(o => [o.id, o.nombre]), Contenido.nivel(), (id) => {
+          Contenido.establecer(id);
+          const op = opciones.find(o => o.id === id);
+          ayudaContenido.textContent = (op && op.nota) || "";
+          notaContenido.textContent = Contenido.resumen();
+          UI.mostrarAviso("Contenido: " + ((op && op.nombre) || id));
+          UI.anunciar(Contenido.resumen());
+        });
+      ayudaContenido.textContent =
+        (opciones.find(o => o.id === Contenido.nivel()) || {}).nota || "";
+      filaContenido.append(tituloContenido, segmentos, ayudaContenido, notaContenido);
+      filasContenido.push(filaContenido);
+    }
+
     // Velocidad de la voz
     const filaVel = document.createElement("label");
     filaVel.className = "fila-ajuste";
@@ -587,7 +757,8 @@ window.Pantallas = (function () {
     // Botón de prueba
     const prueba = UI.boton("Probar la voz", "boton-primario", () => Voz.hablar("Hola, soy tu voz"));
 
-    ficha.append(filaVel, filaOrigen, estadoFila, ...filasMic, ...filasCuerpo, filaVoz, filaCampana, prueba);
+    ficha.append(...filasContenido, filaVel, filaOrigen, estadoFila,
+      ...filasMic, ...filasCuerpo, filaVoz, filaCampana, prueba);
     const botonCreditos = UI.boton("Créditos y licencias", "boton-secundario",
       () => ctx.irA("creditos"));
     botonCreditos.classList.add("boton-ancho");
@@ -793,6 +964,29 @@ window.Pantallas = (function () {
     return fila;
   }
 
+  /** Botón triple: una pastilla dividida en tres opciones (la que está activa se
+   *  resalta). Así se ve de un golpe CUÁL está elegido, a diferencia de un desplegable. */
+  function crearSegmentos(opciones, valorActual, onChange) {
+    const grupo = document.createElement("div");
+    grupo.className = "segmentos";
+    grupo.setAttribute("role", "group");
+    opciones.forEach(([valor, texto]) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "segmento";
+      b.textContent = texto;
+      b.dataset.valor = valor;
+      b.setAttribute("aria-pressed", String(valor === valorActual));
+      b.addEventListener("click", () => {
+        grupo.querySelectorAll(".segmento").forEach(s =>
+          s.setAttribute("aria-pressed", String(s.dataset.valor === valor)));
+        onChange(valor);
+      });
+      grupo.appendChild(b);
+    });
+    return grupo;
+  }
+
   /** Fila con un desplegable (selector) de opciones. */
   function crearSelector(texto, opciones, valorActual, onChange) {
     const fila = document.createElement("label");
@@ -828,5 +1022,5 @@ window.Pantallas = (function () {
     return fila;
   }
 
-  return { home, nivel, frases, ajustes, creditos };
+  return { home, nivel, frases, catalogo, ajustes, creditos };
 })();

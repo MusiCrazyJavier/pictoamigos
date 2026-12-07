@@ -29,11 +29,14 @@
   const TITULOS = {
     home: "PictoAmigos",
     nivel: () => {
-      const todos = (window.NIVELES || []).concat(window.CUERPO_NIVELES || []);
+      const todos = (window.NIVELES || [])
+        .concat(window.NIVELES_MEDIO || [])
+        .concat(window.CUERPO_NIVELES || []);
       const n = todos.find(x => x.id === estado.nivelId);
       return n ? n.nombre : "Nivel";
     },
     frases: "Formar Frases",
+    catalogo: "Buscar palabras",
     ajustes: "Ajustes",
     creditos: "Créditos"
   };
@@ -42,6 +45,7 @@
     home: () => Pantallas.home(ctx),
     nivel: () => Pantallas.nivel(ctx),
     frases: () => Pantallas.frases(ctx),
+    catalogo: () => Pantallas.catalogo(ctx),
     ajustes: () => Pantallas.ajustes(ctx),
     creditos: () => Pantallas.creditos(ctx)
   };

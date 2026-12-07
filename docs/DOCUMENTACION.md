@@ -33,14 +33,23 @@ REGLAS A RESPETAR:
 |---|---|---|
 | **NÚCLEO-HTML** | `index.html` | Estructura base: cabecera, área de pantalla, avisos y orden de los `<script>`. |
 | **SISTEMA-DISEÑO** | `css/styles.css` | Todo el aspecto visual: colores, tarjetas redondeadas, tipografía, animaciones, móvil/tablet/PC, accesibilidad. |
-| **DATOS-PICTOGRAMAS** | `js/data/pictos.js` | Relación `palabra → ID de pictograma ARASAAC` (153 palabras, todas verificadas). |
+| **DATOS-PICTOGRAMAS** | `js/data/pictos.js` | Relación `palabra → ID de pictograma ARASAAC` del nivel **Básico** (153 palabras, todas verificadas; en runtime `cuerpo.js` le suma sus 69 → 217). |
 | **DATOS-NIVELES** | `js/data/niveles.js` | Los niveles del HOME (Familia, Necesidades, Colores, Formas, Números, Animales, Comidas, Emociones, Ropa, Escuela) y sus palabras. |
+| **NIVEL-DE-CONTENIDO** | `js/contenido.js` | Ajuste triple **Básico · Medio · Avanzado** (por defecto Básico, guardado en el dispositivo): cuántas palabras enseña la app, qué niveles extra añade al HOME y si enseña el buscador del catálogo. |
+| **DATOS-MEDIO** | `js/data/niveles-medio.js` | Vocabulario del nivel **Medio**: `PICTOS_MEDIO` (1 783 palabra→ID) y `NIVELES_MEDIO` (10 niveles nuevos del HOME). Lo genera `tools/niveles-arasaac.py`; **no editar a mano**. |
+| **DATOS-CATALOGO** | `js/data/catalogo.js` | Vocabulario del nivel **Avanzado**: `CATALOGO` (7 226 palabra→ID) para el buscador. Lo genera `tools/niveles-arasaac.py`; **no editar a mano**. Sus imágenes y audios NO van en el instalador. |
 | **DATOS-FRASES** | `js/data/frases.js` | Las 12 frases de 3–4 palabras de la sección «Formar Frases». |
 | **DATOS-CUERPO-Y-SEGURIDAD** | `js/data/cuerpo.js` | ⚠ **Sección restringida, desactivada por defecto**: Mi cuerpo · Higiene · Público y privado · Límites y seguridad · Pubertad. |
-| **SONIDOS-LOCALES** | `js/data/sonidos.js` | Mapa `texto → MP3 incluido` (195 audios). Se genera solo; **no editar a mano**. |
-| **GENERADOR-DE-AUDIOS** | `tools/generar-audios.py` | Script que regenera los MP3 de voz (Piper TTS, con espeak-ng de respaldo). |
+| **SONIDOS-LOCALES** | `js/data/sonidos.js` | Mapa `texto → MP3 incluido` (~2 000 audios: los del Básico + los del Medio). Se genera solo; **no editar a mano**. |
+| **GENERADOR-DE-AUDIOS** | `tools/generar-audios.py` | Regenera los MP3 de voz con **Piper (la voz de la app)**, Kokoro o espeak-ng; verifica con Vosk y corrige palabras raras. `--sin-borrar` añade sin tocar los existentes, `--desde-fichero` lee `tools/audios-nuevos.txt`. |
+| **CORRECCIONES-DE-VOZ** | `tools/pronunciacion.json` | Grafía/velocidad alternativa por palabra cuando el motor la pronuncia mal (la busca y la guarda `--probar`). |
+| **AUDIOS-NUEVOS** | `tools/audios-nuevos.txt` | Lista de palabras del nivel Medio que aún no tienen MP3. La escribe `tools/niveles-arasaac.py` y se la come `generar-audios.py --desde-fichero`. |
+| **GENERADOR-DE-PICTOGRAMAS** | `tools/preparar-pictos.py` | Convierte PNG de pictogramas a WebP sin pérdida (300 px; 500 px solo para FRASES). |
+| **DESCARGA-ARASAAC** | `tools/descargar-pictos-arasaac.py` | Descarga el catálogo completo de ARASAAC (recorre los IDs del CDN) y lo deja en WebP (14 079 imágenes, 107 MB en `pictos/`). |
+| **CATALOGO-ARASAAC** | `tools/catalogo-arasaac.py` | Baja los **metadatos** de cada pictograma descargado (palabra, sinónimos, categorías, marca CAA) a `pictos/nombres.jsonl`. Reanudable. |
+| **NIVELES-ARASAAC** | `tools/niveles-arasaac.py` | Reparte el catálogo en **Básico / Medio / Avanzado** por relevancia y escribe `niveles-medio.js`, `catalogo.js`, `audios-nuevos.txt` y la auditoría `tools/relevancia.json`. |
 | **REVISIÓN-DE-IMÁGENES** | `tools/revision-cuerpo.py` | Genera la página para que un adulto revise los pictogramas de la sección restringida. |
-| **EMPACADO-TAURI** | `src-tauri/` + `tools/preparar-dist.mjs` | Versión de escritorio/móvil (Tauri v2) que no depende de un navegador. |
+| **EMPACADO-TAURI** | `src-tauri/` + `tools/preparar-dist.mjs` | Versión de escritorio/móvil (Tauri v2) que no depende de un navegador. `preparar-dist.mjs --nivel` elige qué contenido va dentro (por defecto Básico+Medio). |
 | **MOTOR-DE-VOZ** | `js/audio.js` | Todo el sonido: voz incluida (MP3) y voz del dispositivo (Web Speech API), velocidad, campanita. **En la app de escritorio (Tauri) usa solo los MP3** por `EN_ESCRITORIO`, para evitar bloqueos de WebKitGTK. |
 | **COMPONENTES-UI** | `js/ui.js` | Tarjetas, botones, imágenes con respaldo, avisos y barajado. |
 | **GESTOS-NAVEGACION** | `js/gestos.js` | Deslizar (izquierda/derecha/borde), ratón y teclado. |
@@ -63,6 +72,8 @@ REGLAS A RESPETAR:
 | **PRACTICA-DE-PRONUNCIACION** | Botón de micrófono de cada tarjeta: escucha, compara, felicita o pide repetir. |
 | **PANTALLA-FRASES** | Lógica de «arma la frase»: imagen, huecos, opciones, acierto/error, frase completa. |
 | **PANTALLA-AJUSTES** | Velocidad de la voz, origen de la voz, micrófono, sonido y probar voz. |
+| **AJUSTE-DE-CONTENIDO** | Pastilla dividida en tres (**Básico · Medio · Avanzado**) al principio de Ajustes: cuántas palabras enseña la app. Básico viene elegido por defecto y se guarda en el dispositivo. |
+| **BUSCADOR-DE-CATALOGO** | Pantalla «catalogo»: caja de texto + rejilla con las palabras del catálogo de ARASAAC que empiezan igual. Solo aparece en el nivel **Avanzado**. |
 | **PANTALLA-CREDITOS** | Autoría (Francisco Javier Fuentes Rodriguez), licencias de ARASAAC/piper/Vosk y **CREDITOS-DE-IA**. Botón «Créditos y licencias» al final de Ajustes. |
 | **PUERTA-DE-ADULTO** | Dos interruptores (apagados por defecto) con pregunta de adulto: *Autocuidado* (Mi cuerpo + Higiene) y *Temas sensibles* (privacidad, límites, pubertad). |
 | **AJUSTES-DEL-MICRÓFONO** | Interruptor del micrófono, exigencia (fácil/normal/estricto), motor y descarga sin conexión. |
@@ -117,6 +128,19 @@ Archivo: **DATOS-FRASES** (`js/data/frases.js`)
 - `p` = clave de **DATOS-PICTOGRAMAS** (opcional; sin `p` es tarjeta de solo texto, ideal para artículos).
 - `imagen` = ID ARASAAC de la imagen grande (pista).
 
+### 3bis. Elegir cuánto contenido ve el niño (en el dispositivo)
+Ajustes → **Contenido** → pastilla de tres (*Básico · Medio · Avanzado*).
+Está en **Básico** por defecto y se queda guardado en el dispositivo:
+- **Básico**: los niveles de siempre, todos con imagen y voz dentro de la app.
+- **Medio**: aparecen 10 niveles nuevos bajo el rótulo «Más palabras (nivel Medio)»,
+  con su imagen y su MP3 incluidos.
+- **Avanzado**: además aparece la tarjeta **Buscar palabras**: escribes dos letras y
+  salen los pictogramas del catálogo de ARASAAC que empiezan igual.
+
+En Avanzado conviene estar con internet la primera vez: las imágenes que no están
+en el instalador se descargan y se quedan guardadas, y esas palabras las pronuncia
+la voz del dispositivo. Ver **NIVEL-DE-CONTENIDO** (`js/contenido.js`) y la receta 5ter.
+
 ### 4. Cambiar la voz o su velocidad
 Archivo: **MOTOR-DE-VOZ** → `CAMBIAR_IDIOMA` y velocidad inicial.
 El usuario también puede ajustarla en **PANTALLA-AJUSTES** (se guarda en el dispositivo).
@@ -133,16 +157,37 @@ El usuario también puede ajustarla en **PANTALLA-AJUSTES** (se guarda en el dis
 `python3 tools/generar-audios.py` y sube `CACHE_VERSION` en **PWA-OFFLINE**.
 (Sin regenerar, la palabra se pronuncia con la voz del sistema o no suena).
 
-**Cambiar la voz de la app** (ahora usa **Piper TTS**, voz neuronal natural):
+**La voz de la app es Piper** (`es_MX-claude-high`). Se compararon las voces de
+Piper y de Kokoro-82M con el reconocedor de la propia app (Vosk) sobre los audios
+incluidos: **Kokoro suena más "humano" pero pronuncia mal varias palabras**
+(«jabón»→«japón», «rojo»→«logía», «ropa»→«europa», «zumo»→«humor»), así que
+**quedó descartado** y se sigue con Piper, que se entiende. Piper es el motor por
+defecto del script:
 
 ```bash
-python3 tools/generar-audios.py --listar-voces      # ver voces instaladas
-python3 tools/generar-audios.py --muestra           # escuchar muestras y elegir
-python3 tools/generar-audios.py --voz es_MX-claude-high   # regenerar con esa voz
+python3 tools/generar-audios.py --listar-voces                 # voces instaladas
+python3 tools/generar-audios.py                                # regenera todo (Piper)
+python3 tools/generar-audios.py --sin-borrar --desde-fichero tools/audios-nuevos.txt
+python3 tools/generar-audios.py --muestra                      # comparar voces
+python3 tools/generar-audios.py --motor kokoro --voz ef_dora   # experimental
 ```
-- Las vives en `~/.local/share/piper/voices/` (FUERA de la carpeta de la app).
-- Sin Piper instalado, el script cae automáticamente a `espeak-ng` (voz robótica).
-- Instrucciones de instalación de Piper: cabecera de `tools/generar-audios.py`.
+- Piper se instala **fuera** de la carpeta de la app: en Windows, el binario
+  autocontenido (`piper_windows_amd64.zip` de github.com/rhasspy/piper) en
+  `%LOCALAPPDATA%\piper` y las voces en `%LOCALAPPDATA%\piper\voices`; en
+  Linux/macOS, el venv `~/.local/share/piper` (instrucciones en la cabecera de
+  `tools/generar-audios.py`).
+- `--sin-borrar` respeta los MP3 que ya están (no cambia la voz del contenido
+  Básico) y `--desde-fichero` genera solo la lista de palabras nueva.
+- `--verificar` escucha los MP3 con **Vosk** (el mismo reconocedor con el que la
+  app escucha al niño). Ojo: con palabras sueltas cortas Vosk falla a veces
+  aunque el audio esté bien («pies» lo oye unas veces bien y otras «pieza»), así
+  que sirve para detectar casos claros, no como sentencia final. El motor neuronal
+  no da siempre el mismo audio: re-genera las dudosas (`--intentos`, 3 por defecto)
+  y guarda la mejor toma.
+- `tools/pronunciacion.json` guarda correcciones por palabra (otra grafía o otra
+  velocidad, p. ej. `"rojo": ["rojo."]`); se buscan y guardan con
+  `--probar "palabra" --aplicar`.
+- Sin Piper instalado, el script usa Kokoro si está, y si no `espeak-ng` (robótica).
 
 ### 4bis. Solucionar «no se escucha la voz»
 1. **PANTALLA-AJUSTES → Origen de la voz**: mira cuántas voces detecta el dispositivo.
@@ -153,6 +198,68 @@ python3 tools/generar-audios.py --voz es_MX-claude-high   # regenerar con esa vo
 ### 5. Cambiar colores, tamaños o esquinas
 Archivo: **SISTEMA-DISEÑO** → sección `A) TOKENS`.
 Los radios de las tarjetas están en `--radio-tarjeta`.
+
+### 5bis. Añadir o actualizar pictogramas (WebP)
+Los pictogramas empaquetados son **WebP sin pérdida** (imagen idéntica al PNG,
+~45 % menos peso): `pictos/{ID}_300.webp` para todas las tarjetas y
+`pictos/{ID}_500.webp` SOLO para las imágenes grandes de FRASES.
+Ahora mismo `pictos/` trae el **catálogo completo de ARASAAC**: 14.079
+pictogramas (~107 MB) y `pictos/ids.txt` lista los IDs que hay en la carpeta.
+
+**Traer el catálogo completo (o reponer lo que falte):**
+```bash
+python3 tools/descargar-pictos-arasaac.py                # todo el catálogo
+python3 tools/descargar-pictos-arasaac.py --solo-explorar # solo contar cuántos hay
+python3 tools/descargar-pictos-arasaac.py --ids 7202,7114 # solo esos
+```
+Recorre la numeración del CDN oficial (ARASAAC no publica paquete completo ni
+permite listar el directorio, y su API no pagina), sondea y descarga en la misma
+pasada, y es **reanudable**: lo que ya está en `pictos/` no lo vuelve a pedir.
+Mantiene ~18 peticiones por segundo por educación con el servidor de ARASAAC.
+
+**Añadir un pictograma suelto:**
+1. Descargar el PNG del CDN (`static.arasaac.org/pictograms/{ID}/{ID}_300.png`,
+   también existe `_500.png`) y guardarlo en `pictos/`.
+2. Ejecutar `python3 tools/preparar-pictos.py` (necesita ffmpeg): convierte los
+   PNG nuevos a WebP y elimina los PNG (solo mantiene 500 px para frases).
+3. Subir `CACHE_VERSION` en **PWA-OFFLINE**. Si falta un WebP, la app cae sola
+   al PNG del CDN y, sin red, muestra el texto (**COMPONENTES-UI** → `imagenPicto`).
+   El service worker no precarga los 14.079: los va guardando cuando se usan,
+   así que el paquete puede traer solo un subconjunto y seguir funcionando.
+⚠ No vectorizar (SVG): ARASAAC no publica sus fuentes vectoriales y la
+auto-vectorización degrada la imagen, que es justo lo que un niño AAC necesita
+estable. Si ARASAAC publicase SVG oficiales, usarlos directamente.
+⚠ WebP con pérdida: probado y descartado, pesa MÁS que el sin pérdida (el canal
+alfa de los recortes castiga mucho) y baja la nitidez de los bordes.
+
+### 5ter. Cambiar qué palabras entran en cada nivel de contenido
+El ajuste **Contenido** de Ajustes (Básico · Medio · Avanzado) decide cuántas
+palabras ve el niño. Qué hay dentro de cada nivel se genera, no se escribe a mano:
+
+| Nivel | Qué incluye | Ficheros |
+|---|---|---|
+| **Básico** (por defecto) | Lo de siempre: 217 palabras y 10 niveles, todos con su MP3 | `pictos.js`, `niveles.js`, `sonidos.js` |
+| **Medio** | +1.783 palabras y +10 niveles elegidos por relevancia, también con su MP3 | `niveles-medio.js` |
+| **Avanzado** | +7.226 palabras en un buscador. **Sin MP3 ni WebP incluidos**: las dice la voz del dispositivo y la imagen se pide al CDN (y se queda en la caché) | `catalogo.js` |
+
+**Regenerar Medio y Avanzado** (tres pasos, en este orden):
+```bash
+python3 tools/catalogo-arasaac.py        # 1. metadatos de los 14.079 pictogramas -> pictos/nombres.jsonl
+python3 tools/niveles-arasaac.py         # 2. reparte el catálogo -> niveles-medio.js, catalogo.js, audios-nuevos.txt
+python3 tools/generar-audios.py --motor piper --sin-borrar \
+        --desde-fichero tools/audios-nuevos.txt     # 3. MP3 de las palabras nuevas
+```
+Después: subir `CACHE_VERSION` en **PWA-OFFLINE**. Los pasos 1 y 2 son **reanudables**
+(no repiden lo que ya tienen) y el 2 se puede simular sin escribir nada con
+`--simulacion`, o cambiar el tamaño del lote con `--lote 2500 --tableros 12`.
+
+**Por qué esas palabras y no otras** (puntos que suma `tools/niveles-arasaac.py`,
+auditoría en `tools/relevancia.json`): el «core vocabulary» de ARASAAC (+8), que
+ARASAAC lo marque útil para CAA (+4), la frecuencia de la palabra en español
+(+6…+2, muestra pública de wordfrequency.info) y su categoría (+2); restan los
+temas sensibles (-8, esa parte ya vive en la sección restringida «Mi cuerpo»),
+los acrónimos y textos con números (-5), las frases largas (-3) y las categorías
+poco útiles para AAC (-2). El nivel Básico **nunca se repite** en los demás.
 
 ### 6. Añadir una pantalla nueva
 1. Crear la función en **PANTALLAS** (`js/screens.js`), siguiendo el patrón de `home()`.
@@ -264,6 +371,26 @@ cargo tauri dev
   funcione sin internet. Si quieres un instalador más ligero, quita `"modelos"` de
   `INCLUIR` en `tools/preparar-dist.mjs` (la práctica de pronunciación pedirá
   descargarlo, pero sin servidor no podrá: mejor mantenerlo).
+- **Qué contenido va dentro del instalador** (`--nivel` de `tools/preparar-dist.mjs`):
+
+  ```bash
+  node tools/preparar-dist.mjs                  # por defecto: paquete con Básico + Medio
+  node tools/preparar-dist.mjs --nivel basico   # paquete ligero (solo el Básico)
+  ```
+
+  | Paquete | Pictogramas | Audios MP3 | `dist/` |
+  |---|---|---|---|
+  | Medio (**por defecto**) | 1.979 (14,3 MB) | 2.042 (19,4 MB) | ~74 MB |
+  | Básico (`--nivel basico`) | 219 (1,3 MB) | 278 (2,6 MB) | ~45 MB |
+  | *(el catálogo entero)* | *14.079 (114 MB)* | — | *no se empaqueta* |
+
+  El paquete por defecto lleva ya dentro el nivel Medio para que cambiar de nivel en
+  Ajustes funcione **sin internet** (imágenes y voz incluidas); por eso el app arranca
+  en Básico pero el instalador no es tan pequeño. La mayor parte del paquete Básico es
+  el modelo de Vosk (34 MB de los ~45 MB). Las ~7.000 palabras del catálogo que no se
+  copian siguen disponibles: la app pide su imagen al CDN de ARASAAC y se la queda, y la
+  pronuncia la voz del dispositivo. Por eso el instalador no pesa 114 MB. **Avanzado no
+  añade peso**: es el buscador (`js/data/catalogo.js`, 179 KB) sobre lo que ya estaba.
 
 ---
 
@@ -288,6 +415,11 @@ cargo tauri dev
     interruptores de **PUERTA-DE-ADULTO** apagados) y solo un adulto puede activarlas.
     No cambiar ese comportamiento sin que lo pida un adulto responsable, y revisar siempre
     las imágenes con **REVISIÓN-DE-IMÁGENES**.
+13. **El nivel de contenido arranca en Básico** y solo se cambia en Ajustes. Los ficheros
+    `js/data/niveles-medio.js` y `js/data/catalogo.js` los genera
+    **NIVELES-ARASAAC**: no editarlos a mano (se pisan al regenerar). El **Básico no debe
+    perder sus MP3 ni sus WebP** al cambiar los niveles: si se toca el empaquetado,
+    comprobar que el paquete Básico sigue sonando sin internet.
 
 ---
 
@@ -301,10 +433,13 @@ index.html
          ├── data/niveles.js ......... DATOS-NIVELES      (qué se ve en el HOME)
          ├── data/frases.js .......... DATOS-FRASES       (frases de 3-4 palabras)
          ├── data/sonidos.js ......... SONIDOS-LOCALES    (texto → MP3 incluido)
+         ├── data/niveles-medio.js ... DATOS-MEDIO        (palabras + niveles del nivel Medio)
+         ├── data/catalogo.js ........ DATOS-CATALOGO     (vocabulario del buscador, Avanzado)
+         ├── contenido.js ............ NIVEL-DE-CONTENIDO (Básico / Medio / Avanzado)
          ├── audio.js ................ MOTOR-DE-VOZ       (habla, detiene, campanita)
          ├── ui.js ................... COMPONENTES-UI     (tarjetas, botones, avisos)
          ├── gestos.js ............... GESTOS-NAVEGACION  (swipe, ratón, teclado)
-         ├── screens.js .............. PANTALLAS          (home, nivel, frases, ajustes)
+         ├── screens.js .............. PANTALLAS          (home, nivel, frases, catalogo, ajustes)
          └── main.js ................. CONTROLADOR-PRINCIPAL (estado + navegación)
 
 Imágenes: https://static.arasaac.org/pictograms/{ID}/{ID}_300.png  (y _500.png)
@@ -348,6 +483,12 @@ Comprobaciones mínimas:
     `./target/release/pictoamigos` abre la app con pictogramas, voz y micrófono funcionando
     (comprobar también que las imágenes de ARASAAC cargan: el CSP de `tauri.conf.json`
     debe incluir `https://static.arasaac.org`).
+13. **Nivel de contenido**: al abrir la app por primera vez, Ajustes → Contenido muestra
+    **Básico** marcado. Al elegir *Medio* aparecen en el HOME el rótulo «Más palabras
+    (nivel Medio)» y sus 10 niveles, con sus imágenes y su voz; al elegir *Avanzado*
+    aparece además la tarjeta **Buscar palabras** (buscar «coch» devuelve coches).
+    Al cerrar y volver a abrir, el nivel elegido sigue memorizado; al volver a *Básico*
+    el HOME queda exactamente como antes.
 
 > Nota: para probar el micrófono sin voz real se puede sustituir `window.SpeechRecognition`
 > por una clase falsa que llame a `onresult({results:[[{transcript:"palabra"}]]})`.
@@ -362,12 +503,21 @@ App Autismo/
 ├── manifest.json            PWA-IDENTIDAD
 ├── sw.js                    PWA-OFFLINE
 ├── README.md
-├── audio/                   SONIDOS-LOCALES (MP3 de voz, generados)
+├── audio/                   SONIDOS-LOCALES (2.042 MP3 de voz, generados)
+├── pictos/                  pictogramas ARASAAC en WebP (14.079 + LEEME.txt + ids.txt
+│                            + nombres.jsonl: palabra y categoría de cada ID)
 ├── modelos/                 MODELO-DE-VOZ (Vosk español, 34 MB, sin conexión)
 ├── tools/
-│   ├── generar-audios.py    GENERADOR-DE-AUDIOS
+│   ├── generar-audios.py    GENERADOR-DE-AUDIOS (voz: Piper, Kokoro, espeak-ng)
+│   ├── pronunciacion.json   CORRECCIONES-DE-VOZ (grafía/velocidad por palabra)
+│   ├── audios-nuevos.txt    AUDIOS-NUEVOS (palabras del Medio sin MP3, generado)
+│   ├── niveles-arasaac.py   NIVELES-ARASAAC (reparte el catálogo en 3 niveles)
+│   ├── catalogo-arasaac.py  CATALOGO-ARASAAC (palabra y categoría de cada ID)
+│   ├── descargar-pictos-arasaac.py  DESCARGA-ARASAAC (baja el catálogo a WebP)
+│   ├── preparar-pictos.py   GENERADOR-DE-PICTOGRAMAS (PNG → WebP)
 │   ├── revision-cuerpo.py   REVISIÓN-DE-IMÁGENES
-│   ├── preparar-dist.mjs     EMPACADO-TAURI (prepara dist/)
+│   ├── preparar-dist.mjs    EMPACADO-TAURI (prepara dist/, con --nivel)
+│   ├── relevancia.json      auditoría del ranking de palabras (generado)
 │   ├── revision-cuerpo/     (salida: página de revisión)
 │   └── voces-ejemplo/       (muestras para comparar voces)
 ├── src-tauri/               EMPACADO-TAURI (proyecto Tauri v2)
@@ -382,17 +532,20 @@ App Autismo/
 ├── js/
 │   ├── audio.js             MOTOR-DE-VOZ
 │   ├── mic.js               MICRÓFONO-PRACTICA (4 subsecciones)
+│   ├── contenido.js         NIVEL-DE-CONTENIDO (Básico · Medio · Avanzado)
 │   ├── vendor/
 │   │   └── vosk.js          VOZ-OFFLINE (Vosk, 5,6 MB, no editar)
 │   ├── ui.js                COMPONENTES-UI (incluye BOTÓN-DE-MICRÓFONO y FELICITACIONES)
 │   ├── gestos.js            GESTOS-NAVEGACION
-│   ├── screens.js           PANTALLAS (+ 4 subsecciones)
+│   ├── screens.js           PANTALLAS (+ 7 subsecciones)
 │   ├── main.js              CONTROLADOR-PRINCIPAL
 │   └── data/
-│       ├── pictos.js        DATOS-PICTOGRAMAS
+│       ├── pictos.js        DATOS-PICTOGRAMAS (nivel Básico)
 │       ├── cuerpo.js        DATOS-CUERPO-Y-SEGURIDAD (restringida)
 │       ├── niveles.js       DATOS-NIVELES
 │       ├── frases.js        DATOS-FRASES
+│       ├── niveles-medio.js DATOS-MEDIO (generado)
+│       ├── catalogo.js      DATOS-CATALOGO (generado, buscador del nivel Avanzado)
 │       └── sonidos.js       SONIDOS-LOCALES (mapa, generado)
 └── docs/
     ├── DOCUMENTACION.md     ← este fichero
