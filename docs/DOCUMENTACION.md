@@ -49,7 +49,7 @@ REGLAS A RESPETAR:
 | **CATALOGO-ARASAAC** | `tools/catalogo-arasaac.py` | Baja los **metadatos** de cada pictograma descargado (palabra, sinónimos, categorías, marca CAA) a `pictos/nombres.jsonl`. Reanudable. |
 | **NIVELES-ARASAAC** | `tools/niveles-arasaac.py` | Reparte el catálogo en **Básico / Medio / Avanzado** por relevancia y escribe `niveles-medio.js`, `catalogo.js`, `audios-nuevos.txt` y la auditoría `tools/relevancia.json`. |
 | **REVISIÓN-DE-IMÁGENES** | `tools/revision-cuerpo.py` | Genera la página para que un adulto revise los pictogramas de la sección restringida. |
-| **EMPACADO-TAURI** | `src-tauri/` + `tools/preparar-dist.mjs` | Versión de escritorio/móvil (Tauri v2) que no depende de un navegador. `preparar-dist.mjs --nivel` elige qué contenido va dentro (por defecto Básico+Medio). |
+| **EMPACADO-TAURI** | `src-tauri/` + `tools/preparar-dist.mjs` | Versión de escritorio/móvil (Tauri v2) que no depende de un navegador. `preparar-dist.mjs --nivel` elige qué contenido va dentro; `tauri.conf.json` fija **`--nivel avanzado`** (toda la voz incluida). |
 | **MOTOR-DE-VOZ** | `js/audio.js` | Todo el sonido: voz incluida (MP3) y voz del dispositivo (Web Speech API), velocidad, campanita. **En la app de escritorio (Tauri) usa solo los MP3** por `EN_ESCRITORIO`, para evitar bloqueos de WebKitGTK. |
 | **COMPONENTES-UI** | `js/ui.js` | Tarjetas, botones, imágenes con respaldo, avisos y barajado. |
 | **GESTOS-NAVEGACION** | `js/gestos.js` | Deslizar (izquierda/derecha/borde), ratón y teclado. |
@@ -371,26 +371,31 @@ cargo tauri dev
   funcione sin internet. Si quieres un instalador más ligero, quita `"modelos"` de
   `INCLUIR` en `tools/preparar-dist.mjs` (la práctica de pronunciación pedirá
   descargarlo, pero sin servidor no podrá: mejor mantenerlo).
-- **Qué contenido va dentro del instalador** (`--nivel` de `tools/preparar-dist.mjs`):
+- **Qué contenido va dentro del instalador** (`--nivel` de `tools/preparar-dist.mjs`).
+  Estas cifras están medidas ejecutando el script, no estimadas:
 
   ```bash
-  node tools/preparar-dist.mjs                  # por defecto: paquete con Básico + Medio
-  node tools/preparar-dist.mjs --nivel basico   # paquete ligero (solo el Básico)
+  node tools/preparar-dist.mjs --nivel avanzado  # el que compila Tauri: toda la voz incluida
+  node tools/preparar-dist.mjs --nivel medio     # sin la voz del catálogo (~66 MB menos)
+  node tools/preparar-dist.mjs --nivel basico    # paquete ligero (solo el Básico)
   ```
 
-  | Paquete | Pictogramas | Audios MP3 | `dist/` |
-  |---|---|---|---|
-  | Medio (**por defecto**) | 1.979 (14,3 MB) | 2.042 (19,4 MB) | ~74 MB |
-  | Básico (`--nivel basico`) | 219 (1,3 MB) | 278 (2,6 MB) | ~45 MB |
-  | *(el catálogo entero)* | *14.079 (114 MB)* | — | *no se empaqueta* |
+  | Paquete | Pictogramas | Audios MP3 | Modelo Vosk | `dist/` | ficheros |
+  |---|---|---|---|---|---|
+  | Avanzado (**el del instalador**) | 1.979 (13,7 MB) | 9.272 (106,0 MB) | 32,9 MB | **158,8 MB** | 11.276 |
+  | Medio (`--nivel medio`) | 1.979 (13,7 MB) | 2.075 (18,7 MB) | 32,9 MB | 71,3 MB | 4.078 |
+  | Básico (`--nivel basico`) | 219 (1,2 MB) | 311 (2,8 MB) | 32,9 MB | 42,8 MB | 553 |
 
-  El paquete por defecto lleva ya dentro el nivel Medio para que cambiar de nivel en
-  Ajustes funcione **sin internet** (imágenes y voz incluidas); por eso el app arranca
-  en Básico pero el instalador no es tan pequeño. La mayor parte del paquete Básico es
-  el modelo de Vosk (34 MB de los ~45 MB). Las ~7.000 palabras del catálogo que no se
-  copian siguen disponibles: la app pide su imagen al CDN de ARASAAC y se la queda, y la
-  pronuncia la voz del dispositivo. Por eso el instalador no pesa 114 MB. **Avanzado no
-  añade peso**: es el buscador (`js/data/catalogo.js`, 179 KB) sobre lo que ya estaba.
+  Se empaqueta el nivel **Avanzado** a propósito: en la app de escritorio la voz sale
+  **solo de los MP3 incluidos** (`js/audio.js`, `EN_ESCRITORIO`), así que si faltaran los
+  audios del catálogo, las palabras del buscador se quedarían en silencio — el modelo de
+  `modelos/` es de *reconocer* el habla, no de sintetizarla, y la voz del dispositivo está
+  apagada por defecto en escritorio. Con el paquete Avanzado, Básico, Medio y Avanzado
+  suenan todos sin internet.
+
+  Las **imágenes** del catálogo (12.100 pictogramas, ~93 MB) **no** se copian: la app pide
+  su WebP/PNG al CDN de ARASAAC y se lo queda en caché. Meterlas todas subiría `dist/` a
+  ~250 MB y el instalador por encima de los 200 MB.
 
 ---
 
@@ -503,7 +508,7 @@ App Autismo/
 ├── manifest.json            PWA-IDENTIDAD
 ├── sw.js                    PWA-OFFLINE
 ├── README.md
-├── audio/                   SONIDOS-LOCALES (2.042 MP3 de voz, generados)
+├── audio/                   SONIDOS-LOCALES (9.272 MP3 de voz, generados)
 ├── pictos/                  pictogramas ARASAAC en WebP (14.079 + LEEME.txt + ids.txt
 │                            + nombres.jsonl: palabra y categoría de cada ID)
 ├── modelos/                 MODELO-DE-VOZ (Vosk español, 34 MB, sin conexión)
