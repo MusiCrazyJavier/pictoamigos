@@ -1,0 +1,3 @@
+# Palabras del nivel Medio que aún no tienen MP3 (tools/niveles-arasaac.py)
+# Generarlas: python3 tools/generar-audios.py --motor piper --sin-borrar --desde-fichero tools/audios-nuevos.txt
+

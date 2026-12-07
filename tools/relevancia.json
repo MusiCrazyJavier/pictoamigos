@@ -1,0 +1,11755 @@
+{
+ "notas": "Ranking de relevancia del catálogo ARASAAC. Fuentes: pictos/nombres.jsonl (API de ARASAAC) y muestra de frecuencia de wordfrequency.info.",
+ "lote": 2000,
+ "basicas": 217,
+ "medio": 1783,
+ "avanzado": 7226,
+ "filtradas_sensibles": 700,
+ "tabla": [
+  {
+   "p": "abajo",
+   "id": 5355,
+   "puntos": 22,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #93",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "además",
+   "id": 11591,
+   "puntos": 22,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #70",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "ahora",
+   "id": 32747,
+   "puntos": 22,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #57",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "alto",
+   "id": 25782,
+   "puntos": 22,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #129",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "amigo",
+   "id": 25790,
+   "puntos": 22,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #184",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "año",
+   "id": 6903,
+   "puntos": 22,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #52",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "arriba",
+   "id": 5388,
+   "puntos": 22,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #42",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "bajo",
+   "id": 7047,
+   "puntos": 22,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #204",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "bien",
+   "id": 5397,
+   "puntos": 22,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #68",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "bueno",
+   "id": 13630,
+   "puntos": 22,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #236",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "ciudad",
+   "id": 2704,
+   "puntos": 22,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #177",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "cuándo",
+   "id": 32874,
+   "puntos": 22,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #55",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "dar",
+   "id": 28431,
+   "puntos": 22,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #78",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "decir",
+   "id": 9693,
+   "puntos": 22,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #20",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "dejar",
+   "id": 6215,
+   "puntos": 22,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #95",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "día",
+   "id": 26799,
+   "puntos": 22,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #76",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "dinero",
+   "id": 4630,
+   "puntos": 22,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #171",
+    "grupo Números y medidas"
+   ]
+  },
+  {
+   "p": "donde",
+   "id": 7764,
+   "puntos": 22,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #123",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "entre",
+   "id": 7765,
+   "puntos": 22,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #132",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "gracias",
+   "id": 8129,
+   "puntos": 22,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #244",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "hablar",
+   "id": 6517,
+   "puntos": 22,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #117",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "hacer",
+   "id": 11749,
+   "puntos": 22,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #11",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "hora",
+   "id": 7129,
+   "puntos": 22,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #44",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "joven",
+   "id": 4673,
+   "puntos": 22,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #234",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "juego",
+   "id": 36405,
+   "puntos": 22,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #166",
+    "grupo Escuela y juegos"
+   ]
+  },
+  {
+   "p": "lado",
+   "id": 5367,
+   "puntos": 22,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #232",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "largo",
+   "id": 26162,
+   "puntos": 22,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #231",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "lejos",
+   "id": 30385,
+   "puntos": 22,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #216",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "llevar",
+   "id": 6553,
+   "puntos": 22,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #51",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "lugar",
+   "id": 9819,
+   "puntos": 22,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #145",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "malo",
+   "id": 37182,
+   "puntos": 22,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #183",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "mayo",
+   "id": 6559,
+   "puntos": 22,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #100",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "mes",
+   "id": 37724,
+   "puntos": 22,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #201",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "mi",
+   "id": 12264,
+   "puntos": 22,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #27",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "mucho",
+   "id": 7168,
+   "puntos": 22,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #116",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "mujer",
+   "id": 24621,
+   "puntos": 22,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #99",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "nada",
+   "id": 29839,
+   "puntos": 22,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #198",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "necesitar",
+   "id": 37160,
+   "puntos": 22,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #83",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "nuevo",
+   "id": 11316,
+   "puntos": 22,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #79",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "obtener",
+   "id": 24208,
+   "puntos": 22,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #25",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "parecer",
+   "id": 36480,
+   "puntos": 22,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #141",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "pensar",
+   "id": 8661,
+   "puntos": 22,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #43",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "perder",
+   "id": 24760,
+   "puntos": 22,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #221",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "persona",
+   "id": 34558,
+   "puntos": 22,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #242",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "poder",
+   "id": 35949,
+   "puntos": 22,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #28",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "poner",
+   "id": 6627,
+   "puntos": 22,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #120",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "porqué",
+   "id": 36719,
+   "puntos": 22,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #69",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "preguntar",
+   "id": 9847,
+   "puntos": 22,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #113",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "primero",
+   "id": 32129,
+   "puntos": 22,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #74",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "qué",
+   "id": 22620,
+   "puntos": 22,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #21",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "saber",
+   "id": 16885,
+   "puntos": 22,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #30",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "semana",
+   "id": 37732,
+   "puntos": 22,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #150",
+    "grupo Casa"
+   ]
+  },
+  {
+   "p": "tener",
+   "id": 7271,
+   "puntos": 22,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #8",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "todo",
+   "id": 5596,
+   "puntos": 22,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #34",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "traer",
+   "id": 7280,
+   "puntos": 22,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #169",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "usar",
+   "id": 15485,
+   "puntos": 22,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #72",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "venir",
+   "id": 32669,
+   "puntos": 22,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #49",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "ver",
+   "id": 6564,
+   "puntos": 22,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #46",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "viejo",
+   "id": 11394,
+   "puntos": 22,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #136",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "aceite",
+   "id": 2246,
+   "puntos": 21,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #525",
+    "grupo Comidas y bebidas"
+   ]
+  },
+  {
+   "p": "animal",
+   "id": 6901,
+   "puntos": 21,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #631",
+    "grupo Animales"
+   ]
+  },
+  {
+   "p": "aprender",
+   "id": 37810,
+   "puntos": 21,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #260",
+    "grupo Escuela y juegos"
+   ]
+  },
+  {
+   "p": "árbol",
+   "id": 3057,
+   "puntos": 21,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #584",
+    "grupo Naturaleza"
+   ]
+  },
+  {
+   "p": "buscar",
+   "id": 6947,
+   "puntos": 21,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #611",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "caer",
+   "id": 6067,
+   "puntos": 21,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #346",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "calle",
+   "id": 2299,
+   "puntos": 21,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #323",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "cama",
+   "id": 25900,
+   "puntos": 21,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #620",
+    "grupo Casa"
+   ]
+  },
+  {
+   "p": "carta",
+   "id": 2688,
+   "puntos": 21,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #593",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "cerca",
+   "id": 30383,
+   "puntos": 21,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #560",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "claro",
+   "id": 4604,
+   "puntos": 21,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #468",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "clasificar",
+   "id": 37361,
+   "puntos": 21,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #683",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "color",
+   "id": 7075,
+   "puntos": 21,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #495",
+    "grupo Casa"
+   ]
+  },
+  {
+   "p": "correo",
+   "id": 32540,
+   "puntos": 21,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #476",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "cortar",
+   "id": 2547,
+   "puntos": 21,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #378",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "corto",
+   "id": 26002,
+   "puntos": 21,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #544",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "deporte",
+   "id": 7010,
+   "puntos": 21,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #687",
+    "grupo Escuela y juegos"
+   ]
+  },
+  {
+   "p": "dibujar",
+   "id": 8088,
+   "puntos": 21,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #587",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "duro",
+   "id": 4637,
+   "puntos": 21,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #349",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "elegir",
+   "id": 11694,
+   "puntos": 21,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #402",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "empujar",
+   "id": 6485,
+   "puntos": 21,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #589",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "estar",
+   "id": 5465,
+   "puntos": 21,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #267",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "fiesta",
+   "id": 16649,
+   "puntos": 21,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #265",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "foto",
+   "id": 7107,
+   "puntos": 21,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #445",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "fuego",
+   "id": 4654,
+   "puntos": 21,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #545",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "fuerte",
+   "id": 25121,
+   "puntos": 21,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #406",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "izquierda",
+   "id": 9203,
+   "puntos": 21,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #691",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "médico",
+   "id": 6561,
+   "puntos": 21,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #482",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "mercado",
+   "id": 32942,
+   "puntos": 21,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #368",
+    "grupo Comidas y bebidas"
+   ]
+  },
+  {
+   "p": "minuto",
+   "id": 37374,
+   "puntos": 21,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #264",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "música",
+   "id": 24791,
+   "puntos": 21,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #353",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "olvidar",
+   "id": 26258,
+   "puntos": 21,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #541",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "papel",
+   "id": 8349,
+   "puntos": 21,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #431",
+    "grupo Escuela y juegos"
+   ]
+  },
+  {
+   "p": "parque",
+   "id": 2859,
+   "puntos": 21,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #585",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "pegar",
+   "id": 2511,
+   "puntos": 21,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #410",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "película",
+   "id": 34320,
+   "puntos": 21,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #417",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "policía",
+   "id": 37367,
+   "puntos": 21,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #357",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "pueblo",
+   "id": 2823,
+   "puntos": 21,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #452",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "regla",
+   "id": 32490,
+   "puntos": 21,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #504",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "reloj",
+   "id": 2549,
+   "puntos": 21,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #253",
+    "grupo Casa"
+   ]
+  },
+  {
+   "p": "teléfono",
+   "id": 26479,
+   "puntos": 21,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #403",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "tienda",
+   "id": 35695,
+   "puntos": 21,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #614",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "vender",
+   "id": 6652,
+   "puntos": 21,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #394",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "verano",
+   "id": 5604,
+   "puntos": 21,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #624",
+    "grupo Naturaleza"
+   ]
+  },
+  {
+   "p": "abril",
+   "id": 6024,
+   "puntos": 20,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #1024",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "accidente",
+   "id": 4551,
+   "puntos": 20,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #1393",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "actor",
+   "id": 36075,
+   "puntos": 20,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #1285",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "agosto",
+   "id": 6034,
+   "puntos": 20,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #1222",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "anillo",
+   "id": 6900,
+   "puntos": 20,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #1400",
+    "grupo Casa"
+   ]
+  },
+  {
+   "p": "animar",
+   "id": 6046,
+   "puntos": 20,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #1052",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "avión",
+   "id": 2264,
+   "puntos": 20,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #1086",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "azúcar",
+   "id": 25560,
+   "puntos": 20,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #1465",
+    "grupo Comidas y bebidas"
+   ]
+  },
+  {
+   "p": "bar",
+   "id": 32398,
+   "puntos": 20,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #824",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "boda",
+   "id": 24887,
+   "puntos": 20,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #1480",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "bolso",
+   "id": 2284,
+   "puntos": 20,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #879",
+    "grupo Casa"
+   ]
+  },
+  {
+   "p": "bosque",
+   "id": 2666,
+   "puntos": 20,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #1232",
+    "grupo Naturaleza"
+   ]
+  },
+  {
+   "p": "café",
+   "id": 24479,
+   "puntos": 20,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #1091",
+    "grupo Comidas y bebidas"
+   ]
+  },
+  {
+   "p": "caja",
+   "id": 5935,
+   "puntos": 20,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #702",
+    "grupo Casa"
+   ]
+  },
+  {
+   "p": "camión",
+   "id": 6956,
+   "puntos": 20,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #1145",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "cena",
+   "id": 4592,
+   "puntos": 20,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #875",
+    "grupo Comidas y bebidas"
+   ]
+  },
+  {
+   "p": "cliente",
+   "id": 8986,
+   "puntos": 20,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #861",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "colegio",
+   "id": 32446,
+   "puntos": 20,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #114",
+    "categoría poco útil para AAC"
+   ]
+  },
+  {
+   "p": "contar",
+   "id": 2714,
+   "puntos": 20,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #73",
+    "categoría poco útil para AAC"
+   ]
+  },
+  {
+   "p": "contenido",
+   "id": 5439,
+   "puntos": 20,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #976",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "contento",
+   "id": 35547,
+   "puntos": 20,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #1269",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "corbata",
+   "id": 4614,
+   "puntos": 20,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #1330",
+    "grupo Casa"
+   ]
+  },
+  {
+   "p": "despertar",
+   "id": 8989,
+   "puntos": 20,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #1157",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "diario",
+   "id": 2845,
+   "puntos": 20,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #989",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "diciembre",
+   "id": 6476,
+   "puntos": 20,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #1371",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "domingo",
+   "id": 37725,
+   "puntos": 20,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #871",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "enero",
+   "id": 6488,
+   "puntos": 20,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #1205",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "esconder",
+   "id": 6493,
+   "puntos": 20,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #916",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "excursión",
+   "id": 6532,
+   "puntos": 20,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #1366",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "éxito",
+   "id": 11599,
+   "puntos": 20,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #720",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "expresión",
+   "id": 32592,
+   "puntos": 20,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #1300",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "forma",
+   "id": 4651,
+   "puntos": 20,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #1255",
+    "grupo Casa"
+   ]
+  },
+  {
+   "p": "ganar",
+   "id": 7218,
+   "puntos": 20,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #1085",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "hola",
+   "id": 6522,
+   "puntos": 20,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #725",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "igual",
+   "id": 4667,
+   "puntos": 20,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #1476",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "internet",
+   "id": 37366,
+   "puntos": 20,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #969",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "invierno",
+   "id": 5493,
+   "puntos": 20,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #1239",
+    "grupo Naturaleza"
+   ]
+  },
+  {
+   "p": "jueves",
+   "id": 37728,
+   "puntos": 20,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #1324",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "junio",
+   "id": 6539,
+   "puntos": 20,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #885",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "lento",
+   "id": 4676,
+   "puntos": 20,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #1409",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "limpio",
+   "id": 26172,
+   "puntos": 20,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #1263",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "llegar",
+   "id": 16807,
+   "puntos": 20,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #790",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "llorar",
+   "id": 7147,
+   "puntos": 20,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #1125",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "lluvia",
+   "id": 7148,
+   "puntos": 20,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #1442",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "lunes",
+   "id": 37723,
+   "puntos": 20,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #1120",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "mar",
+   "id": 2925,
+   "puntos": 20,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #908",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "martes",
+   "id": 37730,
+   "puntos": 20,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #1219",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "más",
+   "id": 3220,
+   "puntos": 20,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #65",
+    "categoría poco útil para AAC"
+   ]
+  },
+  {
+   "p": "mayor",
+   "id": 4658,
+   "puntos": 20,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #1021",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "miércoles",
+   "id": 37729,
+   "puntos": 20,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #1378",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "nadie",
+   "id": 11314,
+   "puntos": 20,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #795",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "noviembre",
+   "id": 6570,
+   "puntos": 20,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #903",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "octubre",
+   "id": 6571,
+   "puntos": 20,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #970",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "oscuro",
+   "id": 4710,
+   "puntos": 20,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #761",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "plato",
+   "id": 16857,
+   "puntos": 20,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #1428",
+    "grupo Casa"
+   ]
+  },
+  {
+   "p": "primavera",
+   "id": 5553,
+   "puntos": 20,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #940",
+    "grupo Naturaleza"
+   ]
+  },
+  {
+   "p": "puente",
+   "id": 6194,
+   "puntos": 20,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #1468",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "radio",
+   "id": 26358,
+   "puntos": 20,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #927",
+    "grupo Casa"
+   ]
+  },
+  {
+   "p": "recoger",
+   "id": 32663,
+   "puntos": 20,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #1153",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "regalo",
+   "id": 25381,
+   "puntos": 20,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #703",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "responder",
+   "id": 9031,
+   "puntos": 20,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #804",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "restaurante",
+   "id": 32408,
+   "puntos": 20,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #1019",
+    "grupo Comidas y bebidas"
+   ]
+  },
+  {
+   "p": "revista",
+   "id": 24364,
+   "puntos": 20,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #1027",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "río",
+   "id": 2811,
+   "puntos": 20,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #784",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "sábado",
+   "id": 37726,
+   "puntos": 20,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #1005",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "septiembre",
+   "id": 6613,
+   "puntos": 20,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #731",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "Sol",
+   "id": 7252,
+   "puntos": 20,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #768",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "sonrisa",
+   "id": 13354,
+   "puntos": 20,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #1054",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "tarea",
+   "id": 11228,
+   "puntos": 20,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #935",
+    "grupo Escuela y juegos"
+   ]
+  },
+  {
+   "p": "taza",
+   "id": 2582,
+   "puntos": 20,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #722",
+    "grupo Casa"
+   ]
+  },
+  {
+   "p": "vacío",
+   "id": 26527,
+   "puntos": 20,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #1458",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "vecino",
+   "id": 26529,
+   "puntos": 20,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #1265",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "ventilador",
+   "id": 2612,
+   "puntos": 20,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #727",
+    "grupo Casa"
+   ]
+  },
+  {
+   "p": "viaje",
+   "id": 32508,
+   "puntos": 20,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #857",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "vidrio",
+   "id": 9140,
+   "puntos": 20,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #831",
+    "grupo Casa"
+   ]
+  },
+  {
+   "p": "viernes",
+   "id": 37727,
+   "puntos": 20,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #890",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "visita",
+   "id": 27125,
+   "puntos": 20,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #781",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "adiós",
+   "id": 6028,
+   "puntos": 19,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #2391",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "agenda",
+   "id": 5898,
+   "puntos": 19,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #1763",
+    "grupo Escuela y juegos"
+   ]
+  },
+  {
+   "p": "ascensor",
+   "id": 2260,
+   "puntos": 19,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #2991",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "auto",
+   "id": 2339,
+   "puntos": 19,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #2652",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "ayudar",
+   "id": 32648,
+   "puntos": 19,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #1936",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "baloncesto",
+   "id": 10166,
+   "puntos": 19,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #1718",
+    "grupo Escuela y juegos"
+   ]
+  },
+  {
+   "p": "bicho",
+   "id": 8025,
+   "puntos": 19,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #2831",
+    "grupo Animales"
+   ]
+  },
+  {
+   "p": "botón",
+   "id": 2668,
+   "puntos": 19,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #1828",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "calendario",
+   "id": 32488,
+   "puntos": 19,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #1778",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "cambiar",
+   "id": 37360,
+   "puntos": 19,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #1971",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "carne",
+   "id": 2316,
+   "puntos": 19,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #1532",
+    "grupo Comidas y bebidas"
+   ]
+  },
+  {
+   "p": "celebrar",
+   "id": 16475,
+   "puntos": 19,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #1553",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "cerdo",
+   "id": 24972,
+   "puntos": 19,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #2542",
+    "grupo Animales"
+   ]
+  },
+  {
+   "p": "clínica",
+   "id": 6523,
+   "puntos": 19,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #2257",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "cocinero",
+   "id": 30526,
+   "puntos": 19,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #2350",
+    "grupo Comidas y bebidas"
+   ]
+  },
+  {
+   "p": "cohete",
+   "id": 2344,
+   "puntos": 19,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #2317",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "cola",
+   "id": 2709,
+   "puntos": 19,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #2511",
+    "grupo Escuela y juegos"
+   ]
+  },
+  {
+   "p": "columpio",
+   "id": 4608,
+   "puntos": 19,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #2210",
+    "grupo Casa"
+   ]
+  },
+  {
+   "p": "cuchillo",
+   "id": 4931,
+   "puntos": 19,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #1861",
+    "grupo Casa"
+   ]
+  },
+  {
+   "p": "cuento",
+   "id": 2364,
+   "puntos": 19,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #1889",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "cumpleaños",
+   "id": 37363,
+   "puntos": 19,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #1643",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "débil",
+   "id": 25044,
+   "puntos": 19,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #1561",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "demandar",
+   "id": 9840,
+   "puntos": 19,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #2532",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "desayuno",
+   "id": 4626,
+   "puntos": 19,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #1929",
+    "grupo Comidas y bebidas"
+   ]
+  },
+  {
+   "p": "desconocido",
+   "id": 9853,
+   "puntos": 19,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #2211",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "dibujo",
+   "id": 11238,
+   "puntos": 19,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #2497",
+    "grupo Escuela y juegos"
+   ]
+  },
+  {
+   "p": "disfraz",
+   "id": 5985,
+   "puntos": 19,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #2901",
+    "grupo Casa"
+   ]
+  },
+  {
+   "p": "ensalada",
+   "id": 2377,
+   "puntos": 19,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #2538",
+    "grupo Comidas y bebidas"
+   ]
+  },
+  {
+   "p": "escalera",
+   "id": 2379,
+   "puntos": 19,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #2539",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "febrero",
+   "id": 6498,
+   "puntos": 19,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #1536",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "feo",
+   "id": 26090,
+   "puntos": 19,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #2352",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "fin de semana",
+   "id": 27329,
+   "puntos": 19,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #942",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "frotar",
+   "id": 34371,
+   "puntos": 19,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #2557",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "fruta",
+   "id": 28339,
+   "puntos": 19,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #1544",
+    "grupo Comidas y bebidas"
+   ]
+  },
+  {
+   "p": "fútbol",
+   "id": 16743,
+   "puntos": 19,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #2742",
+    "grupo Escuela y juegos"
+   ]
+  },
+  {
+   "p": "globo",
+   "id": 2408,
+   "puntos": 19,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #2747",
+    "grupo Escuela y juegos"
+   ]
+  },
+  {
+   "p": "gordo",
+   "id": 25133,
+   "puntos": 19,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #1597",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "gritar",
+   "id": 6552,
+   "puntos": 19,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #1994",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "guitarra",
+   "id": 2417,
+   "puntos": 19,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #2720",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "helicóptero",
+   "id": 7126,
+   "puntos": 19,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #2915",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "incómodo",
+   "id": 32528,
+   "puntos": 19,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #2748",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "inicio",
+   "id": 5431,
+   "puntos": 19,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #2927",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "lavar",
+   "id": 34826,
+   "puntos": 19,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #1827",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "limón",
+   "id": 3022,
+   "puntos": 19,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #2844",
+    "grupo Comidas y bebidas"
+   ]
+  },
+  {
+   "p": "lobo",
+   "id": 5892,
+   "puntos": 19,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #2140",
+    "grupo Animales"
+   ]
+  },
+  {
+   "p": "mal",
+   "id": 5504,
+   "puntos": 19,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #2097",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "mando",
+   "id": 26182,
+   "puntos": 19,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #1872",
+    "grupo Casa"
+   ]
+  },
+  {
+   "p": "manteca",
+   "id": 2461,
+   "puntos": 19,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #2117",
+    "grupo Comidas y bebidas"
+   ]
+  },
+  {
+   "p": "matemáticas",
+   "id": 32554,
+   "puntos": 19,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #2056",
+    "grupo Escuela y juegos"
+   ]
+  },
+  {
+   "p": "menor",
+   "id": 4716,
+   "puntos": 19,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #2128",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "menú",
+   "id": 32514,
+   "puntos": 19,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #2262",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "metal",
+   "id": 6148,
+   "puntos": 19,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #1540",
+    "grupo Casa"
+   ]
+  },
+  {
+   "p": "metro",
+   "id": 26925,
+   "puntos": 19,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #2656",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "mojado",
+   "id": 25253,
+   "puntos": 19,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #2226",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "monstruo",
+   "id": 11306,
+   "puntos": 19,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #2104",
+    "grupo Casa"
+   ]
+  },
+  {
+   "p": "nadar",
+   "id": 6568,
+   "puntos": 19,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #2458",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "nieve",
+   "id": 7172,
+   "puntos": 19,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #1664",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "oler",
+   "id": 25275,
+   "puntos": 19,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #1704",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "pato",
+   "id": 28479,
+   "puntos": 19,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #2761",
+    "grupo Animales"
+   ]
+  },
+  {
+   "p": "perdonar",
+   "id": 11625,
+   "puntos": 19,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #2152",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "piano",
+   "id": 2521,
+   "puntos": 19,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #2982",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "pizza",
+   "id": 2527,
+   "puntos": 19,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #2667",
+    "grupo Comidas y bebidas"
+   ]
+  },
+  {
+   "p": "premio",
+   "id": 26845,
+   "puntos": 19,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #2120",
+    "grupo Escuela y juegos"
+   ]
+  },
+  {
+   "p": "raro",
+   "id": 11355,
+   "puntos": 19,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #1602",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "rueda",
+   "id": 6209,
+   "puntos": 19,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #1783",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "serpiente",
+   "id": 2568,
+   "puntos": 19,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #2858",
+    "grupo Animales"
+   ]
+  },
+  {
+   "p": "sofá",
+   "id": 25479,
+   "puntos": 19,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #2618",
+    "grupo Casa"
+   ]
+  },
+  {
+   "p": "sopa",
+   "id": 2573,
+   "puntos": 19,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #2663",
+    "grupo Comidas y bebidas"
+   ]
+  },
+  {
+   "p": "taller",
+   "id": 24507,
+   "puntos": 19,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #2768",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "tigre",
+   "id": 2590,
+   "puntos": 19,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #2307",
+    "grupo Animales"
+   ]
+  },
+  {
+   "p": "tomate",
+   "id": 2594,
+   "puntos": 19,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #2337",
+    "grupo Comidas y bebidas"
+   ]
+  },
+  {
+   "p": "transporte",
+   "id": 10351,
+   "puntos": 19,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #1998",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "vacaciones",
+   "id": 32442,
+   "puntos": 19,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #1585",
+    "grupo Escuela y juegos"
+   ]
+  },
+  {
+   "p": "vuelta",
+   "id": 6630,
+   "puntos": 19,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #2924",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "abeja",
+   "id": 24823,
+   "puntos": 18,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #3195",
+    "grupo Animales"
+   ]
+  },
+  {
+   "p": "aclarar",
+   "id": 34824,
+   "puntos": 18,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #3477",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "almohada",
+   "id": 2250,
+   "puntos": 18,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #3430",
+    "grupo Casa"
+   ]
+  },
+  {
+   "p": "apilar",
+   "id": 6905,
+   "puntos": 18,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #3692",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "ballena",
+   "id": 2268,
+   "puntos": 18,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #3301",
+    "grupo Animales"
+   ]
+  },
+  {
+   "p": "biblioteca",
+   "id": 6063,
+   "puntos": 18,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #1072",
+    "categoría poco útil para AAC"
+   ]
+  },
+  {
+   "p": "cabra",
+   "id": 25887,
+   "puntos": 18,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #3584",
+    "grupo Animales"
+   ]
+  },
+  {
+   "p": "cesta",
+   "id": 3012,
+   "puntos": 18,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #3007",
+    "grupo Casa"
+   ]
+  },
+  {
+   "p": "colonia",
+   "id": 25974,
+   "puntos": 18,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #3087",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "esquí",
+   "id": 16701,
+   "puntos": 18,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #3043",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "estación",
+   "id": 29905,
+   "puntos": 18,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #797",
+    "categoría poco útil para AAC"
+   ]
+  },
+  {
+   "p": "falda",
+   "id": 2391,
+   "puntos": 18,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #3213",
+    "grupo Casa"
+   ]
+  },
+  {
+   "p": "fiebre",
+   "id": 32530,
+   "puntos": 18,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #3452",
+    "grupo Cuerpo y salud"
+   ]
+  },
+  {
+   "p": "foca",
+   "id": 2397,
+   "puntos": 18,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #3215",
+    "grupo Animales"
+   ]
+  },
+  {
+   "p": "granja",
+   "id": 32482,
+   "puntos": 18,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #1221",
+    "categoría poco útil para AAC"
+   ]
+  },
+  {
+   "p": "guapo",
+   "id": 26114,
+   "puntos": 18,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #3135",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "hamburguesa",
+   "id": 2419,
+   "puntos": 18,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #3767",
+    "grupo Comidas y bebidas"
+   ]
+  },
+  {
+   "p": "harina",
+   "id": 8600,
+   "puntos": 18,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #3235",
+    "grupo Comidas y bebidas"
+   ]
+  },
+  {
+   "p": "hotel",
+   "id": 15730,
+   "puntos": 18,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #952",
+    "categoría poco útil para AAC"
+   ]
+  },
+  {
+   "p": "lámpara",
+   "id": 4936,
+   "puntos": 18,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #3426",
+    "grupo Casa"
+   ]
+  },
+  {
+   "p": "levantar",
+   "id": 6548,
+   "puntos": 18,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #3400",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "mono",
+   "id": 2477,
+   "puntos": 18,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #3030",
+    "grupo Animales"
+   ]
+  },
+  {
+   "p": "muñeca",
+   "id": 26238,
+   "puntos": 18,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #3094",
+    "grupo Escuela y juegos"
+   ]
+  },
+  {
+   "p": "museo",
+   "id": 32406,
+   "puntos": 18,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #1045",
+    "categoría poco útil para AAC"
+   ]
+  },
+  {
+   "p": "oro",
+   "id": 6161,
+   "puntos": 18,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #1097",
+    "categoría poco útil para AAC"
+   ]
+  },
+  {
+   "p": "playa",
+   "id": 30518,
+   "puntos": 18,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #1121",
+    "categoría poco útil para AAC"
+   ]
+  },
+  {
+   "p": "postre",
+   "id": 7216,
+   "puntos": 18,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #3572",
+    "grupo Comidas y bebidas"
+   ]
+  },
+  {
+   "p": "rayo",
+   "id": 34545,
+   "puntos": 18,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #3710",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "relámpago",
+   "id": 7288,
+   "puntos": 18,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #3526",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "sensación",
+   "id": 37190,
+   "puntos": 18,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #3771",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "tableta",
+   "id": 25940,
+   "puntos": 18,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #3066",
+    "grupo Comidas y bebidas"
+   ]
+  },
+  {
+   "p": "tambor",
+   "id": 2578,
+   "puntos": 18,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #3469",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "teatro",
+   "id": 32412,
+   "puntos": 18,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #1211",
+    "categoría poco útil para AAC"
+   ]
+  },
+  {
+   "p": "tenedor",
+   "id": 2588,
+   "puntos": 18,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #3458",
+    "grupo Casa"
+   ]
+  },
+  {
+   "p": "tortuga",
+   "id": 26503,
+   "puntos": 18,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #3527",
+    "grupo Animales"
+   ]
+  },
+  {
+   "p": "tronco",
+   "id": 7819,
+   "puntos": 18,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #3122",
+    "grupo Casa"
+   ]
+  },
+  {
+   "p": "vampiro",
+   "id": 6239,
+   "puntos": 18,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #3570",
+    "grupo Casa"
+   ]
+  },
+  {
+   "p": "viajero",
+   "id": 28173,
+   "puntos": 18,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #3309",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "vitamina",
+   "id": 36504,
+   "puntos": 18,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #3181",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "aeropuerto",
+   "id": 6031,
+   "puntos": 17,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #1630",
+    "categoría poco útil para AAC"
+   ]
+  },
+  {
+   "p": "apoyo",
+   "id": 12252,
+   "puntos": 17,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "frecuencia #396",
+    "grupo Escuela y juegos"
+   ]
+  },
+  {
+   "p": "dormitorio",
+   "id": 5988,
+   "puntos": 17,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #1779",
+    "categoría poco útil para AAC"
+   ]
+  },
+  {
+   "p": "ducha",
+   "id": 32426,
+   "puntos": 17,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #2406",
+    "categoría poco útil para AAC"
+   ]
+  },
+  {
+   "p": "gimnasio",
+   "id": 24785,
+   "puntos": 17,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #2947",
+    "categoría poco útil para AAC"
+   ]
+  },
+  {
+   "p": "guión",
+   "id": 3200,
+   "puntos": 17,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #1993",
+    "categoría poco útil para AAC"
+   ]
+  },
+  {
+   "p": "plata",
+   "id": 6183,
+   "puntos": 17,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #2196",
+    "categoría poco útil para AAC"
+   ]
+  },
+  {
+   "p": "templo",
+   "id": 3118,
+   "puntos": 17,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #2834",
+    "categoría poco útil para AAC"
+   ]
+  },
+  {
+   "p": "acabar",
+   "id": 5358,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "acariciar",
+   "id": 37195,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "acordar",
+   "id": 37369,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "acostar",
+   "id": 6027,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "África",
+   "id": 5364,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "albóndigas",
+   "id": 3249,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comidas y bebidas"
+   ]
+  },
+  {
+   "p": "amar",
+   "id": 6898,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "ambulancia",
+   "id": 6899,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "América",
+   "id": 5377,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "andador",
+   "id": 24850,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Casa"
+   ]
+  },
+  {
+   "p": "andar",
+   "id": 6044,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "ante",
+   "id": 7044,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "anteayer",
+   "id": 38272,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "antes",
+   "id": 32745,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "aparcar",
+   "id": 5379,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "araña",
+   "id": 2254,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Animales"
+   ]
+  },
+  {
+   "p": "ardilla",
+   "id": 25815,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Animales"
+   ]
+  },
+  {
+   "p": "aros",
+   "id": 2515,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Casa"
+   ]
+  },
+  {
+   "p": "arvejas",
+   "id": 7182,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comidas y bebidas"
+   ]
+  },
+  {
+   "p": "Asia",
+   "id": 5390,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "asno",
+   "id": 2291,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Animales"
+   ]
+  },
+  {
+   "p": "babero",
+   "id": 37411,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Casa"
+   ]
+  },
+  {
+   "p": "baile",
+   "id": 35747,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "bajar",
+   "id": 24723,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "bañar",
+   "id": 6058,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "barco",
+   "id": 6932,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "bebida",
+   "id": 4575,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comidas y bebidas"
+   ]
+  },
+  {
+   "p": "bello",
+   "id": 11194,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "besar",
+   "id": 6062,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "bici",
+   "id": 6935,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "billete",
+   "id": 29208,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "billetes",
+   "id": 8506,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "blando",
+   "id": 4578,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "bloques",
+   "id": 4935,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Escuela y juegos"
+   ]
+  },
+  {
+   "p": "bocadillo",
+   "id": 2281,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comidas y bebidas"
+   ]
+  },
+  {
+   "p": "boccia",
+   "id": 24885,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Escuela y juegos"
+   ]
+  },
+  {
+   "p": "bolas",
+   "id": 3287,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Escuela y juegos"
+   ]
+  },
+  {
+   "p": "bombero",
+   "id": 6066,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "botar",
+   "id": 5929,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "botas",
+   "id": 2287,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Casa"
+   ]
+  },
+  {
+   "p": "bufanda",
+   "id": 2290,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Casa"
+   ]
+  },
+  {
+   "p": "burbujas",
+   "id": 6945,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "caca",
+   "id": 35347,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "camello",
+   "id": 8522,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Animales"
+   ]
+  },
+  {
+   "p": "camilla",
+   "id": 24933,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "can",
+   "id": 7202,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Animales"
+   ]
+  },
+  {
+   "p": "canelones",
+   "id": 3005,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comidas y bebidas"
+   ]
+  },
+  {
+   "p": "cangrejo",
+   "id": 2312,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Animales"
+   ]
+  },
+  {
+   "p": "canguro",
+   "id": 2313,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Animales"
+   ]
+  },
+  {
+   "p": "cantidad",
+   "id": 24731,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #3209",
+    "categoría poco útil para AAC"
+   ]
+  },
+  {
+   "p": "caracol",
+   "id": 8061,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Animales"
+   ]
+  },
+  {
+   "p": "caramelo",
+   "id": 2686,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comidas y bebidas"
+   ]
+  },
+  {
+   "p": "caravana",
+   "id": 3180,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "cargar",
+   "id": 8983,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "carnaval",
+   "id": 25924,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "carpeta",
+   "id": 3233,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Escuela y juegos"
+   ]
+  },
+  {
+   "p": "cascabel",
+   "id": 5949,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "cebra",
+   "id": 2324,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Animales"
+   ]
+  },
+  {
+   "p": "céntimos",
+   "id": 35117,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "cepillo",
+   "id": 2694,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Casa"
+   ]
+  },
+  {
+   "p": "cereales",
+   "id": 2328,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comidas y bebidas"
+   ]
+  },
+  {
+   "p": "cerezas",
+   "id": 2329,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comidas y bebidas"
+   ]
+  },
+  {
+   "p": "chaleco",
+   "id": 2698,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Casa"
+   ]
+  },
+  {
+   "p": "champú",
+   "id": 2699,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Casa"
+   ]
+  },
+  {
+   "p": "chándal",
+   "id": 2332,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Casa"
+   ]
+  },
+  {
+   "p": "chica",
+   "id": 10206,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "chubasquero",
+   "id": 4927,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Casa"
+   ]
+  },
+  {
+   "p": "cine",
+   "id": 30387,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "circo",
+   "id": 6450,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "Coca-Cola",
+   "id": 2338,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comidas y bebidas"
+   ]
+  },
+  {
+   "p": "cocido",
+   "id": 2405,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comidas y bebidas"
+   ]
+  },
+  {
+   "p": "cocinita",
+   "id": 25966,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Escuela y juegos"
+   ]
+  },
+  {
+   "p": "coger",
+   "id": 6453,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "ColaCao",
+   "id": 4940,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comidas y bebidas"
+   ]
+  },
+  {
+   "p": "colchón",
+   "id": 8078,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Casa"
+   ]
+  },
+  {
+   "p": "comisaría",
+   "id": 3083,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "compartir",
+   "id": 38900,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "comunicador",
+   "id": 5971,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "corpiño",
+   "id": 2576,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Casa"
+   ]
+  },
+  {
+   "p": "coser",
+   "id": 2722,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "cromos",
+   "id": 26016,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "croquetas",
+   "id": 3020,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comidas y bebidas"
+   ]
+  },
+  {
+   "p": "cruasán",
+   "id": 2358,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comidas y bebidas"
+   ]
+  },
+  {
+   "p": "cuarto de baño",
+   "id": 5921,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #1760",
+    "categoría poco útil para AAC"
+   ]
+  },
+  {
+   "p": "cubiertos",
+   "id": 8545,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Casa"
+   ]
+  },
+  {
+   "p": "cuchara",
+   "id": 2362,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Casa"
+   ]
+  },
+  {
+   "p": "dátiles",
+   "id": 11227,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comidas y bebidas"
+   ]
+  },
+  {
+   "p": "delfín",
+   "id": 2732,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Animales"
+   ]
+  },
+  {
+   "p": "dentífrico",
+   "id": 2858,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Casa"
+   ]
+  },
+  {
+   "p": "desigual",
+   "id": 4628,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "desnudar",
+   "id": 11233,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "divertido",
+   "id": 24733,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "duchar",
+   "id": 26803,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "echar",
+   "id": 5447,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "encargo",
+   "id": 25062,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "enfermar",
+   "id": 7040,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "engaño",
+   "id": 31195,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "enjabonar",
+   "id": 34846,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "ensaimada",
+   "id": 11253,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comidas y bebidas"
+   ]
+  },
+  {
+   "p": "ensaladilla",
+   "id": 8104,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comidas y bebidas"
+   ]
+  },
+  {
+   "p": "escritura",
+   "id": 2380,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "eslalon",
+   "id": 32520,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "esponja",
+   "id": 2749,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Casa"
+   ]
+  },
+  {
+   "p": "estudiar",
+   "id": 6495,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "felicidades",
+   "id": 13018,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "feria",
+   "id": 4649,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "fiambre",
+   "id": 8554,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comidas y bebidas"
+   ]
+  },
+  {
+   "p": "ficha",
+   "id": 10310,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Escuela y juegos"
+   ]
+  },
+  {
+   "p": "fisioterapeuta",
+   "id": 26094,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "flaco",
+   "id": 25048,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "flan",
+   "id": 25111,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comidas y bebidas"
+   ]
+  },
+  {
+   "p": "floreado",
+   "id": 11264,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "fotocopiar",
+   "id": 8587,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "fregadero",
+   "id": 2399,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comidas y bebidas"
+   ]
+  },
+  {
+   "p": "fresa",
+   "id": 2400,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comidas y bebidas"
+   ]
+  },
+  {
+   "p": "furgoneta",
+   "id": 21878,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "gallina",
+   "id": 2403,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Animales"
+   ]
+  },
+  {
+   "p": "gorro",
+   "id": 2412,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Casa"
+   ]
+  },
+  {
+   "p": "guisar",
+   "id": 2342,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "gusano",
+   "id": 28485,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Animales"
+   ]
+  },
+  {
+   "p": "gustar",
+   "id": 7124,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "haber",
+   "id": 9001,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "hallar",
+   "id": 24742,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "huerto",
+   "id": 2974,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "incomprensible",
+   "id": 7180,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "invitar",
+   "id": 16717,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "ir",
+   "id": 8142,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "jamón",
+   "id": 2433,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comidas y bebidas"
+   ]
+  },
+  {
+   "p": "jersey",
+   "id": 2436,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Casa"
+   ]
+  },
+  {
+   "p": "jirafa",
+   "id": 2437,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Animales"
+   ]
+  },
+  {
+   "p": "judías",
+   "id": 3294,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comidas y bebidas"
+   ]
+  },
+  {
+   "p": "juegos",
+   "id": 9810,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Escuela y juegos"
+   ]
+  },
+  {
+   "p": "julio",
+   "id": 6538,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "lagartija",
+   "id": 2950,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Animales"
+   ]
+  },
+  {
+   "p": "lentejas",
+   "id": 2448,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comidas y bebidas"
+   ]
+  },
+  {
+   "p": "letras",
+   "id": 34361,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "lila",
+   "id": 2940,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Casa"
+   ]
+  },
+  {
+   "p": "limonada",
+   "id": 6551,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comidas y bebidas"
+   ]
+  },
+  {
+   "p": "limpiar",
+   "id": 3351,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "liso",
+   "id": 4685,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "lleno",
+   "id": 26176,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "lomo",
+   "id": 26178,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comidas y bebidas"
+   ]
+  },
+  {
+   "p": "luego",
+   "id": 32749,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "lunares",
+   "id": 7776,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Casa"
+   ]
+  },
+  {
+   "p": "luz",
+   "id": 8619,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "macarrones",
+   "id": 2455,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comidas y bebidas"
+   ]
+  },
+  {
+   "p": "magdalena",
+   "id": 25211,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comidas y bebidas"
+   ]
+  },
+  {
+   "p": "Magosto",
+   "id": 24951,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "malla",
+   "id": 2270,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Casa"
+   ]
+  },
+  {
+   "p": "mandil",
+   "id": 2366,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "manejar",
+   "id": 6458,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "manta",
+   "id": 2459,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Casa"
+   ]
+  },
+  {
+   "p": "maracas",
+   "id": 2463,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "margarita",
+   "id": 3127,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Naturaleza"
+   ]
+  },
+  {
+   "p": "marzo",
+   "id": 6558,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "mediano",
+   "id": 4693,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "medias",
+   "id": 2466,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Casa"
+   ]
+  },
+  {
+   "p": "medicina",
+   "id": 8163,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "melón",
+   "id": 2469,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comidas y bebidas"
+   ]
+  },
+  {
+   "p": "meter",
+   "id": 5514,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "micro",
+   "id": 2262,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "mojar",
+   "id": 37364,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "monte",
+   "id": 2909,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "mosquito",
+   "id": 2479,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Animales"
+   ]
+  },
+  {
+   "p": "mostrar",
+   "id": 16823,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "moto",
+   "id": 7166,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "muérdago",
+   "id": 11590,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Naturaleza"
+   ]
+  },
+  {
+   "p": "naranjada",
+   "id": 6569,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comidas y bebidas"
+   ]
+  },
+  {
+   "p": "naturales",
+   "id": 32542,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Escuela y juegos"
+   ]
+  },
+  {
+   "p": "niebla",
+   "id": 35049,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "nublar",
+   "id": 34383,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "Oceanía",
+   "id": 5528,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "off",
+   "id": 5475,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "oír",
+   "id": 6572,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "olivas",
+   "id": 2874,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comidas y bebidas"
+   ]
+  },
+  {
+   "p": "oso",
+   "id": 2488,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Animales"
+   ]
+  },
+  {
+   "p": "otoño",
+   "id": 5531,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Naturaleza"
+   ]
+  },
+  {
+   "p": "panadería",
+   "id": 6576,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comidas y bebidas"
+   ]
+  },
+  {
+   "p": "pañal",
+   "id": 22017,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Casa"
+   ]
+  },
+  {
+   "p": "pandereta",
+   "id": 2564,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "pañuelo",
+   "id": 17288,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Casa"
+   ]
+  },
+  {
+   "p": "paraguas",
+   "id": 2500,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Casa"
+   ]
+  },
+  {
+   "p": "pasar",
+   "id": 6829,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "pasear",
+   "id": 8649,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "patio",
+   "id": 33064,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Escuela y juegos"
+   ]
+  },
+  {
+   "p": "pedir",
+   "id": 5441,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "peinar",
+   "id": 26947,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "peine",
+   "id": 2852,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Casa"
+   ]
+  },
+  {
+   "p": "peluquero",
+   "id": 6588,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "pera",
+   "id": 2561,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comidas y bebidas"
+   ]
+  },
+  {
+   "p": "perfume",
+   "id": 35673,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Casa"
+   ]
+  },
+  {
+   "p": "petardo",
+   "id": 16851,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "pijama",
+   "id": 2522,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Casa"
+   ]
+  },
+  {
+   "p": "pincel",
+   "id": 2523,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Escuela y juegos"
+   ]
+  },
+  {
+   "p": "pintar",
+   "id": 2348,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "pis",
+   "id": 16713,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "pizarra",
+   "id": 2526,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Escuela y juegos"
+   ]
+  },
+  {
+   "p": "pizzería",
+   "id": 32448,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "plástico",
+   "id": 10288,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Casa"
+   ]
+  },
+  {
+   "p": "plastilina",
+   "id": 2529,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Escuela y juegos"
+   ]
+  },
+  {
+   "p": "pochoclo",
+   "id": 5534,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comidas y bebidas"
+   ]
+  },
+  {
+   "p": "poco",
+   "id": 7209,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "poroto",
+   "id": 2438,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comidas y bebidas"
+   ]
+  },
+  {
+   "p": "postal",
+   "id": 7215,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "primer",
+   "id": 37753,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "punzón",
+   "id": 2538,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Escuela y juegos"
+   ]
+  },
+  {
+   "p": "puré",
+   "id": 2539,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comidas y bebidas"
+   ]
+  },
+  {
+   "p": "puzzle",
+   "id": 2540,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Escuela y juegos"
+   ]
+  },
+  {
+   "p": "rampa",
+   "id": 22799,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "rana",
+   "id": 28473,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Animales"
+   ]
+  },
+  {
+   "p": "rayas",
+   "id": 7225,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "rebeca",
+   "id": 4872,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Casa"
+   ]
+  },
+  {
+   "p": "regar",
+   "id": 2816,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "regresar",
+   "id": 29714,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "remera",
+   "id": 2309,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Casa"
+   ]
+  },
+  {
+   "p": "reñir",
+   "id": 37373,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "reposar",
+   "id": 16643,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "rizo",
+   "id": 26392,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "rogar",
+   "id": 8195,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "rombo",
+   "id": 4734,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Casa"
+   ]
+  },
+  {
+   "p": "romper",
+   "id": 6604,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "ropero",
+   "id": 2258,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Casa"
+   ]
+  },
+  {
+   "p": "sábana",
+   "id": 8367,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Casa"
+   ]
+  },
+  {
+   "p": "sacar",
+   "id": 5568,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "salado",
+   "id": 32524,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "salchicha",
+   "id": 6647,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comidas y bebidas"
+   ]
+  },
+  {
+   "p": "secar",
+   "id": 2566,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "sentar",
+   "id": 6611,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "servilleta",
+   "id": 36303,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Casa"
+   ]
+  },
+  {
+   "p": "soplar",
+   "id": 7258,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "subir",
+   "id": 24725,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "tabla",
+   "id": 6143,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Casa"
+   ]
+  },
+  {
+   "p": "tablero",
+   "id": 6222,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "tampoco",
+   "id": 11593,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "tebeo",
+   "id": 3401,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Casa"
+   ]
+  },
+  {
+   "p": "tele",
+   "id": 25498,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "termómetro",
+   "id": 32051,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "tiempo",
+   "id": 7223,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "tijeras",
+   "id": 2591,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Casa"
+   ]
+  },
+  {
+   "p": "timbre",
+   "id": 2592,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "tirar",
+   "id": 6543,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "títere",
+   "id": 26897,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Escuela y juegos"
+   ]
+  },
+  {
+   "p": "tontería",
+   "id": 15483,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "torta",
+   "id": 2502,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comidas y bebidas"
+   ]
+  },
+  {
+   "p": "tortilla",
+   "id": 4967,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comidas y bebidas"
+   ]
+  },
+  {
+   "p": "tostar",
+   "id": 17330,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "trabajar",
+   "id": 6624,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "tractor",
+   "id": 2600,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "trineo",
+   "id": 8710,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "trompeta",
+   "id": 2607,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "trueno",
+   "id": 11389,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "turrón",
+   "id": 2784,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comidas y bebidas"
+   ]
+  },
+  {
+   "p": "vaso",
+   "id": 2610,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Casa"
+   ]
+  },
+  {
+   "p": "verbo",
+   "id": 7297,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "verdura",
+   "id": 29131,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comidas y bebidas"
+   ]
+  },
+  {
+   "p": "vinagre",
+   "id": 5605,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comidas y bebidas"
+   ]
+  },
+  {
+   "p": "vivir",
+   "id": 11605,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "yaya",
+   "id": 23710,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "yayo",
+   "id": 23718,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "yegua",
+   "id": 2294,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Escuela y juegos"
+   ]
+  },
+  {
+   "p": "yogur",
+   "id": 2618,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comidas y bebidas"
+   ]
+  },
+  {
+   "p": "yuyo",
+   "id": 3113,
+   "puntos": 16,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Naturaleza"
+   ]
+  },
+  {
+   "p": "a cuadros",
+   "id": 7070,
+   "puntos": 15,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "apagar la vela",
+   "id": 6047,
+   "puntos": 15,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "asir del brazo",
+   "id": 6888,
+   "puntos": 15,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "bolsa de basura",
+   "id": 6065,
+   "puntos": 15,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "brazos en cruz",
+   "id": 31945,
+   "puntos": 15,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "buenas tardes",
+   "id": 6943,
+   "puntos": 15,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "buenos días",
+   "id": 6944,
+   "puntos": 15,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "caja china",
+   "id": 4924,
+   "puntos": 15,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "cubo y pala",
+   "id": 2361,
+   "puntos": 15,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Escuela y juegos"
+   ]
+  },
+  {
+   "p": "dame más",
+   "id": 32753,
+   "puntos": 15,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "de quién es?",
+   "id": 32743,
+   "puntos": 15,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "Día de Navidad",
+   "id": 3092,
+   "puntos": 15,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "estar de pie",
+   "id": 13370,
+   "puntos": 15,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "Feliz año nuevo",
+   "id": 32480,
+   "puntos": 15,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "Feliz Navidad",
+   "id": 32456,
+   "puntos": 15,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "hospital árabe",
+   "id": 36205,
+   "puntos": 15,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "hospital judío",
+   "id": 36210,
+   "puntos": 15,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "juego de la Oca",
+   "id": 3421,
+   "puntos": 15,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Escuela y juegos"
+   ]
+  },
+  {
+   "p": "lavado de manos",
+   "id": 8977,
+   "puntos": 15,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "mona de Pascua",
+   "id": 32478,
+   "puntos": 15,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comidas y bebidas"
+   ]
+  },
+  {
+   "p": "necesito ayuda",
+   "id": 7171,
+   "puntos": 15,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "no gustar",
+   "id": 7179,
+   "puntos": 15,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "no querer",
+   "id": 6156,
+   "puntos": 15,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "no tocar",
+   "id": 11595,
+   "puntos": 15,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "novia",
+   "id": 38938,
+   "puntos": 15,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "frecuencia #1911",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "Papá Noel",
+   "id": 25298,
+   "puntos": 15,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "papel higiénico",
+   "id": 2862,
+   "puntos": 15,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Casa"
+   ]
+  },
+  {
+   "p": "pasado mañana",
+   "id": 38277,
+   "puntos": 15,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "pasar lista",
+   "id": 25301,
+   "puntos": 15,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "pasear en bici",
+   "id": 6045,
+   "puntos": 15,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "qué es?",
+   "id": 32771,
+   "puntos": 15,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "ruta",
+   "id": 25648,
+   "puntos": 15,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "frecuencia #1700",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "saco de dormir",
+   "id": 4738,
+   "puntos": 15,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Escuela y juegos"
+   ]
+  },
+  {
+   "p": "San Jorge",
+   "id": 25427,
+   "puntos": 15,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "ser paciente",
+   "id": 36600,
+   "puntos": 15,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "silla de ruedas",
+   "id": 25471,
+   "puntos": 15,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Casa"
+   ]
+  },
+  {
+   "p": "ta te ti",
+   "id": 7284,
+   "puntos": 15,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Escuela y juegos"
+   ]
+  },
+  {
+   "p": "tener calor",
+   "id": 6952,
+   "puntos": 15,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "tener frío",
+   "id": 35583,
+   "puntos": 15,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "Veo veo",
+   "id": 26150,
+   "puntos": 15,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Escuela y juegos"
+   ]
+  },
+  {
+   "p": "ver la tele",
+   "id": 29123,
+   "puntos": 15,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "¡buen provecho!",
+   "id": 11627,
+   "puntos": 15,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "¡es gracioso!",
+   "id": 11645,
+   "puntos": 15,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "¿cómo estás?",
+   "id": 10273,
+   "puntos": 15,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "¿cuánto cuesta?",
+   "id": 7071,
+   "puntos": 15,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "¿dónde está?",
+   "id": 32872,
+   "puntos": 15,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "¿qué dice?",
+   "id": 11611,
+   "puntos": 15,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "¿qué hora es?",
+   "id": 29175,
+   "puntos": 15,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "¿qué tal?",
+   "id": 11597,
+   "puntos": 15,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "aula",
+   "id": 9815,
+   "puntos": 14,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "categoría poco útil para AAC",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "camping",
+   "id": 32420,
+   "puntos": 14,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "categoría poco útil para AAC",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "cárcel",
+   "id": 32430,
+   "puntos": 14,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "categoría poco útil para AAC",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "comedor",
+   "id": 5970,
+   "puntos": 14,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "categoría poco útil para AAC",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "correos",
+   "id": 6464,
+   "puntos": 14,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "categoría poco útil para AAC",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "dinosaurio",
+   "id": 2738,
+   "puntos": 14,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "categoría poco útil para AAC",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "euro",
+   "id": 5092,
+   "puntos": 14,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "categoría poco útil para AAC",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "farmacia",
+   "id": 6497,
+   "puntos": 14,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "categoría poco útil para AAC",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "gasolinera",
+   "id": 32404,
+   "puntos": 14,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "categoría poco útil para AAC",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "internado",
+   "id": 25729,
+   "puntos": 14,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "categoría poco útil para AAC",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "logopedia",
+   "id": 32428,
+   "puntos": 14,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "categoría poco útil para AAC",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "mezquita",
+   "id": 24177,
+   "puntos": 14,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "categoría poco útil para AAC",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "olimpiada",
+   "id": 5064,
+   "puntos": 14,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "categoría poco útil para AAC",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "parking",
+   "id": 24755,
+   "puntos": 14,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "categoría poco útil para AAC",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "peluquería",
+   "id": 6587,
+   "puntos": 14,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "categoría poco útil para AAC",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "pileta",
+   "id": 30516,
+   "puntos": 14,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "categoría poco útil para AAC",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "sinagoga",
+   "id": 24408,
+   "puntos": 14,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "categoría poco útil para AAC",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "sobre",
+   "id": 7814,
+   "puntos": 14,
+   "mot": [
+    "marcado para CAA",
+    "frecuencia #13",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "brazo",
+   "id": 2669,
+   "puntos": 13,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #490",
+    "tema sensible"
+   ]
+  },
+  {
+   "p": "coger de la mano",
+   "id": 13024,
+   "puntos": 13,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "cucurucho de helado",
+   "id": 2420,
+   "puntos": 13,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comidas y bebidas"
+   ]
+  },
+  {
+   "p": "guantes de cirujano",
+   "id": 27817,
+   "puntos": 13,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "juego del pañuelo",
+   "id": 25179,
+   "puntos": 13,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Escuela y juegos"
+   ]
+  },
+  {
+   "p": "morir",
+   "id": 29863,
+   "puntos": 13,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #301",
+    "tema sensible"
+   ]
+  },
+  {
+   "p": "pedir por teléfono",
+   "id": 36330,
+   "puntos": 13,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "pie",
+   "id": 25327,
+   "puntos": 13,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #372",
+    "tema sensible"
+   ]
+  },
+  {
+   "p": "planta",
+   "id": 3143,
+   "puntos": 13,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #668",
+    "tema sensible"
+   ]
+  },
+  {
+   "p": "Portal de Belén",
+   "id": 24873,
+   "puntos": 13,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "categoría poco útil para AAC",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "punto de lectura",
+   "id": 11352,
+   "puntos": 13,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "Reyes Magos",
+   "id": 26390,
+   "puntos": 13,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "categoría poco útil para AAC",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "San Juan",
+   "id": 32452,
+   "puntos": 13,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "categoría poco útil para AAC",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "Semana Santa",
+   "id": 25441,
+   "puntos": 13,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "categoría poco útil para AAC",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "terminar la tarea",
+   "id": 32814,
+   "puntos": 13,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "Tronca de Navidad",
+   "id": 12305,
+   "puntos": 13,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Casa"
+   ]
+  },
+  {
+   "p": "¿cómo te llamas?",
+   "id": 7061,
+   "puntos": 13,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "aldea",
+   "id": 38586,
+   "puntos": 12,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "aseo",
+   "id": 6912,
+   "puntos": 12,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "grupo Casa"
+   ]
+  },
+  {
+   "p": "asir",
+   "id": 32773,
+   "puntos": 12,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "cámara",
+   "id": 24925,
+   "puntos": 12,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #788",
+    "tema sensible"
+   ]
+  },
+  {
+   "p": "cocodrilo",
+   "id": 2343,
+   "puntos": 12,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "grupo Animales"
+   ]
+  },
+  {
+   "p": "cristalería",
+   "id": 11224,
+   "puntos": 12,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "grupo Casa"
+   ]
+  },
+  {
+   "p": "culo",
+   "id": 26030,
+   "puntos": 12,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #1424",
+    "tema sensible"
+   ]
+  },
+  {
+   "p": "dedo",
+   "id": 3298,
+   "puntos": 12,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #947",
+    "tema sensible"
+   ]
+  },
+  {
+   "p": "flor",
+   "id": 7104,
+   "puntos": 12,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #1470",
+    "tema sensible"
+   ]
+  },
+  {
+   "p": "loba",
+   "id": 37933,
+   "puntos": 12,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "grupo Animales"
+   ]
+  },
+  {
+   "p": "merienda",
+   "id": 37841,
+   "puntos": 12,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "grupo Comidas y bebidas"
+   ]
+  },
+  {
+   "p": "oreja",
+   "id": 2871,
+   "puntos": 12,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #1259",
+    "tema sensible"
+   ]
+  },
+  {
+   "p": "palo",
+   "id": 11322,
+   "puntos": 12,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #860",
+    "tema sensible"
+   ]
+  },
+  {
+   "p": "pierna",
+   "id": 8666,
+   "puntos": 12,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #826",
+    "tema sensible"
+   ]
+  },
+  {
+   "p": "viajar",
+   "id": 39445,
+   "puntos": 12,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "ATS",
+   "id": 6050,
+   "puntos": 11,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "acrónimo",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "AVE",
+   "id": 21399,
+   "puntos": 11,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "acrónimo",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "cadera",
+   "id": 3000,
+   "puntos": 11,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #2356",
+    "tema sensible"
+   ]
+  },
+  {
+   "p": "hoja",
+   "id": 5077,
+   "puntos": 11,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #1610",
+    "tema sensible"
+   ]
+  },
+  {
+   "p": "móvil",
+   "id": 25269,
+   "puntos": 11,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #2389",
+    "tema sensible"
+   ]
+  },
+  {
+   "p": "raíz",
+   "id": 3148,
+   "puntos": 11,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "frecuencia #1567",
+    "tema sensible"
+   ]
+  },
+  {
+   "p": "sal",
+   "id": 25576,
+   "puntos": 11,
+   "mot": [
+    "marcado para CAA",
+    "frecuencia #1517",
+    "grupo Comidas y bebidas"
+   ]
+  },
+  {
+   "p": "ser vivo",
+   "id": 10250,
+   "puntos": 11,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "grupo Animales"
+   ]
+  },
+  {
+   "p": "alguien",
+   "id": 37779,
+   "puntos": 10,
+   "mot": [
+    "frecuencia #245",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "amable",
+   "id": 33994,
+   "puntos": 10,
+   "mot": [
+    "frecuencia #206",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "amor",
+   "id": 8020,
+   "puntos": 10,
+   "mot": [
+    "frecuencia #187",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "apagado",
+   "id": 8252,
+   "puntos": 10,
+   "mot": [
+    "frecuencia #153",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "aquellos",
+   "id": 6907,
+   "puntos": 10,
+   "mot": [
+    "frecuencia #81",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "contra",
+   "id": 7067,
+   "puntos": 10,
+   "mot": [
+    "frecuencia #159",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "cuál",
+   "id": 26022,
+   "puntos": 10,
+   "mot": [
+    "frecuencia #56",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "deber",
+   "id": 39988,
+   "puntos": 10,
+   "mot": [
+    "frecuencia #182",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "desde",
+   "id": 7077,
+   "puntos": 10,
+   "mot": [
+    "frecuencia #23",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "desear",
+   "id": 32816,
+   "puntos": 10,
+   "mot": [
+    "frecuencia #54",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "durante",
+   "id": 7081,
+   "puntos": 10,
+   "mot": [
+    "frecuencia #185",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "ellos",
+   "id": 7032,
+   "puntos": 10,
+   "mot": [
+    "frecuencia #19",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "empresa",
+   "id": 8581,
+   "puntos": 10,
+   "mot": [
+    "frecuencia #178",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "en",
+   "id": 7034,
+   "puntos": 10,
+   "mot": [
+    "frecuencia #5",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "equipo",
+   "id": 26821,
+   "puntos": 10,
+   "mot": [
+    "frecuencia #229",
+    "grupo Escuela y juegos"
+   ]
+  },
+  {
+   "p": "eso",
+   "id": 7091,
+   "puntos": 10,
+   "mot": [
+    "frecuencia #7",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "estos",
+   "id": 7096,
+   "puntos": 10,
+   "mot": [
+    "frecuencia #66",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "estudio",
+   "id": 8491,
+   "puntos": 10,
+   "mot": [
+    "frecuencia #209",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "llamar",
+   "id": 10171,
+   "puntos": 10,
+   "mot": [
+    "frecuencia #98",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "mejor",
+   "id": 39515,
+   "puntos": 10,
+   "mot": [
+    "frecuencia #228",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "mientras",
+   "id": 24737,
+   "puntos": 10,
+   "mot": [
+    "frecuencia #126",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "mundo",
+   "id": 30015,
+   "puntos": 10,
+   "mot": [
+    "frecuencia #106",
+    "grupo Naturaleza"
+   ]
+  },
+  {
+   "p": "ningún",
+   "id": 5800,
+   "puntos": 10,
+   "mot": [
+    "frecuencia #80",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "nosotros",
+   "id": 7185,
+   "puntos": 10,
+   "mot": [
+    "frecuencia #16",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "nuestro",
+   "id": 12268,
+   "puntos": 10,
+   "mot": [
+    "frecuencia #61",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "número",
+   "id": 34771,
+   "puntos": 10,
+   "mot": [
+    "frecuencia #167",
+    "grupo Números y medidas"
+   ]
+  },
+  {
+   "p": "pero",
+   "id": 11377,
+   "puntos": 10,
+   "mot": [
+    "frecuencia #18",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "por",
+   "id": 7212,
+   "puntos": 10,
+   "mot": [
+    "frecuencia #10",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "salir",
+   "id": 2806,
+   "puntos": 10,
+   "mot": [
+    "frecuencia #119",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "seguro",
+   "id": 16029,
+   "puntos": 10,
+   "mot": [
+    "frecuencia #199",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "ser",
+   "id": 5581,
+   "puntos": 10,
+   "mot": [
+    "frecuencia #3",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "siempre",
+   "id": 40034,
+   "puntos": 10,
+   "mot": [
+    "frecuencia #149",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "solo",
+   "id": 7253,
+   "puntos": 10,
+   "mot": [
+    "frecuencia #41",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "su",
+   "id": 12272,
+   "puntos": 10,
+   "mot": [
+    "frecuencia #22",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "turno",
+   "id": 7158,
+   "puntos": 10,
+   "mot": [
+    "frecuencia #155",
+    "grupo Escuela y juegos"
+   ]
+  },
+  {
+   "p": "actuar",
+   "id": 35709,
+   "puntos": 9,
+   "mot": [
+    "frecuencia #572",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "afirmar",
+   "id": 5583,
+   "puntos": 9,
+   "mot": [
+    "frecuencia #681",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "ahorrar",
+   "id": 4556,
+   "puntos": 9,
+   "mot": [
+    "frecuencia #489",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "aire",
+   "id": 23731,
+   "puntos": 9,
+   "mot": [
+    "frecuencia #369",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "al",
+   "id": 11709,
+   "puntos": 9,
+   "mot": [
+    "frecuencia #555",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "aprobar",
+   "id": 21379,
+   "puntos": 9,
+   "mot": [
+    "frecuencia #383",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "atender",
+   "id": 24711,
+   "puntos": 9,
+   "mot": [
+    "frecuencia #365",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "aumentar",
+   "id": 6920,
+   "puntos": 9,
+   "mot": [
+    "frecuencia #419",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "banco",
+   "id": 3062,
+   "puntos": 9,
+   "mot": [
+    "frecuencia #566",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "bolsillo",
+   "id": 6937,
+   "puntos": 9,
+   "mot": [
+    "marcado para CAA",
+    "frecuencia #1461",
+    "sin categoría"
+   ]
+  },
+  {
+   "p": "bonito",
+   "id": 25857,
+   "puntos": 9,
+   "mot": [
+    "frecuencia #432",
+    "grupo Animales"
+   ]
+  },
+  {
+   "p": "calidad",
+   "id": 35993,
+   "puntos": 9,
+   "mot": [
+    "frecuencia #660",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "caliente",
+   "id": 4583,
+   "puntos": 9,
+   "mot": [
+    "frecuencia #610",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "campo",
+   "id": 3073,
+   "puntos": 9,
+   "mot": [
+    "frecuencia #418",
+    "grupo Escuela y juegos"
+   ]
+  },
+  {
+   "p": "carro",
+   "id": 5948,
+   "puntos": 9,
+   "mot": [
+    "frecuencia #259",
+    "grupo Casa"
+   ]
+  },
+  {
+   "p": "chupar",
+   "id": 39016,
+   "puntos": 9,
+   "mot": [
+    "marcado para CAA",
+    "frecuencia #1823"
+   ]
+  },
+  {
+   "p": "cima",
+   "id": 20391,
+   "puntos": 9,
+   "mot": [
+    "frecuencia #577",
+    "grupo Naturaleza"
+   ]
+  },
+  {
+   "p": "colgar",
+   "id": 6986,
+   "puntos": 9,
+   "mot": [
+    "frecuencia #686",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "colocar",
+   "id": 27511,
+   "puntos": 9,
+   "mot": [
+    "frecuencia #275",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "condición",
+   "id": 37998,
+   "puntos": 9,
+   "mot": [
+    "frecuencia #549",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "congreso",
+   "id": 21551,
+   "puntos": 9,
+   "mot": [
+    "frecuencia #607",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "considerar",
+   "id": 12349,
+   "puntos": 9,
+   "mot": [
+    "frecuencia #319",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "construir",
+   "id": 2713,
+   "puntos": 9,
+   "mot": [
+    "frecuencia #344",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "corte",
+   "id": 5484,
+   "puntos": 9,
+   "mot": [
+    "frecuencia #315",
+    "grupo Cuerpo y salud"
+   ]
+  },
+  {
+   "p": "crear",
+   "id": 11698,
+   "puntos": 9,
+   "mot": [
+    "frecuencia #257",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "decisión",
+   "id": 37861,
+   "puntos": 9,
+   "mot": [
+    "frecuencia #398",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "desarrollo",
+   "id": 39286,
+   "puntos": 9,
+   "mot": [
+    "frecuencia #428",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "difícil",
+   "id": 4629,
+   "puntos": 9,
+   "mot": [
+    "frecuencia #578",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "director",
+   "id": 8990,
+   "puntos": 9,
+   "mot": [
+    "frecuencia #502",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "dirigir",
+   "id": 8991,
+   "puntos": 9,
+   "mot": [
+    "frecuencia #285",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "discutir",
+   "id": 4634,
+   "puntos": 9,
+   "mot": [
+    "frecuencia #690",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "economía",
+   "id": 11723,
+   "puntos": 9,
+   "mot": [
+    "frecuencia #564",
+    "grupo Números y medidas"
+   ]
+  },
+  {
+   "p": "edificio",
+   "id": 5989,
+   "puntos": 9,
+   "mot": [
+    "frecuencia #480",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "educación",
+   "id": 8098,
+   "puntos": 9,
+   "mot": [
+    "frecuencia #343",
+    "grupo Escuela y juegos"
+   ]
+  },
+  {
+   "p": "enseñar",
+   "id": 26809,
+   "puntos": 9,
+   "mot": [
+    "frecuencia #464",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "entrar",
+   "id": 2742,
+   "puntos": 9,
+   "mot": [
+    "frecuencia #463",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "enviar",
+   "id": 21828,
+   "puntos": 9,
+   "mot": [
+    "frecuencia #309",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "fácil",
+   "id": 4645,
+   "puntos": 9,
+   "mot": [
+    "frecuencia #342",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "firmar",
+   "id": 12317,
+   "puntos": 9,
+   "mot": [
+    "frecuencia #699",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "fuente",
+   "id": 3273,
+   "puntos": 9,
+   "mot": [
+    "frecuencia #500",
+    "grupo Casa"
+   ]
+  },
+  {
+   "p": "futuro",
+   "id": 9829,
+   "puntos": 9,
+   "mot": [
+    "frecuencia #532",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "gastar",
+   "id": 40008,
+   "puntos": 9,
+   "mot": [
+    "frecuencia #288",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "gratis",
+   "id": 11582,
+   "puntos": 9,
+   "mot": [
+    "frecuencia #324",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "grave",
+   "id": 39513,
+   "puntos": 9,
+   "mot": [
+    "frecuencia #644",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "hacia",
+   "id": 7125,
+   "puntos": 9,
+   "mot": [
+    "frecuencia #443",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "hasta",
+   "id": 7771,
+   "puntos": 9,
+   "mot": [
+    "frecuencia #254",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "hospital",
+   "id": 38083,
+   "puntos": 9,
+   "mot": [
+    "frecuencia #619",
+    "grupo Cuerpo y salud"
+   ]
+  },
+  {
+   "p": "importar",
+   "id": 21927,
+   "puntos": 9,
+   "mot": [
+    "frecuencia #470",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "imprenta",
+   "id": 35445,
+   "puntos": 9,
+   "mot": [
+    "frecuencia #662",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "incluir",
+   "id": 11702,
+   "puntos": 9,
+   "mot": [
+    "frecuencia #266",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "ingresar",
+   "id": 33910,
+   "puntos": 9,
+   "mot": [
+    "frecuencia #665",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "interesar",
+   "id": 37709,
+   "puntos": 9,
+   "mot": [
+    "frecuencia #384",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "investigar",
+   "id": 15320,
+   "puntos": 9,
+   "mot": [
+    "frecuencia #310",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "lanzar",
+   "id": 37927,
+   "puntos": 9,
+   "mot": [
+    "frecuencia #517",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "líder",
+   "id": 38642,
+   "puntos": 9,
+   "mot": [
+    "frecuencia #444",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "ligero",
+   "id": 4679,
+   "puntos": 9,
+   "mot": [
+    "frecuencia #427",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "lista",
+   "id": 7144,
+   "puntos": 9,
+   "mot": [
+    "frecuencia #536",
+    "grupo Comidas y bebidas"
+   ]
+  },
+  {
+   "p": "llenar",
+   "id": 7146,
+   "puntos": 9,
+   "mot": [
+    "frecuencia #630",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "militar",
+   "id": 36656,
+   "puntos": 9,
+   "mot": [
+    "frecuencia #481",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "muerto",
+   "id": 37693,
+   "puntos": 9,
+   "mot": [
+    "frecuencia #471",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "multa",
+   "id": 10173,
+   "puntos": 9,
+   "mot": [
+    "frecuencia #416",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "nivel",
+   "id": 9119,
+   "puntos": 9,
+   "mot": [
+    "frecuencia #289",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "Norte",
+   "id": 8178,
+   "puntos": 9,
+   "mot": [
+    "frecuencia #573",
+    "grupo Naturaleza"
+   ]
+  },
+  {
+   "p": "Oeste",
+   "id": 8179,
+   "puntos": 9,
+   "mot": [
+    "frecuencia #676",
+    "grupo Naturaleza"
+   ]
+  },
+  {
+   "p": "oficina",
+   "id": 36089,
+   "puntos": 9,
+   "mot": [
+    "frecuencia #307",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "paciente",
+   "id": 38912,
+   "puntos": 9,
+   "mot": [
+    "frecuencia #512",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "pasado",
+   "id": 9839,
+   "puntos": 9,
+   "mot": [
+    "frecuencia #609",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "paso",
+   "id": 35477,
+   "puntos": 9,
+   "mot": [
+    "frecuencia #522",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "permitir",
+   "id": 21010,
+   "puntos": 9,
+   "mot": [
+    "frecuencia #282",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "piso",
+   "id": 11343,
+   "puntos": 9,
+   "mot": [
+    "frecuencia #643",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "pistola",
+   "id": 9137,
+   "puntos": 9,
+   "mot": [
+    "frecuencia #594",
+    "grupo Escuela y juegos"
+   ]
+  },
+  {
+   "p": "política",
+   "id": 11346,
+   "puntos": 9,
+   "mot": [
+    "frecuencia #326",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "político",
+   "id": 5548,
+   "puntos": 9,
+   "mot": [
+    "frecuencia #290",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "por qué",
+   "id": 24763,
+   "puntos": 9,
+   "mot": [
+    "frecuencia #91",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "precio",
+   "id": 9874,
+   "puntos": 9,
+   "mot": [
+    "frecuencia #435",
+    "grupo Números y medidas"
+   ]
+  },
+  {
+   "p": "profesor",
+   "id": 7796,
+   "puntos": 9,
+   "mot": [
+    "frecuencia #335",
+    "grupo Escuela y juegos"
+   ]
+  },
+  {
+   "p": "proteger",
+   "id": 38809,
+   "puntos": 9,
+   "mot": [
+    "frecuencia #622",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "recordar",
+   "id": 11357,
+   "puntos": 9,
+   "mot": [
+    "frecuencia #271",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "reducir",
+   "id": 9027,
+   "puntos": 9,
+   "mot": [
+    "frecuencia #658",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "salud",
+   "id": 14264,
+   "puntos": 9,
+   "mot": [
+    "frecuencia #270",
+    "grupo Cuerpo y salud"
+   ]
+  },
+  {
+   "p": "sección",
+   "id": 16129,
+   "puntos": 9,
+   "mot": [
+    "frecuencia #671",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "seguir",
+   "id": 7037,
+   "puntos": 9,
+   "mot": [
+    "frecuencia #269",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "según",
+   "id": 7810,
+   "puntos": 9,
+   "mot": [
+    "frecuencia #375",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "sentimiento",
+   "id": 12359,
+   "puntos": 9,
+   "mot": [
+    "frecuencia #695",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "sonar",
+   "id": 7255,
+   "puntos": 9,
+   "mot": [
+    "frecuencia #568",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "Sur",
+   "id": 8228,
+   "puntos": 9,
+   "mot": [
+    "frecuencia #650",
+    "grupo Naturaleza"
+   ]
+  },
+  {
+   "p": "talla",
+   "id": 9923,
+   "puntos": 9,
+   "mot": [
+    "frecuencia #684",
+    "grupo Ropa y aseo"
+   ]
+  },
+  {
+   "p": "todos",
+   "id": 36081,
+   "puntos": 9,
+   "mot": [
+    "frecuencia #325",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "universidad",
+   "id": 15537,
+   "puntos": 9,
+   "mot": [
+    "frecuencia #292",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "varios",
+   "id": 11175,
+   "puntos": 9,
+   "mot": [
+    "frecuencia #314",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "victoria",
+   "id": 19531,
+   "puntos": 9,
+   "mot": [
+    "frecuencia #283",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "vídeo",
+   "id": 11360,
+   "puntos": 9,
+   "mot": [
+    "frecuencia #516",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "votar",
+   "id": 6631,
+   "puntos": 9,
+   "mot": [
+    "frecuencia #647",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "a menudo",
+   "id": 37029,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #272",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "abogado",
+   "id": 2636,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #843",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "acampar",
+   "id": 6025,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #1142",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "adoptar",
+   "id": 21353,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #1433",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "adulto",
+   "id": 6886,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #833",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "agradecer",
+   "id": 38783,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #1170",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "alrededor",
+   "id": 5376,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #248"
+   ]
+  },
+  {
+   "p": "amenazar",
+   "id": 37136,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #1282",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "ancho",
+   "id": 4559,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #939",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "arreglar",
+   "id": 39983,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #1193",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "artista",
+   "id": 34767,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #770",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "asiento",
+   "id": 19520,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #810",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "asociar",
+   "id": 32324,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #1133",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "asumir",
+   "id": 25752,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #811",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "autobús",
+   "id": 38090,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #1290",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "barato",
+   "id": 4574,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #1416",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "béisbol",
+   "id": 10165,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #1391",
+    "grupo Escuela y juegos"
+   ]
+  },
+  {
+   "p": "bote",
+   "id": 3322,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #1201",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "capitán",
+   "id": 24937,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #1258",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "caro",
+   "id": 4589,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #1430",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "cerrado",
+   "id": 4596,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #914",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "cielo",
+   "id": 38270,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #1109",
+    "grupo Naturaleza"
+   ]
+  },
+  {
+   "p": "científico",
+   "id": 8076,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #915",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "cómodo",
+   "id": 11248,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #1459",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "conectar",
+   "id": 23967,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #1195",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "conflicto",
+   "id": 37786,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #1154",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "copiar",
+   "id": 21559,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #1481",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "correcto",
+   "id": 21381,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #1341",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "cruzar",
+   "id": 5976,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #1236",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "cuadra",
+   "id": 31396,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #1056",
+    "grupo Animales"
+   ]
+  },
+  {
+   "p": "cuenta",
+   "id": 8334,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #773",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "defender",
+   "id": 6192,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #1339",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "derecho",
+   "id": 11247,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #92"
+   ]
+  },
+  {
+   "p": "descubrir",
+   "id": 33062,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #868",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "divertida",
+   "id": 36482,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #1173",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "doméstico",
+   "id": 7026,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #1497",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "dueño",
+   "id": 37704,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #881",
+    "grupo Animales"
+   ]
+  },
+  {
+   "p": "encajar",
+   "id": 8102,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #1112",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "encima",
+   "id": 5451,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #112"
+   ]
+  },
+  {
+   "p": "encuesta",
+   "id": 6998,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #1122",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "enfermedad",
+   "id": 30622,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #707",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "enfermo",
+   "id": 28742,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #1137",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "entrenador",
+   "id": 5991,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #888",
+    "grupo Escuela y juegos"
+   ]
+  },
+  {
+   "p": "equilibrio",
+   "id": 39153,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #1475",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "escritor",
+   "id": 11258,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #812",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "escuchar",
+   "id": 39157,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #144"
+   ]
+  },
+  {
+   "p": "este",
+   "id": 7095,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #714",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "estudiante",
+   "id": 32665,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #140"
+   ]
+  },
+  {
+   "p": "evitar",
+   "id": 24031,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #772",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "explorar",
+   "id": 36922,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #1326",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "famoso",
+   "id": 10203,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #1380",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "favorito",
+   "id": 30012,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #1204",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "funcionar",
+   "id": 37038,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #1241",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "gobierno",
+   "id": 21906,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #175"
+   ]
+  },
+  {
+   "p": "gracioso",
+   "id": 8593,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #971",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "herir",
+   "id": 21565,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #729",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "herramienta",
+   "id": 7127,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #884",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "hielo",
+   "id": 7128,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #991",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "Historia",
+   "id": 32632,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #179"
+   ]
+  },
+  {
+   "p": "hombre",
+   "id": 4665,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #75"
+   ]
+  },
+  {
+   "p": "ignorar",
+   "id": 24719,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #1095",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "impresora",
+   "id": 26138,
+   "puntos": 8,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "tema sensible",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "indicar",
+   "id": 6612,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #743",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "instituto",
+   "id": 15515,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #1226",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "intentar",
+   "id": 26144,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #1306",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "jardín",
+   "id": 37986,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #1079",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "juez",
+   "id": 11291,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #953",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "ley",
+   "id": 11473,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #217"
+   ]
+  },
+  {
+   "p": "liberar",
+   "id": 11474,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #774",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "llave",
+   "id": 8153,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #925",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "loco",
+   "id": 8618,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #898",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "lotería",
+   "id": 4621,
+   "puntos": 8,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "tema sensible",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "mapa",
+   "id": 5505,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #1297",
+    "grupo Naturaleza"
+   ]
+  },
+  {
+   "p": "masculino",
+   "id": 8621,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #1419",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "mejorar",
+   "id": 11705,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #832",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "miedo",
+   "id": 10261,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #889",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "miel",
+   "id": 2911,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #1352",
+    "grupo Comidas y bebidas"
+   ]
+  },
+  {
+   "p": "mil",
+   "id": 29258,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #1090",
+    "grupo Números y medidas"
+   ]
+  },
+  {
+   "p": "montar",
+   "id": 35205,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #1159",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "motor",
+   "id": 10334,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #1432",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "muy",
+   "id": 25708,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #82"
+   ]
+  },
+  {
+   "p": "negar",
+   "id": 5525,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #1078",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "negativo",
+   "id": 26937,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #1194",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "ni",
+   "id": 11313,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #892",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "nombre",
+   "id": 27357,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #212"
+   ]
+  },
+  {
+   "p": "nunca",
+   "id": 5527,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #105"
+   ]
+  },
+  {
+   "p": "objeto",
+   "id": 11318,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #1050",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "ordenador",
+   "id": 7190,
+   "puntos": 8,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "tema sensible",
+    "grupo Casa"
+   ]
+  },
+  {
+   "p": "orgulloso",
+   "id": 31408,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #1387",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "otro",
+   "id": 17054,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #59"
+   ]
+  },
+  {
+   "p": "país",
+   "id": 35431,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #148"
+   ]
+  },
+  {
+   "p": "palabra",
+   "id": 9837,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #194"
+   ]
+  },
+  {
+   "p": "participar",
+   "id": 11475,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #1315",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "pene",
+   "id": 3362,
+   "puntos": 8,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "tema sensible",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "perfecto",
+   "id": 38006,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #739",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "personas",
+   "id": 39622,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #50"
+   ]
+  },
+  {
+   "p": "pesado",
+   "id": 27025,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #990",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "pescado",
+   "id": 2519,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #996",
+    "grupo Comidas y bebidas"
+   ]
+  },
+  {
+   "p": "positivo",
+   "id": 27222,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #855",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "pregunta",
+   "id": 7217,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #163"
+   ]
+  },
+  {
+   "p": "preparar",
+   "id": 6190,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #717",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "presidente",
+   "id": 15326,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #135"
+   ]
+  },
+  {
+   "p": "principal",
+   "id": 40023,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #756",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "programa",
+   "id": 24320,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #202"
+   ]
+  },
+  {
+   "p": "promover",
+   "id": 15467,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #1104",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "pulsador",
+   "id": 6195,
+   "puntos": 8,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "tema sensible",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "punto",
+   "id": 3218,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #151"
+   ]
+  },
+  {
+   "p": "quemadura",
+   "id": 10266,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #1155",
+    "grupo Cuerpo y salud"
+   ]
+  },
+  {
+   "p": "querer",
+   "id": 11536,
+   "puntos": 8,
+   "mot": [
+    "marcado para CAA",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "recolectar",
+   "id": 7227,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #1312",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "red",
+   "id": 2548,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #718",
+    "grupo Escuela y juegos"
+   ]
+  },
+  {
+   "p": "reflejar",
+   "id": 8682,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #958",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "regular",
+   "id": 28027,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #1197",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "reír",
+   "id": 30393,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #706",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "relacionar",
+   "id": 23763,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #845",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "repetir",
+   "id": 11752,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #1401",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "responsable",
+   "id": 15531,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #1146",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "rico",
+   "id": 4733,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #880",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "sacudir",
+   "id": 22096,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #911",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "salvaje",
+   "id": 7237,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #1234",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "sano",
+   "id": 12293,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #1111",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "servicio",
+   "id": 24657,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #239"
+   ]
+  },
+  {
+   "p": "Siguiente",
+   "id": 27341,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #176"
+   ]
+  },
+  {
+   "p": "solución",
+   "id": 37711,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #913",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "sorpresa",
+   "id": 8517,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #1336",
+    "grupo Escuela y juegos"
+   ]
+  },
+  {
+   "p": "suave",
+   "id": 26455,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #1410",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "suerte",
+   "id": 11164,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #1384",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "temperatura",
+   "id": 34898,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #1271",
+    "grupo Comidas y bebidas"
+   ]
+  },
+  {
+   "p": "tender",
+   "id": 5593,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #948",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "tráfico",
+   "id": 23929,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #1426",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "traje",
+   "id": 39694,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #1346",
+    "grupo Ropa y aseo"
+   ]
+  },
+  {
+   "p": "tranquilo",
+   "id": 31310,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #1272",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "tren",
+   "id": 2603,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #1375",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "tripa",
+   "id": 2786,
+   "puntos": 8,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "tema sensible",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "último",
+   "id": 4765,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #109"
+   ]
+  },
+  {
+   "p": "vehículo",
+   "id": 34461,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #1087",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "velocidad",
+   "id": 8247,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #1212",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "vestir",
+   "id": 2781,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #1319",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "vía",
+   "id": 7299,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #1434",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "vida",
+   "id": 8717,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #90"
+   ]
+  },
+  {
+   "p": "videocámara",
+   "id": 25524,
+   "puntos": 8,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "tema sensible",
+    "grupo Comunicación"
+   ]
+  },
+  {
+   "p": "viento",
+   "id": 7259,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #986",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "vuelo",
+   "id": 10188,
+   "puntos": 8,
+   "mot": [
+    "frecuencia #1199",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "vulva",
+   "id": 3410,
+   "puntos": 8,
+   "mot": [
+    "core vocabulary ARASAAC",
+    "marcado para CAA",
+    "tema sensible",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "abandonar",
+   "id": 21328,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #1959",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "abierto",
+   "id": 36309,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #317",
+    "categoría poco útil para AAC",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "ácido",
+   "id": 4552,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2546",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "acompañar",
+   "id": 25762,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2357",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "aconsejar",
+   "id": 37708,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2235",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "actividad",
+   "id": 8008,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #483"
+   ]
+  },
+  {
+   "p": "actriz",
+   "id": 4555,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2648",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "adaptar",
+   "id": 11687,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2397",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "admirar",
+   "id": 11470,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2771",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "advertir",
+   "id": 26622,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #1560",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "águila",
+   "id": 2638,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2670",
+    "grupo Animales"
+   ]
+  },
+  {
+   "p": "ala",
+   "id": 11169,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #1594",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "alarma",
+   "id": 36342,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2956",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "alcohol",
+   "id": 2984,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #1815",
+    "grupo Cuerpo y salud"
+   ]
+  },
+  {
+   "p": "análisis",
+   "id": 32111,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #613"
+   ]
+  },
+  {
+   "p": "armario",
+   "id": 36766,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2774",
+    "grupo Casa"
+   ]
+  },
+  {
+   "p": "asegurar",
+   "id": 16021,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2273",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "asistente",
+   "id": 38378,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2335",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "áspero",
+   "id": 4568,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2220",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "atención",
+   "id": 24863,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #540"
+   ]
+  },
+  {
+   "p": "atmósfera",
+   "id": 10289,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #1894",
+    "grupo Naturaleza"
+   ]
+  },
+  {
+   "p": "barrer",
+   "id": 2658,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2472",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "barrera",
+   "id": 32716,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2239",
+    "grupo Casa"
+   ]
+  },
+  {
+   "p": "barril",
+   "id": 6934,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2745",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "batería",
+   "id": 23823,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2148",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "Biblia",
+   "id": 23833,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #1767",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "bota",
+   "id": 5401,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2053",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "botella",
+   "id": 2288,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #1519",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "burbuja",
+   "id": 8389,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2823",
+    "grupo Escuela y juegos"
+   ]
+  },
+  {
+   "p": "cable",
+   "id": 6948,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #1899",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "cadena",
+   "id": 5934,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #1631",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "campana",
+   "id": 5938,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #505"
+   ]
+  },
+  {
+   "p": "cancelar",
+   "id": 17194,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2574",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "candidato",
+   "id": 15345,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #677"
+   ]
+  },
+  {
+   "p": "cantante",
+   "id": 4585,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2456",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "carbón",
+   "id": 5943,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2092",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "carrera",
+   "id": 11205,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2759",
+    "grupo Escuela y juegos"
+   ]
+  },
+  {
+   "p": "carretera",
+   "id": 5946,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #1880",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "carril",
+   "id": 22178,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2165",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "cavar",
+   "id": 5952,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #1849",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "cazar",
+   "id": 8533,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2851",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "cebolla",
+   "id": 2323,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2459",
+    "grupo Comidas y bebidas"
+   ]
+  },
+  {
+   "p": "celebración",
+   "id": 6969,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2658",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "cepillar",
+   "id": 5425,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2885",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "césped",
+   "id": 11214,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #1954",
+    "grupo Naturaleza"
+   ]
+  },
+  {
+   "p": "cheque",
+   "id": 16605,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #507"
+   ]
+  },
+  {
+   "p": "ciclo",
+   "id": 24984,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #1686",
+    "grupo Animales"
+   ]
+  },
+  {
+   "p": "ciencias",
+   "id": 35437,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #462"
+   ]
+  },
+  {
+   "p": "ciervo",
+   "id": 3263,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2800",
+    "grupo Animales"
+   ]
+  },
+  {
+   "p": "circuito",
+   "id": 23925,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2545",
+    "grupo Escuela y juegos"
+   ]
+  },
+  {
+   "p": "cirugía",
+   "id": 27925,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #1574",
+    "grupo Cuerpo y salud"
+   ]
+  },
+  {
+   "p": "citar",
+   "id": 16167,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #1605",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "combate",
+   "id": 39986,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2899",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "componer",
+   "id": 9201,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2976",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "compra",
+   "id": 9058,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #1640",
+    "grupo Comidas y bebidas"
+   ]
+  },
+  {
+   "p": "comunicar",
+   "id": 27685,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2034",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "confundir",
+   "id": 6992,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2566",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "confusión",
+   "id": 35575,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2796",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "congresista",
+   "id": 9859,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2394",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "continuar",
+   "id": 24998,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2229",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "control",
+   "id": 37909,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #389",
+    "categoría poco útil para AAC",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "crema",
+   "id": 3376,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #1771",
+    "grupo Cuerpo y salud"
+   ]
+  },
+  {
+   "p": "criticar",
+   "id": 36697,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2112",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "crudo",
+   "id": 15365,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2228",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "cucharada",
+   "id": 8546,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2177",
+    "grupo Comidas y bebidas"
+   ]
+  },
+  {
+   "p": "cuero",
+   "id": 5979,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2735",
+    "grupo Animales"
+   ]
+  },
+  {
+   "p": "cuidado",
+   "id": 25618,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #329"
+   ]
+  },
+  {
+   "p": "cultura",
+   "id": 11693,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #575"
+   ]
+  },
+  {
+   "p": "curso",
+   "id": 23404,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #308"
+   ]
+  },
+  {
+   "p": "dado",
+   "id": 2731,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2293",
+    "grupo Escuela y juegos"
+   ]
+  },
+  {
+   "p": "de nuevo",
+   "id": 37163,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #139"
+   ]
+  },
+  {
+   "p": "descanso",
+   "id": 24503,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #366"
+   ]
+  },
+  {
+   "p": "deseo",
+   "id": 38001,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #673"
+   ]
+  },
+  {
+   "p": "deslizar",
+   "id": 7016,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #1669",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "despedir",
+   "id": 21793,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2265",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "detective",
+   "id": 9191,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #1863",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "detrás",
+   "id": 5443,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #382"
+   ]
+  },
+  {
+   "p": "diagnosticar",
+   "id": 25678,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2958",
+    "grupo Cuerpo y salud"
+   ]
+  },
+  {
+   "p": "diputado",
+   "id": 32642,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2160",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "discapacidad",
+   "id": 24513,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #1705",
+    "grupo Escuela y juegos"
+   ]
+  },
+  {
+   "p": "diseñador",
+   "id": 37088,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #1979",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "dividir",
+   "id": 27069,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #1769",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "dorado",
+   "id": 2739,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #1689",
+    "grupo Números y medidas"
+   ]
+  },
+  {
+   "p": "duda",
+   "id": 11696,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #1614",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "embarazada",
+   "id": 33900,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #1834",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "empleo",
+   "id": 11457,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #1951",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "encimera",
+   "id": 24025,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2503",
+    "grupo Casa"
+   ]
+  },
+  {
+   "p": "enfado",
+   "id": 35567,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2052",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "enfermero",
+   "id": 35239,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #1616",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "entero",
+   "id": 5455,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #339"
+   ]
+  },
+  {
+   "p": "entrada",
+   "id": 11254,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #1803",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "escapar",
+   "id": 38017,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #1648",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "escritorio",
+   "id": 26071,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #1546",
+    "grupo Casa"
+   ]
+  },
+  {
+   "p": "espacio",
+   "id": 25074,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #446"
+   ]
+  },
+  {
+   "p": "esperanza",
+   "id": 32564,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #332"
+   ]
+  },
+  {
+   "p": "esposa",
+   "id": 8110,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #397"
+   ]
+  },
+  {
+   "p": "esposo",
+   "id": 8111,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #556"
+   ]
+  },
+  {
+   "p": "etiqueta",
+   "id": 9919,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2241",
+    "grupo Ropa y aseo"
+   ]
+  },
+  {
+   "p": "Evangelio",
+   "id": 24039,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2757",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "excluir",
+   "id": 12321,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2772",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "experimentar",
+   "id": 8578,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #1598",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "exposición",
+   "id": 9870,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #1772",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "fibra",
+   "id": 3246,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2436",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "formulario",
+   "id": 9173,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #454"
+   ]
+  },
+  {
+   "p": "fotógrafo",
+   "id": 11267,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2533",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "fuerza",
+   "id": 25638,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #370"
+   ]
+  },
+  {
+   "p": "fundir",
+   "id": 32626,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2853",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "ganador",
+   "id": 11578,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #1508",
+    "grupo Escuela y juegos"
+   ]
+  },
+  {
+   "p": "girar",
+   "id": 6006,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2258",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "golf",
+   "id": 10160,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #1833",
+    "grupo Escuela y juegos"
+   ]
+  },
+  {
+   "p": "golpear",
+   "id": 6586,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #1592",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "granjero",
+   "id": 3338,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #1601",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "grifo",
+   "id": 2414,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2373",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "gris",
+   "id": 3340,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #1805",
+    "grupo Números y medidas"
+   ]
+  },
+  {
+   "p": "guía",
+   "id": 8993,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #1641",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "hambriento",
+   "id": 4962,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2166",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "hilo",
+   "id": 2978,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2564",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "hornear",
+   "id": 5487,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2483",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "horno",
+   "id": 2426,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2632",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "huir",
+   "id": 31014,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2548",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "iglesia",
+   "id": 30903,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #412",
+    "categoría poco útil para AAC",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "infierno",
+   "id": 26142,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #598"
+   ]
+  },
+  {
+   "p": "información",
+   "id": 9897,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #258"
+   ]
+  },
+  {
+   "p": "ingeniero",
+   "id": 2968,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #1790",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "inspirar",
+   "id": 6602,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #1681",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "interpretar",
+   "id": 35625,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2264",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "inventar",
+   "id": 6019,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2723",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "jugador",
+   "id": 39276,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #420"
+   ]
+  },
+  {
+   "p": "jurar",
+   "id": 28353,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #1948",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "lavabo",
+   "id": 2441,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2452",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "leve",
+   "id": 39514,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2519",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "leyenda",
+   "id": 39978,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2669",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "maíz",
+   "id": 4879,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2285",
+    "grupo Comidas y bebidas"
+   ]
+  },
+  {
+   "p": "maquillaje",
+   "id": 8626,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2679",
+    "grupo Ropa y aseo"
+   ]
+  },
+  {
+   "p": "marrón",
+   "id": 2923,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #1650",
+    "grupo Números y medidas"
+   ]
+  },
+  {
+   "p": "masa",
+   "id": 32476,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #1677",
+    "grupo Comidas y bebidas"
+   ]
+  },
+  {
+   "p": "mascota",
+   "id": 25654,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2314",
+    "grupo Animales"
+   ]
+  },
+  {
+   "p": "menos",
+   "id": 5512,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #261"
+   ]
+  },
+  {
+   "p": "mero",
+   "id": 31039,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2487",
+    "grupo Animales"
+   ]
+  },
+  {
+   "p": "meta",
+   "id": 16817,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #565"
+   ]
+  },
+  {
+   "p": "mitad",
+   "id": 19570,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #515"
+   ]
+  },
+  {
+   "p": "moda",
+   "id": 37997,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #1651",
+    "grupo Ropa y aseo"
+   ]
+  },
+  {
+   "p": "molestar",
+   "id": 7157,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #1557",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "momento",
+   "id": 29104,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #318"
+   ]
+  },
+  {
+   "p": "monitor",
+   "id": 7163,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #1758",
+    "grupo Escuela y juegos"
+   ]
+  },
+  {
+   "p": "morder",
+   "id": 4700,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2292",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "murciélago",
+   "id": 2903,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2948",
+    "grupo Animales"
+   ]
+  },
+  {
+   "p": "músico",
+   "id": 2890,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2409",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "neumático",
+   "id": 37072,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2678",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "nota",
+   "id": 7187,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #561"
+   ]
+  },
+  {
+   "p": "notario",
+   "id": 35413,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2622",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "noticias",
+   "id": 8229,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #281"
+   ]
+  },
+  {
+   "p": "novio",
+   "id": 38939,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2000",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "ok",
+   "id": 31410,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #576"
+   ]
+  },
+  {
+   "p": "oposición",
+   "id": 16009,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #1712",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "opuesto",
+   "id": 32386,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #1970",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "oración",
+   "id": 30850,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #1512",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "orientación",
+   "id": 29804,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2860",
+    "grupo Escuela y juegos"
+   ]
+  },
+  {
+   "p": "padre",
+   "id": 2497,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #255"
+   ]
+  },
+  {
+   "p": "página",
+   "id": 20115,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #508"
+   ]
+  },
+  {
+   "p": "parche",
+   "id": 37836,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2777",
+    "grupo Cuerpo y salud"
+   ]
+  },
+  {
+   "p": "pared",
+   "id": 2860,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #550"
+   ]
+  },
+  {
+   "p": "participación",
+   "id": 11486,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2016",
+    "grupo Escuela y juegos"
+   ]
+  },
+  {
+   "p": "pastor",
+   "id": 27535,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2973",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "pavo",
+   "id": 2509,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2957",
+    "grupo Animales"
+   ]
+  },
+  {
+   "p": "personal",
+   "id": 32588,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #479"
+   ]
+  },
+  {
+   "p": "pesar",
+   "id": 4717,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2131",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "pesca",
+   "id": 11339,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2090",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "pila",
+   "id": 8320,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2615",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "piloto",
+   "id": 3370,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #1742",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "pintura",
+   "id": 4870,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #1580",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "planchar",
+   "id": 2830,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #1973",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "plano",
+   "id": 38240,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2369",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "plataforma",
+   "id": 22200,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #1723",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "pobreza",
+   "id": 15519,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #1856",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "polo",
+   "id": 3348,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2603",
+    "grupo Comidas y bebidas"
+   ]
+  },
+  {
+   "p": "posición",
+   "id": 32675,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #449"
+   ]
+  },
+  {
+   "p": "prestar",
+   "id": 40024,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2984",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "propina",
+   "id": 38972,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #1527",
+    "grupo Números y medidas"
+   ]
+  },
+  {
+   "p": "psicólogo",
+   "id": 32976,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2989",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "puerto",
+   "id": 15535,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2380",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "quejarse",
+   "id": 27469,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #1581",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "rata",
+   "id": 2821,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2505",
+    "grupo Animales"
+   ]
+  },
+  {
+   "p": "razón",
+   "id": 5739,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #273",
+    "categoría poco útil para AAC",
+    "grupo Escuela y juegos"
+   ]
+  },
+  {
+   "p": "rebaja",
+   "id": 39979,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #1759",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "receta",
+   "id": 7805,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #1901",
+    "grupo Comidas y bebidas"
+   ]
+  },
+  {
+   "p": "rechazar",
+   "id": 29129,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #1690",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "registro",
+   "id": 22797,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #424",
+    "categoría poco útil para AAC",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "resistencia",
+   "id": 37851,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #1964",
+    "grupo Escuela y juegos"
+   ]
+  },
+  {
+   "p": "respirar",
+   "id": 34377,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #1739",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "rezar",
+   "id": 24372,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #1644",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "robot",
+   "id": 6208,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2724",
+    "grupo Escuela y juegos"
+   ]
+  },
+  {
+   "p": "rodaja",
+   "id": 6646,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2977",
+    "grupo Comidas y bebidas"
+   ]
+  },
+  {
+   "p": "rodear",
+   "id": 6285,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #1502",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "romántico",
+   "id": 7232,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2558",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "roto",
+   "id": 4736,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2147",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "ruido",
+   "id": 36165,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #1683",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "saco",
+   "id": 3296,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2023",
+    "grupo Ropa y aseo"
+   ]
+  },
+  {
+   "p": "salsa",
+   "id": 35735,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2168",
+    "grupo Comidas y bebidas"
+   ]
+  },
+  {
+   "p": "sartén",
+   "id": 2558,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2462",
+    "grupo Comidas y bebidas"
+   ]
+  },
+  {
+   "p": "segundo",
+   "id": 15539,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #321"
+   ]
+  },
+  {
+   "p": "seguridad",
+   "id": 12260,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #386"
+   ]
+  },
+  {
+   "p": "señor",
+   "id": 4744,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #635"
+   ]
+  },
+  {
+   "p": "sexo",
+   "id": 10345,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #648"
+   ]
+  },
+  {
+   "p": "silencio",
+   "id": 5936,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #1765",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "simpático",
+   "id": 7251,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2164",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "sociedad",
+   "id": 8693,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #477"
+   ]
+  },
+  {
+   "p": "sótano",
+   "id": 27482,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2938",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "sucio",
+   "id": 4750,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2048",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "sugerencia",
+   "id": 11576,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #1963",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "súper",
+   "id": 3389,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #1586",
+    "grupo Comidas y bebidas"
+   ]
+  },
+  {
+   "p": "susto",
+   "id": 35571,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2429",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "tanque",
+   "id": 16285,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #1776",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "tarjeta",
+   "id": 4751,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #694"
+   ]
+  },
+  {
+   "p": "tecnología",
+   "id": 11459,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #491"
+   ]
+  },
+  {
+   "p": "tela",
+   "id": 3402,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2764",
+    "grupo Cosas del día a día"
+   ]
+  },
+  {
+   "p": "tensión",
+   "id": 8235,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2072",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "tercera",
+   "id": 15543,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #518"
+   ]
+  },
+  {
+   "p": "tierra",
+   "id": 3160,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #506"
+   ]
+  },
+  {
+   "p": "tornillo",
+   "id": 2788,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2353",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "toro",
+   "id": 2595,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2700",
+    "grupo Animales"
+   ]
+  },
+  {
+   "p": "torre",
+   "id": 6232,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2024",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "traducir",
+   "id": 37085,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2254",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "tragar",
+   "id": 27099,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2960",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "trampa",
+   "id": 31414,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2750",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "transformar",
+   "id": 40019,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #1953",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "tuerca",
+   "id": 2785,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2324",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "túnel",
+   "id": 8972,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2782",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "unir",
+   "id": 6965,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2022",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "vergüenza",
+   "id": 25823,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2343",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "verter",
+   "id": 7298,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #1830",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "voltear",
+   "id": 26728,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #2869",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "ya",
+   "id": 25736,
+   "puntos": 7,
+   "mot": [
+    "frecuencia #262"
+   ]
+  },
+  {
+   "p": "a través de",
+   "id": 8274,
+   "puntos": 6,
+   "mot": [
+    "frecuencia #351"
+   ]
+  },
+  {
+   "p": "accesible",
+   "id": 11465,
+   "puntos": 6,
+   "mot": [
+    "frecuencia #3073",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "acceso",
+   "id": 12246,
+   "puntos": 6,
+   "mot": [
+    "frecuencia #823"
+   ]
+  },
+  {
+   "p": "acera",
+   "id": 2247,
+   "puntos": 6,
+   "mot": [
+    "frecuencia #3264",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "adaptación",
+   "id": 12242,
+   "puntos": 6,
+   "mot": [
+    "frecuencia #3709",
+    "grupo Escuela y juegos"
+   ]
+  },
+  {
+   "p": "africano",
+   "id": 6011,
+   "puntos": 6,
+   "mot": [
+    "frecuencia #1313"
+   ]
+  },
+  {
+   "p": "agradable",
+   "id": 8484,
+   "puntos": 6,
+   "mot": [
+    "frecuencia #3211",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "aguja",
+   "id": 2639,
+   "puntos": 6,
+   "mot": [
+    "frecuencia #3275",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "agujero",
+   "id": 6036,
+   "puntos": 6,
+   "mot": [
+    "frecuencia #1074"
+   ]
+  },
+  {
+   "p": "ahogar",
+   "id": 5366,
+   "puntos": 6,
+   "mot": [
+    "frecuencia #3521",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "aislamiento",
+   "id": 25776,
+   "puntos": 6,
+   "mot": [
+    "frecuencia #3723",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "alcalde",
+   "id": 3170,
+   "puntos": 6,
+   "mot": [
+    "frecuencia #1418"
+   ]
+  },
+  {
+   "p": "alfiler",
+   "id": 8291,
+   "puntos": 6,
+   "mot": [
+    "frecuencia #3578",
+    "grupo Ropa y aseo"
+   ]
+  },
+  {
+   "p": "algodón",
+   "id": 2985,
+   "puntos": 6,
+   "mot": [
+    "frecuencia #3100",
+    "grupo Cuerpo y salud"
+   ]
+  },
+  {
+   "p": "amanecer",
+   "id": 3175,
+   "puntos": 6,
+   "mot": [
+    "frecuencia #3484",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "amargo",
+   "id": 30928,
+   "puntos": 6,
+   "mot": [
+    "frecuencia #3071",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "ancla",
+   "id": 6043,
+   "puntos": 6,
+   "mot": [
+    "frecuencia #3178",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "ansioso",
+   "id": 30484,
+   "puntos": 6,
+   "mot": [
+    "frecuencia #3463",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "anuncio",
+   "id": 8275,
+   "puntos": 6,
+   "mot": [
+    "frecuencia #1362"
+   ]
+  },
+  {
+   "p": "arquitecto",
+   "id": 2649,
+   "puntos": 6,
+   "mot": [
+    "frecuencia #3134",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "asociación",
+   "id": 12333,
+   "puntos": 6,
+   "mot": [
+    "frecuencia #838"
+   ]
+  },
+  {
+   "p": "astrónomo",
+   "id": 15339,
+   "puntos": 6,
+   "mot": [
+    "frecuencia #3579",
+    "grupo Transporte y ciudad"
+   ]
+  },
+  {
+   "p": "atardecer",
+   "id": 3176,
+   "puntos": 6,
+   "mot": [
+    "frecuencia #3704",
+    "grupo Verbos"
+   ]
+  },
+  {
+   "p": "avergonzado",
+   "id": 6922,
+   "puntos": 6,
+   "mot": [
+    "frecuencia #3716",
+    "grupo Sentimientos"
+   ]
+  },
+  {
+   "p": "bahía",
+   "id": 23792,
+   "puntos": 6,
+   "mot": [
+    "frecuencia #1328"
+   ]
+  }
+ ]
+}

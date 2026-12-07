@@ -1,0 +1,159 @@
+/* ============================================================================
+   SECCIÓN: NIVEL-DE-CONTENIDO  (js/contenido.js)
+   ---------------------------------------------------------------------------
+   Qué controla: CUÁNTO contenido enseña la app. Es el ajuste triple que se
+   cambia en Ajustes («Contenido: Básico · Medio · Avanzado») y se guarda en el
+   dispositivo. Por defecto: Básico.
+
+     Básico    -> el contenido de siempre: los niveles de js/data/niveles.js
+                  (y los del cuerpo si un adulto los activó). Nada más.
+     Medio     -> añade los niveles nuevos de js/data/niveles-medio.js y las
+                  ~2 000 palabras más útiles del catálogo de ARASAAC
+                  (window.PICTOS_MEDIO), todas con su audio incluido.
+     Avanzado  -> añade además el buscador del catálogo completo
+                  (window.CATALOGO, las ~12 000 palabras restantes). Esas
+                  palabras no traen MP3: las dice la voz del dispositivo, y si
+                  su WebP no está en pictos/ se pide al CDN de ARASAAC (sw.js).
+
+   API:  Contenido.nivel()            -> "basico" | "medio" | "avanzado"
+         Contenido.establecer(id)     -> cambia y guarda
+         Contenido.opciones()         -> [{id, nombre, nota}]  (para Ajustes)
+         Contenido.nivelesExtra()     -> niveles que se añaden al HOME
+         Contenido.conBuscador()      -> true si el buscador está disponible
+         Contenido.idDe(palabra)      -> ID de pictograma o null (en cualquier nivel)
+         Contenido.buscar(texto, máx) -> [{palabra, id}] del vocabulario accesible
+         Contenido.resumen()          -> texto para enseñar en Ajustes
+   Reglas (no romper):
+     - Básico tiene que seguir funcionando exactamente con los mismos ficheros
+       de antes: si algo falla al cargar los datos nuevos, la app sigue igual.
+     - Un niño no puede bajar a Básico por accidente desde el propio tablero:
+       solo se cambia en Ajustes (igual que el resto de ajustes).
+   ========================================================================== */
+window.Contenido = (function () {
+
+  const CLAVE = "pictoamigos.contenido";
+  const OPCIONES = [
+    {
+      id: "basico",
+      nombre: "Básico",
+      nota: "El contenido de siempre: los niveles que ya trae la app, con su voz incluida."
+    },
+    {
+      id: "medio",
+      nombre: "Medio",
+      nota: "Añade niveles nuevos con las palabras más útiles de ARASAAC. También suenan con la voz de la app."
+    },
+    {
+      id: "avanzado",
+      nombre: "Avanzado",
+      nota: "Añade un buscador con el resto del catálogo de ARASAAC. Esas palabras las dice la voz del dispositivo y las imágenes que falten se descargan."
+    }
+  ];
+
+  let actual = "basico";
+  try {
+    const guardado = localStorage.getItem(CLAVE);
+    if (guardado && OPCIONES.some(o => o.id === guardado)) actual = guardado;
+  } catch (e) { /* sin almacenamiento: se queda en Básico */ }
+
+  function guardar() {
+    try { localStorage.setItem(CLAVE, actual); } catch (e) {}
+  }
+
+  function nivel() { return actual; }
+  function opciones() { return OPCIONES.slice(); }
+
+  function establecer(id) {
+    if (!OPCIONES.some(o => o.id === id)) return false;
+    actual = id;
+    guardar();
+    return true;
+  }
+
+  /** Los datos nuevos pueden no estar cargados (fichero ausente): no romper nada. */
+  function hayMedio() { return !!(window.PICTOS_MEDIO || window.NIVELES_MEDIO); }
+  function hayCatalogo() { return !!window.CATALOGO; }
+
+  function conBuscador() {
+    return actual === "avanzado" && (hayCatalogo() || hayMedio());
+  }
+
+  /** Niveles que se suman al HOME según el ajuste elegido. */
+  function nivelesExtra() {
+    if (actual === "basico" || !window.NIVELES_MEDIO) return [];
+    return window.NIVELES_MEDIO;
+  }
+
+  /** Vocabulario accesible ahora mismo (para el buscador y para dar IDs). */
+  function mapas() {
+    const lista = [window.PICTOS];
+    if (actual !== "basico" && window.PICTOS_MEDIO) lista.push(window.PICTOS_MEDIO);
+    if (actual === "avanzado" && window.CATALOGO) lista.push(window.CATALOGO);
+    return lista.filter(Boolean);
+  }
+
+  function idDe(palabra) {
+    if (!palabra) return null;
+    const lista = [window.PICTOS];
+    if (window.PICTOS_MEDIO) lista.push(window.PICTOS_MEDIO);
+    if (window.CATALOGO) lista.push(window.CATALOGO);
+    for (const m of lista) {
+      const id = m && m[palabra];
+      if (id) return id;
+    }
+    return null;
+  }
+
+  /* Buscador: coincide por principio de palabra (sin tildes, sin mayúsculas).
+     Con ~14 000 entradas basta un recorrido directo: es más simple que mantener
+     un índice y solo se usa cuando alguien escribe en la caja de búsqueda.     */
+  function sinTilde(t) {
+    return String(t).toLowerCase().normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ").trim();   // sin tildes
+  }
+
+  let cacheBuscable = null, cacheMarca = "";
+  function vocabulario() {
+    // La lista depende del nivel elegido: se vuelve a hacer solo cuando cambia.
+    const marca = nivel() + ":" + mapas().length;
+    if (cacheMarca !== marca) {
+      cacheBuscable = [];
+      for (const m of mapas()) {
+        for (const p of Object.keys(m)) cacheBuscable.push([sinTilde(p), p]);
+      }
+      cacheMarca = marca;
+    }
+    return cacheBuscable;
+  }
+
+  function buscar(texto, max) {
+    const q = sinTilde(texto || "");
+    if (q.length < 2) return [];
+    const tope = max || 60;
+    const encontrados = [];
+    for (const [clave, palabra] of vocabulario()) {
+      if (clave.indexOf(q) !== 0) continue;
+      encontrados.push({ palabra, id: idDe(palabra) });
+      if (encontrados.length >= tope) break;
+    }
+    return encontrados;
+  }
+
+  function contar(mapa) { return mapa ? Object.keys(mapa).length : 0; }
+
+  function resumen() {
+    const basico = contar(window.PICTOS);
+    const medio = contar(window.PICTOS_MEDIO);
+    const avan = contar(window.CATALOGO);
+    if (actual === "basico") return `Nivel Básico: ${basico} palabras con su voz incluida.`;
+    if (actual === "medio")
+      return `Nivel Medio: ${basico + medio} palabras con su voz incluida ` +
+             `(${basico} de siempre + ${medio} nuevas) y ${(window.NIVELES_MEDIO || []).length} niveles nuevos.`;
+    return `Nivel Avanzado: ${basico + medio + avan} palabras. Las ${avan} del buscador ` +
+           "las dice la voz del dispositivo y sus imágenes se descargan si hacen falta.";
+  }
+
+  return { nivel, establecer, opciones, nivelesExtra, conBuscador, idDe, buscar,
+           resumen, hayMedio, hayCatalogo,
+           /* útil para pruebas y para el service worker */ CLAVE };
+})();

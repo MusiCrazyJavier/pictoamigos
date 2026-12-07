@@ -12,7 +12,7 @@
    doble clic) para que el modo offline active.
    ========================================================================== */
 
-const CACHE_VERSION = "pictoamigos-v22";
+const CACHE_VERSION = "pictoamigos-v26";   // v26: ajuste de contenido + ~2.000 audios nuevos
 const CACHE = CACHE_VERSION;
 
 // En localhost se usa "red primero" para que los cambios se vean al instante
@@ -30,6 +30,9 @@ const SHELL = [
   "./js/data/frases.js",
   "./js/data/sonidos.js",
   "./js/data/cuerpo.js",
+  "./js/data/niveles-medio.js",
+  "./js/data/catalogo.js",
+  "./js/contenido.js",
   "./js/mic.js",
   "./js/audio.js",
   "./js/ui.js",

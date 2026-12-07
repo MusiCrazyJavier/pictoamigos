@@ -5,7 +5,23 @@
  * .git (43 MB), docs/ y tools/. Este script copia SOLO lo que la app necesita
  * para funcionar (incluidos los MP3, el modelo de voz y la licencia).
  *
- * Uso:  node tools/preparar-dist.mjs
+ * Nivel de contenido empaquetado (--nivel):
+ *   medio (por defecto) -> los pictogramas y MP3 del contenido de siempre MÁS los
+ *                            del nivel Medio (1.979 imágenes ~14 MB + 2.042 audios
+ *                            ~19 MB). Así el ajuste «Contenido» de Ajustes
+ *                            funciona sin internet también en Medio.
+ *   basico              -> solo el contenido de siempre (219 imágenes ~1,3 MB y
+ *                            ~278 MP3): instalador ~30 MB más ligero, pero al pasar
+ *                            a Medio la app tendrá que descargar imágenes y usar la
+ *                            voz del dispositivo para las palabras nuevas.
+ *   avanzado            -> igual que medio: el resto del catálogo NO se copia.
+ *                            Esas imágenes las pide la app al CDN de ARASAAC y se
+ *                            las queda (sw.js), y sus palabras las dice la voz del
+ *                            dispositivo. Por eso el instalador no pesa 114 MB.
+ *
+ * Uso:
+ *   node tools/preparar-dist.mjs                  # paquete con el nivel Medio
+ *   node tools/preparar-dist.mjs --nivel basico   # paquete ligero (solo Básico)
  * Lo ejecuta Tauri automáticamente con `beforeBuildCommand`.
  * Está en Node (y no en Python) para que funcione igual en Linux, macOS y
  * Windows, tanto aquí como en los runners de GitHub Actions.
@@ -13,12 +29,20 @@
  * Salida: dist/  (añadida a .gitignore)
  */
 
-import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync, copyFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const RAIZ = dirname(dirname(fileURLToPath(import.meta.url)));
 const DESTINO = join(RAIZ, "dist");
+
+const NIVEL = ((process.argv.find(a => a.startsWith("--nivel=")) || "").split("=")[1])
+  || (process.argv.includes("--nivel") ? process.argv[process.argv.indexOf("--nivel") + 1] : "")
+  || "medio";
+if (!["basico", "medio", "avanzado"].includes(NIVEL)) {
+  console.error(`  ! --nivel debe ser basico, medio o avanzado (llegó "${NIVEL}")`);
+  process.exit(1);
+}
 
 // Ficheros y carpetas que la app necesita en tiempo de ejecución
 const INCLUIR = [
@@ -30,10 +54,80 @@ const INCLUIR = [
   "css",
   "js",
   "icons",
-  "audio",
-  "pictos",  // pictogramas ARASAAC (CC BY-NC-SA) -> imágenes sin internet
   "modelos", // modelo Vosk (34 MB) -> reconocimiento de voz sin conexión
 ];
+// `audio` y `pictos` se filtran según el nivel elegido (más abajo)
+const AUDIO = "audio";
+const PICTOS = "pictos";
+
+function leer(ruta) {
+  return existsSync(ruta) ? readFileSync(ruta, "utf8") : "";
+}
+
+/** IDs del vocabulario Básico: js/data/pictos.js, los pictogramas de cuerpo.js
+ *  (mapa `"palabra": ID`) y las imágenes grandes de frases.js. */
+function idsBasicos() {
+  const ids = new Set();
+  for (const m of leer(join(RAIZ, "js", "data", "pictos.js")).matchAll(/:\s*(\d+)\s*[,}]/g)) ids.add(m[1]);
+  for (const m of leer(join(RAIZ, "js", "data", "frases.js")).matchAll(/imagen:\s*(\d+)/g)) ids.add(m[1]);
+  // cuerpo.js tiene su propio mapa `PICTOS_CUERPO = { "cabeza": 2673, ... }`
+  for (const m of leer(join(RAIZ, "js", "data", "cuerpo.js")).matchAll(/"\s*:\s*(\d+)\s*[,}]/g)) ids.add(m[1]);
+  return ids;
+}
+
+/** IDs del nivel Medio (js/data/niveles-medio.js). */
+function idsMedio() {
+  const ids = new Set();
+  for (const m of leer(join(RAIZ, "js", "data", "niveles-medio.js")).matchAll(/:\s*(\d+)\s*[,}]/g)) ids.add(m[1]);
+  return ids;
+}
+
+/** Palabras que la propia app pronuncia (botones, avisos, felicitaciones): son
+ *  literales en los ficheros js/*.js. Sus MP3 NUNCA se quitan del paquete Básico,
+ *  aunque la palabra también aparezca en el nivel Medio (ej. «Siguiente»). */
+function literalesDeLaApp() {
+  const set = new Set();
+  const dir = join(RAIZ, "js");
+  if (!existsSync(dir)) return set;
+  for (const fich of readdirSync(dir)) {
+    if (!fich.endsWith(".js")) continue;
+    const txt = readFileSync(join(dir, fich), "utf8");
+    for (const m of txt.matchAll(/"([^"\n]{1,40})"|'([^'\n]{1,40})'/g)) {
+      const t = (m[1] !== undefined ? m[1] : m[2]).trim();
+      if (t) set.add(t);
+    }
+  }
+  return set;
+}
+
+/** MP3 que corresponden al vocabulario del nivel Medio (sus palabras están en
+ *  js/data/niveles-medio.js y su fichero sale de js/data/sonidos.js). */
+function audiosMedio() {
+  const palabras = new Set();
+  const medio = leer(join(RAIZ, "js", "data", "niveles-medio.js"));
+  for (const m of medio.matchAll(/"((?:[^"\\]|\\.)+)"\s*:\s*\d/g)) palabras.add(m[1]);
+  for (const m of medio.matchAll(/palabras:\s*\[([^\]]*)\]/g))
+    for (const w of m[1].matchAll(/"((?:[^"\\]|\\.)+)"/g)) palabras.add(w[1]);
+  if (!palabras.size) {                        // plan B: la lista de pendientes
+    for (const l of leer(join(RAIZ, "tools", "audios-nuevos.txt")).split("\n")) {
+      const t = l.trim();
+      if (t && !t.startsWith("#")) palabras.add(t);
+    }
+  }
+  const archivos = new Set();
+  const interfaz = literalesDeLaApp();
+  let porInterfaz = 0;
+  for (const m of leer(join(RAIZ, "js", "data", "sonidos.js"))
+        .matchAll(/"((?:[^"\\]|\\.)+)"\s*:\s*"([^"]+\.mp3)"/g)) {
+    if (!palabras.has(m[1])) continue;
+    if (interfaz.has(m[1])) { porInterfaz++; continue; }   // es un boton de la app
+    archivos.add(m[2]);
+  }
+  if (porInterfaz)
+    console.log(`  (${porInterfaz} audios del Medio se conservan tambien en el paquete Basico ` +
+                "porque la app los usa en sus botones/avisos)");
+  return archivos;
+}
 
 function tamano(ruta) {
   const st = statSync(ruta);
@@ -56,6 +150,41 @@ for (const elemento of INCLUIR) {
   cpSync(origen, join(DESTINO, elemento), { recursive: true });
   elementos++;
 }
+
+/* ------ pictogramas: solo los que hacen falta según el nivel elegido -------
+   El catálogo completo ocupa 107 MB; copiarlo entero haría un instalador enorme.
+   Lo que no está dentro de la app se pide al CDN de ARASAAC la primera vez y
+   queda en la caché (sw.js), así que la app sigue funcionando sin conexión. */
+const idsNormales = idsBasicos();
+const idsFrases = new Set([...leer(join(RAIZ, "js", "data", "frases.js")).matchAll(/imagen:\s*(\d+)/g)].map(m => m[1]));
+const idsNecesarios = new Set(idsNormales);
+if (NIVEL !== "basico") for (const id of idsMedio()) idsNecesarios.add(id);
+
+mkdirSync(join(DESTINO, PICTOS), { recursive: true });
+let imagenes = 0, imagenesOmitidas = 0;
+for (const archivo of readdirSync(join(RAIZ, PICTOS))) {
+  const m = archivo.match(/^(\d+)_(300|500)\.webp$/);
+  if (m) {
+    if (!idsNecesarios.has(m[1])) { imagenesOmitidas++; continue; }
+    if (m[2] === "500" && !idsFrases.has(m[1])) { imagenesOmitidas++; continue; }
+  } else if (!/^leeme\.txt$/i.test(archivo)) {
+    continue;                      // ids.txt y el resto no van en el paquete
+  }
+  copyFileSync(join(RAIZ, PICTOS, archivo), join(DESTINO, PICTOS, archivo));
+  imagenes++;
+}
+
+/* ------ audios: en el paquete Básico no van los del nivel Medio ------------ */
+const mp3Medio = NIVEL === "basico" ? audiosMedio() : new Set();
+mkdirSync(join(DESTINO, AUDIO), { recursive: true });
+let audios = 0, audiosOmitidos = 0;
+for (const archivo of readdirSync(join(RAIZ, AUDIO))) {
+  if (mp3Medio.has(archivo)) { audiosOmitidos++; continue; }
+  copyFileSync(join(RAIZ, AUDIO, archivo), join(DESTINO, AUDIO, archivo));
+  audios++;
+}
+console.log(`  pictogramas: ${imagenes} copiados · ${imagenesOmitidas} fuera del nivel ${NIVEL}`);
+console.log(`  audios: ${audios} copiados · ${audiosOmitidos} fuera del nivel ${NIVEL}`);
 
 const bytes = await tamano(DESTINO);
 
@@ -109,4 +238,5 @@ try {
   writeFileSync(libRs, lib);
 } catch (_) {}
 
-console.log(`dist/ listo: ${elementos} elementos, ${(bytes / 1024 / 1024).toFixed(1)} MB · versión ${version}`);
+console.log(`dist/ listo (nivel ${NIVEL}): ${elementos} elementos, ${imagenes} pictogramas, ` +
+            `${audios} audios · ${(bytes / 1024 / 1024).toFixed(1)} MB · versión ${version}`);
