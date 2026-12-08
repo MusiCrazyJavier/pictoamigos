@@ -204,7 +204,6 @@ window.Voz = (function () {
       return;
     }
     window.Diag && Diag("hablar(" + cfg.modo + "): " + t);
-
     const haySistema = !!vozEspanola();
 
     if (cfg.modo === "local") {
@@ -324,7 +323,11 @@ window.Voz = (function () {
      Worker ya lo trae y el primer toque además desbloquea el audio.
      ==================================================================== */
   function precargar() {
-    if (!EN_ESCRITORIO) return;
+    // Corre en TODA app Tauri (escritorio Y móvil): sin esto, en Android el
+    // primer MP3 pagaba el fetch + el arranque del reproductor (~3 s de retraso
+    // entre el mensaje «¡Muy bien!» y el audio). En el navegador no hace falta:
+    // ahí se usa la caché del Service Worker.
+    if (!ES_TAURI) return;
     const t0 = Date.now();
     try {
       if (!elementoAudio) {
@@ -332,18 +335,28 @@ window.Voz = (function () {
         elementoAudio.preload = "auto";
       }
       const mapa = window.SONIDOS || {};
+      // ORDEN DE PRIORIDAD: primero lo que el niño oye casi seguro (palabras
+      // del vocabulario básico y del nivel Medio), después el catálogo. Sin
+      // esto, con9.272 ficheros la precarga tardaba16,5 s en el móvil y lo
+      // importante llegaba tarde. Con el orden, lo esencial está en ~1 s.
+      const basico = window.PICTOS || {};
+      const medio = window.PICTOS_MEDIO || {};
       const ficheros = [];
       Object.keys(mapa).forEach(k => {
         const f = mapa[k];
-        if (f && !cacheBlobs[f]) ficheros.push(f);
+        if (!f || cacheBlobs[f]) return;
+        const prio = basico[k] !== undefined ? 0 : (medio[k] !== undefined ? 1 : 2);
+        ficheros.push([prio, f]);
       });
+      ficheros.sort((a, b) => a[0] - b[0]);
+      const lista = ficheros.map(x => x[1]);
 
       // Descarga con concurrencia limitada (260 ficheros, ~3 MB en total)
       let indice = 0, hechos = 0, fallos = 0;
       const CONCURRENCIA = 6;
       const trabajador = async () => {
-        while (indice < ficheros.length) {
-          const f = ficheros[indice++];
+        while (indice < lista.length) {
+          const f = lista[indice++];
           try {
             const r = await fetch("audio/" + f);
             if (r.ok) { cacheBlobs[f] = URL.createObjectURL(await r.blob()); hechos++; }
@@ -356,7 +369,7 @@ window.Voz = (function () {
                             (Date.now() - t0) + " ms" + (fallos ? " (" + fallos + " fallos)" : ""));
         calentarReproductor();
       };
-      Promise.all(Array.from({ length: Math.min(CONCURRENCIA, ficheros.length) }, trabajador))
+      Promise.all(Array.from({ length: Math.min(CONCURRENCIA, lista.length) }, trabajador))
         .then(terminar, terminar);
     } catch (e) {
       window.Diag && Diag("precarga ERROR: " + e.message);
