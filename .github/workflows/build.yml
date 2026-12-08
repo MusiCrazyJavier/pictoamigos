@@ -127,6 +127,11 @@ jobs:
   # El SDK ya viene en el runner; solo hay que añadir NDK y la plataforma.
   # --------------------------------------------------------------------------
   android:
+    # Espera a escritorio: el release lo crea ese job (tauri-action), así que
+    # sin esperar no hay dónde subir el APK. `!cancelled()` para que también
+    # corra si algo de escritorio falla (el paso de subida tolera errores).
+    needs: escritorio
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -168,9 +173,28 @@ jobs:
       - name: Instalar Tauri CLI
         run: npm install -g @tauri-apps/cli@^2
 
+      # El plugin Rust de Gradle ejecuta `cargo tauri android android-studio-script`
+      # (src-tauri/gen/android/buildSrc/.../BuildTask.kt). Como aquí el CLI viene
+      # de npm (`tauri`) y NO de `cargo install tauri-cli`, sin estoGradle falla
+      # con "error: no such command: `tauri`" dentro de :app:rustBuildArm64Release.
+      # El enlace evita además compilar tauri-cli (ahorra ~7 min).
+      - name: Enlazar cargo-tauri con el CLI de npm
+        run: |
+          set -e
+          # Ruta ABSOLUTA: así el wrapper funciona aunque Gradle arranque el
+          # proceso con un PATH distinto al de este paso.
+          TAURI_BIN="$(command -v tauri)"
+          echo "tauri: $TAURI_BIN"
+          test -n "$TAURI_BIN" && test -x "$TAURI_BIN"
+          mkdir -p "$HOME/.cargo/bin"
+          printf '#!/bin/sh\nexec "%s" "$@"\n' "$TAURI_BIN" > "$HOME/.cargo/bin/cargo-tauri"
+          chmod +x "$HOME/.cargo/bin/cargo-tauri"
+          cat "$HOME/.cargo/bin/cargo-tauri"
+          cargo tauri --version
+          cargo tauri android android-studio-script --help > /dev/null
+          echo "cargo tauri responde correctamente"
+
       # tauri localiza el NDK solo a partir de ANDROID_HOME (lo trae el runner).
-      # Ojo: aquí el CLI viene de npm (`tauri`), NO de `cargo install tauri-cli`,
-      # así que NO se puede usar `cargo tauri` (da "no such command: tauri").
       - name: Compilar APK
         run: tauri android build --target aarch64 --apk
 
@@ -182,3 +206,22 @@ jobs:
           path: src-tauri/gen/android/app/build/outputs/apk/**/*.apk
           if-no-files-found: warn
           retention-days: 30
+
+      # El APK también va AL RELEASE (si no, solo queda como artefacto de la
+      # ejecución y hay que bajarse a mano desde Actions). La etiqueta se lee
+      # de tauri.conf.json para que nunca se desincronice de `tagName`.
+      - name: Adjuntar el APK al release
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          VER="$(node -p "require('./src-tauri/tauri.conf.json').version")"
+          TAG="v-app-v${VER}"
+          APK="$(find src-tauri/gen/android/app/build/outputs/apk -name '*.apk' | head -1)"
+          echo "versión=$VER etiqueta=$TAG apk=$APK"
+          test -n "$APK"
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null
+          gh release upload "$TAG" "$APK" --repo "$GITHUB_REPOSITORY" --clobber
+          echo "APK adjuntado al release $TAG"

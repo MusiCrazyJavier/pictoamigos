@@ -297,7 +297,7 @@ La app es 100 % web, pero se puede **empaquetar como programa de escritorio** co
 |---|---|---|
 | **Linux** | `cd src-tauri && cargo build --release` | `src-tauri/target/release/pictoamigos` |
 | **Instaladores** (deb/AppImage/msi/dmg) | `cargo install tauri-cli` y luego `cargo tauri build` | `src-tauri/target/release/bundle/` |
-| **Android** | instalar Android Studio + SDK y `cargo tauri android init/build` | APK |
+| **Android** | `tauri android build --target aarch64 --apk` (o bajarlo del release) | `.apk` |
 | **iOS / macOS** | requiere un Mac con Xcode | `.ipa` / `.dmg` |
 
 - En desarrollo: `python3 -m http.server 8137` y `cargo tauri dev` (abre la app apuntando a ese servidor).
@@ -306,6 +306,40 @@ La app es 100 % web, pero se puede **empaquetar como programa de escritorio** co
 - **Sobre la voz en las apps de escritorio:** ninguna usa los modelos de voz de Chrome.
   Aquí se usa la **voz incluida (MP3 de Piper)** + la **voz del sistema** + **Vosk**
   para el micrófono, así que todo funciona **sin conexión** en Tauri.
+
+### 📱 Android (APK)
+
+La app ya se compila para Android y la **CI publica el APK en cada release**.
+
+**Instalar desde el release** (lo más fácil):
+
+1. Entra en **Releases** de GitHub y descarga `PictoAmigos_*_arm64.apk`.
+2. Cópialo al móvil y **tócalo** (ha de permitir *«instalar de orígenes
+   desconocidos»* para el gestor de archivos que lo abra).
+   - Alternativa con el móvil conectado por USB:
+     `adb install -r PictoAmigos_*_arm64.apk`
+
+**Requisitos:** Android7.0 o superior (minSdk24) · arquitectura **arm64**
+(la inmensa mayoría de móviles actuales). Pesa ~250 MB porque lleva **todo
+el contenido dentro** (catálogo completo +9.272 audios + modelo de voz),
+para que funcione sin internet.
+
+**Compilarlo en local:**
+
+```bash
+# una sola vez: SDK/NDK + proyecto Android
+cargo tauri android init --ci          # crea src-tauri/gen/android/ (versionado)
+# en cada cambio
+tauri android build --target aarch64 --apk
+# sale en: src-tauri/gen/android/app/build/outputs/apk/...
+```
+
+Detalles y requisitos exactos (JDK21, NDK27, plataforma37.0): **receta14** en
+`docs/DOCUMENTACION.md`.
+
+> ⚠️ **Micrófono en Android:** funciona con el motor sin conexión (Vosk). El
+> reconocimiento del navegador **no se usa a propósito**: en el WebView de
+> Android mata el proceso (ver `docs/DOCUMENTACION.md`).
 
 ### Otras opciones valoradas
 
