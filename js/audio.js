@@ -30,16 +30,22 @@ window.Voz = (function () {
   const velInicial = { activado: true, velocidad: 0.95, modo: "auto" };
   let cfg = Object.assign({}, velInicial);
 
-  /* ¿Estamos dentro de la app empaquetada (Tauri)?
-     En escritorio NO se usa el sistema de voz del SO: WebKitGTK puede
-     bloquearse de forma permanente en `speechSynthesis`/`AudioContext`
-     (el demonio de voz no está siempre disponible) y el usuario notaba
-     que "la app se traba en el primer clic". Se usan los MP3 incluidos. */
-  const EN_ESCRITORIO = typeof window !== "undefined" && !!(
+  /* ¿Estamos en la APP DE ESCRITORIO (Tauri + ordenador)?
+     Solo el escritorio evita la voz del sistema: en WebKitGTK (Linux) puede
+     bloquearse de forma permanente `speechSynthesis`/`AudioContext` y el
+     usuario notaba que "la app se traba en el primer clic".
+     ANDROID/iOS NO cuentan como escritorio aunque también sean Tauri: ahí la
+     voz del sistema sí funciona y además hace falta desbloquear el audio en
+     el primer toque (requisito de los móviles). Si no se distingue, la app
+     móvil perdería la voz del dispositivo y el desbloqueo de audio. */
+  const ES_MOVIL = typeof navigator !== "undefined" &&
+    /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || "");
+  const ES_TAURI = typeof window !== "undefined" && !!(
     window.__TAURI_INTERNALS__ || window.__TAURI__ ||
     (window.location && (/^tauri:/.test(window.location.protocol) ||
                          /(^|\.)tauri\.localhost$/.test(window.location.hostname)))
   );
+  const EN_ESCRITORIO = ES_TAURI && !ES_MOVIL;
 
   /** Campanita de acierto (Mi5 + Sol5) como WAV: en escritorio se usa
    *  esto en vez de WebAudio, porque crear AudioContext podía bloquear. */
@@ -394,7 +400,7 @@ window.Voz = (function () {
   cargarGuardado();
 
   return { hablar, detener, configurar, sonidoExito, desbloquearAudio,
-           precargar, soportado, estado,
+           precargar, soportado, estado, movil: ES_MOVIL,
            get config() { return Object.assign({}, cfg); },
          get escritorio() { return EN_ESCRITORIO; },
          estadoReproduccion() {

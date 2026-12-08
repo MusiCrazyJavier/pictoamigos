@@ -23,7 +23,20 @@ out/
 
 # ---- Empaquetado Tauri ----
 dist/
-src-tauri/gen/
+# gen/ es generado (schemas), PERO el proyecto Android sí se versiona:
+# sin él la CI no podría compilar el APK. Ojo con el orden: git no puede
+# re-incluir nada si el directorio padre está excluido, por eso es "gen/*".
+src-tauri/gen/*
+!src-tauri/gen/android/
+
+# ---- Proyecto Android (gradle) ----
+src-tauri/gen/android/build/
+src-tauri/gen/android/.gradle/
+src-tauri/gen/android/local.properties
+src-tauri/gen/android/app/build/
+src-tauri/gen/android/.idea/
+src-tauri/gen/android/.kotlin/
+*.iml
 
 # ---- Extraído del AppImage (pruebas) ----
 squashfs-root/

@@ -6,8 +6,8 @@
 # Windows -> .msi (WiX) + NSIS
 # macOS   -> .dmg
 #
-# Android/iOS no salen de aquí: necesitan Android Studio/SDK y un Mac con Xcode
-# (ver docs/DOCUMENTACION.md, receta14).
+# Android -> .apk (job `android`, más abajo)
+# iOS no sale de aquí: necesita un Mac con Xcode (docs/DOCUMENTACION.md, receta14).
 # ============================================================================
 
 name: Compilar PictoAmigos
@@ -120,3 +120,52 @@ jobs:
             src-tauri/target/release/bundle/macos/*.tar.gz
           if-no-files-found: warn
           retention-days: 14
+
+  # --------------------------------------------------------------------------
+  # ANDROID — APK instalable. Usa el proyecto generado en src-tauri/gen/android
+  # (versionado a propósito: sin él la CI no podría compilarlo).
+  # El SDK ya viene en el runner; solo hay que añadir NDK y la plataforma.
+  # --------------------------------------------------------------------------
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Rust estable con targets de Android
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android,armv7-linux-androideabi,i686-linux-android,x86_64-linux-android
+
+      # AGP/Gradle no toleran la JDK más nueva del runner: se fija la 21.
+      - name: JDK 21
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: NDK y plataforma (compileSdk 37)
+        run: |
+          yes | sdkmanager --licenses > /dev/null || true
+          sdkmanager "ndk;27.0.12077973" "platforms;android-37.0" "build-tools;35.0.0"
+
+      - name: Configurar Node (para preparar-dist.mjs)
+        uses: actions/setup-node@v5
+        with:
+          node-version: 20
+
+      - name: Instalar Tauri CLI
+        run: npm install -g @tauri-apps/cli@^2
+
+      # tauri localiza el NDK solo a partir de ANDROID_HOME (lo trae el runner)
+      - name: Compilar APK
+        run: cargo tauri android build --target aarch64 --apk
+
+      - name: Guardar el APK como artefacto
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pictoamigos-android
+          path: src-tauri/gen/android/app/build/outputs/apk/**/*.apk
+          if-no-files-found: warn
+          retention-days: 30

@@ -342,7 +342,43 @@ cd src-tauri && cargo tauri build   # salen en target/release/bundle/
 # 3) Desarrollo con recarga
 python3 -m http.server 8137      # en otra terminal
 cargo tauri dev
+
+# 4) APK de Android (una sola vez: generar el proyecto)
+cargo tauri android init --ci     # crea src-tauri/gen/android/ (VERSIONADO)
+# 4b) Compilar el APK
+cargo tauri android build --target aarch64 --apk
+#    sale en: src-tauri/gen/android/app/build/outputs/apk/...
 ```
+
+**Android — requisitos** (verificado el08/12/2026):
+
+| Qué | Versión usada | Por qué |
+|---|---|---|
+| Android SDK + NDK | `ndk;27.0.12077973` | la compila Rust |
+| Plataforma | `platforms;android-37.0` | `compileSdk = 37` en el template (ojo: **no** existe `android-37`) |
+| Build-tools | `35.0.0` | firmado y `aapt` |
+| **JDK** | **21** (Temurin) | Gradle 9.6/AGP 9.3 **fallan** con JDK 27: `Unsupported class file major version 71` |
+| Targets Rust | `aarch64-linux-android` (+ los demás) | `rustup target add …` |
+
+```bash
+# variables de entorno (guardarlas; p. ej. en ~/.config/fish/env o un script)
+export ANDROID_HOME="$HOME/android-sdk"
+export ANDROID_SDK_ROOT="$ANDROID_HOME"
+export ANDROID_NDK_HOME="$ANDROID_HOME/ndk/27.0.12077973"
+export JAVA_HOME=$(ls -d "$HOME"/jdk21/jdk-21* | head -1)
+export PATH="$JAVA_HOME/bin:$HOME/.cargo/bin:$ANDROID_HOME/platform-tools:$PATH"
+```
+
+- **CI**: el job `android` de `.github/workflows/build.yml` hace todo esto en el
+  runner de GitHub y sube el APK como artefacto (`pictoamigos-android`).
+- **Firma**: sin `keystore.properties` el APK de **release sale sin firmar**; por
+  eso la CI compila `--apk` en depuración, que sí es instalable.
+- **Micrófono**: `RECORD_AUDIO` está en `app/src/main/AndroidManifest.xml` y es
+  `required="false"`: sin él la app funciona y solo se oculta el botón de práctica.
+- ⚠ **`EN_ESCRITORIO` en `js/audio.js`** distingue escritorio de móvil
+  (`ES_TAURI && !ES_MOVIL`). Android **es** Tauri pero **no** es escritorio: si no
+  se distingue, la app móvil pierde la voz del sistema y el desbloqueo de audio
+  del primer toque.
 
 - **CSP** (`tauri.conf.json > app > security > csp`): permite imágenes de
   `static.arasaac.org`, `blob:` (trabajador de Vosk y reproducción de MP3) y audio
