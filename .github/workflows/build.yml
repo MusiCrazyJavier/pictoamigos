@@ -226,6 +226,10 @@ jobs:
           APK="$(find src-tauri/gen/android/app/build/outputs/apk -name '*.apk' | head -1)"
           echo "versión=$VER etiqueta=$TAG apk=$APK"
           test -n "$APK"
+          # Nombre con sentido (si no, sale "app-universal-release.apk" y no
+          # se corresponde con el del README: PictoAmigos_*_arm64.apk)
+          NOMBRE="PictoAmigos_${VER}_arm64.apk"
+          cp "$APK" "/tmp/$NOMBRE"
           gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null
-          gh release upload "$TAG" "$APK" --repo "$GITHUB_REPOSITORY" --clobber
-          echo "APK adjuntado al release $TAG"
+          gh release upload "$TAG" "/tmp/$NOMBRE" --repo "$GITHUB_REPOSITORY" --clobber
+          echo "APK $NOMBRE adjuntado al release $TAG"
