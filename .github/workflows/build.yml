@@ -187,7 +187,11 @@ jobs:
           echo "tauri: $TAURI_BIN"
           test -n "$TAURI_BIN" && test -x "$TAURI_BIN"
           mkdir -p "$HOME/.cargo/bin"
-          printf '#!/bin/sh\nexec "%s" "$@"\n' "$TAURI_BIN" > "$HOME/.cargo/bin/cargo-tauri"
+          # cargo a veces pasa el propio nombre del subcomando como primer
+          # argumento ("cargo tauri ..." -> argv ["tauri", ...]) y el CLI de
+          # npm lo rechaza con "unrecognized subcommand 'tauri'". El [ ] && shift
+          # lo tolera; si cargo no lo pasa, no hace nada.
+          printf '#!/bin/sh\n[ "$1" = tauri ] && shift\nexec "%s" "$@"\n' "$TAURI_BIN" > "$HOME/.cargo/bin/cargo-tauri"
           chmod +x "$HOME/.cargo/bin/cargo-tauri"
           cat "$HOME/.cargo/bin/cargo-tauri"
           cargo tauri --version
