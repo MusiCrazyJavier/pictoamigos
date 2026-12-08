@@ -168,9 +168,11 @@ jobs:
       - name: Instalar Tauri CLI
         run: npm install -g @tauri-apps/cli@^2
 
-      # tauri localiza el NDK solo a partir de ANDROID_HOME (lo trae el runner)
+      # tauri localiza el NDK solo a partir de ANDROID_HOME (lo trae el runner).
+      # Ojo: aquí el CLI viene de npm (`tauri`), NO de `cargo install tauri-cli`,
+      # así que NO se puede usar `cargo tauri` (da "no such command: tauri").
       - name: Compilar APK
-        run: cargo tauri android build --target aarch64 --apk
+        run: tauri android build --target aarch64 --apk
 
       - name: Guardar el APK como artefacto
         if: always()
