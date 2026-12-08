@@ -14,6 +14,17 @@ val tauriProperties = Properties().apply {
     }
 }
 
+/* Firma del APK de release.
+   Sin esto el release sale "unsigned" y Android no lo instala.
+   Se lee `key.properties` (está en .gitignore, no se sube); si no existe,
+   se firma con la clave de DEPURACIÓN para que la CI produzca siempre un
+   APK instalable. Para publicar de verdad, crear el keystore con:
+     keytool -genkeypair -v -keystore keystore.jks -keyalg RSA \
+       -keysize 2048 -validity 10000 -alias pictoamigos
+   y rellenar key.properties.                                    */
+val propFirma = file("key.properties")
+val cfgFirma = Properties().apply { if (propFirma.exists()) propFirma.inputStream().use { load(it) } }
+
 android {
     compileSdk = 37
     namespace = "com.franciscojavier.pictoamigos"
@@ -24,6 +35,16 @@ android {
         targetSdk = 37
         versionCode = tauriProperties.getProperty("tauri.android.versionCode", "1").toInt()
         versionName = tauriProperties.getProperty("tauri.android.versionName", "1.0")
+    }
+    signingConfigs {
+        if (cfgFirma.getProperty("storeFile") != null) {
+            create("release") {
+                storeFile = file(cfgFirma.getProperty("storeFile"))
+                storePassword = cfgFirma.getProperty("storePassword")
+                keyAlias = cfgFirma.getProperty("keyAlias")
+                keyPassword = cfgFirma.getProperty("keyPassword")
+            }
+        }
     }
     buildTypes {
         getByName("debug") {
@@ -39,6 +60,10 @@ android {
             }
         }
         getByName("release") {
+            // Instalable siempre: si hay keystore propio se usa; si no, la
+            // clave de depuración (suficiente para probar/instalar a mano).
+            signingConfig = signingConfigs.findByName("release")
+                ?: signingConfigs.getByName("debug")
             optimization {
                enable = true
             }
