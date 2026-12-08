@@ -37,17 +37,17 @@ REGLAS A RESPETAR:
 | **DATOS-NIVELES** | `js/data/niveles.js` | Los niveles del HOME (Familia, Necesidades, Colores, Formas, Números, Animales, Comidas, Emociones, Ropa, Escuela) y sus palabras. |
 | **NIVEL-DE-CONTENIDO** | `js/contenido.js` | Ajuste triple **Básico · Medio · Avanzado** (por defecto Básico, guardado en el dispositivo): cuántas palabras enseña la app, qué niveles extra añade al HOME y si enseña el buscador del catálogo. |
 | **DATOS-MEDIO** | `js/data/niveles-medio.js` | Vocabulario del nivel **Medio**: `PICTOS_MEDIO` (1 783 palabra→ID) y `NIVELES_MEDIO` (10 niveles nuevos del HOME). Lo genera `tools/niveles-arasaac.py`; **no editar a mano**. |
-| **DATOS-CATALOGO** | `js/data/catalogo.js` | Vocabulario del nivel **Avanzado**: `CATALOGO` (7 226 palabra→ID) para el buscador. Lo genera `tools/niveles-arasaac.py`; **no editar a mano**. Sus imágenes y audios NO van en el instalador. |
+| **DATOS-CATALOGO** | `js/data/catalogo.js` | Vocabulario del nivel **Avanzado**: `CATALOGO` (7 225 palabra→ID) para el buscador. Lo genera `tools/niveles-arasaac.py`; **no editar a mano**. |
 | **DATOS-FRASES** | `js/data/frases.js` | Las 12 frases de 3–4 palabras de la sección «Formar Frases». |
 | **DATOS-CUERPO-Y-SEGURIDAD** | `js/data/cuerpo.js` | ⚠ **Sección restringida, desactivada por defecto**: Mi cuerpo · Higiene · Público y privado · Límites y seguridad · Pubertad. |
-| **SONIDOS-LOCALES** | `js/data/sonidos.js` | Mapa `texto → MP3 incluido` (~2 000 audios: los del Básico + los del Medio). Se genera solo; **no editar a mano**. |
+| **SONIDOS-LOCALES** | `js/data/sonidos.js` | Mapa `texto → MP3 incluido` (9 272 audios: Básico + Medio + todo el catálogo). Se genera solo; **no editar a mano**. |
 | **GENERADOR-DE-AUDIOS** | `tools/generar-audios.py` | Regenera los MP3 de voz con **Piper (la voz de la app)**, Kokoro o espeak-ng; verifica con Vosk y corrige palabras raras. `--sin-borrar` añade sin tocar los existentes, `--desde-fichero` lee `tools/audios-nuevos.txt`. |
 | **CORRECCIONES-DE-VOZ** | `tools/pronunciacion.json` | Grafía/velocidad alternativa por palabra cuando el motor la pronuncia mal (la busca y la guarda `--probar`). |
 | **AUDIOS-NUEVOS** | `tools/audios-nuevos.txt` | Lista de palabras del nivel Medio que aún no tienen MP3. La escribe `tools/niveles-arasaac.py` y se la come `generar-audios.py --desde-fichero`. |
 | **GENERADOR-DE-PICTOGRAMAS** | `tools/preparar-pictos.py` | Convierte PNG de pictogramas a WebP sin pérdida (300 px; 500 px solo para FRASES). |
 | **DESCARGA-ARASAAC** | `tools/descargar-pictos-arasaac.py` | Descarga el catálogo completo de ARASAAC (recorre los IDs del CDN) y lo deja en WebP (14 079 imágenes, 107 MB en `pictos/`). |
 | **CATALOGO-ARASAAC** | `tools/catalogo-arasaac.py` | Baja los **metadatos** de cada pictograma descargado (palabra, sinónimos, categorías, marca CAA) a `pictos/nombres.jsonl`. Reanudable. |
-| **NIVELES-ARASAAC** | `tools/niveles-arasaac.py` | Reparte el catálogo en **Básico / Medio / Avanzado** por relevancia y escribe `niveles-medio.js`, `catalogo.js`, `audios-nuevos.txt` y la auditoría `tools/relevancia.json`. |
+| **NIVELES-ARASAAC** | `tools/niveles-arasaac.py` | Reparte el catálogo en **Básico / Medio / Avanzado** por relevancia y escribe `niveles-medio.js`, `catalogo.js`, `audios-nuevos.txt` y la auditoría `tools/relevancia.json`. Arregla además las erratas que ARASAAC tiene en el nombre (`CORREGIDOS`, por ID) y tira los nombres que no dicen nada. |
 | **REVISIÓN-DE-IMÁGENES** | `tools/revision-cuerpo.py` | Genera la página para que un adulto revise los pictogramas de la sección restringida. |
 | **EMPACADO-TAURI** | `src-tauri/` + `tools/preparar-dist.mjs` | Versión de escritorio/móvil (Tauri v2) que no depende de un navegador. `preparar-dist.mjs --nivel` elige qué contenido va dentro; `tauri.conf.json` fija **`--nivel completo`** (catálogo ARASAAC entero: 14.090 imágenes + 9.272 audios). |
 | **MOTOR-DE-VOZ** | `js/audio.js` | Todo el sonido: voz incluida (MP3) y voz del dispositivo (Web Speech API), velocidad, campanita. **En la app de escritorio (Tauri) usa solo los MP3** por `EN_ESCRITORIO`, para evitar bloqueos de WebKitGTK. |
@@ -434,6 +434,12 @@ cargo tauri dev
     **NIVELES-ARASAAC**: no editarlos a mano (se pisan al regenerar). El **Básico no debe
     perder sus MP3 ni sus WebP** al cambiar los niveles: si se toca el empaquetado,
     comprobar que el paquete Básico sigue sonando sin internet.
+14. **Las erratas de ARASAAC se corrigen en el generador**, en `CORREGIDOS`
+    (por ID de pictograma) de **NIVELES-ARASAAC**, nunca en `pictos/nombres.jsonl` ni en
+    `catalogo.js`: se pisan al regenerar. ARASAAC publica un pictograma llamado «:» (id
+    3420), otro como «\`psicomotricidad» (id 6193) y la hora 23:15 como «23:!5h» (id
+    39365). Esos nombres no se pueden escribir en el buscador y Piper no los pronuncia,
+    así que también se descarta cualquier nombre sin ni una letra ni un dígito.
 
 ---
 
