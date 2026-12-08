@@ -54,4 +54,4 @@ pub fn run() {
         .expect("error al iniciar PictoAmigos");
 }
 
-// build-stamp: 1796717630305
+// build-stamp: 1796719461670

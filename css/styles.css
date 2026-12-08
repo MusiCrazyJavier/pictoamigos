@@ -38,6 +38,9 @@
   /* Formas */
   --radio-tarjeta: 22px;     /* esquinas redondeadas de las tarjetas */
   --radio-boton:   999px;    /* botones tipo píldora */
+  --lado-boton:    52px;     /* lado de los botones de la cabecera (atrás/ajustes).
+                                Se usa AQUÍ y en .cabecera: si cambia, cambia en
+                                los dos sitios y la cabecera sigue midiendo bien. */
   --radio-img:     16px;
 
   /* Tamaño objetivo táctil mínimo */
@@ -129,8 +132,15 @@ button { font-family: inherit; }
   display: flex;
   align-items: center;
   gap: 10px;
-  min-height: 64px;
-  padding: calc(8px + env(safe-area-inset-top)) 12px 8px;
+  /* flex-shrink:0 OBLIGATORIO: .app es flex-column con overflow:hidden y
+     .vista tiene flex:1 1 auto con contenido alto. Sin esto, la cabecera se
+     COMPRIME por debajo de su contenido y los botón de atrás/ajustes se salen
+     por debajo, cruzados por el borde («muerden la separación»).
+     Con flex-shrink:0 el que se ajusta es .vista, que sí tiene scroll. */
+  flex-shrink: 0;
+  /* min-height calculado con el botón DENTRO (52 + relleno + borde), no a ojo */
+  min-height: calc(var(--lado-boton) + 16px + 2px + env(safe-area-inset-top, 0px));
+  padding: calc(8px + env(safe-area-inset-top, 0px)) 12px 8px;
   background: var(--superficie);
   border-bottom: 2px solid var(--linea);
 }
@@ -147,8 +157,8 @@ button { font-family: inherit; }
 }
 
 .boton-icono {
-  width: 52px;
-  height: 52px;
+  width: var(--lado-boton);
+  height: var(--lado-boton);
   flex: 0 0 auto;
   display: grid;
   place-items: center;
