@@ -444,6 +444,32 @@ export PATH="$JAVA_HOME/bin:$HOME/.cargo/bin:$ANDROID_HOME/platform-tools:$PATH"
 
 ---
 
+## 📱 Android: por qué NO se usa el reconocimiento del navegador
+
+**Síntoma:** al tocar el micrófono, la app se cierra sin aviso (vuelve al inicio
+del móvil). **Diagnóstico** (logcat, verificado el08/12/2026 en un Redmi Android16):
+
+```
+E/chromium: Terminating render process for bad Mojo message:
+  No binder found for interface media.mojom.OnDeviceSpeechRecognition
+E/chromium: Terminating renderer for bad IPC message, reason 123
+ActivityManager: Process com.franciscojavier.pictoamigos has died: fg TOP
+```
+
+**Causa:** Android WebView **sí declara** `webkitSpeechRecognition`, pero el
+servicio de reconocimiento *on-device* **no existe en el WebView** (solo en
+Chrome). Chromium lo toma como un mensaje IPC inválido y **mata el proceso**.
+
+**Arreglo** (`js/mic.js`, `hayNavegador()`): si el user agent es Android,
+`hayNavegador()` devuelve `false` → la práctica usa directamente **Vosk**
+(modelo sin conexión incluido en el APK). No es una limitación de features: en
+Android se usa el motor que **sí** funciona.
+
+⚠ **No «arreglar» esto** volviendo a llamar a `SpeechRecognition` en Android:
+no hay permiso ni servicio que lo salve, el proceso muere igual.
+
+---
+
 ## ⚠ Reglas que no deben romperse
 
 1. **Sonido obligatorio**: tocar cualquier pictograma o palabra debe pronunciarlo.

@@ -144,10 +144,21 @@ jobs:
           distribution: temurin
           java-version: '21'
 
+      # Ojo: en los runners sdkmanager NO está en el PATH (exit127 si se llama
+      # a secas). Se localiza dentro de ANDROID_HOME/ANDROID_SDK_ROOT.
       - name: NDK y plataforma (compileSdk 37)
         run: |
-          yes | sdkmanager --licenses > /dev/null || true
-          sdkmanager "ndk;27.0.12077973" "platforms;android-37.0" "build-tools;35.0.0"
+          set -e
+          SDK="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          echo "SDK: $SDK"
+          SDKM="$SDK/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$SDKM" ]; then
+            SDKM="$(find "$SDK/cmdline-tools" -name sdkmanager -type f | head -1)"
+          fi
+          echo "sdkmanager: $SDKM"
+          test -x "$SDKM"
+          yes | "$SDKM" --licenses > /dev/null || true
+          "$SDKM" "ndk;27.0.12077973" "platforms;android-37.0" "build-tools;35.0.0"
 
       - name: Configurar Node (para preparar-dist.mjs)
         uses: actions/setup-node@v5

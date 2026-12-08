@@ -196,7 +196,21 @@ window.Mic = (function () {
   function claseReconocimiento() {
     return window.SpeechRecognition || window.webkitSpeechRecognition || null;
   }
-  function hayNavegador() { return !!claseReconocimiento(); }
+  /* ¿Hay motor de reconocimiento del navegador USABLE?
+     ⚠ Android WebView: la clase `webkitSpeechRecognition` EXISTE, pero el
+     servicio de reconocimiento on-device no está disponible en el WebView
+     (solo en Chrome). Chromium lo considera un mensaje IPC inválido y MATA EL
+     PROCESO -> la app entera se cerraba al tocar el micrófono:
+        "No binder found for interface media.mojom.OnDeviceSpeechRecognition"
+        "Terminating renderer for bad IPC message"
+     Por eso en Android se usa directamente el motor sin conexión (Vosk). */
+  const ES_ANDROID = typeof navigator !== "undefined" &&
+    /Android/i.test(navigator.userAgent || "");
+
+  function hayNavegador() {
+    if (ES_ANDROID) return false;      // WebView: no tocar SpeechRecognition
+    return !!claseReconocimiento();
+  }
   function hayMicrofono() {
     return !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
   }

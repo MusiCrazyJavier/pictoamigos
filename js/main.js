@@ -172,6 +172,8 @@
                 " · proto=" + location.protocol +
                 " · tauri=" + (window.__TAURI_INTERNALS__ ? "si" : "no"));
 
+
+
     // Registro de errores: sirve para diagnosticar la app empaquetada
     // (verlos con: WEBKIT_DEBUG=1 ./pictoamigos)
     window.addEventListener("error", (e) => {

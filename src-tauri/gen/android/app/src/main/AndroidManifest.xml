@@ -5,6 +5,11 @@
          Solo se usa en el propio dispositivo para comparar la palabra; no se
          graba ni se envía nada a ningún sitio. -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <!-- wry pide ESTE junto a RECORD_AUDIO cuando el WebView pide el micrófono
+         (RustWebChromeClient.androidPermissionsForResources). Si no se declara,
+         Android niega la petición COMPLETA aunque RECORD_AUDIO esté concedido
+         -> getUserMedia rechaza y la app muestra «Necesito el micrófono». -->
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
     <!-- El micrófono no es obligatorio: sin él la app funciona igual y solo
          se oculta el botón de práctica (SECCIÓN: MICRÓFONO-PRACTICA). -->
     <uses-feature android:name="android.hardware.microphone" android:required="false" />
