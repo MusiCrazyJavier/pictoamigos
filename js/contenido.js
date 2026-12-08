@@ -11,9 +11,11 @@
                   ~2 000 palabras más útiles del catálogo de ARASAAC
                   (window.PICTOS_MEDIO), todas con su audio incluido.
      Avanzado  -> añade además el buscador del catálogo completo
-                  (window.CATALOGO, las ~12 000 palabras restantes). Esas
-                  palabras no traen MP3: las dice la voz del dispositivo, y si
-                  su WebP no está en pictos/ se pide al CDN de ARASAAC (sw.js).
+                  (window.CATALOGO, las ~7 200 palabras restantes). El paquete
+                  del instalador (--nivel completo) lleva dentro su MP3 y su
+                  WebP, así que también funcionan sin internet; en un paquete
+                  más ligero lo que falte se pide al CDN de ARASAAC (sw.js) y
+                  lo dice la voz del dispositivo (js/audio.js).
 
    API:  Contenido.nivel()            -> "basico" | "medio" | "avanzado"
          Contenido.establecer(id)     -> cambia y guarda
@@ -46,7 +48,7 @@ window.Contenido = (function () {
     {
       id: "avanzado",
       nombre: "Avanzado",
-      nota: "Añade un buscador con el resto del catálogo de ARASAAC. Esas palabras las dice la voz del dispositivo y las imágenes que falten se descargan."
+      nota: "Añade un buscador con el resto del catálogo de ARASAAC. Su voz y su pictograma van incluidos en la app."
     }
   ];
 
@@ -149,8 +151,8 @@ window.Contenido = (function () {
     if (actual === "medio")
       return `Nivel Medio: ${basico + medio} palabras con su voz incluida ` +
              `(${basico} de siempre + ${medio} nuevas) y ${(window.NIVELES_MEDIO || []).length} niveles nuevos.`;
-    return `Nivel Avanzado: ${basico + medio + avan} palabras. Las ${avan} del buscador ` +
-           "las dice la voz del dispositivo y sus imágenes se descargan si hacen falta.";
+    return `Nivel Avanzado: ${basico + medio + avan} palabras, todas con su voz incluida. ` +
+           "Solo se descargan las imágenes del catálogo que no vengan en el paquete.";
   }
 
   return { nivel, establecer, opciones, nivelesExtra, conBuscador, idDe, buscar,
