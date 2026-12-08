@@ -49,7 +49,7 @@ REGLAS A RESPETAR:
 | **CATALOGO-ARASAAC** | `tools/catalogo-arasaac.py` | Baja los **metadatos** de cada pictograma descargado (palabra, sinónimos, categorías, marca CAA) a `pictos/nombres.jsonl`. Reanudable. |
 | **NIVELES-ARASAAC** | `tools/niveles-arasaac.py` | Reparte el catálogo en **Básico / Medio / Avanzado** por relevancia y escribe `niveles-medio.js`, `catalogo.js`, `audios-nuevos.txt` y la auditoría `tools/relevancia.json`. |
 | **REVISIÓN-DE-IMÁGENES** | `tools/revision-cuerpo.py` | Genera la página para que un adulto revise los pictogramas de la sección restringida. |
-| **EMPACADO-TAURI** | `src-tauri/` + `tools/preparar-dist.mjs` | Versión de escritorio/móvil (Tauri v2) que no depende de un navegador. `preparar-dist.mjs --nivel` elige qué contenido va dentro; `tauri.conf.json` fija **`--nivel avanzado`** (toda la voz incluida). |
+| **EMPACADO-TAURI** | `src-tauri/` + `tools/preparar-dist.mjs` | Versión de escritorio/móvil (Tauri v2) que no depende de un navegador. `preparar-dist.mjs --nivel` elige qué contenido va dentro; `tauri.conf.json` fija **`--nivel completo`** (catálogo ARASAAC entero: 14.090 imágenes + 9.272 audios). |
 | **MOTOR-DE-VOZ** | `js/audio.js` | Todo el sonido: voz incluida (MP3) y voz del dispositivo (Web Speech API), velocidad, campanita. **En la app de escritorio (Tauri) usa solo los MP3** por `EN_ESCRITORIO`, para evitar bloqueos de WebKitGTK. |
 | **COMPONENTES-UI** | `js/ui.js` | Tarjetas, botones, imágenes con respaldo, avisos y barajado. |
 | **GESTOS-NAVEGACION** | `js/gestos.js` | Deslizar (izquierda/derecha/borde), ratón y teclado. |
@@ -375,27 +375,36 @@ cargo tauri dev
   Estas cifras están medidas ejecutando el script, no estimadas:
 
   ```bash
-  node tools/preparar-dist.mjs --nivel avanzado  # el que compila Tauri: toda la voz incluida
-  node tools/preparar-dist.mjs --nivel medio     # sin la voz del catálogo (~66 MB menos)
-  node tools/preparar-dist.mjs --nivel basico    # paquete ligero (solo el Básico)
+  node tools/preparar-dist.mjs --nivel completo   # el que compila Tauri: catálogo entero dentro
+  node tools/preparar-dist.mjs --nivel avanzado   # sin las imágenes del catálogo (~93 MB menos)
+  node tools/preparar-dist.mjs --nivel medio      # además sin la voz del catálogo (~106 MB menos)
+  node tools/preparar-dist.mjs --nivel basico     # paquete ligero (solo el Básico)
   ```
 
   | Paquete | Pictogramas | Audios MP3 | Modelo Vosk | `dist/` | ficheros |
   |---|---|---|---|---|---|
-  | Avanzado (**el del instalador**) | 1.979 (13,7 MB) | 9.272 (106,0 MB) | 32,9 MB | **158,8 MB** | 11.276 |
-  | Medio (`--nivel medio`) | 1.979 (13,7 MB) | 2.075 (18,7 MB) | 32,9 MB | 71,3 MB | 4.078 |
-  | Básico (`--nivel basico`) | 219 (1,2 MB) | 311 (2,8 MB) | 32,9 MB | 42,8 MB | 553 |
+  | Completo (**el del instalador**) | 14.090 (107,0 MB) | 9.272 (106,0 MB) | 32,9 MB | **252,1 MB** | 23.388 |
+  | Avanzado | 1.979 (13,7 MB) | 9.272 (106,0 MB) | 32,9 MB | 158,8 MB | 11.276 |
+  | Medio | 1.979 (13,7 MB) | 2.075 (18,7 MB) | 32,9 MB | 71,3 MB | 4.078 |
+  | Básico | 219 (1,2 MB) | 311 (2,8 MB) | 32,9 MB | 42,8 MB | 553 |
 
-  Se empaqueta el nivel **Avanzado** a propósito: en la app de escritorio la voz sale
-  **solo de los MP3 incluidos** (`js/audio.js`, `EN_ESCRITORIO`), así que si faltaran los
-  audios del catálogo, las palabras del buscador se quedarían en silencio — el modelo de
-  `modelos/` es de *reconocer* el habla, no de sintetizarla, y la voz del dispositivo está
-  apagada por defecto en escritorio. Con el paquete Avanzado, Básico, Medio y Avanzado
-  suenan todos sin internet.
+  Se empaqueta el nivel **Completo** a propósito: la idea es que un niño pueda usar la app
+  **sin internet sin límites** — ver y oír cualquiera de las ~9.200 palabras que la app sabe
+  buscar. Dos motivos por los que el tamaño no es negociable aquí:
 
-  Las **imágenes** del catálogo (12.100 pictogramas, ~93 MB) **no** se copian: la app pide
-  su WebP/PNG al CDN de ARASAAC y se lo queda en caché. Meterlas todas subiría `dist/` a
-  ~250 MB y el instalador por encima de los 200 MB.
+  - En la app de escritorio la voz sale **solo de los MP3 incluidos** (`js/audio.js`: en
+    escritorio no se llama a `speechSynthesis` para no bloquear WebKitGTK). El modelo de
+    `modelos/` es de *reconocer* el habla, **no de sintetizarla**: no puede decir una palabra
+    que no tenga MP3.
+  - `js/ui.js` (imagenPicto) siempre intenta primero `pictos/{id}_300.webp` y solo salta al CDN
+    si ese fichero no está. Con el paquete Completo **no queda ninguna palabra sin imagen
+    local**: comprobado sobre el `dist/`, los 9.176 IDs que mencionan los vocabularios tienen
+    su WebP, los 9.272 MP3 que promete `sonidos.js` existen y de las 9.162 palabras solo una
+    no tiene audio (el signo «:», que Piper no sintetiza y la app no pronuncia).
+
+  El precio es un instalador de unos **240 MB** (en la build v0.2.0 se vio `dist/` 71,3 MB
+  → `.msi` 67,7 MB, factor ~0,95). Si alguna vez hace falta repartir la app en una red lenta,
+  `--nivel avanzado` deja la misma voz y recorta solo las imágenes (158,8 MB).
 
 ---
 

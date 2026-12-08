@@ -6,22 +6,28 @@
  * para funcionar (incluidos los MP3, el modelo de voz y la licencia).
  *
  * Nivel de contenido empaquetado (--nivel):
- *   medio (por defecto) -> los pictogramas y MP3 del contenido de siempre MÁS los
- *                            del nivel Medio (1.979 imágenes ~14 MB + 2.042 audios
+ *   completo (el que compila Tauri) -> todo lo que la app puede enseñar: las
+ *                            14.090 imágenes del catálogo (107 MB) y los 9.272 MP3
+ *                            (106 MB). dist ~252 MB. Es el paquete pensado para un
+ *                            niño sin conexión: busca, enseña y pronuncia cualquier
+ *                            palabra del catálogo de ARASAAC sin tocar internet.
+ *   avanzado              -> las imágenes de Básico+Medio (1.979) y TODOS los MP3
+ *                            (9.272). El buscador del nivel Avanzado funciona y
+ *                            suena entero; solo las imágenes fuera del paquete se
+ *                            piden al CDN de ARASAAC y se quedan en caché.
+ *   medio (por defecto)   -> los pictogramas y MP3 del contenido de siempre MÁS los
+ *                            del nivel Medio (1.979 imágenes ~14 MB + 2.075 audios
  *                            ~19 MB). Así el ajuste «Contenido» de Ajustes
  *                            funciona sin internet también en Medio.
- *   basico              -> solo el contenido de siempre (219 imágenes ~1,3 MB y
- *                            ~278 MP3): instalador ~30 MB más ligero, pero al pasar
+ *   basico                -> solo el contenido de siempre (219 imágenes ~1,2 MB y
+ *                            ~311 MP3): instalador ~110 MB más ligero, pero al pasar
  *                            a Medio la app tendrá que descargar imágenes y usar la
  *                            voz del dispositivo para las palabras nuevas.
- *   avanzado            -> igual que medio: el resto del catálogo NO se copia.
- *                            Esas imágenes las pide la app al CDN de ARASAAC y se
- *                            las queda (sw.js), y sus palabras las dice la voz del
- *                            dispositivo. Por eso el instalador no pesa 114 MB.
  *
  * Uso:
- *   node tools/preparar-dist.mjs                  # paquete con el nivel Medio
- *   node tools/preparar-dist.mjs --nivel basico   # paquete ligero (solo Básico)
+ *   node tools/preparar-dist.mjs                    # paquete con el nivel Medio
+ *   node tools/preparar-dist.mjs --nivel completo   # el del instalador: todo dentro
+ *   node tools/preparar-dist.mjs --nivel basico     # paquete ligero (solo Básico)
  * Lo ejecuta Tauri automáticamente con `beforeBuildCommand`.
  * Está en Node (y no en Python) para que funcione igual en Linux, macOS y
  * Windows, tanto aquí como en los runners de GitHub Actions.
@@ -39,8 +45,8 @@ const DESTINO = join(RAIZ, "dist");
 const NIVEL = ((process.argv.find(a => a.startsWith("--nivel=")) || "").split("=")[1])
   || (process.argv.includes("--nivel") ? process.argv[process.argv.indexOf("--nivel") + 1] : "")
   || "medio";
-if (!["basico", "medio", "avanzado"].includes(NIVEL)) {
-  console.error(`  ! --nivel debe ser basico, medio o avanzado (llegó "${NIVEL}")`);
+if (!["basico", "medio", "avanzado", "completo"].includes(NIVEL)) {
+  console.error(`  ! --nivel debe ser basico, medio, avanzado o completo (llegó "${NIVEL}")`);
   process.exit(1);
 }
 
@@ -186,7 +192,8 @@ for (const elemento of INCLUIR) {
 const datosSegunNivel = {
   basico:   ["js/data/niveles-medio.js", "js/data/catalogo.js"],
   medio:    ["js/data/catalogo.js"],
-  avanzado: []
+  avanzado: [],
+  completo: []
 };
 const datosQuitar = datosSegunNivel[NIVEL] || [];
 for (const ruta of datosQuitar) {
@@ -205,21 +212,23 @@ if (datosQuitar.length) {
 }
 
 /* ------ pictogramas: solo los que hacen falta según el nivel elegido -------
-   El catálogo completo ocupa 107 MB; copiarlo entero haría un instalador enorme.
-   Lo que no está dentro de la app se pide al CDN de ARASAAC la primera vez y
-   queda en la caché (sw.js), así que la app sigue funcionando sin conexión. */
+   `--nivel completo` copia los 14.090 WebP (107 MB): es el paquete para que el
+   niño pueda ver CUALQUIER palabra del catálogo sin internet. En los demás
+   niveles lo que no está dentro de la app se pide al CDN de ARASAAC la primera
+   vez y queda en la caché (sw.js), así que la app sigue funcionando sin conexión. */
 const idsNormales = idsBasicos();
 const idsFrases = new Set([...leer(join(RAIZ, "js", "data", "frases.js")).matchAll(/imagen:\s*(\d+)/g)].map(m => m[1]));
 const idsNecesarios = new Set(idsNormales);
 if (NIVEL !== "basico") for (const id of idsMedio()) idsNecesarios.add(id);
+const imagenesTodas = NIVEL === "completo";
 
 mkdirSync(join(DESTINO, PICTOS), { recursive: true });
 let imagenes = 0, imagenesOmitidas = 0;
 for (const archivo of readdirSync(join(RAIZ, PICTOS))) {
   const m = archivo.match(/^(\d+)_(300|500)\.webp$/);
   if (m) {
-    if (!idsNecesarios.has(m[1])) { imagenesOmitidas++; continue; }
-    if (m[2] === "500" && !idsFrases.has(m[1])) { imagenesOmitidas++; continue; }
+    if (!imagenesTodas && !idsNecesarios.has(m[1])) { imagenesOmitidas++; continue; }
+    if (!imagenesTodas && m[2] === "500" && !idsFrases.has(m[1])) { imagenesOmitidas++; continue; }
   } else if (!/^leeme\.txt$/i.test(archivo)) {
     continue;                      // ids.txt y el resto no van en el paquete
   }
@@ -230,9 +239,9 @@ for (const archivo of readdirSync(join(RAIZ, PICTOS))) {
 /* ------ audios: se filtran según el nivel elegido -------------------------
    Básico  -> vocabulario básico (sin Medio ni catálogo)
    Medio   -> básico + nivel Medio (sin catálogo completo)
-   Avanzado-> todo, incluidos los ~7.200 MP3 del catálogo ARASAAC           */
+   Avanzado y Completo -> todo, incluidos los ~7.200 MP3 del catálogo ARASAAC */
 const mp3Medio = NIVEL === "basico" ? audiosMedio() : new Set();
-const mp3Catalogo = NIVEL === "avanzado" ? new Set() : audiosCatalogo();
+const mp3Catalogo = (NIVEL === "avanzado" || NIVEL === "completo") ? new Set() : audiosCatalogo();
 mkdirSync(join(DESTINO, AUDIO), { recursive: true });
 let audios = 0, audiosOmitidos = 0;
 for (const archivo of readdirSync(join(RAIZ, AUDIO))) {

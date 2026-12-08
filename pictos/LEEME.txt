@@ -17,15 +17,14 @@ y, si ese WebP no está, pide el PNG al CDN de ARASAAC y se lo queda en su
 caché (sw.js, SECCIÓN: PWA-OFFLINE). Por eso funciona sin conexión después de
 ver un pictograma una vez, aunque la carpeta no traiga los 14.079.
 
-⚠ Lo que se distribuye NO es esta carpeta entera. `tools/preparar-dist.mjs`
-elige qué se copia en el instalador según el nivel de contenido:
-   node tools/preparar-dist.mjs --nivel avanzado  # el del instalador: 1.979 pictogramas (13,7 MB)
+⚠ Qué se distribuye lo decide `tools/preparar-dist.mjs` según el nivel:
+   node tools/preparar-dist.mjs --nivel completo  # el del instalador: las 14.090 (107 MB)
+   node tools/preparar-dist.mjs --nivel avanzado  # 1.979 (13,7 MB): las demás, del CDN
    node tools/preparar-dist.mjs --nivel basico    # paquete ligero: 219 pictogramas (1,2 MB)
-El resto del catálogo (12.100 imágenes, ~93 MB) sigue accesible desde la app
-(nivel Avanzado: se descarga la imagen la primera vez y se queda en la caché).
-Lo que sí viaja entero en el instalador son los audios: los 9.272 MP3, para que
-todas las palabras del buscador tengan voz sin internet. Si copias la app a mano,
-esta carpeta sí contiene los 14.079 y hay que mantener esta licencia.
+El instalador lleva la carpeta ENTERA a propósito: la app debe poder enseñar y
+pronunciar cualquier palabra del catálogo sin internet. Si se empaqueta un nivel
+menor, las imágenes que faltan las pide la app al CDN de ARASAAC la primera vez
+y se las queda en la caché. En todos los casos hay que mantener esta licencia.
 
 Las palabras y categorías de cada ID están en `nombres.jsonl` (una línea por
 pictograma: palabra, sinónimos, categorías y si ARASAAC lo marca útil para CAA);

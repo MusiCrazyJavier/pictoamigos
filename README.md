@@ -51,11 +51,12 @@ Funciona en **móvil, tablet y PC**, con **gestos** para moverse entre pantallas
 - **Pantalla de carga amable** al abrir: mientras llegan los pictogramas y el audio
   se prepara, se muestra un indicador (nunca más de 6 s; sin internet también sale).
 - **Pictogramas incluidos en el paquete** (`pictos/`): salen al instante y
-  **funcionan sin internet**. El instalador lleva 1.979 (los niveles de siempre + el
-  nivel Medio); la versión ligera (`node tools/preparar-dist.mjs --nivel basico`) lleva 219.
-  Si falta alguno, se intenta el CDN de ARASAAC (y se queda guardado) y, en último
-  caso, queda el texto. En el repositorio está el **catálogo completo de ARASAAC**
-  (14.079 pictogramas) para poder elegir qué se distribuye.
+  **funcionan sin internet**. El instalador lleva el **catálogo completo de ARASAAC**
+  (14.090 imágenes, 107 MB) y todos los audios (9.272 MP3), para que el niño pueda ver
+  y oír cualquier palabra sin conexión. La versión ligera
+  (`node tools/preparar-dist.mjs --nivel basico`) lleva 219 imágenes y 311 audios; en
+  ese caso lo que falte se pide al CDN de ARASAAC (y se queda guardado) y, si no hay
+  red, queda el texto.
 - **HOME** con los niveles: Familia · Necesidades · Colores · Formas · Números · Animales · Comidas · Emociones · Ropa · Escuela + **Formar Frases**.
 - **Cuánto contenido ve el niño** se elige en **Ajustes → Contenido** (*Básico · Medio · Avanzado*,
   por defecto Básico): **Medio** añade 10 niveles nuevos con las ~1.800 palabras más útiles del

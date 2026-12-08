@@ -6,7 +6,7 @@
   "build": {
     "frontendDist": "../dist",
     "devUrl": "http://localhost:8137",
-    "beforeBuildCommand": "node tools/preparar-dist.mjs --nivel avanzado"
+    "beforeBuildCommand": "node tools/preparar-dist.mjs --nivel completo"
   },
   "app": {
     "windows": [
