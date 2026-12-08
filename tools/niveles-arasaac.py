@@ -115,11 +115,37 @@ RARAS = ["flag", "chess", "heraldry", "coat of arms", "currency", "extinct",
 ACRONIMO = re.compile(r"^(?:[AÑCGÚÍÓÚÁÉÍÓÚ]{2,6}|\d+[A-Z]?)$")
 MALOS_CARS = re.compile(r"[^a-záéíóúüñ¿?¡!'+\-\sàòèâêîôûäëïöüç]", re.I)
 
+# Erratas que ARASAAC tiene en el campo `name` (pictos/nombres.jsonl). Se arreglan
+# aquí, por ID, en vez de editar nombres.jsonl: ese fichero se vuelve a bajar con
+# tools/catalogo-arasaac.py y los cambios a mano se perderían.
+#   3420   se llama ":"  -> nadie lo escribe en el buscador y Piper no lo pronuncia
+#   6193   publicado como "`psicomotricidad" (acento grave de más)
+#   39365  es la hora 23:15 y aparece como "23:!5h" (la tecla ! por el 1)
+CORREGIDOS = {3420: "dos puntos", 6193: "aula de psicomotricidad", 39365: "23:15h"}
+
 
 def norm(t):
     t = unicodedata.normalize("NFD", str(t).lower().strip())
     t = "".join(c for c in t if unicodedata.category(c) != "Mn")
     return re.sub(r"\s+", " ", t).strip()
+
+
+def arreglar_nombres(filas):
+    """Corrige las erratas de ARASAAC y tira los nombres que no dicen nada.
+
+    Devuelve (corregidas, tiradas). Un nombre sin ni una letra ni un dígito no se
+    puede escribir en el buscador ni pronunciar con Piper, así que no tiene
+    sentido meterlo en los niveles que ve un niño.
+    """
+    corregidas = tiradas = 0
+    for f in filas:
+        if f["id"] in CORREGIDOS and f["palabra"] != CORREGIDOS[f["id"]]:
+            f["palabra"] = CORREGIDOS[f["id"]]
+            corregidas += 1
+        if not any(c.isalnum() for c in str(f["palabra"])):
+            f["palabra"] = ""
+            tiradas += 1
+    return corregidas, tiradas
 
 
 def leer_claves_js(ruta, variable):
@@ -333,6 +359,11 @@ def main():
 
     filas = [json.loads(l) for l in open(NOMBRES, encoding="utf-8") if l.strip()]
     filas = [f for f in filas if f.get("palabra")]
+    corregidas, tiradas = arreglar_nombres(filas)
+    filas = [f for f in filas if f["palabra"]]
+    if corregidas or tiradas:
+        print(f"  nombres corregidos de ARASAAC: {corregidas} · descartados por no "
+              f"decir nada: {tiradas}")
     basicas_crudas = palabras_basicas()
     basics = {norm(c) for c in basicas_crudas}
     frec = frecuencia(args.frecuencia)
@@ -411,8 +442,9 @@ def main():
    Qué controla: el catálogo completo de ARASAAC que usa el nivel de contenido
    AVANZADO para buscar palabras (se genera con tools/niveles-arasaac.py).
    window.CATALOGO: palabra -> ID de pictograma. NO editar a mano.
-   Las imágenes se piden al CDN de ARASAAC si ese WebP no está en pictos/ (sw.js),
-   y las palabras sin MP3 los dice la voz del dispositivo (js/audio.js).
+   El paquete del instalador (--nivel completo) lleva sus MP3 y sus WebP dentro; en
+   un paquete más ligero la imagen la pide al CDN de ARASAAC (sw.js) y la voz la
+   pone el dispositivo (js/audio.js).
    Pictogramas: Sergio Palao · ARASAAC · licencia CC BY-NC-SA (pictos/LEEME.txt).
    ========================================================================== */
 window.CATALOGO = {{"""]

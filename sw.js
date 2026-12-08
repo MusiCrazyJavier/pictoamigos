@@ -12,7 +12,7 @@
    doble clic) para que el modo offline active.
    ========================================================================== */
 
-const CACHE_VERSION = "pictoamigos-v26";   // v26: ajuste de contenido + ~2.000 audios nuevos
+const CACHE_VERSION = "pictoamigos-v27";   // v27: catálogo de ARASAAC corregido (3 erratas) + 2 audios
 const CACHE = CACHE_VERSION;
 
 // En localhost se usa "red primero" para que los cambios se vean al instante

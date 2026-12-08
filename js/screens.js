@@ -268,9 +268,10 @@ window.Pantallas = (function () {
      Qué hace: escribes una palabra y enseña los pictogramas del catálogo de
      ARASAAC que empiezan igual. Solo aparece con el nivel Avanzado
      (SECCIÓN: NIVEL-DE-CONTENIDO).
-     Esas palabras NO traen MP3: las dice la voz del dispositivo (SECCIÓN:
-     MOTOR-DE-VOZ) y, si su WebP no está en pictos/, la imagen la pide al CDN de
-     ARASAAC y se la queda (SECCIÓN: PWA-OFFLINE). Sin internet y sin WebP local
+     El paquete del instalador (--nivel completo) lleva dentro también sus MP3 y sus
+     WebP, así que se ven y se oyen sin internet. En un paquete más ligero lo que
+     falte lo pide al CDN de ARASAAC y se lo queda (SECCIÓN: PWA-OFFLINE), y la voz
+     la pone el dispositivo (SECCIÓN: MOTOR-DE-VOZ). Sin internet y sin copia local
      queda el texto en su lugar (SECCIÓN: COMPONENTES-UI → imagenPicto).
      ======================================================================== */
   function catalogo(ctx) {
@@ -303,8 +304,8 @@ window.Pantallas = (function () {
 
     const nota = document.createElement("p");
     nota.className = "nota-ajustes";
-    nota.textContent = "Estas palabras son del catálogo completo de ARASAAC: las pronuncia " +
-      "la voz del dispositivo y las imágenes que no estén dentro de la app se descargan.";
+    nota.textContent = "Estas palabras son del catálogo completo de ARASAAC: su voz y su " +
+      "pictograma van incluidos en la app; lo que no esté dentro se descarga y se guarda.";
     raiz.appendChild(nota);
 
     const pie = document.createElement("div");

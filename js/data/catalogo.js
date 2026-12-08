@@ -4,8 +4,9 @@
    Qué controla: el catálogo completo de ARASAAC que usa el nivel de contenido
    AVANZADO para buscar palabras (se genera con tools/niveles-arasaac.py).
    window.CATALOGO: palabra -> ID de pictograma. NO editar a mano.
-   Las imágenes se piden al CDN de ARASAAC si ese WebP no está en pictos/ (sw.js),
-   y las palabras sin MP3 los dice la voz del dispositivo (js/audio.js).
+   El paquete del instalador (--nivel completo) lleva sus MP3 y sus WebP dentro; en
+   un paquete más ligero la imagen la pide al CDN de ARASAAC (sw.js) y la voz la
+   pone el dispositivo (js/audio.js).
    Pictogramas: Sergio Palao · ARASAAC · licencia CC BY-NC-SA (pictos/LEEME.txt).
    ========================================================================== */
 window.CATALOGO = {
@@ -114,8 +115,8 @@ window.CATALOGO = {
   "22:30h": 39369,
   "22:45h": 39368,
   "23": 29284,
-  "23:!5h": 39365,
   "23:00h": 39367,
+  "23:15h": 39365,
   "23:30h": 39366,
   "23:45h": 39375,
   "24": 29286,
@@ -246,8 +247,6 @@ window.CATALOGO = {
   "9:15h": 29520,
   "9:30h": 29522,
   "9:45h": 29546,
-  ":": 3420,
-  "`psicomotricidad": 6193,
   "a mi casa": 40003,
   "a nuestra casa": 40002,
   "a su casa": 39998,
@@ -577,7 +576,7 @@ window.CATALOGO = {
   "aula de apoyo": 33080,
   "aula de educación de adultos": 29915,
   "aula de música": 5914,
-  "aula de psicomotricidad": 10346,
+  "aula de psicomotricidad": 6193,
   "aula de teatro": 33082,
   "aula de tecnología": 31376,
   "aula de TVA": 33084,
@@ -2328,6 +2327,7 @@ window.CATALOGO = {
   "dormir en la silla": 38550,
   "dorsal": 39941,
   "dos cuartos": 5516,
+  "dos puntos": 3420,
   "dosificar": 28639,
   "dragón": 5572,
   "dreidel": 37939,

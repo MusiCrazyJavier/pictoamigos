@@ -51,19 +51,20 @@ Funciona en **móvil, tablet y PC**, con **gestos** para moverse entre pantallas
 - **Pantalla de carga amable** al abrir: mientras llegan los pictogramas y el audio
   se prepara, se muestra un indicador (nunca más de 6 s; sin internet también sale).
 - **Pictogramas incluidos en el paquete** (`pictos/`): salen al instante y
-  **funcionan sin internet**. El instalador lleva 1.979 (los niveles de siempre + el
-  nivel Medio); la versión ligera (`node tools/preparar-dist.mjs --nivel basico`) lleva 219.
-  Si falta alguno, se intenta el CDN de ARASAAC (y se queda guardado) y, en último
-  caso, queda el texto. En el repositorio está el **catálogo completo de ARASAAC**
-  (14.079 pictogramas) para poder elegir qué se distribuye.
+  **funcionan sin internet**. El instalador lleva el **catálogo completo de ARASAAC**
+  (14.090 imágenes, 107 MB) y todos los audios (9.272 MP3), para que el niño pueda ver
+  y oír cualquier palabra sin conexión. La versión ligera
+  (`node tools/preparar-dist.mjs --nivel basico`) lleva 219 imágenes y 311 audios; en
+  ese caso lo que falte se pide al CDN de ARASAAC (y se queda guardado) y, si no hay
+  red, queda el texto.
 - **HOME** con los niveles: Familia · Necesidades · Colores · Formas · Números · Animales · Comidas · Emociones · Ropa · Escuela + **Formar Frases**.
 - **Cuánto contenido ve el niño** se elige en **Ajustes → Contenido** (*Básico · Medio · Avanzado*,
   por defecto Básico): **Medio** añade 10 niveles nuevos con las ~1.800 palabras más útiles del
   catálogo de ARASAAC (con su voz) y **Avanzado** añade un **buscador** con las ~7.200 restantes.
-- **Cada pictograma se pronuncia** al tocarlo: la app incluye los audios en español
-  de las palabras de los niveles Básico y Medio (**2.042 MP3**, generados con
-  **Piper TTS**, voz neuronal) que funcionan aunque el dispositivo no tenga voces
-  instaladas; las palabras del buscador las pronuncia la voz natural del sistema.
+- **Cada pictograma se pronuncia** al tocarlo: la app incluye los audios en español de
+  **todas** las palabras que puede mostrar el nivel Avanzado (**9.272 MP3**, generados con
+  **Piper TTS**, voz neuronal), así que suenan aunque el dispositivo no tenga voces
+  instaladas ni internet. En el navegador también puede usar la voz del dispositivo.
 - **Micrófono en cada tarjeta** para practicar la pronunciación: el niño dice la palabra, la app la compara y, si acierta, sale una **animación de felicitación** («¡Muy bien!» con estrellas). Si falla, una burbuja suave «¡Otra vez!» y vuelve a pronunciar la palabra. **Nunca hay castigos ni errores en rojo.**
   - Dos motores: el del navegador (0 MB) y, si no hay internet o el navegador no lo permite, un **modelo pequeño sin conexión de 34 MB** incluido en `modelos/`.
   - Exigencia ajustable (Fácil / Normal / Estricto) en **Ajustes**.
