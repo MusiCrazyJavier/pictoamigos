@@ -74,8 +74,8 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
-          tagName: v-app-v0.2.0
-          releaseName: "PictoAmigos v0.2.0 (alpha)"
+          tagName: v-app-v0.2.1
+          releaseName: "PictoAmigos v0.2.1 (alpha)"
           releaseBody: |
             **ESTADO: ALPHA** — versión de prueba, aún inestable.
 
@@ -85,8 +85,12 @@ jobs:
             **Versionado:** mientras esté en alpha la versión es0.x; la1.0.0 será
             el primer release maduro y estable.
 
-            Versión0.2.0: catálogo completo de ARASAAC (14.079 pictogramas
-            en WebP), voz Piper y nivel de contenido (Básico/Medio/Avanzado)
+            Versión 0.2.1: el instalador lleva dentro TODA la voz incluida
+            (9.272 audios MP3 con Piper) y las palabras de los tres niveles, de
+            modo que el nivel Avanzado y su buscador funcionan sin internet.
+            Catálogo completo de ARASAAC (14.079 pictogramas en el repositorio;
+            1.979 imágenes van en el paquete y las demás se piden al CDN y se
+            quedan en caché). Nivel de contenido (Básico/Medio/Avanzado)
             configurable en Ajustes.
 
             Conocido en alpha:
