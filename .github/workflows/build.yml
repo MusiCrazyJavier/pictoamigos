@@ -74,8 +74,8 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
-          tagName: v-app-v0.2.1
-          releaseName: "PictoAmigos v0.2.1 (alpha)"
+          tagName: v-app-v0.2.2
+          releaseName: "PictoAmigos v0.2.2 (alpha)"
           releaseBody: |
             **ESTADO: ALPHA** — versión de prueba, aún inestable.
 
@@ -85,13 +85,14 @@ jobs:
             **Versionado:** mientras esté en alpha la versión es0.x; la1.0.0 será
             el primer release maduro y estable.
 
-            Versión 0.2.1: el instalador lleva dentro TODA la voz incluida
-            (9.272 audios MP3 con Piper) y las palabras de los tres niveles, de
-            modo que el nivel Avanzado y su buscador funcionan sin internet.
-            Catálogo completo de ARASAAC (14.079 pictogramas en el repositorio;
-            1.979 imágenes van en el paquete y las demás se piden al CDN y se
-            quedan en caché). Nivel de contenido (Básico/Medio/Avanzado)
-            configurable en Ajustes.
+            Versión 0.2.2: el instalador lleva dentro TODO el contenido, para que
+            funcione sin internet sin límites: el catálogo completo de ARASAAC
+            (14.090 imágenes WebP, 107 MB) y TODA la voz incluida (9.272 audios
+            MP3 generados con Piper, 106 MB). Así el nivel Avanzado y su buscador
+            enseñan y pronuncian cualquier palabra sin red. Catálogo corregido:
+            tres erratas que publicaba ARASAAC (un pictograma llamado «:», otro
+            como «`psicomotricidad» y la hora 23:15 como «23:!5h»). Nivel de
+            contenido (Básico/Medio/Avanzado) configurable en Ajustes.
 
             Conocido en alpha:
             - El micrófono funciona en el NAVEGADOR/PWA y en la app de escritorio

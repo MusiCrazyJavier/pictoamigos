@@ -4,8 +4,9 @@
    Qué controla: el catálogo completo de ARASAAC que usa el nivel de contenido
    AVANZADO para buscar palabras (se genera con tools/niveles-arasaac.py).
    window.CATALOGO: palabra -> ID de pictograma. NO editar a mano.
-   Las imágenes se piden al CDN de ARASAAC si ese WebP no está en pictos/ (sw.js),
-   y las palabras sin MP3 los dice la voz del dispositivo (js/audio.js).
+   El paquete del instalador (--nivel completo) lleva sus MP3 y sus WebP dentro; en
+   un paquete más ligero la imagen la pide al CDN de ARASAAC (sw.js) y la voz la
+   pone el dispositivo (js/audio.js).
    Pictogramas: Sergio Palao · ARASAAC · licencia CC BY-NC-SA (pictos/LEEME.txt).
    ========================================================================== */
 window.CATALOGO = {
