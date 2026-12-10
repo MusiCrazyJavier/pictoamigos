@@ -767,6 +767,21 @@ window.Pantallas = (function () {
 
     raiz.appendChild(ficha);
 
+    /* SECCIÓN: VERSIÓN — al FINAL de Ajustes. La fuente es js/data/version.js
+       (la reescribe tools/preparar-dist.mjs desde tauri.conf.json), así que
+       coincide siempre con la del release. */
+    const cajaVersion = document.createElement("p");
+    cajaVersion.className = "nota-ajustes version-app";
+    cajaVersion.id = "version-app";
+    const num = window.__VERSION__ || "";
+    cajaVersion.textContent = num
+      ? "PictoAmigos · versión " + num + " (alpha)"
+      : "PictoAmigos · versión no disponible";
+    if (window.__BUILD_STAMP__) {
+      cajaVersion.title = "Compilación: " + window.__BUILD_STAMP__;
+    }
+    raiz.appendChild(cajaVersion);
+
     const nota = document.createElement("p");
     nota.className = "nota-ajustes";
     nota.textContent = "Los ajustes se guardan en este dispositivo.";

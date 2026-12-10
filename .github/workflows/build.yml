@@ -103,6 +103,17 @@ jobs:
           prerelease: true
           args: ${{ matrix.args }}
 
+      # Renombra los assets del release para que se vea la plataforma
+      # (1-Windows … 3-Android … 8-macOS). GitHub los lista ordenados por
+      # nombre, así que el número de delante manda en el orden.
+      - name: Ordenar y nombrar los instaladores del release
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash tools/publicar-instaladores.sh
+
       # Copia local de los instaladores por si el paso del release falla:
       # así siempre queda algo descargable desde la ejecución de la CI.
       - name: Guardar instaladores como artefactos
@@ -211,25 +222,36 @@ jobs:
           if-no-files-found: warn
           retention-days: 30
 
-      # El APK también va AL RELEASE (si no, solo queda como artefacto de la
-      # ejecución y hay que bajarse a mano desde Actions). La etiqueta se lee
-      # de tauri.conf.json para que nunca se desincronice de `tagName`.
+      # El APK también va AL RELEASE (si no, solo queda como artefacto y hay
+      # que bajarse a mano desde Actions). El script le pone el nombre
+      # 3-PictoAmigos-<v>-Android.apk (y lo ordena tras Windows).
       - name: Adjuntar el APK al release
         if: always()
         continue-on-error: true
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash tools/publicar-instaladores.sh
+
+      # NOTAS DEL RELEASE — se pone AL FINAL, en este job, porque es el último
+      # en ejecutarse (needs: escritorio): así tauri-action no vuelve a
+      # sobrescribir lo que escribamos aquí.
+      # Solo se lista QUÉ CAMBIA respecto a la versión anterior.
+      - name: Notas del release (diferencias con la anterior)
+        if: always()
+        continue-on-error: true
+        shell: bash
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          set -e
+          set -uo pipefail
           VER="$(node -p "require('./src-tauri/tauri.conf.json').version")"
           TAG="v-app-v${VER}"
-          APK="$(find src-tauri/gen/android/app/build/outputs/apk -name '*.apk' | head -1)"
-          echo "versión=$VER etiqueta=$TAG apk=$APK"
-          test -n "$APK"
-          # Nombre con sentido (si no, sale "app-universal-release.apk" y no
-          # se corresponde con el del README: PictoAmigos_*_arm64.apk)
-          NOMBRE="PictoAmigos_${VER}_arm64.apk"
-          cp "$APK" "/tmp/$NOMBRE"
-          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null
-          gh release upload "$TAG" "/tmp/$NOMBRE" --repo "$GITHUB_REPOSITORY" --clobber
-          echo "APK $NOMBRE adjuntado al release $TAG"
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || { echo "no existe $TAG"; exit 0; }
+          PREV="$(gh api "repos/$GITHUB_REPOSITORY/releases" --jq '.[].tag_name' 2>/dev/null | tr -d ' ' | grep -vx "$TAG" | head -1)"
+          if [ -z "$PREV" ]; then echo "sin versión anterior: se dejan las notas actuales"; exit 0; fi
+          CAMBIOS="$(gh api "repos/$GITHUB_REPOSITORY/compare/$PREV...$TAG" --jq '.commits[] | "- " + (.commit.message | split("\n")[0])' 2>/dev/null || true)"
+          [ -z "$CAMBIOS" ] && CAMBIOS="- Sin cambios registrados frente a $PREV."
+          printf '## Qué hay de nuevo respecto a %s\n\n%s\n' "$PREV" "$CAMBIOS" > /tmp/notas.md
+          echo "--- notas ---"; cat /tmp/notas.md
+          gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --notes-file /tmp/notas.md

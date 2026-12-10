@@ -170,6 +170,22 @@ function tamano(ruta) {
   return total;
 }
 
+/* ---- SECCIÓN: VERSIÓN — se reescribe antes de copiar a dist/ ------------
+   Así el número que se enseña en la app (pantalla de carga y Ajustes) nunca
+   se desincroniza de tauri.conf.json ni del release. ---------------------- */
+const rutaVersion = join(RAIZ, "js", "data", "version.js");
+if (existsSync(rutaVersion)) {
+  const actual = readFileSync(rutaVersion, "utf8");
+  const marcada = `window.__VERSION__ = ${JSON.stringify(version)};`;
+  if (!actual.includes(marcada)) {
+    writeFileSync(rutaVersion, actual.replace(
+      /window\.__VERSION__ = "[^"]*";/, marcada) + (actual.endsWith("\n") ? "" : "\n"));
+    console.log(`  versión sincronizada: ${version}`);
+  }
+} else {
+  console.log("  ! falta js/data/version.js (no se podrá enseñar la versión)");
+}
+
 if (existsSync(DESTINO)) rmSync(DESTINO, { recursive: true, force: true });
 mkdirSync(DESTINO, { recursive: true });
 

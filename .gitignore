@@ -40,3 +40,6 @@ src-tauri/gen/android/.kotlin/
 
 # ---- Extraído del AppImage (pruebas) ----
 squashfs-root/
+
+# ---- Certificado HTTPS local (contiene la CLAVE PRIVADA: nunca subir) ----
+.certificado/

@@ -144,6 +144,129 @@
     setTimeout(esconder, 6000);   // tope máximo
   }
 
+  /* ======================================================================
+     SECCIÓN: INSTALAR-WEBAPP  (ventana emergente en la versión web)
+     --------------------------------------------------------------------------
+     Qué controla: ofrecer instalar la PWA como aplicación, con casilla
+     «no volver a mostrar».
+
+     Reglas:
+       - Solo se muestra si el navegador emite `beforeinstallprompt` (si no lo
+         soporta, el evento nunca llega y no se muestra NADA).
+       - Nunca en la app de escritorio ni en el APK: ahí ya está instalada.
+       - Si el usuario marca «no volver a mostrar» (o ya la instaló), no se
+         vuelve a preguntar: se guarda en localStorage.
+       - Espera a que desaparezca la pantalla de carga para no competir con ella.
+     ==================================================================== */
+  const CLAVE_NO_INSTALAR = "pictoamigos.no-instalar";
+  let eventoInstalacion = null;
+  let capaInstalar = null;
+
+  function ventanaInstalacionDisponible() {
+    try { return localStorage.getItem(CLAVE_NO_INSTALAR) !== "1"; }
+    catch (e) { return true; }
+  }
+
+  function guardarNoMostrar() {
+    try { localStorage.setItem(CLAVE_NO_INSTALAR, "1"); } catch (e) {}
+  }
+
+  function ocultarInstalacion() {
+    if (capaInstalar) { capaInstalar.hidden = true; }
+  }
+
+  function mostrarInstalacion() {
+    if (capaInstalar || !eventoInstalacion || !ventanaInstalacionDisponible()) return;
+    // no pisar la pantalla de carga mientras exista
+    if (document.getElementById("pantalla-carga")) {
+      setTimeout(mostrarInstalacion, 800);
+      return;
+    }
+
+    const capa = document.createElement("div");
+    capa.className = "capa-instalar";
+    capa.id = "capa-instalar";
+    capa.setAttribute("role", "dialog");
+    capa.setAttribute("aria-modal", "true");
+    capa.setAttribute("aria-labelledby", "instalar-titulo");
+
+    const ficha = document.createElement("div");
+    ficha.className = "ficha-instalar";
+
+    const titulo = document.createElement("h2");
+    titulo.id = "instalar-titulo";
+    titulo.textContent = "Instalar PictoAmigos";
+
+    const texto = document.createElement("p");
+    texto.className = "nota-ajustes";
+    texto.textContent = "Añádelo a la pantalla de inicio y ábrelo como una " +
+      "aplicación, con su propio icono y sin barra de navegador. " +
+      "Funciona igual, también sin internet.";
+
+    const acciones = document.createElement("div");
+    acciones.className = "acciones";
+    const botonInstalar = UI.boton("Instalar como aplicación (WebApp)",
+      "boton-primario", async () => {
+        const ev = eventoInstalacion;
+        eventoInstalacion = null;
+        ocultarInstalacion();
+        try { await ev.prompt(); } catch (e) {}
+        try {
+          const r = await ev.userChoice;
+          if (r && r.outcome === "accepted") guardarNoMostrar();
+        } catch (e) {}
+      });
+    const botonAhoraNo = UI.boton("Ahora no", "boton-secundario", () => {
+      const marcado = !!capa.querySelector("#instalar-no-mostrar").checked;
+      ocultarInstalacion();
+      if (marcado) guardarNoMostrar();
+    });
+    acciones.append(botonInstalar, botonAhoraNo);
+
+    const fila = document.createElement("label");
+    fila.className = "fila-no-mostrar";
+    const casilla = document.createElement("input");
+    casilla.type = "checkbox";
+    casilla.id = "instalar-no-mostrar";
+    const textoCasilla = document.createElement("span");
+    textoCasilla.textContent = "No volver a mostrar este aviso";
+    fila.append(casilla, textoCasilla);
+
+    ficha.append(titulo, texto, acciones, fila);
+    capa.appendChild(ficha);
+    document.body.appendChild(capa);
+    capaInstalar = capa;
+
+    // Esc cierra; el foco empieza en el botón principal
+    capa.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        const marcado = !!capa.querySelector("#instalar-no-mostrar").checked;
+        ocultarInstalacion();
+        if (marcado) guardarNoMostrar();
+      }
+    });
+    try { botonInstalar.focus(); } catch (e) {}
+  }
+
+  function prepararInstalacionWeb() {
+    // Solo navegador: en Tauri (escritorio/APK) este evento no llega nunca.
+    if (window.__TAURI_INTERNALS__ || window.__TAURI__) return;
+    if (!ventanaInstalacionDisponible()) return;
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      // Se guarda la invitación y NO se muestra el diálogo nativo del navegador:
+      // usamos el nuestro, con el mismo estilo visual que la app.
+      e.preventDefault();
+      eventoInstalacion = e;
+      setTimeout(mostrarInstalacion, 2600);   // tras la pantalla de carga
+    });
+
+    window.addEventListener("appinstalled", () => {
+      guardarNoMostrar();
+      ocultarInstalacion();
+    });
+  }
+
   /* ---------- ARRANQUE ---------- */
   function iniciar() {
     const vista = document.getElementById("vista");
@@ -167,6 +290,14 @@
       } catch (e) {}
     };
     cajaDiag.hidden = true;   // se muestra SOLO si hay un error
+    // SECCIÓN: VERSIÓN — número visible en la pantalla de carga
+    // (el de Ajustes lo pinta js/screens.js; la fuente es js/data/version.js)
+    const cajaVersion = document.getElementById("carga-version");
+    if (cajaVersion) {
+      cajaVersion.textContent = window.__VERSION__
+        ? "Versión " + window.__VERSION__ : "";
+    }
+
     window.Diag("[" + (window.__BUILD_STAMP__ || "sin marca") + "] esc=" + (window.Voz && Voz.escritorio) +
                 " · esc=" + (window.Voz ? String(Voz.escritorio) : "s/Voz") +
                 " · proto=" + location.protocol +
@@ -192,6 +323,9 @@
     window.addEventListener("pointerdown", desbloquear, { once: true });
     window.addEventListener("keydown", desbloquear, { once: true });
 
+
+    // INSTALAR COMO APP (solo en el navegador; ver SECCIÓN: INSTALAR-WEBAPP)
+    prepararInstalacionWeb();
 
     // PRECARGA: en la app de escritorio se cargan los MP3 y se calienta el
     // reproductor (GStreamer) desde que se abre, para que el primer clic en

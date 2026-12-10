@@ -1,11 +1,46 @@
 > ## 🧪 ESTADO: **ALPHA** (versión de prueba, aún inestable)
 > - ✅ Pictogramas con voz, niveles, formar frases, gestos, PWA, instaladores.
-> - ✅ **Micrófono** de práctica disponible en el **navegador/PWA** y en la **app de escritorio**.
+> - ✅ **Micrófono** de práctica disponible en el **navegador/PWA**, la **app de escritorio**
+>   y la **app de Android**.
 > - ⚠️ Puede haber cambios incompatibles entre versiones alpha: si algo se rompe,
 >   avísame y lo arreglo (diagnóstico: `docs/DOCUMENTACION.md`).
 >
 > **Política de versiones:** mientras dure la alpha la versión será **0.x**
 > (0.1.0, 0.2.0…); **la 1.0.0 se publicará cuando la considere madura y estable**.
+
+---
+
+# 🧩 PictoAmigos — Pictogramas con voz para niños autistas
+
+App de **comunicación aumentativa y alternativa (AAC)** pensada para niños con TEA:
+niveles de pictogramas que **suenan al tocarlos** y una sección para **armar frases de 3 a 4 palabras**.
+Funciona en **móvil, tablet y PC**, con **gestos** para moverse entre pantallas y **modo sin conexión**.
+
+---
+
+## 📌 Índice
+
+### 👉 Cómo instalar en
+
+| Sistema | Fichero |
+|---|---|
+| 🪟 **[Windows](#instalar-windows)** | `PictoAmigos-…-Windows.exe` · `…-Windows.msi` |
+| 🤖 **[Android](#instalar-android)** | `PictoAmigos-…-Android.apk` |
+| 🐧 **[Linux](#instalar-linux)** | `…-Linux.deb` · `…-Linux.AppImage` · `…-Linux.rpm` |
+| 🍎 **[macOS](#instalar-macos)** | `…-macOS.dmg` |
+
+### 📄 El resto del README
+
+- [Compromiso de esta app](#-compromiso-de-esta-app) · [Qué incluye](#-qué-incluye)
+- [Ejecutar la versión web](#-ejecutar-la-versión-web-y-desarrollo) · [Compilar desde el código](#-compilar-desde-el-código)
+- [Práctica de pronunciación (micrófono)](#-práctica-de-pronunciación-micrófono)
+- [Licencia y atribución](#-licencia-y-atribución) · [Créditos](#-créditos-y-licencias)
+- Solucionar: [«no se escucha la voz»](#-solucionar-no-se-escucha-la-voz) ·
+  [«el micrófono no me oye»](#-solucionar-el-micrófono-no-me-oye-o-siempre-dice-otra-vez) ·
+  [«se cierra sola»](#-solucionar-la-app-de-escritorio-se-cierra-sola-al-pasar-el-ratón) ·
+  [«se traba en el primer clic»](#-solucionar-la-app-de-escritorio-se-traba-en-el-primer-clic)
+- Documentación: [`docs/DOCUMENTACION.md`](docs/DOCUMENTACION.md) ·
+  [`docs/INVESTIGACION.md`](docs/INVESTIGACION.md)
 
 ---
 
@@ -35,14 +70,6 @@ familias en esta situación, y por eso **me comprometo públicamente** a que est
 > los que he tratado en el acompañamiento de mi hijo**. **Antes de usarla con un
 > niño, consulta con su equipo terapéutico.** Si detectas un error o algo que pueda
 > perjudicar a un usuario, escríbeme y lo corregiré con prioridad.
-
----
-
-# 🧩 PictoAmigos — Pictogramas con voz para niños autistas
-
-App de **comunicación aumentativa y alternativa (AAC)** pensada para niños con TEA:
-niveles de pictogramas que **suenan al tocarlos** y una sección para **armar frases de 3 a 4 palabras**.
-Funciona en **móvil, tablet y PC**, con **gestos** para moverse entre pantallas y **modo sin conexión**.
 
 ---
 
@@ -78,9 +105,9 @@ Funciona en **móvil, tablet y PC**, con **gestos** para moverse entre pantallas
 
 ---
 
-## 🚀 Cómo ejecutarla
+## 🚀 Ejecutar la versión web (y desarrollo)
 
-**Opción A — servidor local (recomendada):**
+**Opción A — solo en este ordenador (recomendada):**
 
 ```bash
 cd "App Autismo"
@@ -88,13 +115,32 @@ python3 -m http.server 8137
 ```
 Abrir <http://localhost:8137/>
 
-**Opción B — doble clic en `index.html`:**
+**Opción B — desde el móvil u otro equipo de la red:**
+
+Los navegadores **bloquean el micrófono** en `http://192.168.x.x`, así que hay
+que servir por **HTTPS** (para eso están estos scripts):
+
+```bash
+./servidor-https.sh        # Linux y macOS
+servidor-https.bat         # Windows (doble clic)
+```
+
+- Este ordenador: <https://localhost:8143/>
+- Desde el móvil: <https://192.168.x.x:8143/> (la IP la imprime el script)
+- La primera vez aparece el aviso del certificado: **Avanzado → Continuar**.
+
+**Opción C — doble clic en `index.html`:**
 todo funciona excepto el modo sin conexión (los navegadores exigen HTTP para eso).
 
-**Para instalarla como app (móvil/tablet):**
-abrir la URL en el navegador → menú → *«Instalar aplicación»* / *«Añadir a pantalla de inicio»*.
+**Para instalarla como app:** al abrirla en el navegador aparece la ventana
+**«Instalar PictoAmigos»** con el botón *Instalar como aplicación (WebApp)* y una
+casilla *No volver a mostrar este aviso* (solo se ofrece si el navegador lo
+permite; la app de escritorio y el APK no la muestran, ya están instaladas).
+También se puede hacer a mano: menú → *«Instalar aplicación»* /
+*«Añadir a pantalla de inicio»*.
 
-**Para publicarla:** subir la carpeta a cualquier hosting estático (GitHub Pages, Netlify, Vercel, un servidor del colegio). No necesita build ni base de datos.
+**Para publicarla:** subir la carpeta a cualquier hosting estático (GitHub Pages,
+Netlify, Vercel, un servidor del colegio). No necesita build ni base de datos.
 
 ---
 
@@ -116,8 +162,10 @@ js/gestos.js          GESTOS-NAVEGACION    js/screens.js    PANTALLAS (4 pantall
 js/main.js            CONTROLADOR-PRINCIPAL
 js/data/pictos.js     DATOS-PICTOGRAMAS    js/data/niveles.js  DATOS-NIVELES
 js/data/frases.js     DATOS-FRASES
-audio/                MP3 de la voz (260)  pictos/         PICTOS ARASAAC (206)
-modelos/              Vosk sin conexión    tools/           scripts de build
+js/data/version.js    VERSIÓN (la reescribe preparar-dist)
+audio/                MP3 de la voz         pictos/         PICTOS ARASAAC
+modelos/              Vosk sin conexión     tools/          scripts de build
+servidor-https.sh/.bat/.py   SERVIDOR-LOCAL-HTTPS (web por LAN con micrófono)
 ```
 
 Ejemplo de petición de cambio:
@@ -243,6 +291,7 @@ modo que el escaneo de ~6 s ocurre mientras el niño mira la pantalla:
 |---|---|---|
 | **Navegador / PWA** (móvil, tablet, PC) | ✅ funciona | ✅ |
 | **App de escritorio** (Tauri: exe, deb, AppImage) | ✅ funciona (desde 0.1.4) | ✅ |
+| **App de Android** (APK) | ✅ funciona (desde 0.2.2) | ✅ |
 
 **Cómo se arregló en la app de escritorio (0.1.4):** la causa era la **CSP** del
 paquete: sin `'unsafe-eval'` el motor de reconocimiento (Vosk) **no podía arrancar**
@@ -287,59 +336,87 @@ con TEA: nombres del cuerpo, higiene, público/privado, límites y pubertad.
 - Por qué está así y con qué criterios se diseñó: `docs/INVESTIGACION.md` §4bis
   (guías de CHOP, Autismo España, Vanderbilt VKC, Davies et al., Be Safe…).
 
-## 📦 Instalar sin depender del navegador (Tauri)
+## 📦 Instalar la app
 
-La app es 100 % web, pero se puede **empaquetar como programa de escritorio** con
-**Tauri v2**: usa el WebView del sistema (no lleva Chrome dentro) → binarios de
-**5–15 MB** en vez de ~180 MB de Electron.
+La app es 100 % web, pero se **empaqueta** con **Tauri v2**: usa el WebView del
+sistema (no lleva Chrome dentro), así que pesa mucho menos que con Electron
+(~180 MB). Todos los instaladores están en **[Releases](https://github.com/MusiCrazyJavier/pictoamigos/releases)** y la
+CI los publica solos en cada compilación; **el nombre dice de qué sistema son**:
+
+| Sistema | Fichero en Releases |
+|---|---|
+| 🪟 Windows | `PictoAmigos-…-Windows.exe` · `…-Windows.msi` |
+| 🤖 Android | `PictoAmigos-…-Android.apk` |
+| 🐧 Linux | `…-Linux.deb` · `…-Linux.AppImage` · `…-Linux.rpm` |
+| 🍎 macOS | `…-macOS.dmg` |
+
+<a id="instalar-windows"></a>
+### 🪟 Instalar en Windows
+
+1. Descarga **`PictoAmigos-<versión>-Windows.exe`** de Releases.
+2. Doble clic → *Siguiente → Instalar*.
+3. Prefieres el MSI (instalación silenciosa o por script): usa
+   **`PictoAmigos-<versión>-Windows.msi`** → clic derecho → *Instalar*.
+
+<a id="instalar-android"></a>
+### 🤖 Instalar en Android
+
+La app ya se compila para Android y la **CI publica el APK en cada release**.
+
+1. Descarga **`PictoAmigos-<versión>-Android.apk`** de Releases.
+2. Cópialo al móvil y **tócalo** (hay que permitir *«instalar de orígenes
+   desconocidos»* en el gestor de archivos que lo abra).
+   - Con el móvil por USB: `adb install -r PictoAmigos-<versión>-Android.apk`
+
+**Requisitos:** Android 7.0 o superior (minSdk24) · **arm64** (la inmensa
+mayoría de móviles actuales). Pesa ~250 MB porque lleva **todo el contenido
+dentro** (catálogo completo,9.272 audios y modelo de voz) → funciona sin internet.
+
+<a id="instalar-linux"></a>
+### 🐧 Instalar en Linux
+
+- **Debian / Ubuntu / Mint:** `…-Linux.deb` → doble clic, o `sudo dpkg -i fichero.deb`
+- **Cualquier distro:** `…-Linux.AppImage` → `chmod +x fichero && ./fichero`
+  (no se instala; es el más pesado porque lleva sus propias librerías de audio)
+- **Fedora / openSUSE:** `…-Linux.rpm`
+
+<a id="instalar-macos"></a>
+### 🍎 Instalar en macOS
+
+`…-macOS.dmg` → arrastrar *PictoAmigos* a *Aplicaciones*.
+La primera vez: clic derecho → *Abrir* (aviso de seguridad de macOS).
+
+---
+
+## 🛠 Compilar desde el código
 
 | Plataforma | Comando | Resultado |
 |---|---|---|
 | **Linux** | `cd src-tauri && cargo build --release` | `src-tauri/target/release/pictoamigos` |
 | **Instaladores** (deb/AppImage/msi/dmg) | `cargo install tauri-cli` y luego `cargo tauri build` | `src-tauri/target/release/bundle/` |
-| **Android** | `tauri android build --target aarch64 --apk` (o bajarlo del release) | `.apk` |
+| **Android** | `tauri android build --target aarch64 --apk` | `src-tauri/gen/android/app/build/outputs/apk/` |
 | **iOS / macOS** | requiere un Mac con Xcode | `.ipa` / `.dmg` |
 
 - En desarrollo: `python3 -m http.server 8137` y `cargo tauri dev` (abre la app apuntando a ese servidor).
 - Antes de compilar, `tools/preparar-dist.mjs` crea `dist/` con **solo** lo necesario
-  (incluidos los MP3 y el modelo de voz de34 MB → **funciona sin internet**).
+  (incluidos los MP3 y el modelo de voz de 34 MB → **funciona sin internet**).
 - **Sobre la voz en las apps de escritorio:** ninguna usa los modelos de voz de Chrome.
   Aquí se usa la **voz incluida (MP3 de Piper)** + la **voz del sistema** + **Vosk**
   para el micrófono, así que todo funciona **sin conexión** en Tauri.
 
-### 📱 Android (APK)
-
-La app ya se compila para Android y la **CI publica el APK en cada release**.
-
-**Instalar desde el release** (lo más fácil):
-
-1. Entra en **Releases** de GitHub y descarga `PictoAmigos_*_arm64.apk`.
-2. Cópialo al móvil y **tócalo** (ha de permitir *«instalar de orígenes
-   desconocidos»* para el gestor de archivos que lo abra).
-   - Alternativa con el móvil conectado por USB:
-     `adb install -r PictoAmigos_*_arm64.apk`
-
-**Requisitos:** Android7.0 o superior (minSdk24) · arquitectura **arm64**
-(la inmensa mayoría de móviles actuales). Pesa ~250 MB porque lleva **todo
-el contenido dentro** (catálogo completo +9.272 audios + modelo de voz),
-para que funcione sin internet.
-
-**Compilarlo en local:**
+**Para probar la versión web sin instalar nada:**
 
 ```bash
-# una sola vez: SDK/NDK + proyecto Android
-cargo tauri android init --ci          # crea src-tauri/gen/android/ (versionado)
-# en cada cambio
-tauri android build --target aarch64 --apk
-# sale en: src-tauri/gen/android/app/build/outputs/apk/...
+cd "App Autismo"
+python3 -m http.server 8137        # o: ./servidor-https.sh (HTTPS, con micrófono)
 ```
+Abrir <http://localhost:8137/>
 
-Detalles y requisitos exactos (JDK21, NDK27, plataforma37.0): **receta14** en
-`docs/DOCUMENTACION.md`.
+**Micrófono en Android:** funciona con el motor sin conexión (Vosk). El
+reconocimiento del navegador **no se usa a propósito**: en el WebView de Android
+mata el proceso (ver `docs/DOCUMENTACION.md`).
 
-> ⚠️ **Micrófono en Android:** funciona con el motor sin conexión (Vosk). El
-> reconocimiento del navegador **no se usa a propósito**: en el WebView de
-> Android mata el proceso (ver `docs/DOCUMENTACION.md`).
+---
 
 ### Otras opciones valoradas
 
