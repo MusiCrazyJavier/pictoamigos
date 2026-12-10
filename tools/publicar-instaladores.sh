@@ -126,5 +126,23 @@ for f in "${FICHEROS[@]}"; do
   fi
 done
 
+# Limpieza: en el release solo deben quedar los assets con el nombre nuevo.
+# Arrastran restos de ejecuciones antiguas (p. ej. PictoAmigos_0.2.2_arm64.apk
+# o PictoAmigos_aarch64.app.tar.gz) porque el borrado anterior falló en silencio.
+if [ "$PROBAR" != 1 ]; then
+  echo
+  echo "Limpiando assets con nombre antiguo…"
+  gh release view "$TAG" --repo "$REPO" --json assets --jq '.assets[].name' 2>/dev/null \
+    | while IFS= read -r nombre; do
+        [ -z "$nombre" ] && continue
+        case "$nombre" in
+          [1-8]-*) : ;;                      # tiene el nombre nuevo: se queda
+          *) echo "  - $nombre (borrando)"
+             gh release delete-asset "$TAG" "$nombre" --repo "$REPO" --yes >/dev/null 2>&1 \
+               || echo "      ! no se pudo borrar" ;;
+        esac
+      done
+fi
+
 echo
 echo "Hecho. Los assets del release quedan ordenados por número."
