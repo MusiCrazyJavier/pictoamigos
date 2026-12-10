@@ -119,6 +119,14 @@ def generar_certificado(ip):
 class Manejador(SimpleHTTPRequestHandler):
     """Sirve los ficheros con tipos MIME correctos (el .webp y los .mp3)."""
 
+    def do_GET(self):
+        # Los navegadores piden /favicon.ico por convención; el de la app está
+        # en /icons/favicon.png, así que se redirige en vez de devolver un404
+        # (que ensucia la consola del servidor y del navegador).
+        if self.path.split("?")[0] in ("/favicon.ico", "/favicon.png"):
+            self.path = "/icons/favicon.png"
+        super().do_GET()
+
     def end_headers(self):
         # sin caché: así siempre se ve la última versión al desarrollar
         self.send_header("Cache-Control", "no-store")
