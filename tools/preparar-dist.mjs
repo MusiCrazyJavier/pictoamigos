@@ -174,13 +174,18 @@ function tamano(ruta) {
    Así el número que se enseña en la app (pantalla de carga y Ajustes) nunca
    se desincroniza de tauri.conf.json ni del release. ---------------------- */
 const rutaVersion = join(RAIZ, "js", "data", "version.js");
+// Se lee AQUÍ la versión (y no se usa la const `version` de más abajo): esa
+// se declara después y en JS eso es un error (temporal dead zone) -> el build
+// entero fallaba con "Cannot access 'version' before initialization".
+const versionApp = JSON.parse(
+  readFileSync(join(RAIZ, "src-tauri", "tauri.conf.json"), "utf8")).version;
 if (existsSync(rutaVersion)) {
   const actual = readFileSync(rutaVersion, "utf8");
-  const marcada = `window.__VERSION__ = ${JSON.stringify(version)};`;
+  const marcada = `window.__VERSION__ = ${JSON.stringify(versionApp)};`;
   if (!actual.includes(marcada)) {
     writeFileSync(rutaVersion, actual.replace(
       /window\.__VERSION__ = "[^"]*";/, marcada) + (actual.endsWith("\n") ? "" : "\n"));
-    console.log(`  versión sincronizada: ${version}`);
+    console.log(`  versión sincronizada: ${versionApp}`);
   }
 } else {
   console.log("  ! falta js/data/version.js (no se podrá enseñar la versión)");
