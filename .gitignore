@@ -43,3 +43,12 @@ squashfs-root/
 
 # ---- Certificado HTTPS local (contiene la CLAVE PRIVADA: nunca subir) ----
 .certificado/
+
+# ---- Credenciales (nunca subir) ----
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+secrets.*

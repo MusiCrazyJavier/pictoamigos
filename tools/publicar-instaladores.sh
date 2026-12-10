@@ -18,7 +18,7 @@
 #   5-PictoAmigos-<v>-Linux.deb
 #   6-PictoAmigos-<v>-Linux.rpm
 #   7-PictoAmigos-<v>-macOS.dmg
-#   8-PictoAmigos-<v>-macOS.tar.gz     ← al final
+#   8-PictoAmigos-<v>.tar.gz          ← al final (contiene la app .app de macOS)
 #
 # Uso:
 #   bash tools/publicar-instaladores.sh            # sube y borra los viejos
@@ -57,7 +57,7 @@ nuevo_nombre() {
     *.deb)      echo "5-${BASE}-Linux.deb" ;;
     *.rpm)      echo "6-${BASE}-Linux.rpm" ;;
     *.dmg)      echo "7-${BASE}-macOS.dmg" ;;
-    *.tar.gz)   echo "8-${BASE}-macOS.tar.gz" ;;
+    *.tar.gz)   echo "8-${BASE}.tar.gz" ;;
     *)          return 1 ;;
   esac
 }
