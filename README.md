@@ -29,6 +29,9 @@ Funciona en **móvil, tablet y PC**, con **gestos** para moverse entre pantallas
 | 🐧 **[Linux](#instalar-linux)** | `…-Linux.deb` · `…-Linux.AppImage` · `…-Linux.rpm` |
 | 🍎 **[macOS](#instalar-macos)** | `…-macOS.dmg` |
 
+🌐 **¿Probarla sin instalar?** → **[PictoAmigos en el navegador](https://musicrazyjavier.github.io/pictoamigos/)**
+(publicada con GitHub Pages: PWA con el catálogo completo, voz y micrófono de práctica).
+
 ### 📄 El resto del README
 
 - [Compromiso de esta app](#-compromiso-de-esta-app) · [Qué incluye](#-qué-incluye)
