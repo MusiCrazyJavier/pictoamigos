@@ -104,7 +104,9 @@ familias en esta situación, y por eso **me comprometo públicamente** a que est
 - **Formar Frases**: imagen + 3 o 4 palabras desordenadas → el niño las toca en orden (p. ej. *«El perro juega»*, *«El niño come dulces»*) y al terminar se lee la frase completa con un refuerzo positivo.
 - **Gestos**: deslizar ← → cambiar de nivel/frase · deslizar desde el borde izquierdo = atrás · ratón y flechas del teclado en PC.
 - **Tarjetas amigables** de esquinas redondeadas, fondos claros, sin parpadeos ni estímulos que distraigan.
-- **PWA**: se instala como app en el móvil/tablet y funciona **sin internet** una vez usada.
+- **PWA**: se instala como app en el móvil/tablet. Funciona **sin internet con lo
+  que ya hayas usado** (pictogramas abiertos y audios reproducidos se quedan en la
+  caché del navegador); el **catálogo completo** solo va dentro de los instaladores.
 
 ---
 

@@ -199,9 +199,13 @@
 
     const texto = document.createElement("p");
     texto.className = "nota-ajustes";
+    // Sin prometer «funciona igual sin internet»: eso no se puede sostener en
+    // la versión web. El caché del navegador solo guarda lo que ya se ha usado
+    // (el contenido completo son ~263 MB:137 MB de pictogramas +126 MB de
+    // audio, imposible de precachear de forma fiable). Las promesas de
+    // «todo dentro» son de los instaladores (escritorio/Android), no de la PWA.
     texto.textContent = "Añádelo a la pantalla de inicio y ábrelo como una " +
-      "aplicación, con su propio icono y sin barra de navegador. " +
-      "Funciona igual, también sin internet.";
+      "aplicación, con su propio icono y sin barra de navegador.";
 
     const acciones = document.createElement("div");
     acciones.className = "acciones";
