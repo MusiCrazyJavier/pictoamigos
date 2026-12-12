@@ -14,7 +14,7 @@
        ========================================================================== -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="PictoAmigos: app de pictogramas con voz para niños autistas. Niveles, frases y gestos.">
+  <meta name="description" content="PictoAmigos: app de pictogramas con voz para niños autistas. Niveles, frases y micrófono.">
   <meta name="theme-color" content="#2F6FED">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -45,8 +45,9 @@
 
     <!-- SECCIÓN: CABECERA (botón atrás, título, ajustes) -->
     <header class="cabecera" id="cabecera">
-      <button class="boton-icono" id="boton-volver" aria-label="Volver" hidden>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <button class="boton-icono" id="boton-volver" aria-label="Ir al inicio" title="Inicio" hidden>
+        <!-- Casita: vuelve al menú principal (antes era una flecha de "atrás") -->
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.8 12 3.6l8.5 7.2M5.8 9.6V20.4h12.4V9.6M9.7 20.4v-5.1h4.6v5.1" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
       <h1 class="titulo-app" id="titulo-cabecera">PictoAmigos</h1>
       <button class="boton-icono" id="boton-ajustes" aria-label="Ajustes">
@@ -83,7 +84,6 @@
   <script src="js/mic.js"></script>
   <script src="js/contenido.js"></script>
   <script src="js/ui.js"></script>
-  <script src="js/gestos.js"></script>
   <script src="js/screens.js"></script>
   <script src="js/main.js"></script>
 </body>

@@ -36,8 +36,8 @@
 | 8 | Consistencia y previsibilidad (reduce la ansiedad) | Barra superior siempre igual, botón atrás siempre en el mismo sitio, la app **siempre arranca en HOME** | **CONTROLADOR-PRINCIPAL** |
 | 9 | Movimientos predecibles; algunos usuarios son sensibles al movimiento | Animaciones cortas (≤ 0,35 s) y **respeto a `prefers-reduced-motion`** | **SISTEMA-DISEÑO** (`I`, `K`) |
 | 10 | Accesibilidad cognitiva + WCAG | Contraste alto, foco visible, `aria-live` para anunciar, sin parpadeos | **SISTEMA-DISEÑO** (`K`), **NÚCLEO-HTML** |
-| 11 | Móvil + tablet + PC (y uso en aula con conexión irregular) | PWA: se instala como app y **funciona sin internet** una vez usada | **PWA-IDENTIDAD**, **PWA-OFFLINE** |
-| 12 | Desplazamiento natural entre pantallas | Gestos: deslizar izq/der, volver desde el borde, ratón y flechas del teclado | **GESTOS-NAVEGACION** |
+| 11 | Móvil + tablet + PC (y uso en aula con conexión irregular) | PWA: se instala como app y **funciona sin internet con lo que ya se haya usado** (el catálogo completo solo va en los instaladores) | **PWA-IDENTIDAD**, **PWA-OFFLINE** |
+| 12 | Evitar cambios de pantalla sin querer (un niño que arrastra una tarjeta) | **Sin gestos de deslizar** (se eliminaron): navegación solo con el botón de la casita del menú principal | **CONTROLADOR-PRINCIPAL** |
 | 13 | Sin fricción operativa | **Doble fuente de voz**: MP3 incluidos (siempre funcionan) + Web Speech API si el sistema tiene voces; velocidad ajustable | **MOTOR-DE-VOZ**, **SONIDOS-LOCALES**, **GENERADOR-DE-AUDIOS** |
 | 14 | Diferenciar categorías por color (Goossens'/Fitzgerald) | Cada nivel tiene un fondo de color suave propio (sin saturación) | **DATOS-NIVELES** (`color`) |
 

@@ -5,7 +5,7 @@
    - Estado: { pantalla, nivelId, fraseIdx, retorno }
    - Pantallas disponibles: "home" | "nivel" | "frases" | "ajustes"
    - Cambia el título de la cabecera y muestra/oculta el botón de atrás.
-   - Arranca los gestos (SECCIÓN: GESTOS-NAVEGACION) y el service worker.
+   - Arranca el service worker (SECCIÓN: PWA-OFFLINE).
    Cómo modificar:
      - Pantalla inicial: buscar PANTALLA_INICIAL.
      - Añadir una pantalla nueva:
@@ -22,8 +22,7 @@
   const estado = {
     pantalla: PANTALLA_INICIAL,
     nivelId: null,
-    fraseIdx: 0,
-    retorno: null          // pantalla desde la que se abrió Ajustes
+    fraseIdx: 0
   };
 
   const TITULOS = {
@@ -50,36 +49,18 @@
     creditos: () => Pantallas.creditos(ctx)
   };
 
-  /* ---------- NAVEGACIÓN ---------- */
-  function irA(pantalla, datos, sinApilar) {
+  /* ---------- NAVEGACIÓN ----------
+     De un solo botón: la CASITA de la cabecera vuelve al menú principal.
+     Ya no hay gestos de deslizar (SECCIÓN: GESTOS-NAVEGACION eliminada) ni
+     pila de "volver a la pantalla anterior": menos formas de salir sin querer. */
+  function irA(pantalla, datos) {
     if (!PANTALLAS_DE_ABAJO[pantalla]) return;
-    // Pantallas "apilables" (Ajustes, Créditos): al volver se regresa a la anterior
-    if (!sinApilar && (pantalla === "ajustes" || pantalla === "creditos")
-        && estado.pantalla !== pantalla) {
-      estado.retorno = {
-        pantalla: estado.pantalla,
-        nivelId: estado.nivelId,
-        fraseIdx: estado.fraseIdx,
-        anterior: estado.retorno || null      // pila para no perder el origen
-      };
-    }
-    if (pantalla === "home") estado.retorno = null;
     estado.pantalla = pantalla;
     Object.assign(estado, datos || {});
     render();
   }
 
-  function volver() {
-    if (estado.retorno) {
-      const r = estado.retorno;
-      estado.retorno = r.anterior || null;
-      irA(r.pantalla, { nivelId: r.nivelId, fraseIdx: r.fraseIdx }, true);
-      return;
-    }
-    if (estado.pantalla !== PANTALLA_INICIAL) irA(PANTALLA_INICIAL);
-  }
-
-  const ctx = { irA, volver, estado };
+  const ctx = { irA, estado };
 
   /* ---------- PINTAR PANTALLA ---------- */
   function render() {
@@ -307,8 +288,6 @@
                 " · proto=" + location.protocol +
                 " · tauri=" + (window.__TAURI_INTERNALS__ ? "si" : "no"));
 
-
-
     // Registro de errores: sirve para diagnosticar la app empaquetada
     // (verlos con: WEBKIT_DEBUG=1 ./pictoamigos)
     window.addEventListener("error", (e) => {
@@ -320,13 +299,10 @@
       console.error("[PictoAmigos] promesa rechazada:", e.reason);
     });
 
-
-
     // El primer toque desbloquea el audio (requisito de los navegadores)
     const desbloquear = () => { Voz.desbloquearAudio(); };
     window.addEventListener("pointerdown", desbloquear, { once: true });
     window.addEventListener("keydown", desbloquear, { once: true });
-
 
     // INSTALAR COMO APP (solo en el navegador; ver SECCIÓN: INSTALAR-WEBAPP)
     prepararInstalacionWeb();
@@ -338,15 +314,13 @@
       setTimeout(() => { try { Voz.precargar(); } catch (e) {} }, 300);
     }
 
-    // Botones de la cabecera
-    document.getElementById("boton-volver").addEventListener("click", volver);
+    // Botón de la cabecera: la CASITA vuelve siempre al menú principal
+    document.getElementById("boton-volver").addEventListener("click", () => {
+      if (estado.pantalla !== PANTALLA_INICIAL) irA(PANTALLA_INICIAL);
+    });
     document.getElementById("boton-ajustes").addEventListener("click", () => {
       if (estado.pantalla !== "ajustes") irA("ajustes");
     });
-
-    // Gestos (se instalan una sola vez; cada pantalla define sus acciones)
-    Gestos.instalar(vista);
-    Gestos.actualizar({});
 
     render();
 

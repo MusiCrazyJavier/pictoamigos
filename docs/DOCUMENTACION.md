@@ -52,7 +52,6 @@ REGLAS A RESPETAR:
 | **EMPACADO-TAURI** | `src-tauri/` + `tools/preparar-dist.mjs` | Versión de escritorio/móvil (Tauri v2) que no depende de un navegador. `preparar-dist.mjs --nivel` elige qué contenido va dentro; `tauri.conf.json` fija **`--nivel completo`** (catálogo ARASAAC entero: 14.090 imágenes + 9.272 audios). |
 | **MOTOR-DE-VOZ** | `js/audio.js` | Todo el sonido: voz incluida (MP3) y voz del dispositivo (Web Speech API), velocidad, campanita. **En la app de escritorio (Tauri) usa solo los MP3** por `EN_ESCRITORIO`, para evitar bloqueos de WebKitGTK. |
 | **COMPONENTES-UI** | `js/ui.js` | Tarjetas, botones, imágenes con respaldo, avisos y barajado. |
-| **GESTOS-NAVEGACION** | `js/gestos.js` | Deslizar (izquierda/derecha/borde), ratón y teclado. |
 | **PANTALLAS** | `js/screens.js` | Contenido y lógica de las 4 pantallas (ver subsecciones abajo). |
 | **MICRÓFONO-PRACTICA** | `js/mic.js` | Práctica de pronunciación: comparador de voz, motor del navegador y motor offline (Vosk). Códigos de error: `sin-permiso`, `sin-voz`, `tiempo`, `red`, `sin-motor`, `modelo-no-encontrado`, `modelo-fallo`, `sin-biblioteca`, `sin-modelo`, `escritorio-sin-mic`. En la app de escritorio funciona desde la **0.1.4**: la CSP lleva `script-src … 'unsafe-eval'` (sin él el trabajador de Vosk no arrancaba) y el modelo se le pasa por URL directa (`tauri://`). |
 | **CONTROLADOR-PRINCIPAL** | `js/main.js` | Estado, navegación, cabecera, arranque y registro del modo offline. |
@@ -266,9 +265,13 @@ poco útiles para AAC (-2). El nivel Básico **nunca se repite** en los demás.
 2. Registrarla en **CONTROLADOR-PRINCIPAL** (`js/main.js`) dentro de `PANTALLAS_DE_ABAJO` y `TITULOS`.
 3. Navegar con `ctx.irA("miPantalla", { datos })`.
 
-### 7. Cambiar los gestos
-Archivo: **GESTOS-NAVEGACION** → constantes `UMBRAL` y `BORDE`.
-Las acciones por pantalla se declaran con `Gestos.actualizar({ siguiente, anterior, volver })`.
+### 7. Navegación (sin gestos)
+**GESTOS-NAVEGACION se eliminó**: el deslizar cambiaba de pantalla sin querer
+(un niño que arrastra una tarjeta podía cambiar de nivel a mitad del gesto).
+Ahora la navegación es de **un solo botón**: la **casita** de la cabecera
+(`#boton-volver` en `index.html`, `SECCIÓN: CONTROLADOR-PRINCIPAL` en
+`js/main.js`) vuelve al menú principal. El fichero `js/gestos.js` ya no existe
+ni se carga desde `index.html` ni desde la caché de `sw.js`.
 
 ### 8. Cambiar la práctica de pronunciación (micrófono)
 - **Exigencia** (cuánto se parece para contar como acierto): `UMBRALES` en **COMPARADOR-DE-VOZ**
@@ -520,7 +523,6 @@ index.html
          ├── contenido.js ............ NIVEL-DE-CONTENIDO (Básico / Medio / Avanzado)
          ├── audio.js ................ MOTOR-DE-VOZ       (habla, detiene, campanita)
          ├── ui.js ................... COMPONENTES-UI     (tarjetas, botones, avisos)
-         ├── gestos.js ............... GESTOS-NAVEGACION  (swipe, ratón, teclado)
          ├── screens.js .............. PANTALLAS          (home, nivel, frases, catalogo, ajustes)
          └── main.js ................. CONTROLADOR-PRINCIPAL (estado + navegación)
 
@@ -548,7 +550,7 @@ Comprobaciones mínimas:
    - Casi → burbuja «¡Otra vez!» y se vuelve a pronunciar la palabra.
    - Sin permiso / sin conexión → aviso para el adulto (nunca un error rojo para el niño).
 4. Ajustes → aparecen *Botón de micrófono*, *Cuán estricto*, *Cómo escucha* y *Descargar voz sin conexión*.
-5. Gesto deslizar → cambia de nivel / de frase; el borde izquierdo = atrás.
+5. Cabecera → la **casita** vuelve al menú principal (no hay gestos de deslizar).
 6. Formar Frases → al tocar opciones suenan; al ordenarlas bien aparece **«¡Muy bien!»** y se lee la frase.
 7. Ajustes → cambiar velocidad y probar la voz.
 8. **Sección restringida**: en Ajustes los **dos interruptores** (Autocuidado · Temas sensibles)
@@ -618,7 +620,6 @@ App Autismo/
 │   ├── vendor/
 │   │   └── vosk.js          VOZ-OFFLINE (Vosk, 5,6 MB, no editar)
 │   ├── ui.js                COMPONENTES-UI (incluye BOTÓN-DE-MICRÓFONO y FELICITACIONES)
-│   ├── gestos.js            GESTOS-NAVEGACION
 │   ├── screens.js           PANTALLAS (+ 7 subsecciones)
 │   ├── main.js              CONTROLADOR-PRINCIPAL
 │   └── data/

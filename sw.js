@@ -36,7 +36,6 @@ const SHELL = [
   "./js/mic.js",
   "./js/audio.js",
   "./js/ui.js",
-  "./js/gestos.js",
   "./js/screens.js",
   "./js/main.js",
   "./manifest.json",

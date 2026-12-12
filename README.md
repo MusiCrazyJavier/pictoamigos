@@ -101,8 +101,8 @@ familias en esta situación, y por eso **me comprometo públicamente** a que est
   - **Tolerante a muletillas y variantes**: cuenta como acierto si el niño dice la
     palabra sola o acompañada (`el ocho`, `número uno`, `es un león`, `dame diez`),
     si devuelve la cifra (`8` = ocho) o un sinónimo (`pescado` = pez).
-- **Formar Frases**: imagen + 3 o 4 palabras desordenadas → el niño las toca en orden (p. ej. *«El perro juega»*, *«El niño come dulces»*) y al terminar se lee la frase completa con un refuerzo positivo.
-- **Gestos**: deslizar ← → cambiar de nivel/frase · deslizar desde el borde izquierdo = atrás · ratón y flechas del teclado en PC.
+- **Formar Frases**: imagen + 3 o 4 palabras desordenadas → el niño las **arrastra** (o las toca) en orden (p. ej. *«El perro juega»*, *«El niño come dulces»*) y al terminar se lee la frase completa con un refuerzo positivo.
+- **Botón de inicio (casita)** en la cabecera: vuelve al menú principal desde cualquier pantalla. (Los gestos de deslizar se eliminaron: cambiaban de pantalla sin querer.)
 - **Tarjetas amigables** de esquinas redondeadas, fondos claros, sin parpadeos ni estímulos que distraigan.
 - **PWA**: se instala como app en el móvil/tablet. Funciona **sin internet con lo
   que ya hayas usado** (pictogramas abiertos y audios reproducidos se quedan en la
@@ -163,7 +163,7 @@ cada parte tiene un nombre de sección.
 index.html            NÚCLEO-HTML          manifest.json    PWA-IDENTIDAD
 css/styles.css        SISTEMA-DISEÑO       sw.js            PWA-OFFLINE
 js/audio.js           MOTOR-DE-VOZ         js/ui.js         COMPONENTES-UI
-js/gestos.js          GESTOS-NAVEGACION    js/screens.js    PANTALLAS (4 pantallas)
+js/screens.js         PANTALLAS (home, nivel, frases, buscador, ajustes)
 js/main.js            CONTROLADOR-PRINCIPAL
 js/data/pictos.js     DATOS-PICTOGRAMAS    js/data/niveles.js  DATOS-NIVELES
 js/data/frases.js     DATOS-FRASES

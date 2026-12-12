@@ -111,7 +111,7 @@ button { font-family: inherit; }
   color: var(--tinta-suave);
 }
 
-.pista-gestos {
+.pista-ayuda {
   margin: 18px 0 4px;
   text-align: center;
   font-size: 15px;
@@ -625,17 +625,102 @@ button { font-family: inherit; }
   font-weight: 800;
   cursor: pointer;
 }
-.hueco.lleno { border-style: solid; border-color: #BBD0F5; background: #F3F7FF; }
+/* ACIERTO: el picto se queda y la zona punteada queda en VERDE tenue */
+.hueco.lleno { border-style: dashed; border-color: #A6D9B6; background: #F1FAF4; }
 .hueco .pictograma { max-height: 56px; max-width: 76px; }
-.hueco.pulsa  { animation: pulso .5s ease-in-out 2; }
+/* FALLO (toco en mal sitio / suelto en mal hueco): SOLO parpadean las líneas
+   en rojo tenue; el fondo NO cambia. */
+.hueco.pulsa,
+.hueco.error { animation: parpadeo-error .42s ease-in-out 3; }
+.hueco.lleno.error { animation-name: parpadeo-error-lleno; }
+@keyframes parpadeo-error {
+  0%, 100% { border-color: #C9D4E3; }
+  50%      { border-color: #EE9A9A; }
+}
+@keyframes parpadeo-error-lleno {
+  0%, 100% { border-color: #A6D9B6; }
+  50%      { border-color: #EE9A9A; }
+}
+/* Hueco bajo el dedo mientras se arrastra (solo los vacíos) */
+.hueco.sobre:not(.lleno) { border-color: var(--primaria); background: #EAF1FF; }
 .hueco.lleno .etiqueta { font-size: 17px; }
 
-.opciones {
+/* Opciones de Formar Frases: SIEMPRE en UNA sola fila, todas del mismo
+   tamaño y debajo de los huecos. Sin esto, .tarjeta (width:100%) hacía que
+   cada tarjeta ocupara una fila entera: salían "en forma descendente". */
+.pantalla-frases .opciones {
   display: flex;
-  flex-wrap: wrap;
   justify-content: center;
-  gap: 12px;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: 8px;
 }
+.pantalla-frases .opciones .tarjeta-palabra {
+  flex: 1 1 0;                 /* se reparten el ancho por igual */
+  width: auto;                 /* anula el width:100% de .tarjeta */
+  min-width: 0;
+  max-width: 168px;            /* que no se estiren demasiado en PC */
+  height: 150px;               /* MISMA altura para todas */
+  gap: 4px;
+  padding: 8px 4px;
+  font-size: 17px;
+  touch-action: none;          /* imprescindible para arrastrar con el dedo */
+  user-select: none;
+  -webkit-user-select: none;
+}
+.pantalla-frases .opciones .tarjeta-palabra.arrastrando {
+  opacity: .3;
+  transform: none;
+}
+.pantalla-frases .opciones .tarjeta-palabra .contenedor-imagen {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+}
+.pantalla-frases .opciones .tarjeta-palabra .pictograma {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+.pantalla-frases .opciones .tarjeta-palabra .etiqueta {
+  flex: 0 0 auto;
+  font-size: 16px;
+  line-height: 1.1;
+  max-height: 2.3em;           /* dos líneas como máximo */
+  overflow: hidden;
+}
+
+/* Copia flotante que sigue el dedo/ratón mientras se arrastra */
+.fantasma-arrastr {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 900;
+  pointer-events: none;
+  margin: 0;
+  transform-origin: top left;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 8px 4px;
+  font-size: 17px;
+  background: #FFFFFF;
+  box-shadow: 0 12px 26px rgba(31, 42, 55, .28);
+  border-color: var(--primaria);
+  transition: none;            /* mientras se arrastra no hay retardo */
+}
+.fantasma-arrastr.regresando { transition: transform .22s ease, opacity .22s ease; }
+.fantasma-arrastr .contenedor-imagen { min-height: 0; width: 100%; }
+.fantasma-arrastr .pictograma {
+  width: auto; height: auto;
+  max-width: 100%; max-height: 96px;
+  object-fit: contain;
+}
+.fantasma-arrastr .etiqueta { font-size: 16px; line-height: 1.1; }
 
 .acciones {
   display: flex;
@@ -793,10 +878,6 @@ button { font-family: inherit; }
   25%      { transform: translateX(-7px); }
   50%      { transform: translateX(7px); }
   75%      { transform: translateX(-4px); }
-}
-@keyframes pulso {
-  0%, 100% { border-color: #C9D4E3; }
-  50%      { border-color: var(--primaria); background: #EAF1FF; }
 }
 .sacudir { animation: sacudir .35s ease-in-out; }
 

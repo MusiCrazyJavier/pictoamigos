@@ -13,7 +13,8 @@
    Reglas (no romper):
      - Tocar cualquier pictograma debe pronunciar su palabra.
      - Las tarjetas conservan esquinas redondeadas (SECCIÓN: SISTEMA-DISEÑO).
-     - Las pantallas usan los gestos de SECCIÓN: GESTOS-NAVEGACION.
+     - La navegación es con el botón de la casita (menú principal): no hay
+       gestos de deslizar (SECCIÓN: GESTOS-NAVEGACION eliminada).
    ========================================================================== */
 
 window.Pantallas = (function () {
@@ -116,12 +117,10 @@ window.Pantallas = (function () {
     }
 
     const pista = document.createElement("p");
-    pista.className = "pista-gestos";
+    pista.className = "pista-ayuda";
     pista.textContent = "Toca una tarjeta para empezar";
     raiz.appendChild(pista);
 
-    // En el home los gestos horizontales no hacen nada (es la pantalla raíz)
-    Gestos.actualizar({});
     return raiz;
   }
 
@@ -240,24 +239,11 @@ window.Pantallas = (function () {
     raiz.appendChild(rejilla);
 
     const pista = document.createElement("p");
-    pista.className = "pista-gestos";
+    pista.className = "pista-ayuda";
     pista.textContent = puedePracticar
       ? "Toca un pictograma para escucharlo · pulsa el micrófono para practicar"
-      : "Toca un pictograma para escucharlo · desliza para cambiar de nivel";
+      : "Toca un pictograma para escucharlo";
     raiz.appendChild(pista);
-
-    // Gestos: izquierda/derecha = siguiente/anterior nivel · borde = volver
-    Gestos.actualizar({
-      siguiente: () => {
-        const sig = (indice + 1) % lista.length;
-        ctx.irA("nivel", { nivelId: lista[sig].id });
-      },
-      anterior: () => {
-        const ant = (indice - 1 + lista.length) % lista.length;
-        ctx.irA("nivel", { nivelId: lista[ant].id });
-      },
-      volver: () => ctx.volver()
-    });
 
     return raiz;
   }
@@ -360,7 +346,6 @@ window.Pantallas = (function () {
     buscar();
     setTimeout(() => caja.focus(), 60);
 
-    Gestos.actualizar({ volver: () => ctx.volver() });
     return raiz;
   }
 
@@ -430,8 +415,14 @@ window.Pantallas = (function () {
         const tarjeta = UI.tarjetaPalabra({
           palabra: p.t,
           pictoId: p.p ? idDe(p.p) : null,
-          onClic: () => alTocarOpcion(ind, tarjeta)
+          onClic: () => {
+            // Al terminar un arrastre el navegador dispara también un clic:
+            // no se debe contar como un toque (ya se resolvió al soltar).
+            if (Date.now() < ignorarClicHasta) return;
+            alTocarOpcion(ind, tarjeta);
+          }
         });
+        prepararArrastre(tarjeta, ind);
         opciones.appendChild(tarjeta);
       });
     }
@@ -470,6 +461,152 @@ window.Pantallas = (function () {
         tarjeta.classList.add("sacudir");
         const hueco = huecos.children[esperado];
         if (hueco) { hueco.classList.remove("pulsa"); void hueco.offsetWidth; hueco.classList.add("pulsa"); }
+      }
+    }
+
+    /* ======================================================================
+       SECCIÓN: ARRASTRAR-Y-SOLTAR  (Formar Frases)
+       ----------------------------------------------------------------------
+       Qué hace: además de tocar (que sigue funcionando igual), el niño puede
+       ARRASTRAR la tarjeta hasta el hueco.
+         - Acierto -> la tarjeta se queda en el hueco y el hueco queda en
+                      VERDE tenue  (ver .hueco.lleno en css/styles.css).
+         - Fallo   -> la tarjeta VUELVE a su sitio y el hueco parpadea en
+                      ROJO tenue, SOLO las líneas (.hueco.error).
+         - Soltar en el vacío -> vuelve sola, sin aviso.
+       Cómo funciona: se arrastra una copia (el "fantasma") con position:fixed,
+       para no pelearse con el layout; la tarjeta original solo se atenúa.
+       Nota: pointer events = lo mismo con ratón, dedo y lápiz.
+       ==================================================================== */
+    let arrastre = null;
+    let ignorarClicHasta = 0;
+    let huecoResaltado = null;
+
+    function prepararArrastre(tarjeta, ind) {
+      tarjeta.addEventListener("pointerdown", (ev) => {
+        if (ev.button !== undefined && ev.button !== 0) return;
+        arrastre = { ind, tarjeta, id: ev.pointerId,
+                     x0: ev.clientX, y0: ev.clientY,
+                     activo: false, fantasma: null };
+        // El dedo/ratón se queda con la tarjeta aunque salga de ella
+        try { tarjeta.setPointerCapture(ev.pointerId); } catch (e) {}
+      });
+
+      tarjeta.addEventListener("pointermove", (ev) => {
+        if (!arrastre || arrastre.id !== ev.pointerId) return;
+        if (!arrastre.activo) {
+          // Umbral: por debajo de8 px es un toque, no un arrastre
+          if (Math.hypot(ev.clientX - arrastre.x0, ev.clientY - arrastre.y0) < 8) return;
+          arrastre.activo = true;
+          arrastre.fantasma = crearFantasma(arrastre);
+          document.body.appendChild(arrastre.fantasma);
+          tarjeta.classList.add("arrastrando");
+        }
+        moverFantasma(arrastre, ev.clientX, ev.clientY);
+        resaltarHueco(ev.clientX, ev.clientY);
+      });
+
+      const terminar = (ev, cancelado) => {
+        if (!arrastre || arrastre.id !== ev.pointerId) return;
+        const a = arrastre;
+        arrastre = null;
+        try { tarjeta.releasePointerCapture(ev.pointerId); } catch (e) {}
+        if (!a.activo) return;                 // fue un toque: lo gestiona el clic
+        ignorarClicHasta = Date.now() + 500;   // su clic posterior no cuenta
+        limpiarResaltado();
+        const destino = cancelado ? null : huecoBajo(ev.clientX, ev.clientY);
+        if (destino) soltarArrastrado(a, destino);
+        else devolverFantasma(a);              // soltó fuera: vuelve sola
+      };
+
+      tarjeta.addEventListener("pointerup", terminar);
+      tarjeta.addEventListener("pointercancel", (ev) => terminar(ev, true));
+    }
+
+    /** Copia flotante de la tarjeta, colocada donde el dedo la cogió. */
+    function crearFantasma(a) {
+      const r = a.tarjeta.getBoundingClientRect();
+      const g = a.tarjeta.cloneNode(true);
+      g.classList.remove("arrastrando", "colocada", "sacudir");
+      g.classList.add("fantasma-arrastr");
+      g.style.width = r.width + "px";
+      g.style.height = r.height + "px";
+      g.style.transform = `translate(${r.left}px, ${r.top}px)`;
+      a.dx = a.x0 - r.left;                    // dónde lo ha cogido
+      a.dy = a.y0 - r.top;
+      return g;
+    }
+
+    function moverFantasma(a, x, y) {
+      if (!a.fantasma) return;
+      a.fantasma.style.transform =
+        `translate(${Math.round(x - a.dx)}px, ${Math.round(y - a.dy)}px)`;
+    }
+
+    /** Anima el fantasma hasta (x,y) con la escala indicada y lo quita. */
+    function moverFantasmaA(a, x, y, escala, alTerminar) {
+      const g = a.fantasma;
+      if (!g) { a.tarjeta.classList.remove("arrastrando"); if (alTerminar) alTerminar(); return; }
+      g.classList.add("regresando");
+      g.style.transform =
+        `translate(${Math.round(x)}px, ${Math.round(y)}px) scale(${escala})`;
+      setTimeout(() => {
+        g.remove();
+        a.tarjeta.classList.remove("arrastrando");
+        if (alTerminar) alTerminar();
+      }, 230);
+    }
+
+    function devolverFantasma(a, alTerminar) {
+      const r = a.tarjeta.getBoundingClientRect();
+      moverFantasmaA(a, r.left, r.top, 1, alTerminar);
+    }
+
+    function huecoBajo(x, y) {
+      const el = document.elementFromPoint(x, y);
+      return el && el.closest ? el.closest(".hueco") : null;
+    }
+
+    function resaltarHueco(x, y) {
+      const h = huecoBajo(x, y);
+      if (h === huecoResaltado) return;
+      limpiarResaltado();
+      huecoResaltado = h;
+      if (h) h.classList.add("sobre");
+    }
+
+    function limpiarResaltado() {
+      if (huecoResaltado) huecoResaltado.classList.remove("sobre");
+      huecoResaltado = null;
+    }
+
+    function soltarArrastrado(a, hueco) {
+      const p = frase.palabras[a.ind];
+      const pos = Number(hueco.dataset.pos);
+      const esperado = estadoFrase.elegidas.length;
+      const acierto = (pos === esperado && a.ind === esperado);
+
+      Voz.hablar(p.t);                   // SIEMPRE suena la palabra soltada
+      UI.anunciar(p.t);
+
+      if (acierto) {
+        estadoFrase.elegidas.push(a.ind);
+        a.tarjeta.classList.add("colocada");      // desaparece de la fila
+        const r = hueco.getBoundingClientRect();
+        const escala = r.width / (a.fantasma ? a.fantasma.offsetWidth : r.width);
+        moverFantasmaA(a, r.left, r.top, escala, () => {
+          pintarHuecos(); pintarOpciones(); comprobar();
+        });
+      } else {
+        // FALLO: la tarjeta vuelve a su sitio y el hueco parpadea en rojo
+        hueco.classList.remove("error");
+        void hueco.offsetWidth;
+        hueco.classList.add("error");
+        devolverFantasma(a, () => {
+          a.tarjeta.classList.remove("sacudir");
+          void a.tarjeta.offsetWidth;
+          a.tarjeta.classList.add("sacudir");
+        });
       }
     }
 
@@ -516,15 +653,9 @@ window.Pantallas = (function () {
     pintarOpciones();
 
     const pista = document.createElement("p");
-    pista.className = "pista-gestos";
-    pista.textContent = "Toca las palabras en el orden correcto · desliza para cambiar de frase";
+    pista.className = "pista-ayuda";
+    pista.textContent = "Arrastra (o toca) las palabras en el orden correcto";
     raiz.appendChild(pista);
-
-    Gestos.actualizar({
-      siguiente: () => ctx.irA("frases", { fraseIdx: (indice + 1) % frases.length }),
-      anterior: () => ctx.irA("frases", { fraseIdx: (indice - 1 + frases.length) % frases.length }),
-      volver: () => ctx.volver()
-    });
 
     return raiz;
   }
@@ -787,7 +918,6 @@ window.Pantallas = (function () {
     nota.textContent = "Los ajustes se guardan en este dispositivo.";
     raiz.appendChild(nota);
 
-    Gestos.actualizar({ volver: () => ctx.volver() });
     return raiz;
   }
 
@@ -879,7 +1009,6 @@ window.Pantallas = (function () {
         </ul>
       </div>
     `;
-    Gestos.actualizar({ volver: () => ctx.volver() });
     return raiz;
   }
 
