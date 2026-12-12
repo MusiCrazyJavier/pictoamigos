@@ -209,6 +209,7 @@ misma licencia. Ver `docs/INVESTIGACION.md` §5.
 | Código de la app | **GPL-3.0-or-later** (`LICENSE`) |
 | Pictogramas ARASAAC | **CC BY-NC-SA** (no comercial + atribución + compartir igual) |
 | Audios MP3 generados | derivados de las voces Piper (ver licencia de cada voz) |
+| Escenas de «Formar Frases» | generadas con **Stable Diffusion XL base 1.0** (Stability AI) bajo *CreativeML Open RAIL++-M*: esa licencia **no reclama derechos sobre las salidas**, así que las imágenes van con la app (GPL-3.0). El modelo (6,9 GB) **no se distribuye** |
 | Piper TTS · Vosk · Vosk-Browser · espeak-ng | GPL-3.0 · Apache-2.0 · Apache-2.0 · GPL-3.0 |
 | Créditos completos | **Ajustes → «Créditos y licencias»** en la app |
 

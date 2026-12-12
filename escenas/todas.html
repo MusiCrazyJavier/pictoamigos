@@ -1,0 +1,37 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Las12 escenas · Formar Frases</title>
+<style>
+ body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#FFFDF9;color:#1F2A37;margin:0;padding:20px}
+ h1{font-size:21px;margin:0 0 3px} .sub{color:#5B6775;margin:0 0 16px;font-size:13.5px}
+ .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+ .c{background:#fff;border:2px solid #E4E9F0;border-radius:18px;padding:10px;box-shadow:0 3px 10px rgba(31,42,55,.07)}
+ .c.ok{border-color:#A6D9B6;background:#F7FCF9} .c.falta{border-style:dashed;opacity:.55}
+ .c h2{font-size:12px;margin:0 0 8px;text-transform:uppercase;letter-spacing:.05em;color:#5B6775}
+ img{width:100%;height:150px;object-fit:contain;display:block;background:#fff;border-radius:12px}
+ .f{font-size:18px;font-weight:800;text-align:center;margin-top:8px}
+ .n{font-size:12px;color:#5B6775;text-align:center;margin-top:4px}
+</style></head><body>
+<h1>Formar Frases — las12 escenas</h1>
+<p class="sub">Generadas con SDXL base1.0 (ComfyUI) · estilo plano + acción · fondo blanco · WebP</p>
+<div class="g" id="g"></div>
+<script>
+const FRASES = [
+ ["f01","El perro juega"],["f02","El niño come dulces"],["f03","La mamá cocina"],
+ ["f04","El gato duerme"],["f05","Yo quiero agua"],["f06","El pájaro vuela"],
+ ["f07","El niño lee"],["f08","La niña salta"],["f09","El niño corre"],
+ ["f10","El niño bebe agua"],["f11","El niño escribe"],["f12","Yo como pan"]];
+const g = document.getElementById("g");
+for (const [id, frase] of FRASES) {
+  const d = document.createElement("div");
+  d.className = "c";
+  d.innerHTML = `<h2>${id}</h2><img src="${id}.webp" alt="${frase}">` +
+                `<div class="f">${frase}</div><div class="n">cargando…</div>`;
+  const img = d.querySelector("img");
+  img.onload  = () => { d.classList.add("ok"); d.querySelector(".n").textContent =
+                  img.naturalWidth + "×" + img.naturalHeight; };
+  img.onerror = () => { d.classList.add("falta"); d.querySelector(".n").textContent =
+                  "todavía no generada"; };
+  g.appendChild(d);
+}
+</script></body></html>

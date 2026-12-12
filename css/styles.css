@@ -599,6 +599,17 @@ button { font-family: inherit; }
 }
 .zona-imagen .contenedor-imagen { min-height: 120px; }
 .zona-imagen .pictograma { max-height: 210px; max-width: 260px; }
+/* Escena de Formar Frases (escenas/fXX.webp): apaisada1216x832, así que va
+   más ancha que un pictograma suelto. El selector lleva .pictograma.escena
+   (3 clases) para ganarle a la regla de la media query de768px, que si no
+   la sobreescribiría (mismo número de clases pero escrita más abajo). */
+.zona-imagen .pictograma.escena {
+  width: auto;
+  height: auto;
+  max-width: min(100%, 560px);
+  max-height: 260px;
+  object-fit: contain;
+}
 
 .huecos {
   display: flex;

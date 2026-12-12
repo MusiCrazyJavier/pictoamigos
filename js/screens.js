@@ -388,8 +388,28 @@ window.Pantallas = (function () {
     // --- Imagen grande (pista visual de la frase) ---
     const zonaImagen = document.createElement("div");
     zonaImagen.className = "zona-imagen";
-    zonaImagen.appendChild(UI.imagenPicto(frase.imagen, "", 500));
+    zonaImagen.appendChild(imagenEscena(frase));
     raiz.appendChild(zonaImagen);
+
+    /* Pista visual: la ESCENA de la frase (escenas/fXX.png) si existe, que
+       interpreta la acción completa; si el fichero falta o no carga, se
+       recurre al pictograma de siempre (frase.imagen). */
+    function imagenEscena(f) {
+      if (!f.escena) return UI.imagenPicto(f.imagen, "", 500);
+      const caja = document.createElement("span");
+      caja.className = "contenedor-imagen";
+      const img = document.createElement("img");
+      img.className = "pictograma escena";
+      img.alt = f.palabras.map((p) => p.t).join(" ");
+      img.decoding = "async";
+      img.draggable = false;
+      img.addEventListener("error", () => {
+        caja.replaceWith(UI.imagenPicto(f.imagen, "", 500));   // respaldo
+      });
+      img.src = f.escena;
+      caja.appendChild(img);
+      return caja;
+    }
 
     // --- Huecos donde se colocan las palabras en orden ---
     const huecos = document.createElement("div");
@@ -992,6 +1012,10 @@ window.Pantallas = (function () {
           <li><strong>Piper TTS · es_MX-claude-high</strong> — síntesis de voz neuronal (TTS).</li>
           <li><strong>Vosk / Kaldi · vosk-model-small-es-0.3</strong> — reconocimiento de voz (ASR) · Apache 2.0.</li>
           <li><strong>Vosk-Browser</strong> — compilación WebAssembly de Vosk · Apache 2.0 (Ciaran O'Reilly; bindings WASM originales de Denis Treskunov).</li>
+          <li><strong>Stable Diffusion XL base 1.0</strong> (Stability AI) — generó las12
+            escenas de «Formar Frases» (SECCIÓN: GENERADOR-DE-ESCENAS). La licencia
+            <em>CreativeML Open RAIL++-M</em> <strong>no reclama derechos sobre las
+            salidas</strong>, así que las imágenes se distribuyen con la app (GPL-3.0).</li>
         </ul>
         <p class="subtitulo">Usados para crear esta app:</p>
         <ul class="lista-credito">

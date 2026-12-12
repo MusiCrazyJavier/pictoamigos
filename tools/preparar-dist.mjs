@@ -61,6 +61,7 @@ const INCLUIR = [
   "js",
   "icons",
   "modelos", // modelo Vosk (34 MB) -> reconocimiento de voz sin conexión
+  "escenas", // escenas de Formar Frases (12 WebP, ~600 KB en total)
 ];
 // `audio` y `pictos` se filtran según el nivel elegido (más abajo)
 const AUDIO = "audio";
@@ -203,6 +204,15 @@ for (const elemento of INCLUIR) {
   }
   cpSync(origen, join(DESTINO, elemento), { recursive: true });
   elementos++;
+}
+
+/* escenas/ solo lleva IMÁGENES: las vistas de prueba (muestra.html,
+   todas.html) son material de desarrollo y no deben ir dentro de la app. */
+const dirEscenas = join(DESTINO, "escenas");
+if (existsSync(dirEscenas)) {
+  for (const f of readdirSync(dirEscenas)) {
+    if (f.endsWith(".html")) rmSync(join(dirEscenas, f));
+  }
 }
 
 /* ------ datos que no corresponden al nivel: se quitan del paquete ---------
