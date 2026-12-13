@@ -69,13 +69,27 @@ jobs:
       - name: Instalar Tauri CLI
         run: npm install -g @tauri-apps/cli@^2
 
+      # La etiqueta del release se calcula desde tauri.conf.json. Estaba
+      # escrita a mano (v-app-v0.2.2): al subir la versión a0.2.3 los
+      # binarios nuevos se subieron al release VIEJO y el script de nombres
+      # (que calcula v-app-v0.2.3) no encontró dónde subirlos.
+      - name: Leer versión (etiqueta del release)
+        id: version
+        shell: bash
+        run: |
+          VER="$(node -p "require('./src-tauri/tauri.conf.json').version")"
+          echo "versión: $VER"
+          echo "ver=$VER"      >> "$GITHUB_OUTPUT"
+          echo "tag=v-app-v${VER}" >> "$GITHUB_OUTPUT"
+          echo "nombre=PictoAmigos v${VER} (alpha)" >> "$GITHUB_OUTPUT"
+
       - name: Compilar e empaquetar
         uses: tauri-apps/tauri-action@v0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
-          tagName: v-app-v0.2.2
-          releaseName: "PictoAmigos v0.2.2 (alpha)"
+          tagName: ${{ steps.version.outputs.tag }}
+          releaseName: ${{ steps.version.outputs.nombre }}
           releaseBody: |
             **ESTADO: ALPHA** — versión de prueba, aún inestable.
 
@@ -85,7 +99,7 @@ jobs:
             **Versionado:** mientras esté en alpha la versión es0.x; la1.0.0 será
             el primer release maduro y estable.
 
-            Versión 0.2.2: el instalador lleva dentro TODO el contenido, para que
+            Versión actual: el instalador lleva dentro TODO el contenido, para que
             funcione sin internet sin límites: el catálogo completo de ARASAAC
             (14.090 imágenes WebP, 107 MB) y TODA la voz incluida (9.272 audios
             MP3 generados con Piper, 106 MB). Así el nivel Avanzado y su buscador
