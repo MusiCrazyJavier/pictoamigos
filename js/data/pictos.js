@@ -17,6 +17,11 @@ window.PICTOS = {
      una palabra parecida pero no igual (ver SECCIÓN: DATOS-PICTOGRAMAS).
      Se ponen AQUÍ porque idDe() busca primero en PICTOS. */
   "mi": 31807,
+  /* "ustedes" no viene en el catálogo generado, pero ARASAAC sí lo tiene
+     (7305/7306/7307/7304). Se usa el7305 (blanco y negro, elección del
+     autor), que es el mismo que ya tenía "os": en México no se usan "os"
+     ni "vosotros", siempre se dice "ustedes". */
+  "ustedes": 7305,
   "abrigo": 8122,
   "abrir": 24825,
   "abuela": 23710,

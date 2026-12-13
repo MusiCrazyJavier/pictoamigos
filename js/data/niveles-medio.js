@@ -1822,7 +1822,9 @@ window.NIVELES_MEDIO = [
     /* Pronombres de MEDIO: los de Básico ya están en js/data/niveles.js y
        los de Avanzado en NIVELES_AVANZADO (más abajo); aquí solo los que
        resuelven en PICTOS_MEDIO. */
-    palabras: ["nosotros", "ellos", "su", "nuestro",
+    /* "ustedes" va AQUÍ (y no en Avanzado): en México es el plural de tú
+       que se usa SIEMPRE, no un tratamiento formal de avanzado. */
+    palabras: ["nosotros", "ellos", "ustedes", "su", "nuestro",
                "abajo", "arriba", "bien", "todo", "dejar", "hablar", "llevar",
                "ver", "poner", "bajo", "mucho", "tener", "traer", "donde",
                "entre", "gracias", "decir", "preguntar", "además", "hacer",
@@ -1893,9 +1895,11 @@ window.NIVELES_AVANZADO = [
     nombre: "Comunicación",
     icono: "hablar",
     color: "#E9F2FF",
-    /* Solo las que están en el CATÁLOGO (js/data/catalogo.js). */
-    /* "nos" se quita: su picto (7184) es casi idéntico al de "nosotros"
-       (7185), así que salía dos veces lo mismo. */
-    palabras: ["nosotras", "ellas", "os", "los", "vuestro"]
+    /* Solo lo que está en el CATÁLOGO (js/data/catalogo.js).
+       Nota de vocabulario (español de México): NO se usan "os", "vosotros"
+       ni "vuestro" (se estudian, pero el plural de tú es "ustedes", que ya
+       está en MEDIO). "los" tampoco va: ARASAAC no tiene picto de ARTÍCULO
+       (ni "el", ni "la") y el que traía el catálogo era la marca de plural. */
+    palabras: ["nosotras", "ellas"]
   }
 ];
