@@ -173,6 +173,15 @@ button { font-family: inherit; }
 .boton-icono:active { transform: scale(.93); background: #F2F6FF; }
 .boton-icono[hidden] { display: none; }
 
+/* Botón de Git al FINAL de Ajustes: círculo pequeño, centrado.
+   Hereda todo de .boton-icono (mismo estilo que los botones de cabecera). */
+.boton-repo {
+  width: 50px;
+  height: 50px;
+  margin: 2px auto 0;
+}
+.boton-repo svg { width: 27px; height: 27px; }
+
 /* ============================ D) TARJETAS ============================ */
 .tarjeta {
   position: relative;
