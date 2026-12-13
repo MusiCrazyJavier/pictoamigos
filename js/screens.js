@@ -1342,24 +1342,16 @@ window.Pantallas = (function () {
     let huecos = huecosGuardados();
     let filtro = "";
 
-    /* ---------- cabecera: título + Limpiar (esquina) ---------- */
-    const cabecera = document.createElement("div");
-    cabecera.className = "cabecera-pizarra";
-    const titulo = document.createElement("h2");
-    titulo.textContent = "Pizarra";
-    const botonLimpiar = UI.boton("Limpiar", "boton-secundario", () => {
-      huecos = [null, null, null, null];
-      guardarHuecos(huecos);
-      pintarTodo();
-      Voz.detener();
-      UI.anunciar("Pizarra limpia");
-    });
-    botonLimpiar.classList.add("boton-limpiar");
-    cabecera.append(titulo, botonLimpiar);
-    raiz.appendChild(cabecera);
-
+    /* ---------- SIN cabecera interna ----------
+       La barra de la app ya dice «Pizarra» (el autor: con la del título es
+       suficiente), así que no se repite dentro del cuerpo. Y «Limpiar» baja
+       a la fila de la búsqueda (el botón va junto a la lupa). */
     /* Búsqueda ARRIBA: si va abajo, en móvil el teclado la tapa a ella y al
-       carrusel mientras el niño escribe. */
+       carrusel mientras el niño escribe. Va en la MISMA FILA que «Limpiar»,
+       con5-8 px de separación. */
+    const filaBusqueda = document.createElement("div");
+    filaBusqueda.className = "fila-busqueda";
+
     const cajaBusqueda = document.createElement("input");
     cajaBusqueda.type = "search";
     cajaBusqueda.className = "caja-busqueda";
@@ -1371,7 +1363,18 @@ window.Pantallas = (function () {
       filtro = cajaBusqueda.value;
       pintarCarrusel();
     });
-    raiz.appendChild(cajaBusqueda);
+
+    const botonLimpiar = UI.boton("Limpiar", "boton-secundario", () => {
+      huecos = [null, null, null, null];
+      guardarHuecos(huecos);
+      pintarTodo();
+      Voz.detener();
+      UI.anunciar("Pizarra limpia");
+    });
+    botonLimpiar.classList.add("boton-limpiar");
+
+    filaBusqueda.append(cajaBusqueda, botonLimpiar);
+    raiz.appendChild(filaBusqueda);
 
     /* ---------- cuadrícula de huecos + «+» ---------- */
     const cuadricula = document.createElement("div");
@@ -1425,9 +1428,24 @@ window.Pantallas = (function () {
     flechaDer.className = "flecha-carrusel";
     flechaDer.textContent = "›";
     flechaDer.setAttribute("aria-label", "Pictogramas siguientes");
-    const desplazar = (paso) => carrusel.scrollBy({ left: paso, behavior: "smooth" });
-    flechaIzq.addEventListener("click", () => desplazar(-340));
-    flechaDer.addEventListener("click", () => desplazar(340));
+    /* Un paso = UNA tarjeta (su ancho + el hueco). Antes eran340 px fijos y
+       en móvil (tarjeta118 +10 =128) saltaba dos y media: la tercera nunca
+       llegaba a verse. Así el paso siempre encaja con lo que se ve. */
+    function pasoCarrusel() {
+      const tarj = carrusel.querySelector(".tarjeta-pictograma");
+      if (!tarj) return 340;
+      const hueco = parseFloat(getComputedStyle(carrusel).columnGap) || 10;
+      return Math.round(tarj.getBoundingClientRect().width + hueco);
+    }
+    /* Salto EXACTO (sin animación): con «smooth» el scroll-snap interrumpía
+       la animación y la flecha avanzaba20-30 px en vez de una tarjeta. */
+    const desplazar = (veces) => {
+      const max = carrusel.scrollWidth - carrusel.clientWidth;
+      const destino = Math.max(0, Math.min(max, carrusel.scrollLeft + pasoCarrusel() * veces));
+      carrusel.scrollTo({ left: destino, behavior: "auto" });
+    };
+    flechaIzq.addEventListener("click", () => desplazar(-1));
+    flechaDer.addEventListener("click", () => desplazar(1));
     filaCarrusel.append(flechaIzq, carrusel, flechaDer);
 
     zonaCarrusel.appendChild(filaCarrusel);

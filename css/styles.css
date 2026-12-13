@@ -738,13 +738,19 @@ button { font-family: inherit; }
    ========================================================================== */
 .pantalla-pizarra { display: flex; flex-direction: column; gap: 12px; }
 
-.cabecera-pizarra {
+/* Búsqueda + «Limpiar» en la MISMA FILA, ordenado, con6 px de separación
+   (el autor pidió de5 a8 px). La caja crece y el botón no se deforma. */
+.fila-busqueda {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 10px;
+  gap: 6px;
 }
-.cabecera-pizarra h2 { margin: 0; font-size: 26px; }
+.fila-busqueda .caja-busqueda {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+}
+.fila-busqueda .boton-limpiar { flex: 0 0 auto; }
 .boton-limpiar { min-height: 46px; padding: 0 18px; font-size: 15px; }
 
 .cuadricula-pizarra {
@@ -868,9 +874,14 @@ button { font-family: inherit; }
   gap: 10px;
   overflow-x: auto;
   overflow-y: hidden;
+  /* Sin barra visible: se navega con las flechas y la barra dejaba un
+     puntito debajo de la primera tarjeta. */
+  scrollbar-width: none;
+  -ms-overflow-style: none;
   padding: 4px 2px 10px;
   scroll-snap-type: x proximity;
 }
+.carrusel-pictos::-webkit-scrollbar { display: none; }
 .carrusel-pictos .tarjeta-pictograma {
   flex: 0 0 auto;
   width: 118px;
@@ -1241,6 +1252,77 @@ button { font-family: inherit; }
   .tarjeta-pictograma { min-height: 140px; }
   .tarjeta-palabra { min-width: 88px; min-height: 108px; font-size: 18px; }
   .hueco { min-width: 80px; min-height: 88px; }
+}
+
+/* ==================== M) PIZARRA EN MÓVIL =============================
+   Peticiones del autor viéndola en el teléfono (390 px):
+   - Zona punteada:4 recuadros por línea (antes3).
+   - Carrusel:3 pictogramas COMPLETOS (antes2 y un cacho del tercero).
+   Los cajones salen de la cuenta:358 px de ancho -12 de margen =346;
+   4x80 +3x8 =344 ✓. En el carrusel:358 -(36+6)x2 =274;
+   3x86 +2x6 =270 ✓ (el cuarto empieza en276, ya no se ve). */
+@media (max-width: 560px) {
+  .hueco-pizarra {
+    min-width: 80px;
+    min-height: 96px;
+    padding: 6px;
+  }
+  .hueco-pizarra .pictograma { max-height: 48px; max-width: 62px; }
+  .hueco-pizarra .etiqueta { font-size: 14px; }
+  .cuadricula-pizarra { gap: 8px; padding: 10px 6px; }
+
+  .fila-busqueda { gap: 6px; }
+  .fila-busqueda .caja-busqueda { min-height: 50px; padding: 10px 14px; font-size: 17px; }
+  .fila-busqueda .boton-limpiar { min-height: 50px; padding: 0 14px; }
+
+  .flecha-carrusel { width: 36px; height: 36px; font-size: 22px; }
+  .fila-carrusel { gap: 6px; }
+  .carrusel-pictos { gap: 6px; }
+  .carrusel-pictos .tarjeta-pictograma { width: 86px; min-height: 112px; }
+  .carrusel-pictos .tarjeta-pictograma .pictograma { max-height: 56px; }
+  .carrusel-pictos .tarjeta-pictograma .etiqueta { font-size: 13px; }
+}
+
+/* ============ N) PANTALLA CORTA (móvil apaisado) ============
+   En horizontal solo hay320 px de alto: antes no se veían ni el botón de
+   Escuchar ni el carrusel. Se comprime TODO para que entre de golpe y no
+   haga falta hacer scroll. NO es un ajuste manual: la app lo hace sola al
+   girar el teléfono (media query de altura corta).
+   Presupuesto medido en844x390: cabecera70 + .vista =312 px. */
+@media (max-height: 520px) and (orientation: landscape) {
+  .vista { padding-top: 4px; padding-bottom: 4px; }
+  .pantalla-pizarra { gap: 4px; }
+
+  .fila-busqueda .caja-busqueda { min-height: 36px; padding: 4px 12px; font-size: 15px; }
+  .fila-busqueda .boton-limpiar,
+  .boton-limpiar { min-height: 36px; padding: 0 12px; font-size: 13px; }
+
+  .cuadricula-pizarra { gap: 6px; padding: 4px; }
+  .hueco-pizarra { min-width: 68px; min-height: 54px; padding: 3px 5px; font-size: 15px; }
+  .hueco-pizarra .pictograma { max-height: 34px; max-width: 46px; }
+  .hueco-pizarra .etiqueta { font-size: 12px; }
+  .anadir-hueco { font-size: 28px; }
+
+  .play-verde { min-height: 36px; padding: 0 18px; font-size: 15px; gap: 6px; }
+  .play-verde svg { width: 18px; height: 18px; }
+
+  .zona-carrusel { gap: 4px; }
+  .flecha-carrusel { width: 30px; height: 30px; font-size: 19px; }
+  .fila-carrusel { gap: 5px; }
+  .carrusel-pictos { gap: 6px; padding: 2px 2px 6px; }
+  .carrusel-pictos .tarjeta-pictograma { width: 72px; min-height: 78px; padding: 8px; gap: 4px; }
+  .carrusel-pictos .tarjeta-pictograma .pictograma { max-height: 40px; }
+  /* Etiqueta a2 líneas como máximo: había palabras de3 que estiraban todas
+     las tarjetas a127 px y se llevaban por delante el botón y el carrusel. */
+  .carrusel-pictos .tarjeta-pictograma .etiqueta {
+    font-size: 12px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .pista-ayuda { margin: 4px 0 0; font-size: 12px; }
 }
 
 /* =========================== K) ACCIBILIDAD =========================== */
