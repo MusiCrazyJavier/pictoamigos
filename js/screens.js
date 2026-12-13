@@ -1495,21 +1495,31 @@ window.Pantallas = (function () {
     function montarArrastre(el, origen) {
       el.addEventListener("pointerdown", (ev) => {
         if (ev.button !== undefined && ev.button !== 0) return;
+        // Si el toque empieza sobre la ✕, NO es un arrastre: es QUITAR el
+        // picto. En el móvil un toque con un poquito de movimiento supera el
+        // umbral de8 px, se activa el arrastre y el click posterior se
+        // descarta (ignorarClicHasta) -> si no se resolviera aquí, la ✕ no
+        // haría nada.
+        const enQuitar = !!(ev.target && ev.target.closest &&
+                            ev.target.closest(".quitar-picto"));
         arrastre = { origen, el, id: ev.pointerId,
                      x0: ev.clientX, y0: ev.clientY,
-                     activo: false, fantasma: null };
+                     activo: false, fantasma: null, esQuitar: enQuitar };
         try { el.setPointerCapture(ev.pointerId); } catch (e) {}
       });
 
       el.addEventListener("pointermove", (ev) => {
         if (!arrastre || arrastre.id !== ev.pointerId) return;
+        if (arrastre.esQuitar) return;          // es quitar, no arrastrar
         if (!arrastre.activo) {
           if (Math.hypot(ev.clientX - arrastre.x0, ev.clientY - arrastre.y0) < 8) return;
           arrastre.activo = true;
           arrastre.fantasma = arrastre.el.cloneNode(true);
           const r = arrastre.el.getBoundingClientRect();
           arrastre.fantasma.classList.add("fantasma-arrastr");
-          arrastre.fantasma.classList.remove("quitar-picto");
+          // el clon no debe arrastrar la ✕ dentro
+          const eqClon = arrastre.fantasma.querySelector(".quitar-picto");
+          if (eqClon) eqClon.remove();
           arrastre.fantasma.style.width = r.width + "px";
           arrastre.fantasma.style.height = r.height + "px";
           arrastre.dx = arrastre.x0 - r.left;
@@ -1529,6 +1539,11 @@ window.Pantallas = (function () {
         const a = arrastre;
         arrastre = null;
         try { el.releasePointerCapture(ev.pointerId); } catch (e) {}
+        if (a.esQuitar) {                         // toque sobre la ✕
+          ignorarClicHasta = Date.now() + 500;    // su click no debe repetir la voz
+          if (a.origen.tipo === "hueco") devolver(a.origen.pos);
+          return;
+        }
         if (!a.activo) return;                    // fue un toque: lo gestiona el clic
         ignorarClicHasta = Date.now() + 500;
         limpiarResaltado();
