@@ -206,12 +206,14 @@ for (const elemento of INCLUIR) {
   elementos++;
 }
 
-/* escenas/ solo lleva IMÁGENES: las vistas de prueba (muestra.html,
-   todas.html) son material de desarrollo y no deben ir dentro de la app. */
+/* escenas/ solo lleva IMÁGENES .webp: las vistas de prueba (muestra.html,
+   todas.html, candidatas.html), la carpeta candidatas/ y los PNG de edición
+   (f05-para-editar.png) son material de desarrollo y no deben ir dentro de
+   la app. */
 const dirEscenas = join(DESTINO, "escenas");
 if (existsSync(dirEscenas)) {
   for (const f of readdirSync(dirEscenas)) {
-    if (f.endsWith(".html")) rmSync(join(dirEscenas, f));
+    if (!f.endsWith(".webp")) rmSync(join(dirEscenas, f), { recursive: true });
   }
 }
 

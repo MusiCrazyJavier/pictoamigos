@@ -64,14 +64,30 @@ NEGETIVO = ("pencil sketch, sketchy, sketch, line art, ink drawing, pencil, "
             "lowres, deformed, pattern, repeating, multiple animals, extra "
             "legs, extra tail, big head, cartoon mascot")
 
+# Negativo POR FRASE: si una frase necesita algo que el NEGETIVO global
+# prohíbe (p. ej. f03 lleva ESTUFA y el global prohíbe "kitchen"), aquí se
+# sustituye el global por uno propio. Si no está, se usa NEGETIVO.
+NEG_FRASE = {
+    # "La mamá cocina": sí escena de cocina, pero SIN segundo personaje y
+    # manteniendo el estilo plano con trazo negro.
+    "f03": ("pencil sketch, line art, ink drawing, monochrome, greyscale, "
+            "hatching, soft shading, gradient, painterly, watercolor, "
+            "SECOND PERSON, other people, two people, child, kid, "
+            "kitchen cabinets, cupboard, window, counter, sink, faucet, floor, "
+            "wall, tiles, plants, shelves, fridge, range hood, lamp, room, "
+            "interior, scenery, background objects, clutter, full body, "
+            "distant shot, wide shot, text, watermark, lowres, deformed, "
+            "pattern, grid, extra legs, extra heads")
+}
+
 # --------------------------------------------------------------- FRASES ----
 # "accion" = lo que debe verse en la escena (en inglés: SDXL lo entiende mejor).
 ESCENAS = {
     "f01": "a happy brown dog running and about to touch a big red ball with its front paw, clear playful action, lively pose",
-    "f02": "a cheerful boy eating colorful sweets, holding a candy near his mouth, clear action",
-    "f03": "ONE single mother cooking, only one person, stirring a pot with a spoon",
-    "f04": "a cat curled up asleep, closed eyes, peaceful, clear action",
-    "f05": "a child pointing at a glass of water asking for it, clear action",
+    "f02": "ONE single very simple boy holding ONE BIG colorful lollipop candy close to his mouth, the candy is LARGE and clearly visible, plain solid color shirt with no stripes and no pattern, very simple hair, minimal detail on the child",
+    "f03": "MEDIUM SHOT, waist-up view, ONE single woman from the waist up stirring a big pot that sits on a stove, wooden spoon in her hand, ONLY these four elements: woman, pot, stove, spoon. Nothing else at all. Drawn with THICK BLACK OUTLINES and FLAT SOLID COLORS, friendly rounded cartoon style, plain pure white background, no cabinets, no window, no counter, no floor, no wall, no plants, no shelves, no room",
+    "f04": "ONE single cute cat curled up sleeping, drawn with THICK BLACK OUTLINES and COLORFUL flat solid fills like a symbol set, plain solid colors, no hatching, no pencil shading, no background at all, white empty background",
+    "f05": "MEDIUM SHOT, waist-up view, ONE single boy from the waist up raising his hand with one finger pointing up, and a round thought bubble above his head containing ONE BIG clear drinking glass filled with plain TRANSPARENT COLORLESS water, the glass is LARGE and clearly visible inside the bubble, thick black outlines, plain solid colors, isolated on pure white, no background at all",
     "f06": "a small bird flying with its wings spread, clear action",
     "f07": "a boy sitting and reading an open book, clear action",
     "f08": "a girl jumping in the air with both feet off the ground, joyful, clear action",
