@@ -8893,6 +8893,7 @@ window.SONIDOS = {
   "utilizar el tablero de comunicación": "utilizar-el-tablero-de-comunicacion.mp3",
   "uva": "uva.mp3",
   "uña": "una.mp3",
+  "ustedes": "ustedes.mp3",
   "v": "v.mp3",
   "vaca": "vaca.mp3",
   "vacaciones": "vacaciones.mp3",
