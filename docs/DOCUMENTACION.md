@@ -275,7 +275,26 @@ Ahora la navegación es de **un solo botón**: la **casita** de la cabecera
 `js/main.js`) vuelve al menú principal. El fichero `js/gestos.js` ya no existe
 ni se carga desde `index.html` ni desde la caché de `sw.js`.
 
+### 7bis. Texto en otro idioma / variante (MEJORA FUTURA)
+
+La app está **en español de México**: la voz es `es_MX-claude-high` y las
+palabras de las listas usan la forma mexicana (`ustedes`, no `os` ni
+`vuestro`). Los **identificadores** y el catálogo siguen siendo los de
+ARASAAC (España): no se tocan, y los pictos no se borran.
+
+A futuro se plantea un **menú de idioma** en Ajustes con tres opciones
+—**Español (España)** · **Español (México)** · **English**— que cambie
+**todas** las palabras de la app (y el audio con él). Requeriría:
+
+1. Ficheros de cadenas por idioma (todos los textos de las pantallas).
+2. Una tabla de equivalencias de palabras por variante
+   (`vosotros` ↔ `ustedes`, `os` ↔ `ustedes`…).
+3. Un juego de MP3 por idioma (o dejar que hable la voz del dispositivo).
+
+Por ahora **no se hace**: es un cambio transversal, no una palabra suelta.
+
 ### 8. Cambiar la práctica de pronunciación (micrófono)
+
 - **Exigencia** (cuánto se parece para contar como acierto): `UMBRALES` en **COMPARADOR-DE-VOZ**
   (`0.5` fácil · `0.7` normal · `0.85` estricto). El usuario lo cambia en **AJUSTES-DEL-MICRÓFONO**.
 - **Textos de premio / repetición**: **FELICITACIONES** (`UI.felicitar`, `UI.burbuja`) y
