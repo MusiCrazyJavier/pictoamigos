@@ -971,8 +971,6 @@ window.Pantallas = (function () {
     botonCreditos.classList.add("boton-ancho");
     ficha.appendChild(botonCreditos);
 
-    raiz.appendChild(ficha);
-
     /* SECCIÓN: ENLACE-AL-REPOSITORIO — círculo pequeño con el GATITO de
        GitHub (octocat) que abre el repositorio. Va JUNTO A LA VERSIÓN (el
        autor: no en una fila aparte). Se reutiliza .boton-icono, el mismo de
@@ -1003,13 +1001,17 @@ window.Pantallas = (function () {
       cajaVersion.title = "Compilación: " + window.__BUILD_STAMP__;
     }
 
+    /* Va DENTRO de la ficha (el menú), no fuera: el autor vio el icono
+       suelto debajo de la tarjeta. */
     const filaVersion = document.createElement("div");
     filaVersion.className = "fila-version";
     filaVersion.append(cajaVersion, enlaceRepo);
-    raiz.appendChild(filaVersion);
+    ficha.appendChild(filaVersion);
+
+    raiz.appendChild(ficha);
 
     const nota = document.createElement("p");
-    nota.className = "nota-ajustes";
+    nota.className = "nota-ajustes nota-centrada";
     nota.textContent = "Los ajustes se guardan en este dispositivo.";
     raiz.appendChild(nota);
 
