@@ -733,6 +733,156 @@ button { font-family: inherit; }
 }
 .fantasma-arrastr .etiqueta { font-size: 16px; line-height: 1.1; }
 
+/* ========================= F2) PANTALLA-PIZARRA ==========================
+   El niño arma sus propias frases: cuadrícula + «+», carrusel predictivo
+   abajo, botón verde de reproducir y «Limpiar» en la esquina.
+   ========================================================================== */
+.pantalla-pizarra { display: flex; flex-direction: column; gap: 12px; }
+
+.cabecera-pizarra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.cabecera-pizarra h2 { margin: 0; font-size: 26px; }
+.boton-limpiar { min-height: 46px; padding: 0 18px; font-size: 15px; }
+
+.cuadricula-pizarra {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: stretch;
+  gap: 8px;
+  padding: 12px 6px;
+  background: #F6F9FF;
+  border-radius: var(--radio-tarjeta);
+}
+
+.hueco-pizarra {
+  position: relative;
+  min-width: 92px;
+  min-height: 104px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 6px 8px;
+  background: var(--superficie);
+  border: 3px dashed #C9D4E3;
+  border-radius: 18px;
+  font-size: 20px;
+  font-weight: 800;
+  color: #C3CCD8;
+  cursor: pointer;
+  touch-action: none;          /* imprescindible para arrastrar */
+  user-select: none;
+  -webkit-user-select: none;
+}
+.hueco-pizarra.lleno {
+  border-color: #A6D9B6;
+  background: #F1FAF4;
+  color: var(--tinta);
+  cursor: grab;
+}
+.hueco-pizarra .pictograma { max-height: 56px; max-width: 76px; }
+.hueco-pizarra .etiqueta { font-size: 16px; line-height: 1.1; text-align: center; }
+.hueco-pizarra.sobre:not(.lleno) { border-color: var(--primaria); background: #EAF1FF; }
+.hueco-pizarra.error { animation: parpadeo-error .42s ease-in-out 3; }
+.hueco-pizarra.lleno.error { animation-name: parpadeo-error-lleno; }
+.hueco-pizarra.arrastrando { opacity: .3; }
+
+/* ✕ que devuelve el picto al carrusel */
+.quitar-picto {
+  position: absolute;
+  top: -11px;
+  right: -11px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid var(--superficie);
+  background: #E9EEF5;
+  color: var(--tinta-suave);
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: var(--sombra);
+}
+.quitar-picto:hover { background: #FDECEC; color: #B03A3A; }
+
+/* recuadro «+» */
+.anadir-hueco {
+  border-color: #BFD4EA;
+  background: #FBFDFF;
+  color: var(--primaria);
+  font-size: 36px;
+  font-weight: 700;
+}
+.anadir-hueco:disabled { opacity: .35; cursor: default; }
+
+/* botón verde de reproducir */
+.play-verde {
+  align-self: center;
+  min-height: 58px;
+  padding: 0 30px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border: none;
+  border-radius: var(--radio-boton);
+  background: var(--exito);
+  color: #FFFFFF;
+  font-size: 19px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(46, 158, 91, .30);
+  transition: transform .12s ease, filter .12s ease;
+}
+.play-verde svg { width: 26px; height: 26px; }
+.play-verde:hover { filter: brightness(1.07); }
+.play-verde:active { transform: scale(.96); }
+
+/* carrusel de pictogramas */
+.zona-carrusel { display: flex; flex-direction: column; gap: 8px; }
+.fila-carrusel { display: flex; align-items: center; gap: 6px; }
+.flecha-carrusel {
+  flex: 0 0 auto;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 2px solid var(--linea);
+  background: var(--superficie);
+  color: var(--primaria);
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: var(--sombra);
+}
+.flecha-carrusel:hover { border-color: var(--primaria); }
+.carrusel-pictos {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 10px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 4px 2px 10px;
+  scroll-snap-type: x proximity;
+}
+.carrusel-pictos .tarjeta-pictograma {
+  flex: 0 0 auto;
+  width: 118px;
+  min-height: 134px;
+  scroll-snap-align: start;
+  touch-action: none;          /* se arrastra, no se desliza */
+}
+.carrusel-pictos .tarjeta-pictograma .pictograma { max-height: 78px; }
+.carrusel-pictos .tarjeta-pictograma .etiqueta { font-size: 15px; }
+.carrusel-pictos .tarjeta-pictograma.arrastrando { opacity: .3; }
+
 .acciones {
   display: flex;
   flex-wrap: wrap;

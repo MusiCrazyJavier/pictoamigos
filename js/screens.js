@@ -102,6 +102,14 @@ window.Pantallas = (function () {
         () => ctx.irA("catalogo", { q: "" }));
       tarjetaBuscador.classList.add("tarjeta-buscador");
       rejilla.appendChild(tarjetaBuscador);
+
+      /* SECCIÓN: PANTALLA-PIZARRA — también solo en el nivel Avanzado: el
+         niño arma sus propias frases en una cuadrícula con carrusel predictivo. */
+      const tarjetaPizarra = UI.tarjetaNivel(
+        { nombre: "Pizarra", icono: "lápiz", color: "#EAF7EF" },
+        () => ctx.irA("pizarra", {}));
+      tarjetaPizarra.classList.add("tarjeta-buscador");
+      rejilla.appendChild(tarjetaPizarra);
     }
 
     // SECCIÓN: DATOS-CUERPO-Y-SEGURIDAD — solo aparece lo que un adulto activó
@@ -1191,5 +1199,411 @@ window.Pantallas = (function () {
     return fila;
   }
 
-  return { home, nivel, frases, catalogo, ajustes, creditos };
+  /* ==========================================================================
+     SECCIÓN: PANTALLA-PIZARRA  (pantalla «pizarra»)
+     --------------------------------------------------------------------------
+     Qué cambia aquí: el niño crea SUS PROPIAS FRASES.
+       - Cuadrícula de huecos (como Formar Frases) + un recuadro «+» que añade
+         más huecos (hasta MAX_HUECOS).
+       - Carrusel de pictogramas abajo, ordenado como la ESCRITURA PREDICTIVA:
+         al colocar una palabra, las que suelen venir después aparecen primero
+         (SECCIÓN: DATOS-PREDICTIVO + los bigramas de DATOS-FRASES).
+       - Botón VERDE de reproducir debajo de los huecos.
+       - Los pictos colocados vuelven al carrusel con la ✕ o arrastrándolos
+         fuera del recuadro.
+       - Se guarda en localStorage: SOLO en el dispositivo. La versión web no
+         envía nada a ningún sitio (promesa de no recolección de datos).
+       - Botón «Limpiar» en la esquina de la cabecera.
+     ======================================================================== */
+  const CLAVE_PIZARRA = "pictoamigos.pizarra";
+  const MAX_HUECOS = 10;
+  const MIN_HUECOS = 4;
+  const CARRUSEL_TOPE = 300;
+
+  function huecosGuardados() {
+    try {
+      const g = JSON.parse(localStorage.getItem(CLAVE_PIZARRA) || "null");
+      if (g && Array.isArray(g.huecos)) {
+        const limpio = g.huecos.slice(0, MAX_HUECOS)
+          .map(p => (typeof p === "string" && p) ? p : null);
+        while (limpio.length < MIN_HUECOS) limpio.push(null);
+        return limpio;
+      }
+    } catch (e) { /* datos corruptos: se empieza de cero */ }
+    return [null, null, null, null];
+  }
+
+  function guardarHuecos(huecos) {
+    // Solo en el dispositivo: no hay red de por medio.
+    try { localStorage.setItem(CLAVE_PIZARRA, JSON.stringify({ huecos })); } catch (e) {}
+  }
+
+  /** Palabras que suelen venir DESPUÉS de la última colocada. */
+  function predecir(huecos) {
+    const ultima = [...huecos].reverse().find(p => p);
+    if (!ultima) return [];
+    const clave = String(ultima).toLowerCase();
+    const salida = [];
+    const tabla = (window.PREDICTIVO || {})[clave];
+    if (tabla) salida.push(...tabla);
+    (window.FRASES || []).forEach(f => {
+      const t = (f.palabras || []).map(p => String(p.t || "").toLowerCase());
+      for (let i = 0; i < t.length - 1; i++) {
+        if (t[i] === clave) salida.push(f.palabras[i + 1].t);
+      }
+    });
+    return [...new Set(salida)];
+  }
+
+  function pizarra(ctx) {
+    const raiz = document.createElement("section");
+    raiz.className = "pantalla pantalla-pizarra";
+
+    let huecos = huecosGuardados();
+    let filtro = "";
+
+    /* ---------- cabecera: título + Limpiar (esquina) ---------- */
+    const cabecera = document.createElement("div");
+    cabecera.className = "cabecera-pizarra";
+    const titulo = document.createElement("h2");
+    titulo.textContent = "Pizarra";
+    const botonLimpiar = UI.boton("Limpiar", "boton-secundario", () => {
+      huecos = [null, null, null, null];
+      guardarHuecos(huecos);
+      pintarTodo();
+      Voz.detener();
+      UI.anunciar("Pizarra limpia");
+    });
+    botonLimpiar.classList.add("boton-limpiar");
+    cabecera.append(titulo, botonLimpiar);
+    raiz.appendChild(cabecera);
+
+    /* ---------- cuadrícula de huecos + «+» ---------- */
+    const cuadricula = document.createElement("div");
+    cuadricula.className = "cuadricula-pizarra";
+    raiz.appendChild(cuadricula);
+
+    /* ---------- botón verde de reproducir ---------- */
+    const botonPlay = document.createElement("button");
+    botonPlay.type = "button";
+    botonPlay.className = "play-verde";
+    botonPlay.setAttribute("aria-label", "Escuchar la frase de la pizarra");
+    botonPlay.innerHTML =
+      '<svg viewBox="0 0 24 24" aria-hidden="true">' +
+      '<path d="M8 5.4v13.2L19 12z" fill="currentColor"/></svg>';
+    const textoPlay = document.createElement("span");
+    textoPlay.textContent = "Escuchar";
+    botonPlay.appendChild(textoPlay);
+    botonPlay.addEventListener("click", () => {
+      const texto = huecos.filter(Boolean).join(" ");
+      if (!texto) {
+        if (UI.mostrarAviso) UI.mostrarAviso("Todavía no has puesto ningún pictograma");
+        return;
+      }
+      Voz.hablar(texto);                 // misma ruta que Formar Frases
+      UI.anunciar("Frase: " + texto);
+    });
+    raiz.appendChild(botonPlay);
+
+    /* ---------- carrusel de pictos (abajo) ---------- */
+    const zonaCarrusel = document.createElement("div");
+    zonaCarrusel.className = "zona-carrusel";
+
+    const cajaBusqueda = document.createElement("input");
+    cajaBusqueda.type = "search";
+    cajaBusqueda.className = "caja-busqueda";
+    cajaBusqueda.placeholder = "Buscar pictograma…";
+    cajaBusqueda.setAttribute("aria-label", "Buscar pictograma en el carrusel");
+    cajaBusqueda.autocomplete = "off";
+    cajaBusqueda.value = filtro;
+    cajaBusqueda.addEventListener("input", () => {
+      filtro = cajaBusqueda.value;
+      pintarCarrusel();
+    });
+    zonaCarrusel.appendChild(cajaBusqueda);
+
+    const carrusel = document.createElement("div");
+    carrusel.className = "carrusel-pictos";
+    carrusel.setAttribute("aria-label", "Pictogramas disponibles");
+
+    /* Flechas: como las tarjetas tienen touch-action:none (para poder
+       arrastrarlas), el carrusel no se puede deslizar con el dedo. */
+    const filaCarrusel = document.createElement("div");
+    filaCarrusel.className = "fila-carrusel";
+    const flechaIzq = document.createElement("button");
+    flechaIzq.type = "button";
+    flechaIzq.className = "flecha-carrusel";
+    flechaIzq.textContent = "‹";
+    flechaIzq.setAttribute("aria-label", "Pictogramas anteriores");
+    const flechaDer = document.createElement("button");
+    flechaDer.type = "button";
+    flechaDer.className = "flecha-carrusel";
+    flechaDer.textContent = "›";
+    flechaDer.setAttribute("aria-label", "Pictogramas siguientes");
+    const desplazar = (paso) => carrusel.scrollBy({ left: paso, behavior: "smooth" });
+    flechaIzq.addEventListener("click", () => desplazar(-340));
+    flechaDer.addEventListener("click", () => desplazar(340));
+    filaCarrusel.append(flechaIzq, carrusel, flechaDer);
+
+    zonaCarrusel.appendChild(filaCarrusel);
+    raiz.appendChild(zonaCarrusel);
+
+    /* ================= PINTADO ================= */
+    function pintarHuecos() {
+      cuadricula.innerHTML = "";
+      huecos.forEach((palabra, i) => {
+        const hueco = document.createElement("div");
+        hueco.className = "hueco-pizarra" + (palabra ? " lleno" : "");
+        hueco.dataset.pos = i;
+        if (palabra) {
+          hueco.appendChild(UI.imagenPicto(Contenido.idDe(palabra), palabra, 300));
+          const etiqueta = document.createElement("span");
+          etiqueta.className = "etiqueta";
+          etiqueta.textContent = palabra;
+          hueco.appendChild(etiqueta);
+
+          const quitar = document.createElement("button");
+          quitar.type = "button";
+          quitar.className = "quitar-picto";
+          quitar.setAttribute("aria-label", "Devolver " + palabra + " al carrusel");
+          quitar.textContent = "✕";
+          quitar.addEventListener("click", (ev) => {
+            ev.stopPropagation();
+            devolver(i);
+          });
+          hueco.appendChild(quitar);
+
+          hueco.addEventListener("click", () => {
+            if (Date.now() < ignorarClicHasta) return;
+            Voz.hablar(palabra);        // tocar lo colocado repite la palabra
+          });
+          montarArrastre(hueco, { tipo: "hueco", pos: i });
+        } else {
+          hueco.classList.add("vacio");
+          hueco.textContent = String(i + 1);
+        }
+        cuadricula.appendChild(hueco);
+      });
+
+      const mas = document.createElement("button");
+      mas.type = "button";
+      mas.className = "hueco-pizarra anadir-hueco";
+      mas.disabled = huecos.length >= MAX_HUECOS;
+      mas.setAttribute("aria-label", "Añadir otro recuadro");
+      mas.textContent = "+";
+      mas.addEventListener("click", () => {
+        if (huecos.length >= MAX_HUECOS) {
+          if (UI.mostrarAviso) UI.mostrarAviso("Ya hay " + MAX_HUECOS + " recuadros");
+          return;
+        }
+        huecos.push(null);
+        guardarHuecos(huecos);
+        pintarHuecos();
+        UI.anunciar("Recuadro añadido");
+      });
+      cuadricula.appendChild(mas);
+    }
+
+    /** Palabras del carrusel, con las predichas primero. */
+    function palabrasCarrusel() {
+      const vocab = (Contenido.vocabulario && Contenido.vocabulario()) || [];
+      const todas = vocab.map(par => par[1]);
+      if (filtro) {
+        return (Contenido.buscar(filtro, 60) || []).map(x => x.palabra);
+      }
+      const setTodas = new Set(todas.map(p => p.toLowerCase()));
+      const orden = [];
+      predecir(huecos).forEach(p => {
+        const l = String(p).toLowerCase();
+        if (setTodas.has(l) && !orden.some(o => o.toLowerCase() === l)) orden.push(p);
+      });
+      todas.slice(0, CARRUSEL_TOPE).forEach(p => {
+        if (!orden.some(o => o.toLowerCase() === p.toLowerCase())) orden.push(p);
+      });
+      return orden;
+    }
+
+    function pintarCarrusel() {
+      carrusel.innerHTML = "";
+      const usadas = new Set(huecos.filter(Boolean).map(p => p.toLowerCase()));
+      let n = 0;
+      palabrasCarrusel().forEach(palabra => {
+        if (usadas.has(String(palabra).toLowerCase())) return;  // ya está arriba
+        const tarjeta = UI.tarjetaPictograma({
+          palabra,
+          pictoId: Contenido.idDe(palabra),
+          onClic: () => {
+            if (Date.now() < ignorarClicHasta) return;
+            anadir(palabra);
+          }
+        });
+        montarArrastre(tarjeta, { tipo: "carrusel", palabra });
+        carrusel.appendChild(tarjeta);
+        n++;
+      });
+      if (!n) {
+        const vacio = document.createElement("p");
+        vacio.className = "nota-ajustes";
+        vacio.textContent = filtro
+          ? "No hay pictogramas que empiecen por «" + filtro + "»."
+          : "No hay pictogramas disponibles.";
+        carrusel.appendChild(vacio);
+      }
+    }
+
+    function pintarTodo() { pintarHuecos(); pintarCarrusel(); }
+
+    /* ================= ACCIONES ================= */
+    function anadir(palabra) {
+      const i = huecos.findIndex(h => !h);
+      if (i < 0) {
+        if (UI.mostrarAviso) UI.mostrarAviso("Pulsa «+» para añadir otro recuadro");
+        return;
+      }
+      huecos[i] = palabra;
+      guardarHuecos(huecos);
+      Voz.hablar(palabra);              // siempre suena al colocar
+      UI.anunciar(palabra);
+      limpiarBusqueda();                // y salen las predicciones
+      pintarTodo();
+    }
+
+    function devolver(i) {
+      const p = huecos[i];
+      if (!p) return;
+      huecos[i] = null;
+      guardarHuecos(huecos);
+      UI.anunciar("Devuelto al carrusel: " + p);
+      pintarTodo();
+    }
+
+    /* ================= ARRASTRAR =================
+       Carrusel -> hueco · hueco -> otro hueco (mover) · hueco -> fuera (vuelve) */
+    let arrastre = null;
+    let ignorarClicHasta = 0;
+
+    function montarArrastre(el, origen) {
+      el.addEventListener("pointerdown", (ev) => {
+        if (ev.button !== undefined && ev.button !== 0) return;
+        arrastre = { origen, el, id: ev.pointerId,
+                     x0: ev.clientX, y0: ev.clientY,
+                     activo: false, fantasma: null };
+        try { el.setPointerCapture(ev.pointerId); } catch (e) {}
+      });
+
+      el.addEventListener("pointermove", (ev) => {
+        if (!arrastre || arrastre.id !== ev.pointerId) return;
+        if (!arrastre.activo) {
+          if (Math.hypot(ev.clientX - arrastre.x0, ev.clientY - arrastre.y0) < 8) return;
+          arrastre.activo = true;
+          arrastre.fantasma = arrastre.el.cloneNode(true);
+          const r = arrastre.el.getBoundingClientRect();
+          arrastre.fantasma.classList.add("fantasma-arrastr");
+          arrastre.fantasma.classList.remove("quitar-picto");
+          arrastre.fantasma.style.width = r.width + "px";
+          arrastre.fantasma.style.height = r.height + "px";
+          arrastre.dx = arrastre.x0 - r.left;
+          arrastre.dy = arrastre.y0 - r.top;
+          arrastre.fantasma.style.transform = `translate(${r.left}px, ${r.top}px)`;
+          document.body.appendChild(arrastre.fantasma);
+          arrastre.el.classList.add("arrastrando");
+        }
+        arrastre.fantasma.style.transform =
+          `translate(${Math.round(ev.clientX - arrastre.dx)}px,` +
+          ` ${Math.round(ev.clientY - arrastre.dy)}px)`;
+        resaltar(ev.clientX, ev.clientY);
+      });
+
+      const terminar = (ev, cancelado) => {
+        if (!arrastre || arrastre.id !== ev.pointerId) return;
+        const a = arrastre;
+        arrastre = null;
+        try { el.releasePointerCapture(ev.pointerId); } catch (e) {}
+        if (!a.activo) return;                    // fue un toque: lo gestiona el clic
+        ignorarClicHasta = Date.now() + 500;
+        limpiarResaltado();
+
+        const destino = cancelado ? null : huecoBajo(ev.clientX, ev.clientY);
+        const soltar = () => { if (a.fantasma) a.fantasma.remove();
+                               a.el.classList.remove("arrastrando"); };
+
+        if (a.origen.tipo === "carrusel") {
+          if (destino) {
+            const pos = Number(destino.dataset.pos);
+            soltar();
+            if (!huecos[pos]) anadirEn(a.origen.palabra, pos);
+            else { a.el.classList.remove("arrastrando"); pintarHuecos(); }
+          } else { soltar(); a.el.classList.remove("arrastrando"); }
+          return;
+        }
+
+        // viene de un hueco
+        if (!destino) { soltar(); devolver(a.origen.pos); return; }
+        const pos = Number(destino.dataset.pos);
+        if (pos === a.origen.pos) { soltar(); a.el.classList.remove("arrastrando"); return; }
+        if (huecos[pos]) {                          // ocupado: no se mueve
+          soltar(); a.el.classList.remove("arrastrando");
+          destino.classList.remove("error");
+          void destino.offsetWidth;
+          destino.classList.add("error");
+          return;
+        }
+        huecos[pos] = huecos[a.origen.pos];
+        huecos[a.origen.pos] = null;
+        guardarHuecos(huecos);
+        soltar();
+        pintarTodo();
+      };
+
+      el.addEventListener("pointerup", terminar);
+      el.addEventListener("pointercancel", (ev) => terminar(ev, true));
+    }
+
+    function anadirEn(palabra, pos) {
+      huecos[pos] = palabra;
+      guardarHuecos(huecos);
+      Voz.hablar(palabra);
+      UI.anunciar(palabra);
+      limpiarBusqueda();
+      pintarTodo();
+    }
+
+    /** Al colocar una palabra se quita el filtro: así el carrusel pasa a
+        enseñar las PREDICCIONES de la siguiente (escritura predictiva). */
+    function limpiarBusqueda() {
+      if (!filtro) return;
+      filtro = "";
+      cajaBusqueda.value = "";
+    }
+
+    function huecoBajo(x, y) {
+      const el = document.elementFromPoint(x, y);
+      const h = el && el.closest ? el.closest(".hueco-pizarra") : null;
+      return h && !h.classList.contains("anadir-hueco") ? h : null;
+    }
+
+    let resaltado = null;
+    function resaltar(x, y) {
+      const h = huecoBajo(x, y);
+      if (h === resaltado) return;
+      limpiarResaltado();
+      resaltado = h;
+      if (h && !h.classList.contains("lleno")) h.classList.add("sobre");
+    }
+    function limpiarResaltado() {
+      if (resaltado) resaltado.classList.remove("sobre");
+      resaltado = null;
+    }
+
+    pintarTodo();
+
+    const pista = document.createElement("p");
+    pista.className = "pista-ayuda";
+    pista.textContent = "Arrastra (o toca) los pictogramas · pulsa «+» para más recuadros";
+    raiz.appendChild(pista);
+
+    return raiz;
+  }
+
+  return { home, nivel, frases, catalogo, pizarra, ajustes, creditos };
 })();

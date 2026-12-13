@@ -156,6 +156,6 @@ window.Contenido = (function () {
   }
 
   return { nivel, establecer, opciones, nivelesExtra, conBuscador, idDe, buscar,
-           resumen, hayMedio, hayCatalogo,
+           resumen, hayMedio, hayCatalogo, vocabulario,
            /* útil para pruebas y para el service worker */ CLAVE };
 })();

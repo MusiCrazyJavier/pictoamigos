@@ -36,6 +36,7 @@
     },
     frases: "Formar Frases",
     catalogo: "Buscar palabras",
+    pizarra: "Pizarra",
     ajustes: "Ajustes",
     creditos: "Créditos"
   };
@@ -45,6 +46,7 @@
     nivel: () => Pantallas.nivel(ctx),
     frases: () => Pantallas.frases(ctx),
     catalogo: () => Pantallas.catalogo(ctx),
+    pizarra: () => Pantallas.pizarra(ctx),
     ajustes: () => Pantallas.ajustes(ctx),
     creditos: () => Pantallas.creditos(ctx)
   };

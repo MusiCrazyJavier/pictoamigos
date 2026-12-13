@@ -28,6 +28,7 @@ const SHELL = [
   "./js/data/pictos.js",
   "./js/data/niveles.js",
   "./js/data/frases.js",
+  "./js/data/predictivo.js",
   "./js/data/sonidos.js",
   "./js/data/cuerpo.js",
   "./js/data/niveles-medio.js",
