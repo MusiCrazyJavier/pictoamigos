@@ -973,6 +973,22 @@ window.Pantallas = (function () {
 
     raiz.appendChild(ficha);
 
+    /* SECCIÓN: ENLACE-AL-REPOSITORIO — círculo pequeño con el GATITO de
+       GitHub (octocat) que abre el repositorio. Va JUNTO A LA VERSIÓN (el
+       autor: no en una fila aparte). Se reutiliza .boton-icono, el mismo de
+       la cabecera. El path es el SVG oficial (simpleicons), no dibujado a
+       mano para no deformarlo. */
+    const enlaceRepo = document.createElement("a");
+    enlaceRepo.className = "boton-icono boton-repo";
+    enlaceRepo.href = REPO;
+    enlaceRepo.target = "_blank";
+    enlaceRepo.rel = "noopener";
+    enlaceRepo.setAttribute("aria-label", "Abrir el repositorio de GitHub");
+    enlaceRepo.title = "Ver el código en GitHub";
+    enlaceRepo.innerHTML =
+      '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' +
+      '<path d="' + REPO_PATH + '"/></svg>';
+
     /* SECCIÓN: VERSIÓN — al FINAL de Ajustes. La fuente es js/data/version.js
        (la reescribe tools/preparar-dist.mjs desde tauri.conf.json), así que
        coincide siempre con la del release. */
@@ -986,29 +1002,16 @@ window.Pantallas = (function () {
     if (window.__BUILD_STAMP__) {
       cajaVersion.title = "Compilación: " + window.__BUILD_STAMP__;
     }
-    raiz.appendChild(cajaVersion);
+
+    const filaVersion = document.createElement("div");
+    filaVersion.className = "fila-version";
+    filaVersion.append(cajaVersion, enlaceRepo);
+    raiz.appendChild(filaVersion);
 
     const nota = document.createElement("p");
     nota.className = "nota-ajustes";
     nota.textContent = "Los ajustes se guardan en este dispositivo.";
     raiz.appendChild(nota);
-
-    /* SECCIÓN: ENLACE-AL-REPOSITORIO — al FINAL de Ajustes: CÍRCULO PEQUEÑO
-       con el GATITO de GitHub (octocat) que abre el repositorio. Se reutiliza
-       .boton-icono (el mismo de la cabecera) para que sea idéntico en estilo.
-       El path es el SVG oficial de GitHub (simpleicons), no está dibujado a
-       mano para no deformarlo. */
-    const enlaceRepo = document.createElement("a");
-    enlaceRepo.className = "boton-icono boton-repo";
-    enlaceRepo.href = REPO;
-    enlaceRepo.target = "_blank";
-    enlaceRepo.rel = "noopener";
-    enlaceRepo.setAttribute("aria-label", "Abrir el repositorio de GitHub");
-    enlaceRepo.title = "Ver el código en GitHub";
-    enlaceRepo.innerHTML =
-      '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' +
-      '<path d="' + REPO_PATH + '"/></svg>';
-    raiz.appendChild(enlaceRepo);
 
     return raiz;
   }

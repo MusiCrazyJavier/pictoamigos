@@ -92,6 +92,12 @@ button { font-family: inherit; }
 
 .vista {
   flex: 1 1 auto;
+  /* position:relative OBLIGATORIO: sin él, los hijos con position:absolute
+     (p. ej. los checkbox de1x1 de los interruptores) se posicionan contra el
+     documento y SE ESCAPAN del recorte, con lo que el <html> también hacía
+     scroll -> DOBLE BARRA (navegador + app). Con relative se recortan dentro
+     y solo hace scroll .vista. */
+  position: relative;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
   padding: var(--pad-pantalla);
@@ -175,10 +181,19 @@ button { font-family: inherit; }
 
 /* Botón de Git al FINAL de Ajustes: círculo pequeño, centrado.
    Hereda todo de .boton-icono (mismo estilo que los botones de cabecera). */
+.fila-version {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.fila-version .version-app { margin: 0; text-align: left; }
 .boton-repo {
   width: 50px;
   height: 50px;
-  margin: 2px auto 0;
+  margin: 0;
+  flex: 0 0 auto;
 }
 .boton-repo svg { width: 27px; height: 27px; }
 
