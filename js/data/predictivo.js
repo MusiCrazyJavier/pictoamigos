@@ -11,63 +11,64 @@
      2. js/data/frases.js: los bigramas reales de las frases de la app
         (se extraen solos, ver Pantallas.pizarra).
 
+   Y PREDICTIVO_INICIOS: con qué suele EMPEZAR una conversación. Se enseña
+   cuando la pizarra está vacía (nueva o recién limpiada), para que el
+   carrusel no empiece por lo alfabético (abrigo, abrir, abuela…).
+
    Cómo modificar:
      - AÑADIR SECUENCIA: copia una línea y cambia la clave y las palabras.
-       Las palabras DEBEN existir en el vocabulario (PICTOS / CATALOGO):
-       si no, simplemente no se enseñan (no rompe nada).
      - QUITAR: borra la línea.
-   Reglas (no romper):
-     - No inventes palabras que no estén en ARASAAC: el carrusel las ignora.
+   Reglas (NO romper):
+     - TODAS las palabras (claves y valores) DEBEN existir en el vocabulario
+       (PICTOS / PICTOS_MEDIO / CATALOGO): si no, el carrusel las descarta
+       y la predicción parece rota. Para comprobarlo, en la consola del
+       navegador: Contenido.vocabulario().map(x => x[1]).
+       Ojo con las formas: ARASAAC tiene "jugar" (no "juegar"), "día" (no
+       "días"), "noche" (no "noches"), "necesitar" (no "necesito").
      - La predicción solo REORDENA: nunca oculta palabras ni impide escribir.
    ========================================================================== */
 
+/** Primeras palabras de una conversación (pizarra vacía o recién limpiada). */
+window.PREDICTIVO_INICIOS = ["yo", "hola", "quiero", "mamá", "papá", "ayuda",
+                             "más", "agua", "gracias", "adiós", "comer",
+                             "jugar"];
+
 window.PREDICTIVO = {
   /* --- inicio de frase --- */
-  "yo":       ["quiero", "soy", "tengo", "como", "bebo"],
-  "el":       ["perro", "gato", "niño", "niña", "papá", "agua", "pan", "libro"],
-  "la":       ["mamá", "niña", "casa", "pelota", "manzana", "mesa"],
-  "un":       ["perro", "gato", "libro", "jugo"],
-  "una":      ["casa", "pelota", "mesa", "manzana"],
-  "hola":     ["mamá", "papá", "señor"],
-  "buenos":   ["días", "días"],
-  "buen":     ["día", "noche"],
+  "yo":       ["quiero", "comer", "beber", "jugar", "ser", "estar"],
+  "hola":     ["mamá", "papá"],
   "gracias":  ["mamá", "papá"],
+  "adiós":    ["mamá", "papá"],
+  "abrazo":   ["mamá", "papá"],
 
   /* --- peticiones (lo más usado en AAC) --- */
   "quiero":   ["agua", "comer", "beber", "ayuda", "jugar", "mamá",
                "dormir", "pan", "más", "juguete"],
   "más":      ["agua", "pan", "ayuda", "jugar"],
-  "necesito": ["ayuda", "agua", "baño"],
-  "tengo":    ["hambre", "sed", "sueño", "frío", "calor", "miedo"],
-  "ayuda":    ["mamá", "papá", "por favor"],
-  "por":      ["favor"],
+  "necesitar": ["ayuda", "agua", "baño"],
+  "ayuda":    ["mamá", "papá"],
+  "tener":    ["hambre", "sueño", "frío", "calor"],
 
   /* --- estados y necesidades --- */
   "hambre":   ["comer", "pan"],
   "sed":      ["beber", "agua"],
   "sueño":    ["dormir", "cama"],
   "frío":     ["abrigo", "mamá"],
-  "calor":    ["agua", "ventilador"],
+  "calor":    ["agua"],
   "baño":     ["ayuda", "mamá"],
 
   /* --- acciones --- */
-  "comer":    ["pan", "manzana", "dulces", "galleta"],
-  "beber":    ["agua", "leche", "jugo"],
+  "comer":    ["pan", "manzana", "galleta"],
+  "beber":    ["agua", "leche"],
   "jugar":    ["pelota", "juguete", "mamá"],
   "dormir":   ["cama", "noche"],
-  "leer":     ["libro", "cuento"],
-  "escribir": ["lápiz", "papel"],
-  "correr":   ["pelota", "parque"],
+  "leer":     ["libro"],
   "salir":    ["casa", "parque"],
-  "ir":       ["casa", "escuela", "parque"],
+  "ir":       ["casa", "escuela"],
 
   /* --- familia --- */
-  "mamá":     ["viene", "cocina", "ayuda", "lee", "juega"],
-  "papá":     ["viene", "lee", "juega", "ayuda"],
-  "niño":     ["juega", "come", "lee", "corre"],
-  "niña":     ["juega", "come", "lee", "salta"],
-
-  /* --- despedidas y cortesía --- */
-  "adiós":    ["mamá", "papá"],
-  "buenas":   ["noches", "tardes"]
+  "mamá":     ["leer", "cocina", "ayuda"],
+  "papá":     ["leer", "ayuda"],
+  "niño":     ["jugar", "comer", "leer"],
+  "niña":     ["jugar", "comer", "leer"]
 };

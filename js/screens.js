@@ -1241,7 +1241,9 @@ window.Pantallas = (function () {
   /** Palabras que suelen venir DESPUÉS de la última colocada. */
   function predecir(huecos) {
     const ultima = [...huecos].reverse().find(p => p);
-    if (!ultima) return [];
+    // Pizarra vacía (nueva o limpiada): primero con qué suele empezar una
+    // conversación, no lo alfabético.
+    if (!ultima) return window.PREDICTIVO_INICIOS || [];
     const clave = String(ultima).toLowerCase();
     const salida = [];
     const tabla = (window.PREDICTIVO || {})[clave];
