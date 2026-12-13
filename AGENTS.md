@@ -60,7 +60,13 @@ y los binarios de la 0.2.3 se subieron al release viejo.
 GitHub ordena por nombre, por eso mandan los números. **Windows primero,
 Android después, el resto al final.** El paso «Notas del release» reescribe
 el cuerpo con **solo las diferencias** con la versión anterior (nada estático
-largo).
+largo) y compara contra **`$GITHUB_SHA`**, nunca contra `$TAG`: un release en
+**borrador todavía no tiene tag en git**, el `compare` daba 404 y las notas
+salían con el JSON del error. Publicar (`--draft=false`) crea el tag.
+
+**Dos CI del mismo workflow corriendo a la vez se pisan** (no hay
+`concurrency:`): antes de empujar un cambio, mira `gh run list` y espera a
+que termine la anterior si va a tocar el release.
 
 ---
 

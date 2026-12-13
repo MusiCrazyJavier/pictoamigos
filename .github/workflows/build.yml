@@ -264,7 +264,10 @@ jobs:
           gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || { echo "no existe $TAG"; exit 0; }
           PREV="$(gh api "repos/$GITHUB_REPOSITORY/releases" --jq '.[].tag_name' 2>/dev/null | tr -d ' ' | grep -vx "$TAG" | head -1)"
           if [ -z "$PREV" ]; then echo "sin versión anterior: se dejan las notas actuales"; exit 0; fi
-          CAMBIOS="$(gh api "repos/$GITHUB_REPOSITORY/compare/$PREV...$TAG" --jq '.commits[] | "- " + (.commit.message | split("\n")[0])' 2>/dev/null || true)"
+          # Se compara contra el COMMIT del build (GITHUB_SHA), no contra $TAG:
+          # mientras el release esté en borrador GitHub aún NO ha creado el tag
+          # en git y el compare daba404 (las notas salían con el JSON del error).
+          CAMBIOS="$(gh api "repos/$GITHUB_REPOSITORY/compare/$PREV...$GITHUB_SHA" --jq '.commits[] | "- " + (.commit.message | split("\n")[0])' 2>/dev/null || true)"
           [ -z "$CAMBIOS" ] && CAMBIOS="- Sin cambios registrados frente a $PREV."
           printf '## Qué hay de nuevo respecto a %s\n\n%s\n' "$PREV" "$CAMBIOS" > /tmp/notas.md
           echo "--- notas ---"; cat /tmp/notas.md
