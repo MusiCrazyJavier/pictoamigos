@@ -642,7 +642,7 @@ window.Pantallas = (function () {
       if (estadoFrase.elegidas.length !== frase.palabras.length) return;
       const texto = frase.palabras.map(p => p.t).join(" ");
       setTimeout(() => {
-        Voz.hablar(texto);                // lee la frase completa
+        Voz.hablarSecuencia(frase.palabras.map(p => p.t));   // lee la frase
         Voz.sonidoExito();                // campanita suave
         UI.anunciar("Frase completa: " + texto);
         acciones.innerHTML = "";
@@ -653,7 +653,7 @@ window.Pantallas = (function () {
         acciones.appendChild(UI.boton("Siguiente frase", "boton-primario",
           () => ctx.irA("frases", { fraseIdx: (indice + 1) % frases.length })));
         acciones.appendChild(UI.boton("Repetir frase", "boton-secundario",
-          () => Voz.hablar(texto)));
+          () => Voz.hablarSecuencia(frase.palabras.map(p => p.t))));
       }, 250);
     }
 
@@ -668,7 +668,7 @@ window.Pantallas = (function () {
         estadoFrase.elegidas = []; pintarHuecos(); pintarOpciones(); restaurarAcciones();
       }));
       acciones.appendChild(UI.boton("Repetir frase", "boton-secundario",
-        () => Voz.hablar(frase.palabras.map(p => p.t).join(" "))));
+        () => Voz.hablarSecuencia(frase.palabras.map(p => p.t))));
       acciones.appendChild(UI.boton("Anterior", "boton-secundario",
         () => ctx.irA("frases", { fraseIdx: (indice - 1 + frases.length) % frases.length })));
       acciones.appendChild(UI.boton("Siguiente", "boton-primario",
@@ -1310,13 +1310,15 @@ window.Pantallas = (function () {
     textoPlay.textContent = "Escuchar";
     botonPlay.appendChild(textoPlay);
     botonPlay.addEventListener("click", () => {
-      const texto = huecos.filter(Boolean).join(" ");
-      if (!texto) {
+      const palabras = huecos.filter(Boolean);
+      if (!palabras.length) {
         if (UI.mostrarAviso) UI.mostrarAviso("Todavía no has puesto ningún pictograma");
         return;
       }
-      Voz.hablar(texto);                 // misma ruta que Formar Frases
-      UI.anunciar("Frase: " + texto);
+      // PALABRA A PALABRA: la frase entera no tiene MP3 y la voz del
+      // sistema puede no estar disponible (Chrome sin voces) -> silencio.
+      Voz.hablarSecuencia(palabras);
+      UI.anunciar("Frase: " + palabras.join(" "));
     });
     raiz.appendChild(botonPlay);
 
@@ -1452,6 +1454,9 @@ window.Pantallas = (function () {
           : "No hay pictogramas disponibles.";
         carrusel.appendChild(vacio);
       }
+      // Al reordenar por predicción se vuelve al inicio: si no, el carrusel
+      // se queda donde estaba y las predichas no se ven.
+      carrusel.scrollLeft = 0;
     }
 
     function pintarTodo() { pintarHuecos(); pintarCarrusel(); }

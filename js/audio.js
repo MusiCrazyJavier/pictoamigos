@@ -225,6 +225,49 @@ window.Voz = (function () {
    *  evita el bloqueo permanente de WebKitGTK en el primer clic. */
   let sistemaUsado = false;
 
+  /** Lee una lista de palabras UNA A UNA, con pausa entre ellas.
+      Por qué no se pasa la frase entera: ficheroDe() solo encuentra MP3 de
+      palabras sueltas, así que "yo quiero" no tiene audio y se iría a la voz
+      del sistema, que en muchos navegadores no está disponible (Chrome puede
+      no tener NINGUNA voz, ver SECCIÓN: MOTOR-NAVEGADOR) → silencio.
+      Cada palabra sí tiene su MP3, así que se encadena por ellas. */
+  function hablarSecuencia(palabras, entrePausa) {
+    const lista = (palabras || []).map(p => String(p || "").trim()).filter(Boolean);
+    if (!lista.length) return false;
+    detener();
+    const pausa = entrePausa || 240;
+    let i = 0;
+
+    const siguiente = () => {
+      if (i >= lista.length) return;
+      const p = lista[i++];
+      hablar(p);
+      // Se captura DESPUÉS de hablar(): hablar() incrementa el contador, y si
+      // se cogiera antes la condición de abajo se cumpliría siempre y la
+      // secuencia se cortaría en la primera palabra.
+      const pedido = contadorReproduccion;
+      let esperas = 0;
+      const mirar = () => {
+        // si otra cosa pidió voz (detener, otra palabra), no seguimos
+        if (contadorReproduccion !== pedido) return;
+        const enAudio = elementoAudio && !elementoAudio.paused &&
+                        elementoAudio.currentTime < (elementoAudio.duration || 0) - 0.08;
+        const enSistema = window.speechSynthesis &&
+                          (window.speechSynthesis.speaking ||
+                           window.speechSynthesis.pending);
+        if ((enAudio || enSistema) && esperas < 100) {
+          esperas++;
+          setTimeout(mirar, 120);
+          return;
+        }
+        if (i < lista.length) setTimeout(siguiente, pausa);
+      };
+      setTimeout(mirar, 380);
+    };
+    siguiente();
+    return true;
+  }
+
   function detener() {
     window.Diag && Diag("detener() sistemaUsado=" + sistemaUsado);
     if (sistemaUsado && soportado()) {
@@ -412,7 +455,7 @@ window.Voz = (function () {
 
   cargarGuardado();
 
-  return { hablar, detener, configurar, sonidoExito, desbloquearAudio,
+  return { hablar, hablarSecuencia, detener, configurar, sonidoExito, desbloquearAudio,
            precargar, soportado, estado, movil: ES_MOVIL,
            get config() { return Object.assign({}, cfg); },
          get escritorio() { return EN_ESCRITORIO; },
