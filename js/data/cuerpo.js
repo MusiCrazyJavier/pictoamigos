@@ -147,6 +147,23 @@ window.CUERPO_NIVELES = [
     color: "#E7F7F1",
     palabras: ["crecer", "crecimiento", "cambio", "sudor", "barba", "adolescente", "desodorante", "sangre", "menstruación", "voz", "madurez", "cuerpo", "espejo"]
   },
+  /* EMERGENCIAS: lo que hay que decir cuando algo va mal. Orden de mayor a
+     menor riesgo (respirar/pecho/garganta = vías respiratorias primero).
+     Grupo "autocuidado": aparece en el HOME solo cuando un adulto la activa
+     en Ajustes (misma puerta que "Mi cuerpo"). Ojo: las palabras existen en
+     el catálogo, así que en el nivel AVANZADO se ven igualmente en el
+     BUSCADOR y en la PIZARRA sin necesidad de abrir la puerta (allí se
+     supone que el niño ya sabe usarlas). */
+  {
+    id: "cuerpo-6",
+    nombre: "Emergencias",
+    grupo: "autocuidado",
+    icono: "dolor",
+    color: "#FFE9E4",
+    palabras: ["dolor", "respirar", "pecho", "garganta", "cabeza", "estómago",
+               "fiebre", "vómito", "sangre", "ayuda", "miedo", "médico",
+               "hospital", "ambulancia", "urgente"]
+  },
 ];
 
 /* Estado de la sección (por defecto: TODO DESACTIVADO).

@@ -29,9 +29,12 @@
    ========================================================================== */
 
 /** Primeras palabras de una conversación (pizarra vacía o recién limpiada). */
+/* "dolor" va justo DESPUÉS de "ayuda": si el niño pide ayuda, lo primero
+   que suele necesitar es decir QUÉ le duele. (No existe "duele" en ARASAAC:
+   el picto es "dolor", id2367.) */
 window.PREDICTIVO_INICIOS = ["yo", "hola", "quiero", "mamá", "papá", "ayuda",
-                             "más", "agua", "gracias", "adiós", "comer",
-                             "jugar"];
+                             "dolor", "más", "agua", "gracias", "adiós",
+                             "comer", "jugar"];
 
 window.PREDICTIVO = {
   /* --- inicio de frase --- */
@@ -46,8 +49,22 @@ window.PREDICTIVO = {
                "dormir", "pan", "más", "juguete"],
   "más":      ["agua", "pan", "ayuda", "jugar"],
   "necesitar": ["ayuda", "agua", "baño"],
-  "ayuda":    ["mamá", "papá"],
+  /* Primero "dolor" (lo que suele haber detrás de pedir ayuda) y después
+     cosas comunes. */
+  "ayuda":    ["dolor", "mamá", "papá", "zapatos", "agua", "baño"],
   "tener":    ["hambre", "sueño", "frío", "calor"],
+
+  /* --- DOLOR: FRASES de dolor de MAYOR a MENOR riesgo ---
+     Se usan las frases "dolor de X" del catálogo, NO partes del cuerpo
+     sueltas: "cabeza" sola se lee como "mi cabeza" y no comunica una
+     emergencia, y encima repetiría las palabras de "Mi cuerpo".
+     (No existe "dolor de estómago" ni "dolor de barriga" en ARASAAC: para
+     el vientre está "dolor de tripa". Se descartan "dolor de culo".) */
+  "dolor":    ["respirar", "dolor de pecho", "dolor de garganta",
+               "dolor de cabeza", "dolor de tripa", "dolor de oído",
+               "dolor de espalda", "dolor de brazo", "dolor de pierna",
+               "dolor de mano", "dolor de pie", "dolor de muela",
+               "dolor muscular"],
 
   /* --- estados y necesidades --- */
   "hambre":   ["comer", "pan"],
