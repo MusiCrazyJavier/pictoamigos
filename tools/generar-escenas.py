@@ -77,7 +77,17 @@ NEG_FRASE = {
             "wall, tiles, plants, shelves, fridge, range hood, lamp, room, "
             "interior, scenery, background objects, clutter, full body, "
             "distant shot, wide shot, text, watermark, lowres, deformed, "
-            "pattern, grid, extra legs, extra heads")
+            "pattern, grid, extra legs, extra heads"),
+    # "Yo como pan": primer plano del niño con el pan (no plano general).
+    "f12": ("full body, full shot, wide shot, distant shot, whole boy, legs, "
+            "feet, TABLE, plate, cutlery, floor, wall, window, background "
+            "scenery, room, SECOND PERSON, other people, crowd, closed mouth, "
+            "mouth shut, no bread, multiple breads, basket, kitchen, clutter, "
+            "pencil sketch, monochrome, photorealistic, text, watermark, "
+            "lowres, deformed, extra hands, extra fingers, "
+            "bakery, shelf, shelves, cakes, pastries, display, counter, "
+            "food around, many foods, basket, border, frame, shadow"),
+
 }
 
 # --------------------------------------------------------------- FRASES ----
@@ -94,7 +104,7 @@ ESCENAS = {
     "f09": "a boy running with both feet off the ground, side view, arms and legs in motion, simple and clear",
     "f10": "a boy drinking a glass of water, clear action",
     "f11": "a boy writing with a pencil on a sheet of paper, clear action",
-    "f12": "ONE single child eating a piece of bread, only one person",
+    "f12": "CLOSE-UP PRIMER PLANO of ONE single boy's FACE filling the frame, facing the viewer, his MOUTH WIDE OPEN about to bite, holding a piece of white bread with ONE hand right at his mouth, the bread is partly in his mouth, ONLY the boy and the bread, absolutely NO BACKGROUND, nothing else in the image. Thick black outlines, flat solid colors, friendly rounded cartoon, pure plain white empty background",
 }
 
 ANCHO, ALTO = 1216, 832        # resoluciones buenas de SDXL (apaisado)
