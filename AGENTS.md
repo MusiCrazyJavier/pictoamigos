@@ -1,0 +1,182 @@
+# AGENTS.md — PictoAmigos
+
+Guía para quien toque el código (humano o IA). Si descubres una regla nueva
+que vaya a seguir valiendo, **añádela aquí**: este fichero existe para que
+estos detalles no se pierdan entre sesiones.
+
+---
+
+## 1. Qué es y qué NO se toca
+
+**PictoAmigos**: app de comunicación aumentativa y alternativa (AAC) para
+niños con TEA. Español, gratuita, sin anuncios **para siempre**.
+
+| Regla inamovible | Detalle |
+|---|---|
+| Sin datos personales | Nada de nombres, edades, grabaciones ni cuentas. Los ajustes viven en `localStorage` del dispositivo. |
+| Sin recolección | Ni analytics ni telemetría. La versión web guarda **solo** en el dispositivo. |
+| Cita ARASAAC | Se preserva siempre: pictogramas CC BY-NC-SA, código GPL-3.0-or-later. |
+| **No borrar pictogramas** | Si una palabra sobra de una lista, se quita de la lista; el picto **sigue en el catálogo** (búsqueda y `idDe`). |
+| Versión alpha | Mientras dure, la versión es `0.x`. La `1.0.0` será el primer release maduro. |
+
+---
+
+## 2. Idioma: español de México
+
+La app está **en español de México**. La voz es `es_MX-claude-high` (Piper).
+
+- **NO** se usan `os`, `vosotros`, `vuestro` → el plural de tú es **`ustedes`**.
+- Tercera persona del plural → **`ellos`**.
+- Los **identificadores** del catálogo siguen siendo los de ARASAAC (España):
+  **no se renombran** (eso es un cambio transversal pendiente: ver sección 7bis
+  de `docs/DOCUMENTACION.md`, la idea del menú de idioma).
+- Las palabras se comprueban con `Contenido.idDe()` y con `HTTP 200` sobre
+  `pictos/<id>_300.webp`.
+
+---
+
+## 3. Versión y release (aquí se rompió ya una vez)
+
+**Fuente única de verdad:** `src-tauri/tauri.conf.json` → `"version"`.
+
+| Fichero | Quién lo escribe |
+|---|---|
+| `src-tauri/tauri.conf.json` | a mano, al subir versión |
+| `js/data/version.js` (`window.__VERSION__`) | lo reescribe `tools/preparar-dist.mjs` al compilar |
+| `src-tauri/src/lib.rs` (build-stamp) | lo escribe `preparar-dist` → **revertirlo antes de commitear** para no ensuciar el diff |
+
+**Nunca** se escribe la etiqueta del release a mano en
+`.github/workflows/build.yml`: `tagName`/`releaseName` salen del paso
+«Leer versión» (lee `tauri.conf.json`). Estuvo hardcodeada a `v-app-v0.2.2`
+y los binarios de la 0.2.3 se subieron al release viejo.
+
+**Assets del release** (los nombra `tools/publicar-instaladores.sh`):
+
+```
+1-…-Windows.exe   2-…-Windows.msi   3-…-Android.apk   4-…-Linux.AppImage
+5-…-Linux.deb     6-…-Linux.rpm     7-…-macOS.dmg     8-….tar.gz
+```
+
+GitHub ordena por nombre, por eso mandan los números. **Windows primero,
+Android después, el resto al final.** El paso «Notas del release» reescribe
+el cuerpo con **solo las diferencias** con la versión anterior (nada estático
+largo).
+
+---
+
+## 4. Estructura del código
+
+```
+index.html            carga de scripts en orden
+js/main.js            arranque, navegación, ctx.irA(pantalla, datos)
+js/screens.js         TODAS las pantallas (home, nivel, frases, catalogo,
+                      pizarra, ajustes, creditos)
+js/contenido.js       niveles, vocabulario(), idDe(), buscar(), SIN_PICTO
+js/ui.js              tarjetaPictograma(), boton(), imagenPicto(), avisos
+js/audio.js           Voz: hablar(), hablarSecuencia() (palabra por palabra)
+js/mic.js             práctica de pronunciación
+js/data/*.js          niveles, frases, pictos (ids), predictivo, sonidos…
+css/styles.css        todo el CSS, con secciones A)…N) comentadas
+tools/*.py|.mjs|.sh   generadores (audios, pictos, escenas, dist, release)
+docs/DOCUMENTACION.md recetas paso a paso (añadir nivel, cambiar voz…)
+```
+
+**Convención:** cada bloque relevante lleva un comentario
+`/* SECCIÓN: NOMBRE-DE-GUIONES — qué hace */` (hay ~40). Al añadir código
+nuevo, **usa la misma convención** y agrégala a la lista de
+`docs/DOCUMENTACION.md`.
+
+Contenido por niveles:
+- `js/data/niveles.js` → Básico
+- `js/data/niveles-medio.js` → `NIVELES_MEDIO` + `NIVELES_AVANZADO`
+- `js/data/cuerpo.js` → «Mi cuerpo y mi seguridad» (puerta de adulto)
+- `js/contenido.js` → `nivelesExtra()` suma los extra; `vocabulario()` es la
+  lista maestra con la que se valida todo
+
+---
+
+## 5. Comandos
+
+```bash
+# Servidor de pruebas (raíz del repo)
+python3 -m http.server 8138 --bind 127.0.0.1
+
+# Sintaxis (¡NUNCA py_compile sobre JS!)
+node --check js/screens.js
+python3 -c "s=open('css/styles.css',encoding='utf-8').read(); print(s.count('{')==s.count('}'))"
+
+# Empaqueta para la web / escribe version.js y el build-stamp
+node tools/preparar-dist.mjs --nivel basico
+
+# Audios (Piper es_MX-claude-high; --solo NO reescribe sonidos.js)
+python3 tools/generar-audios.py --listar-voces
+python3 tools/generar-audios.py --solo "ustedes"      # y añadir la entrada a mano
+
+# Assets del release (renombrar/subir; --probar solo pinta)
+bash tools/publicar-instaladores.sh --probar
+
+# Escenas de Formar Frases (SDXL vía ComfyUI; modelo FUERA del repo)
+python3 tools/generar-escenas.py            # solo genera las que faltan
+python3 tools/generar-escenas.py --todo     # las rehace todas
+python3 tools/generar-escenas.py --lista    # qué escenas hay
+```
+
+**CI:** tarda **15–50 min**. Vigilar en segundo plano y **no** hacer polling:
+
+```bash
+gh run watch <id> --repo MusiCrazyJavier/pictoamigos --exit-status
+```
+
+---
+
+## 6. Cómo verificar (no dar nada por bueno sin medirlo)
+
+1. **Mide en el navegador**, no supongas. `tools.browse.emulate` con viewport
+   de móvil (`390×844`) y apaisado (`844×390`); las pantallas tienen que
+   caber sin doble scroll.
+2. **Capturas**: `tools.browse.screenshot` con `selector` (fuerza el repintado;
+   la captura de viewport puede salir con la pantalla de carga).
+3. **Consola limpia**: `tools.browse.console({action:"start"|"read"})` →
+   `errorsOnly: true` → **0 errores**.
+4. Comprueba ids con `Contenido.idDe("palabra")` + `fetch` con `HTTP 200`.
+
+---
+
+## 7. Trampas conocidas (ya mordieron)
+
+- **Doble scroll en Ajustes**: `.vista` necesita `position: relative`; sin él
+  los `<input>` de1×1 px de los interruptores se posicionan contra el
+  documento y se escapan del recorte.
+- **`cs.text-align`** en JS se lee como resta (`cs.text - align`) →
+  `cs["text-align"]`.
+- **`git commit -m "…"`** se rompe con las comillas del mensaje →
+  escribir el mensaje con Python en `/tmp/…` y `git commit -F fichero`.
+- **`pkill -f <patrón>`** mata el propio shell si el patrón aparece en la
+  línea de comando.
+- **Heredocs `<<'EOF'`** a veces fallan al cerrar → preferible Python.
+- **`idDe()` busca en TODOS los mapas** (PICTOS/PICTOS_MEDIO/CATALOGO): si
+  añades un id en `pictos.js` prevalece sobre el catálogo generado.
+- **El carrusel de la Pizarra**: `touch-action: none` en las tarjetas (se
+  arrastran) → no se puede deslizar con el dedo; se navega con flechas cuyo
+  paso es `ancho + hueco` (salto exacto, sin `behavior:"smooth"`: el
+  `scroll-snap` interrumpía la animación).
+- **Etiquetas largas** en un carrusel `display:flex` estiran TODAS las
+  tarjetas (se alinean a la más alta) → limitar a 2 líneas.
+- **Los `.html` de `escenas/`** no se empaquetan (`preparar-dist.mjs` los
+  excluye), pero no deben quedarse en el repo: se generan, se revisan y se
+  borran.
+- **Modelos grandes** (SDXL 6,9 GB, BiRefNet) **fuera del repo**.
+
+---
+
+## 8. Antes de terminar
+
+```bash
+git status --short          # no dejar cambios sueltos
+node --check js/*.js        # sintaxis
+git add -A && git commit -F /tmp/mensaje.txt && git push
+gh run list --limit 1       # y vigilar hasta verde
+```
+
+Release notes = **solo diferencias** con la versión anterior. Nada estático
+largo.
