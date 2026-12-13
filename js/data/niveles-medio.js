@@ -1814,7 +1814,17 @@ window.NIVELES_MEDIO = [
     nombre: "Comunicación",
     icono: "abajo",
     color: "#E9F2FF",
-    palabras: ["abajo", "arriba", "bien", "todo", "dejar", "hablar", "llevar", "ver", "poner", "bajo", "mucho", "tener", "traer", "donde", "entre", "gracias", "decir", "preguntar", "además", "hacer", "mi", "usar", "saber", "qué", "obtener", "perder", "dar", "nada"]
+    /* Pronombres: en vez de crear una sección nueva (para no llenar el HOME),
+       van DENTRO de Comunicación. Se añaden a las que ya había ("mi").
+       Ojo: Contenido.idDe() busca en TODOS los mapas, así que resuelven
+       pictograma también si el nivel de contenido es Básico; lo que pasa es
+       que este nivel solo se enseña desde Medio en adelante. */
+    palabras: ["yo", "tú", "él", "ella", "nosotros", "ellos", "su", "nuestro",
+               "nosotras", "ellas", "nos", "os", "los", "vuestro",
+               "abajo", "arriba", "bien", "todo", "dejar", "hablar", "llevar",
+               "ver", "poner", "bajo", "mucho", "tener", "traer", "donde",
+               "entre", "gracias", "decir", "preguntar", "además", "hacer",
+               "mi", "usar", "saber", "qué", "obtener", "perder", "dar", "nada"]
   },
   {
     id: "medio-4-transporte-y-ciudad",

@@ -41,9 +41,49 @@ window.Pantallas = (function () {
 
   /** Todos los niveles del HOME: los normales + los del nivel Medio + los
    *  restringidos activados. Ver SECCIÓN: NIVEL-DE-CONTENIDO. */
+  /* Niveles del HOME FUSIONADOS por tema.
+     Al activar Medio/Avanzado aparecen niveles con el mismo tema que uno ya
+     existente (p. ej. "Animales" de Básico con12 palabras y "Animales" de
+     Medio con28). Sin fusión salían DOS tarjetas "Animales" con palabras
+     repetidas y el HOME se llenaba.
+     REGLA: una sola tarjeta por tema; las palabras nuevas se SUMAN a la que
+     ya está. Fusiona también los nombres que empiezan por el mismo
+     ("Comidas" + "Comidas y bebidas", "Escuela" + "Escuela y juegos").
+     Devuelve { base, nuevos }: `base` son los temas de siempre (ya
+     fusionados, en su orden) y `nuevos` los que sí son temas aparte. */
+  function nivelesFusionados() {
+    const norm = (t) => String(t || "").toLowerCase()
+      .normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
+    const copia = (n) => Object.assign({}, n, { palabras: (n.palabras || []).slice() });
+
+    const base = (window.NIVELES || []).map(copia);
+
+    // ¿existe ya un tema con ese nombre (o que empieza por él)?
+    const buscar = (nombre) => {
+      const k = norm(nombre);
+      return base.find(x => {
+        const kx = norm(x.nombre);
+        return kx === k ||
+               (k.length >= 4 && kx.length >= 4 && k.startsWith(kx)) ||
+               (k.length >= 4 && kx.length >= 4 && kx.startsWith(k));
+      });
+    };
+
+    const nuevos = [];
+    const extras = (window.Contenido && Contenido.nivelesExtra()) || [];
+    extras.map(copia).forEach(n => {
+      const destino = buscar(n.nombre);
+      if (!destino) { nuevos.push(n); return; }
+      (n.palabras || []).forEach(palabra => {
+        if (!destino.palabras.includes(palabra)) destino.palabras.push(palabra);
+      });
+    });
+    return { base, nuevos };
+  }
+
   function listaNiveles() {
-    const extra = (window.Contenido && Contenido.nivelesExtra()) || [];
-    return (window.NIVELES || []).concat(extra, nivelesRestringidos());
+    const f = nivelesFusionados();
+    return f.base.concat(f.nuevos, nivelesRestringidos());
   }
 
   /** Nombre en español del ajuste de contenido (para los textos del HOME). */
@@ -82,19 +122,21 @@ window.Pantallas = (function () {
     tarjetaFrases.classList.add("tarjeta-destacada");
     rejilla.appendChild(tarjetaFrases);
 
-    (window.NIVELES || []).forEach(n => {
+    /* SECCIÓN: NIVEL-DE-CONTENIDO — una tarjeta POR TEMA. Si Medio/Avanzado
+       trae un tema que ya está (p. ej. "Animales"), las palabras se SUMAN a
+       la tarjeta existente en vez de abrir una segunda; ver
+       nivelesFusionados(). Los temas que sí son nuevos salen debajo, con su
+       separador. */
+    const fusion = nivelesFusionados();
+    fusion.base.forEach(n => {
       rejilla.appendChild(UI.tarjetaNivel(n, () => ctx.irA("nivel", { nivelId: n.id })));
     });
-
-    /* SECCIÓN: NIVEL-DE-CONTENIDO — si el ajuste es Medio o Avanzado aparecen
-       los niveles nuevos generados desde ARASAAC (js/data/niveles-medio.js).  */
-    const extras = (window.Contenido && Contenido.nivelesExtra()) || [];
-    if (extras.length) {
+    if (fusion.nuevos.length) {
       const separador = document.createElement("p");
       separador.className = "seccion-restringida";
       separador.textContent = "Más palabras (nivel " + nombreNivelContenido() + ")";
       rejilla.appendChild(separador);
-      extras.forEach(n => {
+      fusion.nuevos.forEach(n => {
         rejilla.appendChild(UI.tarjetaNivel(n, () => ctx.irA("nivel", { nivelId: n.id })));
       });
     }
