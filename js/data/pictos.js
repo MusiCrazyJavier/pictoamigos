@@ -13,6 +13,10 @@
    Imagen que se carga: https://static.arasaac.org/pictograms/ID/ID_500.png
    ========================================================================== */
 window.PICTOS = {
+  /* Correcciones de pronombres: ARASAAC devuelve en el catálogo el id de
+     una palabra parecida pero no igual (ver SECCIÓN: DATOS-PICTOGRAMAS).
+     Se ponen AQUÍ porque idDe() busca primero en PICTOS. */
+  "mi": 31807,
   "abrigo": 8122,
   "abrir": 24825,
   "abuela": 23710,
@@ -163,7 +167,9 @@ window.PICTOS = {
   "vestido": 2613,
   "volar": 6246,
   "vuela": 6246,
-  "yo": 6632,
+  /*2617 (niño a color): empareja con "mi"=31807, que también es niño
+     a color. El6632 (blanco y negro) se quedaba como "mi" al revés. */
+  "yo": 2617,
   "zanahoria": 2619,
   "zapato": 32923,
   "zapatos": 32923,

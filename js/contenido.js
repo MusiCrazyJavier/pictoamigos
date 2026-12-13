@@ -100,8 +100,15 @@ window.Contenido = (function () {
     return lista.filter(Boolean);
   }
 
+  /* Palabras a las que ARASAAC les asigna un dibujo que NO significa esa
+     palabra. Ejemplo: "los" -> id8477, que es una figura con la marca de
+     PLURAL (un "+"), no el artículo. Se devuelven sin id para que la tarjeta
+     salga SOLO con texto en vez de enseñar un símbolo que no comunica nada. */
+  const SIN_PICTO = ["los"];
+
   function idDe(palabra) {
     if (!palabra) return null;
+    if (SIN_PICTO.indexOf(palabra) !== -1) return null;
     const lista = [window.PICTOS];
     if (window.PICTOS_MEDIO) lista.push(window.PICTOS_MEDIO);
     if (window.CATALOGO) lista.push(window.CATALOGO);
