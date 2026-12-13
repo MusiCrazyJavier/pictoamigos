@@ -87,7 +87,7 @@ familias en esta situación, y por eso **me comprometo públicamente** a que est
   (`node tools/preparar-dist.mjs --nivel basico`) lleva 219 imágenes y 311 audios; en
   ese caso lo que falte se pide al CDN de ARASAAC (y se queda guardado) y, si no hay
   red, queda el texto.
-- **HOME** con los niveles: Familia · Necesidades · Colores · Formas · Números · Animales · Comidas · Emociones · Ropa · Escuela + **Formar Frases**.
+- **HOME** con los niveles: Familia · Necesidades · Colores · Formas · Números · Animales · Comidas · Emociones · Ropa · Escuela · **Comunicación** (con los pronombres) + **Formar Frases**. **Una tarjeta por tema**: al activar Medio o Avanzado las palabras nuevas se **suman dentro** de su sección (p. ej. *Animales* pasa de12 a40) en vez de abrir una segunda tarjeta igual.
 - **Cuánto contenido ve el niño** se elige en **Ajustes → Contenido** (*Básico · Medio · Avanzado*,
   por defecto Básico): **Medio** añade 10 niveles nuevos con las ~1.800 palabras más útiles del
   catálogo de ARASAAC (con su voz) y **Avanzado** añade un **buscador** con las ~7.200 restantes.
@@ -163,10 +163,10 @@ cada parte tiene un nombre de sección.
 index.html            NÚCLEO-HTML          manifest.json    PWA-IDENTIDAD
 css/styles.css        SISTEMA-DISEÑO       sw.js            PWA-OFFLINE
 js/audio.js           MOTOR-DE-VOZ         js/ui.js         COMPONENTES-UI
-js/screens.js         PANTALLAS (home, nivel, frases, buscador, ajustes)
+js/screens.js         PANTALLAS (home, nivel, frases, buscador, pizarra, ajustes)
 js/main.js            CONTROLADOR-PRINCIPAL
 js/data/pictos.js     DATOS-PICTOGRAMAS    js/data/niveles.js  DATOS-NIVELES
-js/data/frases.js     DATOS-FRASES
+js/data/frases.js     DATOS-FRASES        js/data/predictivo.js DATOS-PREDICTIVO
 js/data/version.js    VERSIÓN (la reescribe preparar-dist)
 audio/                MP3 de la voz         pictos/         PICTOS ARASAAC
 modelos/              Vosk sin conexión     tools/          scripts de build

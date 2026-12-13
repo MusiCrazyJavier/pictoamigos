@@ -21,6 +21,18 @@
    ========================================================================== */
 
 window.NIVELES = [
+  /* PRONOMBRES: la sección "Comunicación" empieza AQUÍ (Básico) con el
+     núcleo y va creciendo: en Medio se suman sus palabras de siempre y en
+     Avanzado las que solo están en el catálogo. La fusión de niveles
+     (nivelesFusionados en js/screens.js) mantiene UNA sola tarjeta.
+     Ver js/data/niveles-medio.js (medio) y NIVELES_AVANZADO (avanzado). */
+  {
+    id: "comunicacion",
+    nombre: "Comunicación",
+    icono: "hablar",
+    color: "#E9F2FF",
+    palabras: ["yo", "tú", "él", "ella"]
+  },
   {
     id: "familia",
     nombre: "Familia",

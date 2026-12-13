@@ -1819,8 +1819,10 @@ window.NIVELES_MEDIO = [
        Ojo: Contenido.idDe() busca en TODOS los mapas, así que resuelven
        pictograma también si el nivel de contenido es Básico; lo que pasa es
        que este nivel solo se enseña desde Medio en adelante. */
-    palabras: ["yo", "tú", "él", "ella", "nosotros", "ellos", "su", "nuestro",
-               "nosotras", "ellas", "nos", "os", "los", "vuestro",
+    /* Pronombres de MEDIO: los de Básico ya están en js/data/niveles.js y
+       los de Avanzado en NIVELES_AVANZADO (más abajo); aquí solo los que
+       resuelven en PICTOS_MEDIO. */
+    palabras: ["nosotros", "ellos", "su", "nuestro",
                "abajo", "arriba", "bien", "todo", "dejar", "hablar", "llevar",
                "ver", "poner", "bajo", "mucho", "tener", "traer", "donde",
                "entre", "gracias", "decir", "preguntar", "además", "hacer",
@@ -1875,4 +1877,25 @@ window.NIVELES_MEDIO = [
     color: "#E9F5FF",
     palabras: ["árbol", "verano", "bosque", "invierno", "primavera", "yuyo", "margarita", "otoño", "muérdago", "planta", "flor", "raíz", "hoja", "mundo", "Norte", "Oeste", "Sur", "cima", "mapa", "cielo", "atmósfera", "césped", "pino", "roca", "trigo", "Noreste", "Noroeste", "diamante"]
   },
+];
+
+/* ==========================================================================
+   SECCIÓN: NIVELES-AVANZADO
+   ---------------------------------------------------------------------------
+   Niveles que SOLO aparecen cuando el nivel de contenido es Avanzado. Se
+   fusionan con los de siempre (nivelesFusionados), así que "Comunicación"
+   sigue siendo UNA tarjeta que crece: Básico -> Medio -> Avanzado.
+   Cómo modificar: igual que NIVELES_MEDIO (nombre, palabras).
+   ========================================================================== */
+window.NIVELES_AVANZADO = [
+  {
+    id: "avanzado-comunicacion",
+    nombre: "Comunicación",
+    icono: "hablar",
+    color: "#E9F2FF",
+    /* Solo las que están en el CATÁLOGO (js/data/catalogo.js). */
+    /* "nos" se quita: su picto (7184) es casi idéntico al de "nosotros"
+       (7185), así que salía dos veces lo mismo. */
+    palabras: ["nosotras", "ellas", "os", "los", "vuestro"]
+  }
 ];

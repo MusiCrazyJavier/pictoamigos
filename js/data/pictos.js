@@ -153,7 +153,10 @@ window.PICTOS = {
   "triangulo": 4763,
   "triángulo": 4763,
   "triste": 35545,
-  "tú": 12281,
+  /*2608 (a color). Ojo:12281 es el picto de "TUYO", no de "tú":
+     ARASAAC lo devuelve el primero para "tú", pero dibuja la figura
+     señalando a una persona con ropa roja (posesión). */
+  "tú": 2608,
   "uno": 2627,
   "vaca": 2609,
   "verde": 4887,

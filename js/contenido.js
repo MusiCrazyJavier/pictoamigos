@@ -83,7 +83,13 @@ window.Contenido = (function () {
   /** Niveles que se suman al HOME según el ajuste elegido. */
   function nivelesExtra() {
     if (actual === "basico" || !window.NIVELES_MEDIO) return [];
-    return window.NIVELES_MEDIO;
+    const lista = window.NIVELES_MEDIO.slice();
+    // Avanzado añade los suyos (se fusionan con los de siempre en
+    // nivelesFusionados: "Comunicación" sigue siendo UNA tarjeta).
+    if (actual === "avanzado" && window.NIVELES_AVANZADO) {
+      return lista.concat(window.NIVELES_AVANZADO);
+    }
+    return lista;
   }
 
   /** Vocabulario accesible ahora mismo (para el buscador y para dar IDs). */

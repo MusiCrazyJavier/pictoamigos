@@ -993,6 +993,26 @@ window.Pantallas = (function () {
     nota.textContent = "Los ajustes se guardan en este dispositivo.";
     raiz.appendChild(nota);
 
+    /* SECCIÓN: ENLACE-AL-REPOSITORIO — al FINAL de Ajustes: icono que lleva
+       al repositorio de Git (código fuente, incidencias y releases). Mismo
+       patrón de enlace que los de Créditos. */
+    const cajaRepo = document.createElement("div");
+    cajaRepo.className = "caja-repo";
+    const enlaceRepo = document.createElement("a");
+    enlaceRepo.className = "enlace-repo";
+    enlaceRepo.href = REPO;
+    enlaceRepo.target = "_blank";
+    enlaceRepo.rel = "noopener";
+    enlaceRepo.setAttribute("aria-label", "Abrir el repositorio de GitHub");
+    enlaceRepo.title = "Código en GitHub";
+    enlaceRepo.innerHTML =
+      '<svg viewBox="0 0 24 24" aria-hidden="true">' +
+      '<path d="M9.4 16.6 4.8 12l4.6-4.6L8 6l-6 6 6 6zM14.6 16.6 19.2 12l-4.6-4.6L16 6l6 6-6 6z" ' +
+      'fill="currentColor"/></svg>' +
+      '<span>Ver el código en GitHub</span>';
+    cajaRepo.appendChild(enlaceRepo);
+    raiz.appendChild(cajaRepo);
+
     return raiz;
   }
 
@@ -1014,6 +1034,10 @@ window.Pantallas = (function () {
         <h3>Autoría</h3>
         <p class="autor">Francisco Javier Fuentes Rodriguez</p>
         <p class="nota-ajustes">Autor de PictoAmigos: diseño, desarrollo y contenido.</p>
+        <ul class="enlaces">
+          <li><a href="https://github.com/MusiCrazyJavier/pictoamigos"
+                 target="_blank" rel="noopener">Repositorio del proyecto en GitHub</a></li>
+        </ul>
       </div>
 
       <div class="ficha-credito">
@@ -1075,6 +1099,7 @@ window.Pantallas = (function () {
         <p class="subtitulo">Usados para crear esta app:</p>
         <ul class="lista-credito">
           <li><strong>MiMo</strong> (opencode-go) — modelo de IA que asistió el desarrollo.</li>
+          <li><strong>Qwen3.8 Flash Next</strong> (Strata) — modelo de IA usado también en el desarrollo.</li>
           <li><strong>OpenCode</strong> — entorno de programación con IA.</li>
         </ul>
       </div>
@@ -1263,6 +1288,8 @@ window.Pantallas = (function () {
        - Botón «Limpiar» en la esquina de la cabecera.
      ======================================================================== */
   const CLAVE_PIZARRA = "pictoamigos.pizarra";
+  /** Repositorio de Git del proyecto (Ajustes y Créditos). */
+  const REPO = "https://github.com/MusiCrazyJavier/pictoamigos";
   const MAX_HUECOS = 10;
   const MIN_HUECOS = 4;
   const CARRUSEL_TOPE = 300;
