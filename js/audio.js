@@ -232,7 +232,16 @@ window.Voz = (function () {
       no tener NINGUNA voz, ver SECCIÓN: MOTOR-NAVEGADOR) → silencio.
       Cada palabra sí tiene su MP3, así que se encadena por ellas. */
   function hablarSecuencia(palabras, entrePausa) {
-    const lista = (palabras || []).map(p => String(p || "").trim()).filter(Boolean);
+    const lista = (palabras || []).map(p => String(p || "").trim())
+      .filter(Boolean)
+      // Si la SIGUIENTE palabra empieza por esta, se omite esta: si no se
+      // reproduciría "dolor dolor de pecho" (la frase ya lleva "dolor"
+      // dentro). El mínimo de4 letras evita errores con "el"/"un".
+      .filter((p, i, arr) => {
+        const sig = arr[i + 1];
+        return !(p.length >= 4 && sig &&
+                 sig.toLowerCase().startsWith(p.toLowerCase()));
+      });
     if (!lista.length) return false;
     detener();
     const pausa = entrePausa || 240;

@@ -160,9 +160,15 @@ window.CUERPO_NIVELES = [
     grupo: "autocuidado",
     icono: "dolor",
     color: "#FFE9E4",
-    palabras: ["dolor", "respirar", "pecho", "garganta", "cabeza", "estómago",
-               "fiebre", "vómito", "sangre", "ayuda", "miedo", "médico",
-               "hospital", "ambulancia", "urgente"]
+    /* Se usan FRASES ("dolor de pecho"), no partes sueltas: una parte del
+       cuerpo por sí sola no es una emergencia ("cabeza" se lee como "mi
+       cabeza") y "cabeza" se repetiría con "Mi cuerpo".
+       No existe "dolor de estómago" ni "dolor de barriga" en ARASAAC: para
+       el vientre está "dolor de tripa". */
+    palabras: ["dolor", "respirar", "dolor de pecho", "dolor de garganta",
+               "dolor de cabeza", "dolor de tripa", "fiebre", "vómito",
+               "sangre", "ayuda", "miedo", "médico", "hospital",
+               "ambulancia", "urgente"]
   },
 ];
 
