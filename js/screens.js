@@ -1278,6 +1278,21 @@ window.Pantallas = (function () {
     cabecera.append(titulo, botonLimpiar);
     raiz.appendChild(cabecera);
 
+    /* Búsqueda ARRIBA: si va abajo, en móvil el teclado la tapa a ella y al
+       carrusel mientras el niño escribe. */
+    const cajaBusqueda = document.createElement("input");
+    cajaBusqueda.type = "search";
+    cajaBusqueda.className = "caja-busqueda";
+    cajaBusqueda.placeholder = "Buscar pictograma…";
+    cajaBusqueda.setAttribute("aria-label", "Buscar pictograma en el carrusel");
+    cajaBusqueda.autocomplete = "off";
+    cajaBusqueda.value = filtro;
+    cajaBusqueda.addEventListener("input", () => {
+      filtro = cajaBusqueda.value;
+      pintarCarrusel();
+    });
+    raiz.appendChild(cajaBusqueda);
+
     /* ---------- cuadrícula de huecos + «+» ---------- */
     const cuadricula = document.createElement("div");
     cuadricula.className = "cuadricula-pizarra";
@@ -1309,18 +1324,6 @@ window.Pantallas = (function () {
     const zonaCarrusel = document.createElement("div");
     zonaCarrusel.className = "zona-carrusel";
 
-    const cajaBusqueda = document.createElement("input");
-    cajaBusqueda.type = "search";
-    cajaBusqueda.className = "caja-busqueda";
-    cajaBusqueda.placeholder = "Buscar pictograma…";
-    cajaBusqueda.setAttribute("aria-label", "Buscar pictograma en el carrusel");
-    cajaBusqueda.autocomplete = "off";
-    cajaBusqueda.value = filtro;
-    cajaBusqueda.addEventListener("input", () => {
-      filtro = cajaBusqueda.value;
-      pintarCarrusel();
-    });
-    zonaCarrusel.appendChild(cajaBusqueda);
 
     const carrusel = document.createElement("div");
     carrusel.className = "carrusel-pictos";
