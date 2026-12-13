@@ -19,6 +19,11 @@
 
 window.Pantallas = (function () {
 
+  /** Umbral de ARRASTRE en píxeles. Por debajo es un toque. Antes eran8 px
+      y el temblor natural del dedo en el móvil bastaba para arrancar el
+      arrastre (y entonces el click posterior de la ✕ se descartaba). */
+  const UMBRAL_ARRASTRE = 14;
+
   const P = window.PICTOS;
   // Una palabra puede estar en el vocabulario de siempre (PICTOS), en el del
   // nivel Medio (PICTOS_MEDIO) o en el catálogo del nivel Avanzado (CATALOGO).
@@ -524,7 +529,7 @@ window.Pantallas = (function () {
         if (!arrastre || arrastre.id !== ev.pointerId) return;
         if (!arrastre.activo) {
           // Umbral: por debajo de8 px es un toque, no un arrastre
-          if (Math.hypot(ev.clientX - arrastre.x0, ev.clientY - arrastre.y0) < 8) return;
+          if (Math.hypot(ev.clientX - arrastre.x0, ev.clientY - arrastre.y0) < UMBRAL_ARRASTRE) return;
           arrastre.activo = true;
           arrastre.fantasma = crearFantasma(arrastre);
           document.body.appendChild(arrastre.fantasma);
@@ -1512,7 +1517,7 @@ window.Pantallas = (function () {
         if (!arrastre || arrastre.id !== ev.pointerId) return;
         if (arrastre.esQuitar) return;          // es quitar, no arrastrar
         if (!arrastre.activo) {
-          if (Math.hypot(ev.clientX - arrastre.x0, ev.clientY - arrastre.y0) < 8) return;
+          if (Math.hypot(ev.clientX - arrastre.x0, ev.clientY - arrastre.y0) < UMBRAL_ARRASTRE) return;
           arrastre.activo = true;
           arrastre.fantasma = arrastre.el.cloneNode(true);
           const r = arrastre.el.getBoundingClientRect();
