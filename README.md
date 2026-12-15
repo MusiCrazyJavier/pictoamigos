@@ -77,6 +77,7 @@ Funciona en **móvil, tablet y PC**, con **navegación de un solo botón** (la c
   [«se cierra sola»](#-solucionar-la-app-de-escritorio-se-cierra-sola-al-pasar-el-ratón) ·
   [«se traba en el primer clic»](#-solucionar-la-app-de-escritorio-se-traba-en-el-primer-clic)
 - Documentación: [`docs/DOCUMENTACION.md`](docs/DOCUMENTACION.md) ·
+  [Seguridad y cómo reportar una vulnerabilidad](SECURITY.md) ·
   [`docs/INVESTIGACION.md`](docs/INVESTIGACION.md)
 
 ---
