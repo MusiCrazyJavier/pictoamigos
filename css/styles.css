@@ -1537,7 +1537,9 @@ button { font-family: inherit; }
   -webkit-box-orient: vertical;
 }
 .tarjeta-seleccion.seleccionada { border-color: #58B368; background: #F1FAF4; }
+/* El ✅ SOLO en los marcados: sin esto salía en todas las tarjetas. */
 .tick-seleccion {
+  display: none;
   position: absolute;
   top: 3px;
   right: 4px;
@@ -1545,6 +1547,7 @@ button { font-family: inherit; }
   line-height: 1;
   filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .25));
 }
+.tarjeta-seleccion.seleccionada .tick-seleccion { display: block; }
 /* hoja llena: el picto VIBRA (rebote) y se pone rojizo */
 .tarjeta-seleccion.vibrar {
   background: #FDECEC;
@@ -1577,7 +1580,9 @@ button { font-family: inherit; }
   @page { size: letter portrait; margin: 10mm; }
 
   html, body { height: auto !important; background: #FFFFFF !important; }
-  .cabecera-app, .aviso, #aviso, #anuncio, .pista-ayuda,
+  /* OJO: la cabecera es <header class="cabecera"> (NO .cabecera-app: con ese
+     selector la cabecera se imprimía y la hoja se pasaba a2 páginas). */
+  header.cabecera, .aviso, #aviso, #anuncio, .pista-ayuda,
   .barra-imprimir, .acciones-imprimir, .capa-buscar, .puerta-adulto {
     display: none !important;
   }
@@ -1600,8 +1605,15 @@ button { font-family: inherit; }
     gap: 0;
   }
   .cuadricula-hoja { gap: 4mm; height: 100%; }
-  .celda-hoja { border-width: 1px; border-radius: 3mm; }
-  .celda-hoja .etiqueta { font-size: 9pt; }
+  /* En papel: FONDO BLANCO y margen gris tenue. El verde de pantalla
+     (selección) no se imprime. */
+  .celda-hoja,
+  .celda-hoja.llena {
+    background: #FFFFFF !important;
+    border: 1px solid #D3DAE3 !important;
+    border-radius: 3mm;
+  }
+  .celda-hoja .etiqueta { font-size: 9pt; color: #000000; }
   .cita-arasaac {
     position: fixed;
     left: 0;
