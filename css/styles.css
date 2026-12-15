@@ -1665,11 +1665,13 @@ button { font-family: inherit; }
   .pantalla { animation: none !important; max-width: none; }
   .pantalla-imprimir { display: block; }
 
-  /* Alto por tipo (lo pone el JS en --alto-hoja): todos por debajo de los
-     259,4 mm útiles para que NUNCA pase a la2ª página. */
+  /* La hoja ocupa la página (259,4 mm útiles) salvo los6 mm de la cita,
+     que va FIJA al pie. Antes se acortaba por tipo y sobraba mucho blanco
+     fuera; ya no hace falta porque las filas son minmax(0,1fr) y no
+     pueden crecer con el contenido (bug de recorte ya resuelto). */
   .hoja-imprimir {
     width: auto;
-    height: var(--alto-hoja, 226mm);
+    height: var(--alto-hoja, 250mm);
     aspect-ratio: auto;
     margin: 0;
     padding: 0;
@@ -1690,6 +1692,11 @@ button { font-family: inherit; }
        las celdas vacías parecían un hueco en blanco. */
     border: 1px dashed #AEB8C4 !important;
     border-radius: 3mm;
+    /* MARGEN ENTRE EL MARCO Y EL PICTO (petición del autor): con la hoja
+       a página completa sobraba blanco fuera; ahora ese blanco vive
+       DENTRO de la celda, arriba y abajo, para que el dibujo no pegue
+       contra el borde. El picto sigue limitado por object-fit:contain. */
+    padding: 4mm 2mm !important;
     /* el número de la celda vacía, más oscuro (antes #C3CCD8: casi no se
        veía en papel) */
     color: #5F6A78 !important;
