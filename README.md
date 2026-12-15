@@ -16,6 +16,40 @@ App de **comunicación aumentativa y alternativa (AAC)** pensada para niños con
 niveles de pictogramas que **suenan al tocarlos** y una sección para **armar frases de 3 a 4 palabras**.
 Funciona en **móvil, tablet y PC**, con **gestos** para moverse entre pantallas y **modo sin conexión**.
 
+## 📸 Capturas de pantalla
+
+**Haz clic en cualquier imagen para verla a tamaño completo.**
+
+<table align="center">
+  <tr>
+    <td align="center" valign="top">
+      <a href="docs/capturas/01-home.png"><img src="docs/capturas/01-home.png" width="300" alt="Pantalla de inicio con los niveles"><br>
+      <sub><b>🏠 Home</b></sub></a>
+    </td>
+    <td align="center" valign="top">
+      <a href="docs/capturas/02-ajustes.png"><img src="docs/capturas/02-ajustes.png" width="300" alt="Pantalla de Ajustes"><br>
+      <sub><b>⚙️ Ajustes</b></sub></a>
+    </td>
+    <td align="center" valign="top">
+      <a href="docs/capturas/03-frases.png"><img src="docs/capturas/03-frases.png" width="300" alt="Sección Formar Frases"><br>
+      <sub><b>🧩 Formar Frases</b></sub></a>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" valign="top">
+      <a href="docs/capturas/04-comunicacion-muy-bien.png"><img src="docs/capturas/04-comunicacion-muy-bien.png" width="300" alt="Nivel Comunicación con la felicitación ¡Muy bien!"><br>
+      <sub><b>✅ Comunicación · ¡Muy bien!</b></sub></a>
+    </td>
+    <td align="center" valign="top">
+      <a href="docs/capturas/05-pizarra.png"><img src="docs/capturas/05-pizarra.png" width="300" alt="Pizarra con pictogramas colocados"><br>
+      <sub><b>📝 Pizarra</b></sub></a>
+    </td>
+    <td align="center" valign="top">
+      <a href="docs/capturas/06-imprimir-3x4.png"><img src="docs/capturas/06-imprimir-3x4.png" width="300" alt="Imprimir Pictos en3×4 con varios pictogramas elegidos"><br>
+      <sub><b>🖨️ Imprimir Pictos (3×4)</b></sub></a>
+    </td>
+  </tr>
+</table>
 ---
 
 ## 📌 Índice
