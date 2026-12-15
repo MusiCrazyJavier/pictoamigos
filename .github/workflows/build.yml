@@ -224,8 +224,26 @@ jobs:
           echo "cargo tauri responde correctamente"
 
       # tauri localiza el NDK solo a partir de ANDROID_HOME (lo trae el runner).
+      # Maven Central devuelve429 (Too Many Requests) con cierta
+      # frecuencia: el paso entero se caía por un problema de red que no
+      # tiene nada que ver con el código (ya ha pasado una vez). Se
+      # reintenta hasta3 veces con espera creciente; el progreso de
+      # Gradle queda en caché, así que el2º intento suele ser rápido.
       - name: Compilar APK
-        run: tauri android build --target aarch64 --apk
+        shell: bash
+        run: |
+          set -uo pipefail
+          for intento in 1 2 3; do
+            echo "=== APK: intento ${intento}/3 ==="
+            if tauri android build --target aarch64 --apk; then
+              echo "APK compilado en el intento ${intento}"
+              exit 0
+            fi
+            echo "!! intento ${intento} falló; espero $((intento * 30)) s"
+            sleep $((intento * 30))
+          done
+          echo "!!!3 intentos seguidos fallando (revisa la red o Maven Central)"
+          exit 1
 
       - name: Guardar el APK como artefacto
         if: always()
