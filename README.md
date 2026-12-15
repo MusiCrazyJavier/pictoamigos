@@ -1,5 +1,5 @@
 > ## 🧪 ESTADO: **ALPHA** (versión de prueba, aún inestable)
-> - ✅ Pictogramas con voz, niveles, formar frases, gestos, PWA, instaladores.
+> - ✅ Pictogramas con voz, niveles, formar frases, PWA, instaladores.
 > - ✅ **Micrófono** de práctica disponible en el **navegador/PWA**, la **app de escritorio**
 >   y la **app de Android**.
 > - ⚠️ Puede haber cambios incompatibles entre versiones alpha: si algo se rompe,
@@ -14,7 +14,7 @@
 
 App de **comunicación aumentativa y alternativa (AAC)** pensada para niños con TEA:
 niveles de pictogramas que **suenan al tocarlos** y una sección para **armar frases de 3 a 4 palabras**.
-Funciona en **móvil, tablet y PC**, con **gestos** para moverse entre pantallas y **modo sin conexión**.
+Funciona en **móvil, tablet y PC**, con **navegación de un solo botón** (la casita vuelve al menú) y **modo sin conexión**.
 
 ## 📸 Capturas de pantalla
 

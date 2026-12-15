@@ -69,7 +69,7 @@ REGLAS A RESPETAR:
 | NOMBRE DE SECCIÓN | Qué controla |
 |---|---|
 | **PANTALLA-HOME** | Menú principal con las tarjetas de nivel y «Formar Frases». |
-| **PANTALLA-NIVEL** | Rejilla de pictogramas que suenan al tocarlos + cambio de nivel con gesto. |
+| **PANTALLA-NIVEL** | Rejilla de pictogramas que suenan al tocarlos (para cambiar de nivel se vuelve al menú con la casita). |
 | **PRACTICA-DE-PRONUNCIACION** | Botón de micrófono de cada tarjeta: escucha, compara, felicita o pide repetir. |
 | **PANTALLA-FRASES** | Lógica de «arma la frase»: imagen, huecos, opciones, acierto/error, frase completa. |
 | **PANTALLA-AJUSTES** | Velocidad de la voz, origen de la voz, micrófono, sonido y probar voz. |
