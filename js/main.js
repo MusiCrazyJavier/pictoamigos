@@ -286,6 +286,18 @@
       cajaVersion.textContent = window.__VERSION__
         ? "Versión " + window.__VERSION__ : "";
     }
+    // SECCIÓN: VERSION-CABECERA — el mismo número junto al título, siempre
+    // visible: sirve para comprobar de un vistazo qué versión está cargada.
+    const badgeVersion = document.getElementById("version-cabecera");
+    if (badgeVersion) {
+      if (window.__VERSION__) {
+        badgeVersion.textContent = window.__VERSION__;
+        badgeVersion.title = "PictoAmigos versión " + window.__VERSION__;
+        badgeVersion.hidden = false;
+      } else {
+        badgeVersion.hidden = true;
+      }
+    }
 
     window.Diag("[" + (window.__BUILD_STAMP__ || "sin marca") + "] esc=" + (window.Voz && Voz.escritorio) +
                 " · esc=" + (window.Voz ? String(Voz.escritorio) : "s/Voz") +

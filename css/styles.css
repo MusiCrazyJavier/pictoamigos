@@ -131,6 +131,22 @@ button { font-family: inherit; }
 }
 
 /* ============================ C) CABECERA ============================ */
+/* Número de versión junto al título (siempre visible: detecta cachés viejas) */
+.version-cabecera {
+  flex: 0 0 auto;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1;
+  padding: 4px 8px;
+  color: var(--primaria-osc, #2C5FA8);
+  background: #EAF1FF;
+  border: 1px solid #C9D9F5;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.version-cabecera[hidden] { display: none; }
+.relleno-cabecera { flex: 1 1 auto; min-width: 0; }
+
 .cabecera {
   position: sticky;
   top: 0;
@@ -151,8 +167,10 @@ button { font-family: inherit; }
   border-bottom: 2px solid var(--linea);
 }
 
+/* flex:0 1 auto (antes1): el hueco lo da .relleno-cabecera, así el badge
+   de versión queda JUNTO al título y no pegado al botón de Ajustes. */
 .titulo-app {
-  flex: 1 1 auto;
+  flex: 0 1 auto;
   margin: 0;
   font-size: 22px;
   font-weight: 800;
@@ -1246,6 +1264,16 @@ button { font-family: inherit; }
 /* Móvil pequeño */
 @media (max-width: 380px) {
   body { font-size: 17px; }
+  /* El badge de la versión se come hueco: en pantallas estrechas se
+     encoge para que el título no quede cortado ("Imprim…"). */
+  .titulo-app { font-size: 17px; }
+  .version-cabecera { font-size: 11px; padding: 2px 5px; }
+  /* Menos hueco y botones algo más pequeños (44 px = mínimo táctil) para
+     que «Imprimir Pictos» entre ENTERO junto al badge en pantallas de
+     320-360 px. Solo los de la cabecera: el resto no se toca. */
+  .cabecera { gap: 6px; }
+  .cabecera .boton-icono { width: 44px; height: 44px; }
+  .cabecera .boton-icono svg { width: 22px; height: 22px; }
   .rejilla-niveles,
   .rejilla-pictogramas { grid-template-columns: repeat(2, 1fr); }
   .tarjeta-nivel { min-height: 132px; font-size: 17px; }
@@ -1395,9 +1423,24 @@ button { font-family: inherit; }
   border: 2px dashed #C9D4E3;
   border-radius: 8px;
 }
-.cuadricula-hoja.tipo-2x3 { grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(3, 1fr); }
-.cuadricula-hoja.tipo-3x4 { grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(4, 1fr); }
-.cuadricula-hoja.tipo-4x6 { grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(6, 1fr); }
+/* minmax(0, 1fr) y NO1fr: «1fr» es minmax(auto,1fr) y ese auto toma como
+   mínimo el CONTENIDO de la celda. Como las imágenes cargan de arriba
+   abajo, la1ª fila ya tenía sus pictos (crecía) y las demás no (se
+   quedaban cortas y los pictos se recortaban). Con minmax(0,…) las filas
+   son iguales SIEMPRE, carguen cuando cargen. Reproducido con Chrome
+   headless --print-to-pdf antes de tocar nada. */
+.cuadricula-hoja.tipo-2x3 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+}
+.cuadricula-hoja.tipo-3x4 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(4, minmax(0, 1fr));
+}
+.cuadricula-hoja.tipo-4x6 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(6, minmax(0, 1fr));
+}
 
 .celda-hoja {
   display: flex;
@@ -1423,14 +1466,27 @@ button { font-family: inherit; }
   cursor: pointer;
 }
 .celda-hoja.llena:hover { background: #E7F6EC; }
+.celda-hoja { position: relative; }
 .celda-hoja .contenedor-imagen {
+  position: relative;
   flex: 1 1 auto;
   min-height: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  width: 100%;
+  display: block;
+  overflow: hidden;
 }
-.celda-hoja .pictograma { max-width: 100%; max-height: 100%; object-fit: contain; }
+/* El picto va POSICIONADO: así su tamaño natural (298 px) nunca influye
+   en la fila y nunca se sale de su caja. object-fit:contain lo centra
+   respetando la proporción. */
+.celda-hoja .pictograma {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  object-fit: contain;
+}
 .celda-hoja .etiqueta {
   flex: 0 0 auto;
   font-size: 11px;

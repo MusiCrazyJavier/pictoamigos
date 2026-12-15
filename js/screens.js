@@ -1897,7 +1897,7 @@ window.Pantallas = (function () {
           cuadricula.className = "cuadricula-hoja sin-tipo";
           const aviso = document.createElement("p");
           aviso.className = "nota-ajustes";
-          aviso.textContent = "Elige arriba el tipo de impresión:2 × 3, 3 × 4 o 4 × 6.";
+          aviso.textContent = "Elige arriba el tipo de impresión: 2 × 3, 3 × 4 o 4 × 6.";
           cuadricula.appendChild(aviso);
           return;
         }
@@ -2006,7 +2006,7 @@ window.Pantallas = (function () {
             pista.className = "nota-ajustes";
             pista.textContent = elegidos.length
               ? "Estos son los elegidos: tócalos para quitarlos."
-              : "Escribe al menos2 letras para buscar pictogramas.";
+              : "Escribe al menos 2 letras para buscar pictogramas.";
             rejilla.appendChild(pista);
             lista = elegidos.slice();
           } else {
