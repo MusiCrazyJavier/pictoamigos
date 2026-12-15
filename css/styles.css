@@ -1363,6 +1363,13 @@ button { font-family: inherit; }
 .hoja-imprimir {
   width: min(100%, 460px);
   aspect-ratio: 215.9 / 279.4;
+  /* OBLIGATORIO: es un ítem flex y min-height:auto = tamaño mínimo del
+     contenido. Sin esto, AL AÑADIR pictos la caja crecía (medido:288x373
+     vacía ->288x527 con3 pictos, celdas de49 a74 px) y se rompía la
+     cuadrícula. Con min-height:0 la hoja respeta la proporción Carta
+     siempre, tenga o no tenga pictos. */
+  min-height: 0;
+  overflow: hidden;
   margin: 0 auto;
   padding: 8px;
   display: grid;
@@ -1623,8 +1630,13 @@ button { font-family: inherit; }
   .celda-hoja,
   .celda-hoja.llena {
     background: #FFFFFF !important;
-    border: 1px solid #D3DAE3 !important;
+    /* Gris tenue pero VISIBLE y a trazos: con un sólido de1px muy claro
+       las celdas vacías parecían un hueco en blanco. */
+    border: 1px dashed #AEB8C4 !important;
     border-radius: 3mm;
+    /* el número de la celda vacía, más oscuro (antes #C3CCD8: casi no se
+       veía en papel) */
+    color: #5F6A78 !important;
   }
   .celda-hoja .etiqueta { font-size: 9pt; color: #000000; }
   .cita-arasaac {
