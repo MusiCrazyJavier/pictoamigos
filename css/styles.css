@@ -1567,7 +1567,18 @@ button { font-family: inherit; }
 
 /* en móvil la cabecera se apila y la lupa pasa a su propia línea */
 @media (max-width: 560px) {
-  .boton-buscar { margin-left: 0; width: 100%; justify-content: center; }
+  /* Los4 botones en UNA sola línea: la lupa se queda sin texto. */
+  .barra-imprimir { flex-wrap: nowrap; gap: 6px; }
+  .boton-tipo { padding: 0 11px; font-size: 15px; min-height: 44px; }
+  .boton-buscar {
+    margin-left: auto;
+    width: auto;
+    flex: 0 0 auto;
+    min-width: 44px;
+    padding: 0;
+    justify-content: center;
+  }
+  .boton-buscar span { display: none; }
   .rejilla-buscar { grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); }
   .contador-buscar { top: 18px; right: 20px; }
 }
@@ -1591,9 +1602,11 @@ button { font-family: inherit; }
   .pantalla { animation: none !important; max-width: none; }
   .pantalla-imprimir { display: block; }
 
+  /* Alto por tipo (lo pone el JS en --alto-hoja): todos por debajo de los
+     259,4 mm útiles para que NUNCA pase a la2ª página. */
   .hoja-imprimir {
     width: auto;
-    height: 248mm;
+    height: var(--alto-hoja, 226mm);
     aspect-ratio: auto;
     margin: 0;
     padding: 0;

@@ -1764,10 +1764,15 @@ window.Pantallas = (function () {
     /* Carta (hoja de máquina, México): 215,9 × 279,4 mm. La celda se elige
        cuadrada-ish porque los pictos de ARASAAC son cuadrados:3×4 da celdas
        de 65×65 mm, el punto medio que recomienda ARASAAC (≥5 cm). */
+    /* `alto` = alto de la hoja EN MILÍMETROS al imprimir. Se calculó para
+       que quepa en UNA página Carta (259,4 mm útiles) con margen de sobra:
+       - 2×3  ->200 mm: celda64 mm (antes74: el autor vio2 pictos fuera)
+       - 3×4  ->226 mm: celda54 mm
+       - 4×6  ->200 mm: celda30 mm (3 mm menos por picto, como pidió) */
     const TIPOS = [
-      { id: "2x3", etiqueta: "2 × 3", cols: 2, filas: 3 },
-      { id: "3x4", etiqueta: "3 × 4", cols: 3, filas: 4 },
-      { id: "4x6", etiqueta: "4 × 6", cols: 4, filas: 6 }
+      { id: "2x3", etiqueta: "2 × 3", cols: 2, filas: 3, alto: 200 },
+      { id: "3x4", etiqueta: "3 × 4", cols: 3, filas: 4, alto: 226 },
+      { id: "4x6", etiqueta: "4 × 6", cols: 4, filas: 6, alto: 200 }
     ];
     const capacidad = (t) => {
       const x = TIPOS.find(i => i.id === t);
@@ -1845,6 +1850,10 @@ window.Pantallas = (function () {
 
       const botonBuscar = UI.boton("Buscar pictos", "boton boton-secundario boton-buscar",
         abrirBuscador);
+      /* En móvil solo se ve la lupa (así los4 botones caben en UNA línea);
+         el texto sigue ahí para escritorio y el aria-label no lo pierde. */
+      botonBuscar.setAttribute("aria-label", "Buscar pictos");
+      botonBuscar.title = "Buscar pictos";
       botonBuscar.innerHTML =
         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" ' +
         'stroke-linecap="round" aria-hidden="true">' +
@@ -1894,6 +1903,11 @@ window.Pantallas = (function () {
         }
         const cap = capacidad(tipo);
         cuadricula.className = "cuadricula-hoja tipo-" + tipo;
+        /* Las filas se pasan al CSS: en impresión la hoja se acorta
+           ~4 mm POR FILA para que todo quepa en UNA sola hoja. */
+        const def = TIPOS.find(t => t.id === tipo);
+        hoja.style.setProperty("--filas", String(def ? def.filas : 4));
+        hoja.style.setProperty("--alto-hoja", (def ? def.alto : 226) + "mm");
         for (let i = 0; i < cap; i++) {
           const celda = document.createElement("div");
           celda.className = "celda-hoja";
