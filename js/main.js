@@ -37,6 +37,7 @@
     frases: "Formar Frases",
     catalogo: "Buscar palabras",
     pizarra: "Pizarra",
+    imprimir: "Imprimir Pictos",
     ajustes: "Ajustes",
     creditos: "Créditos"
   };
@@ -47,6 +48,7 @@
     frases: () => Pantallas.frases(ctx),
     catalogo: () => Pantallas.catalogo(ctx),
     pizarra: () => Pantallas.pizarra(ctx),
+    imprimir: () => Pantallas.imprimir(ctx),
     ajustes: () => Pantallas.ajustes(ctx),
     creditos: () => Pantallas.creditos(ctx)
   };

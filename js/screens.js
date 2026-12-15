@@ -159,6 +159,15 @@ window.Pantallas = (function () {
       rejilla.appendChild(tarjetaPizarra);
     }
 
+    /* SECCIÓN: IMPRIMIR-PICTOS — en TODOS los niveles (Básico, Medio y
+       Avanzado), no depende de conBuscador(). Detrás de PUERTA DE ADULTO:
+       es una herramienta para el adulto, no un juego del niño. */
+    const tarjetaImprimir = UI.tarjetaNivel(
+      { nombre: "Imprimir Pictos", icono: "cuaderno", color: "#F3EEFF" },
+      () => ctx.irA("imprimir", {}));
+    tarjetaImprimir.classList.add("tarjeta-buscador");
+    rejilla.appendChild(tarjetaImprimir);
+
     // SECCIÓN: DATOS-CUERPO-Y-SEGURIDAD — solo aparece lo que un adulto activó
     const restringidos = nivelesRestringidos();
     if (restringidos.length) {
@@ -1726,5 +1735,320 @@ window.Pantallas = (function () {
     return raiz;
   }
 
-  return { home, nivel, frases, catalogo, pizarra, ajustes, creditos };
+  /* ==========================================================================
+     SECCIÓN: PANTALLA-IMPRIMIR  (pantalla «imprimir»)
+     --------------------------------------------------------------------------
+     Qué hace: el adulto elige el tipo de hoja (2×3, 3×4 o 4×6), busca pictos en
+     una ventana flotante, los marca con ✅ y los imprime en una hoja CARTA con
+     la cita de ARASAAC AL PIE (obligatoria por la licencia CC BY-NC-SA:
+     arasaac.org/terms-of-use permite imprimir y compartir sin ánimo de lucro
+     siempre que se cite autor, origen y licencia).
+
+     Reglas del autor:
+     - Puerta de adulto SIEMPRE, en cualquier nivel de contenido.
+     - Cabecera con4 botones: los3 tipos + la lupa de buscar.
+     - Al elegir un tipo se dibuja la cuadrícula vacía debajo.
+     - La lupa abre una ventana flotante; tocar un picto alterna ✅ y otra vez.
+     - Contador «N de M» en una esquina de esa ventana.
+     - Cambiar la búsqueda NO pierde lo ya elegido (sigue ✅ al volver a verlo).
+     - Si la hoja está llena y se elige otro, ese picto VIBRA con rebote y se
+       pone rojizo mientras vibra.
+     - «Aceptar» SIEMPRE habilitado, aunque no se llene la hoja.
+     - Al aceptar se vuelve a esta pantalla con la cuadrícula rellena y el
+       botón «Imprimir ahora» abajo.
+     ========================================================================== */
+  function imprimir(ctx) {
+    const raiz = document.createElement("section");
+    raiz.className = "pantalla pantalla-imprimir";
+
+    /* Carta (hoja de máquina, México): 215,9 × 279,4 mm. La celda se elige
+       cuadrada-ish porque los pictos de ARASAAC son cuadrados:3×4 da celdas
+       de 65×65 mm, el punto medio que recomienda ARASAAC (≥5 cm). */
+    const TIPOS = [
+      { id: "2x3", etiqueta: "2 × 3", cols: 2, filas: 3 },
+      { id: "3x4", etiqueta: "3 × 4", cols: 3, filas: 4 },
+      { id: "4x6", etiqueta: "4 × 6", cols: 4, filas: 6 }
+    ];
+    const capacidad = (t) => {
+      const x = TIPOS.find(i => i.id === t);
+      return x ? x.cols * x.filas : 0;
+    };
+
+    let tipo = null;
+    let elegidos = [];                 // [{ palabra, id }]
+
+    /* ---------------- PUERTA DE ADULTO ---------------- */
+    function puerta() {
+      const panel = document.createElement("div");
+      panel.className = "puerta-adulto puerta-imprimir";
+
+      const aviso = document.createElement("p");
+      aviso.className = "nota-ajustes";
+      aviso.textContent = "Herramienta de un adulto: imprime pictogramas para " +
+        "usarlos fuera de la app (recortes, horarios, tableros).";
+
+      const pregunta = document.createElement("p");
+      pregunta.className = "pregunta-adulto";
+      const a = 4 + Math.floor(Math.random() * 6);      //4..9
+      const b = 3 + Math.floor(Math.random() * 6);      //3..8
+      pregunta.textContent = `¿Cuánto es ${a} × ${b}?`;
+
+      const campo = document.createElement("input");
+      campo.type = "number";
+      campo.inputMode = "numeric";
+      campo.min = "0";
+      campo.setAttribute("aria-label", "Respuesta");
+
+      const avisos = document.createElement("span");
+      avisos.className = "nota-ajustes";
+
+      const acciones = document.createElement("div");
+      acciones.className = "acciones";
+      const entrar = UI.boton("Entrar", "boton-primario", () => {
+        if (Number(campo.value) === a * b) {
+          panel.remove();
+          herramienta();
+          UI.anunciar("Imprimir pictos");
+        } else {
+          avisos.textContent = "Respuesta incorrecta. Inténtalo de nuevo.";
+          campo.value = "";
+          campo.focus();
+        }
+      });
+      const volver = UI.boton("Volver", "boton-secundario", () => ctx.irA("home", {}));
+      acciones.append(entrar, volver);
+
+      panel.append(aviso, pregunta, campo, avisos, acciones);
+      raiz.appendChild(panel);
+      campo.focus();
+    }
+
+    /* ---------------- HERRAMIENTA (tras la puerta) ---------------- */
+    function herramienta() {
+      /* ---- cabecera:3 tipos + la lupa ---- */
+      const barra = document.createElement("div");
+      barra.className = "barra-imprimir";
+
+      const botones = TIPOS.map(t => {
+        const b = UI.boton(t.etiqueta, "boton boton-secundario boton-tipo", () => {
+          tipo = t.id;
+          const cap = capacidad(tipo);
+          if (elegidos.length > cap) elegidos = elegidos.slice(0, cap);
+          pintarTipos();
+          pintarHoja();
+          UI.anunciar("Hoja " + t.etiqueta + ", " + cap + " pictogramas");
+        });
+        b.dataset.tipo = t.id;
+        b.setAttribute("aria-pressed", "false");
+        return b;
+      });
+
+      const botonBuscar = UI.boton("Buscar pictos", "boton boton-secundario boton-buscar",
+        abrirBuscador);
+      botonBuscar.innerHTML =
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" ' +
+        'stroke-linecap="round" aria-hidden="true">' +
+        '<circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>' +
+        '<span>Buscar pictos</span>';
+      barra.append(...botones, botonBuscar);
+
+      /* ---- hoja: cuadrícula + cita de ARASAAC al pie ---- */
+      const hoja = document.createElement("div");
+      hoja.className = "hoja-imprimir";
+
+      const cuadricula = document.createElement("div");
+      cuadricula.className = "cuadricula-hoja";
+
+      const cita = document.createElement("p");
+      cita.className = "cita-arasaac";
+      cita.textContent = "Autor pictogramas: Sergio Palao. Origen: ARASAAC " +
+        "(arasaac.org). Licencia: CC (BY-NC-SA). Propiedad: Gobierno de Aragón (España).";
+
+      hoja.append(cuadricula, cita);
+
+      /* ---- imprimir ---- */
+      const acciones = document.createElement("div");
+      acciones.className = "acciones-imprimir";
+      const botonImprimir = UI.boton("Imprimir ahora", "boton-primario", () => {
+        if (!elegidos.length) {
+          UI.mostrarAviso("Todavía no has elegido ningún pictograma");
+          return;
+        }
+        window.print();
+      });
+      acciones.appendChild(botonImprimir);
+
+      function pintarTipos() {
+        botones.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.tipo === tipo)));
+      }
+
+      function pintarHoja() {
+        cuadricula.innerHTML = "";
+        if (!tipo) {
+          cuadricula.className = "cuadricula-hoja sin-tipo";
+          const aviso = document.createElement("p");
+          aviso.className = "nota-ajustes";
+          aviso.textContent = "Elige arriba el tipo de impresión:2 × 3, 3 × 4 o 4 × 6.";
+          cuadricula.appendChild(aviso);
+          return;
+        }
+        const cap = capacidad(tipo);
+        cuadricula.className = "cuadricula-hoja tipo-" + tipo;
+        for (let i = 0; i < cap; i++) {
+          const celda = document.createElement("div");
+          celda.className = "celda-hoja";
+          const dato = elegidos[i];
+          if (dato) {
+            celda.classList.add("llena");
+            celda.appendChild(UI.imagenPicto(dato.id, dato.palabra, 300));
+            const etiqueta = document.createElement("span");
+            etiqueta.className = "etiqueta";
+            etiqueta.textContent = dato.palabra;
+            celda.appendChild(etiqueta);
+            celda.setAttribute("role", "button");
+            celda.setAttribute("tabindex", "0");
+            celda.setAttribute("aria-label", "Quitar " + dato.palabra + " de la hoja");
+            const quitar = () => { elegidos.splice(i, 1); pintarHoja(); };
+            celda.addEventListener("click", quitar);
+            celda.addEventListener("keydown", (ev) => {
+              if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); quitar(); }
+            });
+          } else {
+            celda.textContent = String(i + 1);
+          }
+          cuadricula.appendChild(celda);
+        }
+      }
+
+      /* ---- VENTANA FLOTANTE DE BÚSQUEDA ---- */
+      function abrirBuscador() {
+        if (!tipo) {
+          UI.mostrarAviso("Elige primero el tipo de impresión");
+          return;
+        }
+        if (document.querySelector(".capa-buscar")) return;
+        const cap = capacidad(tipo);
+
+        const capa = document.createElement("div");
+        capa.className = "capa-buscar";
+
+        const ventana = document.createElement("div");
+        ventana.className = "ventana-buscar";
+        ventana.setAttribute("role", "dialog");
+        ventana.setAttribute("aria-label", "Buscar pictogramas para imprimir");
+
+        const campo = document.createElement("input");
+        campo.type = "search";
+        campo.className = "campo-buscar-imprimir";
+        campo.placeholder = "Buscar pictograma…";
+        campo.setAttribute("aria-label", "Buscar pictograma");
+        campo.autocomplete = "off";
+
+        /* el contador va en una esquina de la ventana */
+        const contador = document.createElement("span");
+        contador.className = "contador-buscar";
+
+        const rejilla = document.createElement("div");
+        rejilla.className = "rejilla-buscar";
+
+        const acciones = document.createElement("div");
+        acciones.className = "acciones";
+        /* Aceptar SIEMPRE habilitado: no hace falta llenar la hoja. */
+        const aceptar = UI.boton("Aceptar", "boton-primario", () => {
+          capa.remove();
+          pintarHoja();
+          UI.anunciar(elegidos.length + " pictogramas en la hoja");
+        });
+        acciones.appendChild(aceptar);
+
+        ventana.append(campo, contador, rejilla, acciones);
+        capa.appendChild(ventana);
+        raiz.appendChild(capa);
+        campo.focus();
+
+        /* tocar fuera de la ventana cierra (guarda igual: elegidos vive aquí) */
+        capa.addEventListener("click", (ev) => {
+          if (ev.target === capa) { capa.remove(); pintarHoja(); }
+        });
+        campo.addEventListener("input", pintarResultados);
+
+        function vibrar(el) {
+          el.classList.remove("vibrar");
+          void el.offsetWidth;                 // reinicia la animación
+          el.classList.add("vibrar");
+          UI.mostrarAviso("La hoja ya está llena: " + cap + " pictogramas");
+        }
+
+        function pintarResultados() {
+          contador.textContent = elegidos.length + " de " + cap;
+          const q = campo.value.trim();
+          const scrollo = rejilla.scrollTop;
+          rejilla.innerHTML = "";
+
+          let lista;
+          if (q.length < 2) {
+            /* sin búsqueda se enseñan los ya elegidos (y se pueden quitar) */
+            const pista = document.createElement("p");
+            pista.className = "nota-ajustes";
+            pista.textContent = elegidos.length
+              ? "Estos son los elegidos: tócalos para quitarlos."
+              : "Escribe al menos2 letras para buscar pictogramas.";
+            rejilla.appendChild(pista);
+            lista = elegidos.slice();
+          } else {
+            /* cambiar la búsqueda NO toca la selección: elegidos se mantiene */
+            lista = (Contenido.buscar(q, 60) || []).slice();
+          }
+
+          lista.forEach(item => {
+            const ya = elegidos.some(e => e.palabra === item.palabra);
+            const tarjeta = document.createElement("button");
+            tarjeta.type = "button";
+            tarjeta.className = "tarjeta tarjeta-seleccion" + (ya ? " seleccionada" : "");
+            tarjeta.setAttribute("aria-pressed", String(ya));
+            tarjeta.setAttribute("aria-label",
+              (ya ? "Quitar " : "Elegir ") + item.palabra + " para imprimir");
+            tarjeta.appendChild(UI.imagenPicto(item.id, item.palabra, 300));
+
+            const etiqueta = document.createElement("span");
+            etiqueta.className = "etiqueta";
+            etiqueta.textContent = item.palabra;
+            tarjeta.appendChild(etiqueta);
+
+            const tick = document.createElement("span");
+            tick.className = "tick-seleccion";
+            tick.setAttribute("aria-hidden", "true");
+            tick.textContent = "✅";
+            tarjeta.appendChild(tick);
+
+            tarjeta.addEventListener("click", () => {
+              const i = elegidos.findIndex(e => e.palabra === item.palabra);
+              if (i >= 0) {
+                elegidos.splice(i, 1);                     //2ª vez: se quita
+              } else if (elegidos.length >= cap) {
+                vibrar(tarjeta);                           // hoja llena: rebote
+                return;
+              } else {
+                elegidos.push({ palabra: item.palabra, id: item.id });
+              }
+              pintarResultados();
+            });
+            rejilla.appendChild(tarjeta);
+          });
+          rejilla.scrollTop = scrollo;                    // no saltar arriba
+        }
+
+        pintarResultados();
+      }
+
+      raiz.append(barra, hoja, acciones);
+      pintarTipos();
+      pintarHoja();
+    }
+
+    puerta();
+    return raiz;
+  }
+
+  return { home, nivel, frases, catalogo, pizarra, imprimir, ajustes, creditos };
 })();
