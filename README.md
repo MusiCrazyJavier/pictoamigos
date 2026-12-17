@@ -249,6 +249,7 @@ misma licencia. Ver `docs/INVESTIGACION.md` §5.
 | Pictogramas ARASAAC | **CC BY-NC-SA** (no comercial + atribución + compartir igual) |
 | Audios MP3 generados | derivados de las voces Piper (ver licencia de cada voz) |
 | Escenas de «Formar Frases» | generadas con **Stable Diffusion XL base 1.0** (Stability AI) bajo *CreativeML Open RAIL++-M*: esa licencia **no reclama derechos sobre las salidas**, así que las imágenes van con la app (GPL-3.0). El modelo (6,9 GB) **no se distribuye** |
+| Pictogramas generados con IA | mismas imágenes de **SDXL** (ver arriba), generadas con `tools/generar-pictos-ia.py` para6 palabras que ARASAAC no tiene (frijoles, agua de sabor, Día de Muertos, colación, tianguis, peinarse). **No son de ARASAAC**: usan ids **reservados 990000+**, no llevan su cita y el *Día de Muertos* se generó con una **referencia** de *La Catrina* de José Guadalupe Posada (**dominio público**, Wikimedia Commons, en `tools/referencias/`). se distinguen en `js/data/pictos.js` (bloque PICTOS-GENERADOS-CON-IA) |
 | Piper TTS · Vosk · Vosk-Browser · espeak-ng | GPL-3.0 · Apache-2.0 · Apache-2.0 · GPL-3.0 |
 | Créditos completos | **Ajustes → «Créditos y licencias»** en la app |
 

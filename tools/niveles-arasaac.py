@@ -341,6 +341,81 @@ def escribir_niveles_medio(cab, seleccion, tableros, exactas):
     return niveles
 
 
+def anadir_sinonimos_al_catalogo():
+    """A-TOTAL sin regenerar el ranking.
+
+    El ranking de relevancia depende de la lista de frecuencia que se baja de
+    la red (se cachea en /tmp/frecuencia-es.txt): si esa lista cambia, al
+    regenerar se mueven palabras entre Básico/Medio/Avanzado y los niveles
+    cambian sin querer. Este modo solo toca catalogo.js: lee lo que ya hay,
+    añade los sinónimos de ARASAAC que falten y lo vuelve a escribir ordenado.
+    """
+    if not os.path.exists(NOMBRES):
+        raise SystemExit("Falta pictos/nombres.jsonl — ejecuta antes tools/catalogo-arasaac.py")
+    if not os.path.exists(SAL_CATALOGO):
+        raise SystemExit("Falta js/data/catalogo.js — ejecuta antes tools/niveles-arasaac.py")
+
+    texto = open(SAL_CATALOGO, encoding="utf-8").read()
+    cabecera, sep, cuerpo = texto.partition("window.CATALOGO = {")
+    if not sep:
+        raise SystemExit("No encontré «window.CATALOGO = {» en catalogo.js")
+    actuales = dict(re.findall(r'"([^"]+)":\s*(\d+)', cuerpo))
+
+    # lo que ya está en cualquier mapa (para no duplicar)
+    en_mapas = set(actuales)
+    for ruta in ("js/data/pictos.js", "js/data/niveles-medio.js",
+                 "js/data/niveles.js", "js/data/cuerpo.js"):
+        completa = os.path.join(RAIZ, ruta)
+        if os.path.exists(completa):
+            en_mapas.update(re.findall(r'"([^"]+)":\s*\d+',
+                                       open(completa, encoding="utf-8").read()))
+    ya = {norm(p) for p in en_mapas}
+
+    nuevos, vistos = {}, set(ya)
+    for linea in open(NOMBRES, encoding="utf-8"):
+        linea = linea.strip()
+        if not linea:
+            continue
+        reg = json.loads(linea)
+        for sn in (reg.get("sin") or []):
+            sn = (sn or "").strip()
+            if not sn or norm(sn) in vistos:
+                continue
+            vistos.add(norm(sn))
+            nuevos[sn] = reg.get("id")
+
+    todo = dict(actuales)
+    todo.update(nuevos)
+    lineas = [cabecera + sep]
+    for palabra in sorted(todo, key=norm):
+        lineas.append(f"  {json.dumps(palabra, ensure_ascii=False)}: {todo[palabra]},")
+    lineas.append("};")
+    open(SAL_CATALOGO, "w", encoding="utf-8").write("\n".join(lineas) + "\n")
+    print(f"Sinónimos añadidos al catálogo: {len(nuevos)} "
+          f"(catálogo: {len(actuales)} -> {len(todo)} palabras)")
+    print("niveles-medio.js y la auditoría NO se tocan.")
+
+    # Lista de MP3 pendientes (mismo patrón que tools/audios-nuevos.txt).
+    # Sin MP3 la palabra quedaría muda en un aula sin internet: la voz del
+    # dispositivo necesita red. Generarlos con:
+    #   python3 tools/generar-audios.py --motor piper --sin-borrar \
+    #           --desde-fichero tools/audios-sinonimos.txt
+    ruta_snd = os.path.join(RAIZ, "js", "data", "sonidos.js")
+    con_audio = set()
+    if os.path.exists(ruta_snd):
+        con_audio = set(re.findall(r'"([^"]+)":\s*"[^"]+\.mp3"',
+                                   open(ruta_snd, encoding="utf-8").read()))
+    pendientes = [p for p in sorted(todo, key=norm) if p not in con_audio]
+    ruta_aud = os.path.join(RAIZ, "tools", "audios-sinonimos.txt")
+    with open(ruta_aud, "w", encoding="utf-8") as fh:
+        fh.write("# Palabras del catálogo sin MP3 (tools/niveles-arasaac.py --solo-sinonimos)\n")
+        fh.write("# Generarlas: python3 tools/generar-audios.py --motor piper --sin-borrar "
+                 "--desde-fichero tools/audios-sinonimos.txt\n")
+        fh.write("\n".join(pendientes) + "\n")
+    print(f"tools/audios-sinonimos.txt: {len(pendientes)} palabras sin MP3")
+    return 0
+
+
 def main():
     ap = argparse.ArgumentParser(description="Reparte el catálogo de ARASAAC en Básico / Medio / Avanzado")
     ap.add_argument("--lote", type=int, default=2000,
@@ -349,6 +424,12 @@ def main():
                     help="cuántos niveles nuevos se añaden al HOME (el resto va al buscador)")
     ap.add_argument("--frecuencia", help="fichero local de frecuencia (una palabra por línea)")
     ap.add_argument("--simulacion", action="store_true", help="no escribe ficheros")
+    ap.add_argument("--solo-sinonimos", action="store_true",
+                    help="NO regenera nada: solo añade los sinónimos de ARASAAC "
+                         "al catalogo.js existente (recomendado; ver nota abajo)")
+    ap.add_argument("--sin-sinonimos", action="store_true",
+                    help="no añade los sinónimos de ARASAAC al catálogo "
+                         "(por defecto SÍ se añaden: A-total)")
     ap.add_argument("--marcar-sensibles", action="store_true",
                     help="deja fuera del Avanzado las palabras de temas sensibles "
                          "(por defecto sí se guardan, pero marcadas)")
@@ -356,6 +437,9 @@ def main():
 
     if not os.path.exists(NOMBRES):
         raise SystemExit("Falta pictos/nombres.jsonl — ejecuta antes tools/catalogo-arasaac.py")
+
+    if args.solo_sinonimos:
+        return anadir_sinonimos_al_catalogo()
 
     filas = [json.loads(l) for l in open(NOMBRES, encoding="utf-8") if l.strip()]
     filas = [f for f in filas if f.get("palabra")]
@@ -416,6 +500,36 @@ def main():
           f"Básico tiene {len(basics)}) · Avanzado: {len(resto)} palabras "
           f"· filtradas por tema sensible: {len(para_filtro)}")
 
+    # ------------------------------------------------------------------
+    # A-TOTAL: SINÓNIMOS DE ARASAAC
+    # ------------------------------------------------------------------
+    # nombres.jsonl trae, para cada imagen, su palabra principal y sus
+    # sinónimos («maestro» -> maestra, profesor, profesora). Los mapas solo
+    # guardaban la principal, así que el BUSCADOR no encontraba «profesora»
+    # ni «apuntar». Aquí se añaden TODOS los sinónimos que aún no estén en
+    # ningún mapa (básico, medio o catálogo).
+    #
+    # Van al catálogo (Avanzado) porque el buscador solo existe en Avanzado
+    # (Contenido.conBuscador()). Cada sinónimo apunta al MISMO id que su
+    # palabra principal: misma imagen. Su MP3 se genera aparte con
+    # tools/generar-audios.py --desde-fichero: sin MP3 quedaría mudo en un
+    # aula sin internet, porque la voz del dispositivo necesita red.
+    # ------------------------------------------------------------------
+    sinonimos = {}
+    if not args.sin_sinonimos:
+        ya = {norm(f["palabra"]) for f in seleccion}
+        ya |= {norm(f["palabra"]) for f in resto}
+        ya |= basics
+        for f in filas:
+            for sn in (f.get("sin") or []):
+                sn = (sn or "").strip()
+                if not sn or norm(sn) in ya:
+                    continue
+                ya.add(norm(sn))
+                sinonimos[sn] = f["id"]
+        print(f"Sinónimos de ARASAAC: {len(sinonimos)} palabras nuevas para "
+              f"el buscador (A-total; sus MP3 se generan aparte)")
+
     if args.simulacion:
         print("\nMejores 25 (simulación):")
         for f in seleccion[:25]:
@@ -436,6 +550,7 @@ def main():
     niveles = escribir_niveles_medio(cab, seleccion, args.tableros, basicas_crudas)
 
     mapa_cat = {f["palabra"]: f["id"] for f in resto}
+    mapa_cat.update(sinonimos)          # A-total: sinónimos de ARASAAC
     lineas = [f"""/* ============================================================================
    SECCIÓN: DATOS-CATALOGO  (js/data/catalogo.js)
    ---------------------------------------------------------------------------

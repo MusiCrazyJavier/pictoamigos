@@ -87,7 +87,9 @@ window.NIVELES = [
     icono: "manzana",
     color: "#FDF2E9",
     palabras: ["agua", "leche", "manzana", "plátano", "pan", "galleta",
-               "huevo", "queso", "pollo", "arroz", "helado", "zanahoria"]
+               "huevo", "queso", "pollo", "arroz", "helado", "zanahoria",
+               /* mexicanos, generados con IA (PICTOS-GENERADOS-CON-IA) */
+               "frijoles", "agua de sabor", "tianguis"]
   },
   {
     id: "emociones",
@@ -111,7 +113,9 @@ window.NIVELES = [
     icono: "libro",
     color: "#E9F5FF",
     palabras: ["escuela", "maestro", "libro", "lápiz", "cuaderno",
-               "mesa", "silla", "mochila"]
+               "mesa", "silla", "mochila",
+               /* mexicanos, generados con IA (PICTOS-GENERADOS-CON-IA) */
+               "colación", "Día de Muertos"]
   }
 ];
 

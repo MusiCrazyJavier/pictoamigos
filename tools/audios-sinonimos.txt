@@ -1,0 +1,18 @@
+# Palabras del catálogo sin MP3 (tools/niveles-arasaac.py --solo-sinonimos)
+# Generarlas: python3 tools/generar-audios.py --motor piper --sin-borrar --desde-fichero tools/audios-sinonimos.txt
+!
+"
+#
+(
+)
+,
+-
+.
+;
+?
+\
+\\
+\\\\
+¡
+¿
+₪

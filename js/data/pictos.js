@@ -179,4 +179,30 @@ window.PICTOS = {
   "zapato": 32923,
   "zapatos": 32923,
   "zumo": 11461,
+
+  /* ==========================================================================
+     SECCIÓN: PICTOS-GENERADOS-CON-IA
+     ---------------------------------------------------------------------------
+     Estos NO son de ARASAAC: son imágenes generadas con SDXL (ComfyUI) porque
+     ARASAAC, que es de España, no recoge estas palabras del español de México
+     (son5: frijoles, agua de sabor, Día de Muertos, colación y tianguis).
+     Herramienta: tools/generar-pictos-ia.py · Licencia: Stability AI no
+     reclama derechos sobre la salida (Open RAIL++-M), igual que las escenas.
+     IDS RESERVADOS 990000+: los de ARASAAC van por debajo de40000, así que
+     no pueden chocar con ninguno que añadan en el futuro. NO llevan la cita
+     de ARASAAC porque no son suyos (la cita sigue en Créditos para el resto).
+     ========================================================================== */
+  "frijoles": 990001,
+  "agua de sabor": 990002,
+  "Día de Muertos": 990003,
+  "colación": 990004,
+  "tianguis": 990005,
+
+  /* "peinarse" NO es de IA: ARASAAC no lo tiene como palabra, pero sí tiene
+     "peinado" (id16331, con su imagen y su MP3 ya incluidos). Cuatro pruebas
+     con IA salieron ilegibles (un cepillo que parecía de inodoro, un niño de
+     espaldas sin hacer nada), así que se reutiliza el picto de "peinado".
+     Está en el mapa para que el BUSCADOR encuentre el verbo, pero NO en el
+     nivel: en Higiene saldrían dos tarjetas con la misma imagen. */
+  "peinarse": 16331
 };
