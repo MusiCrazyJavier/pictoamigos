@@ -137,6 +137,8 @@ familias en esta situación, y por eso **me comprometo públicamente** a que est
     palabra sola o acompañada (`el ocho`, `número uno`, `es un león`, `dame diez`),
     si devuelve la cifra (`8` = ocho) o un sinónimo (`pescado` = pez).
 - **Formar Frases**: imagen + 3 o 4 palabras desordenadas → el niño las **arrastra** (o las toca) en orden (p. ej. *«El perro juega»*, *«El niño come dulces»*) y al terminar se lee la frase completa con un refuerzo positivo.
+- **Pizarra** (nivel **Avanzado**): el niño arma sus propias frases en una cuadrícula con un recuadro **«+»** para añadir huecos. Abajo va un **carrusel predictivo** (pone primero las palabras que suelen venir después) con **búsqueda**; se **arrastra** o se toca un picto para colocarlo, la **✕** lo devuelve, el botón verde **«Escuchar»** lee la frase **palabra por palabra** y **«Limpiar»** la vacía. Todo se guarda **solo en el dispositivo**.
+- **Imprimir Pictos** (herramienta de **adulto**: pide una pregunta de adulto y aparece en **cualquier nivel**): eliges el tipo de hoja **2×3 · 3×4 · 4×6** (**Carta**), buscas los pictos en una ventana flotante y los marcas con **✅** (contador «N de M»; si la hoja está llena el picto vibra y se pone rojo). Al aceptar los ves en la cuadrícula y **«Imprimir ahora»** saca la hoja con la **cita de ARASAAC al pie**, obligatoria por la licencia CC BY-NC-SA. Sale en **una sola página**, sin recortes.
 - **Botón de inicio (casita)** en la cabecera: vuelve al menú principal desde cualquier pantalla. (Los gestos de deslizar se eliminaron: cambiaban de pantalla sin querer.)
 - **Tarjetas amigables** de esquinas redondeadas, fondos claros, sin parpadeos ni estímulos que distraigan.
 - **PWA**: se instala como app en el móvil/tablet. Funciona **sin internet con lo

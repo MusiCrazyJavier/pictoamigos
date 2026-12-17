@@ -12,7 +12,8 @@
    doble clic) para que el modo offline active.
    ========================================================================== */
 
-const CACHE_VERSION = "pictoamigos-v27";   // v27: catálogo de ARASAAC corregido (3 erratas) + 2 audios
+const CACHE_VERSION = "pictoamigos-v28";   // v28: pantalla «Imprimir Pictos» (hoja Carta 2×3/3×4/4×6),
+                                            //      filas iguales al imprimir + versión junto al título
 const CACHE = CACHE_VERSION;
 
 // En localhost se usa "red primero" para que los cambios se vean al instante

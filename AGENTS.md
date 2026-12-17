@@ -76,7 +76,7 @@ que termine la anterior si va a tocar el release.
 index.html            carga de scripts en orden
 js/main.js            arranque, navegación, ctx.irA(pantalla, datos)
 js/screens.js         TODAS las pantallas (home, nivel, frases, catalogo,
-                      pizarra, ajustes, creditos)
+                      pizarra, imprimir, ajustes, creditos)
 js/contenido.js       niveles, vocabulario(), idDe(), buscar(), SIN_PICTO
 js/ui.js              tarjetaPictograma(), boton(), imagenPicto(), avisos
 js/audio.js           Voz: hablar(), hablarSecuencia() (palabra por palabra)
