@@ -1,9 +1,15 @@
 /* ============================================================================
    SECCIÓN: NIVEL-DE-CONTENIDO  (js/contenido.js)
    ---------------------------------------------------------------------------
-   Qué controla: CUÁNTO contenido enseña la app. Es el ajuste triple que se
-   cambia en Ajustes («Contenido: Básico · Medio · Avanzado») y se guarda en el
-   dispositivo. Por defecto: Básico.
+   Qué controla: las PREFERENCIAS que se guardan en el dispositivo:
+     1) CUÁNTO contenido enseña la app (el ajuste triple de Ajustes:
+        «Contenido: Básico · Medio · Avanzado»). Por defecto: Básico.
+     2) MODO DE USO (Alumno · Docente): lo cambia un adulto en Ajustes. En
+        Docente el HOME enseña el filtro por Campos Formativos de la SEP.
+     3) DENSIDAD de las tarjetas del nivel (automática o1/2/3 por fila):
+        para aulas con baja visión o dificultad motriz.
+     Las tres van juntas aquí porque son el único sitio que ya escribe en
+     localStorage (así no hay que tocar index.html, sw.js ni preparar-dist).
 
      Básico    -> el contenido de siempre: los niveles de js/data/niveles.js
                   (y los del cuerpo si un adulto los activó). Nada más.
@@ -25,6 +31,10 @@
          Contenido.idDe(palabra)      -> ID de pictograma o null (en cualquier nivel)
          Contenido.buscar(texto, máx) -> [{palabra, id}] del vocabulario accesible
          Contenido.resumen()          -> texto para enseñar en Ajustes
+         Contenido.modo()             -> "alumno" | "docente"
+         Contenido.establecerModo(id) -> cambia y guarda
+         Contenido.densidad()         -> "auto" | "1" | "2" | "3"
+         Contenido.establecerDensidad(id) -> cambia y guarda
    Reglas (no romper):
      - Básico tiene que seguir funcionando exactamente con los mismos ficheros
        de antes: si algo falla al cargar los datos nuevos, la app sigue igual.
@@ -168,7 +178,54 @@ window.Contenido = (function () {
            "Solo se descargan las imágenes del catálogo que no vengan en el paquete.";
   }
 
+  /* ======================================================================
+     SECCIÓN: MODO-DE-USO  (dentro de NIVEL-DE-CONTENIDO)
+     Alumno (por defecto) = el HOME tal y como lo ve el niño.
+     Docente              = además muestra el filtro por Campos Formativos
+                            de la SEP. Se cambia en Ajustes y pide la puerta
+                            de adulto (js/ui.js: UI.puertaAdulto).
+     ==================================================================== */
+  const CLAVE_MODO = "pictoamigos.modo";
+  const MODO_ACTUAL = ["alumno", "docente"];
+  let modo = "alumno";
+  try {
+    const g = localStorage.getItem(CLAVE_MODO);
+    if (g && MODO_ACTUAL.indexOf(g) >= 0) modo = g;
+  } catch (e) { /* sin almacenamiento: Alumno */ }
+
+  function modoActual() { return modo; }
+  function establecerModo(m) {
+    if (MODO_ACTUAL.indexOf(m) < 0) return false;
+    modo = m;
+    try { localStorage.setItem(CLAVE_MODO, m); } catch (e) {}
+    return true;
+  }
+
+  /* ======================================================================
+     SECCIÓN: DENSIDAD-DE-TARJETAS  (dentro de NIVEL-DE-CONTENIDO)
+     Cuántos pictogramas por fila en la rejilla de un nivel. "auto" deja el
+     comportamiento de siempre (se adapta al ancho).1/2/3 son tarjetas
+     GRANDES para quien necesita poco a la vez (baja visión, motricidad).
+     ==================================================================== */
+  const CLAVE_DENSIDAD = "pictoamigos.densidad";
+  const DENSIDADES = ["auto", "1", "2", "3"];
+  let densidad = "auto";
+  try {
+    const g = localStorage.getItem(CLAVE_DENSIDAD);
+    if (g && DENSIDADES.indexOf(g) >= 0) densidad = g;
+  } catch (e) { /* sin almacenamiento: automática */ }
+
+  function densidadActual() { return densidad; }
+  function establecerDensidad(d) {
+    if (DENSIDADES.indexOf(d) < 0) return false;
+    densidad = d;
+    try { localStorage.setItem(CLAVE_DENSIDAD, d); } catch (e) {}
+    return true;
+  }
+
   return { nivel, establecer, opciones, nivelesExtra, conBuscador, idDe, buscar,
            resumen, hayMedio, hayCatalogo, vocabulario,
+           modo: modoActual, establecerModo,
+           densidad: densidadActual, establecerDensidad,
            /* útil para pruebas y para el service worker */ CLAVE };
 })();

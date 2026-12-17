@@ -114,3 +114,75 @@ window.NIVELES = [
                "mesa", "silla", "mochila"]
   }
 ];
+
+/* ==========================================================================
+   SECCIÓN: CAMPOS-FORMATIVOS-SEP  (js/data/niveles.js)
+   ---------------------------------------------------------------------------
+   Los4 Campos Formativos de la Nueva Escuela Mexicana, tal como los nombra la
+   SEP (verificado en fuentes oficiales):
+     · Plan y programas de estudio 2025 (educacionbasica.sep.gob.mx)
+     · Programas Sintéticos de las Fases2 a6 (DOF, Acuerdo08/08/2023)
+     · Boleta de Educación Básica (gob.mx/sep)
+   Preescolar es la FASE2 (3 a6 años) del Plan de Estudio2022.
+
+   ⚠ LA SEP NO publica un mapeo oficial de «tema de una app» → campo
+   formativo. Lo que hay abajo es una CLASIFICACIÓN ORIENTATIVA hecha a partir
+   de las finalidades de cada campo. Si un docente la discute, basta con mover
+   una línea de este fichero: no hay que tocar pantalla ni lógica.
+
+   Uso: solo en el MODO DOCENTE (Contenido.modo() === "docente"), que se
+   activa en Ajustes. El niño no lo ve nunca por defecto.
+   ========================================================================== */
+window.CAMPOS_FORMATIVOS = [
+  { id: "lenguajes",  nombre: "Lenguajes",                        color: "#E7F1FF" },
+  { id: "cientifico", nombre: "Saberes y Pensamiento Científico", color: "#E8F7F4" },
+  { id: "etica",      nombre: "Ética, Naturaleza y Sociedades",   color: "#FFF4E5" },
+  { id: "humano",     nombre: "De lo Humano y lo Comunitario",    color: "#FDECEF" }
+];
+
+/** id del nivel -> id del campo. Los que no estén aquí (herramientas como
+ *  Formar Frases, Pizarra, Buscar palabras, Imprimir Pictos) no se filtran:
+ *  se ven siempre. */
+window.CAMPO_DE_NIVEL = {
+  /* Lenguajes: expresar, comunicar, nombrar */
+  comunicacion: "lenguajes",
+  "medio-3-comunicacion": "lenguajes",
+  "avanzado-comunicacion": "lenguajes",
+  "medio-2-verbos": "lenguajes",
+  "medio-5-sentimientos": "lenguajes",
+
+  /* Saberes y Pensamiento Científico: explorar, contar, clasificar */
+  colores: "cientifico",
+  formas: "cientifico",
+  numeros: "cientifico",
+  animales: "cientifico",
+  "medio-9-animales": "cientifico",
+  "medio-10-naturaleza": "cientifico",
+
+  /* Ética, Naturaleza y Sociedades: convivencia, comunidad, rutinas */
+  familia: "etica",
+  escuela: "etica",
+  "medio-1-cosas-del-dia-a-dia": "etica",
+  "medio-4-transporte-y-ciudad": "etica",
+  "medio-7-casa": "etica",
+  "medio-8-escuela-y-juegos": "etica",
+
+  /* De lo Humano y lo Comunitario: cuerpo, salud, alimentación, bienestar */
+  necesidades: "humano",
+  comidas: "humano",
+  "medio-6-comidas-y-bebidas": "humano",
+  ropa: "humano",
+  emociones: "humano",
+  "cuerpo-1": "humano",
+  "cuerpo-2": "humano",
+  "cuerpo-3": "humano",
+  "cuerpo-4": "humano",
+  "cuerpo-5": "humano",
+  "cuerpo-6": "humano"
+};
+
+/** Campo de un nivel (o null si no aplica). */
+window.campoDeNivel = function (id) {
+  const m = window.CAMPO_DE_NIVEL;
+  return (m && m[id]) || null;
+};

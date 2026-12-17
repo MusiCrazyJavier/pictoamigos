@@ -253,6 +253,80 @@ window.UI = (function () {
     setTimeout(() => b.remove(), larga ? 3200 : 1900);
   }
 
+  /* ==========================================================================
+     SECCIÓN: PUERTA-DE-ADULTO  (js/ui.js)
+     ---------------------------------------------------------------------------
+     Panel con una multiplicación aleatoria que hay que acertar antes de activar
+     algo: secciones sensibles (Autocuidado, Temas sensibles), Modo Docente y
+     Imprimir Pictos.
+
+     Antes había TRES copias del mismo panel (dos dentro de Ajustes y una en
+     Imprimir Pictos) y cada una con su texto: si se cambiaba una, las otras se
+     quedaban antiguas. Ahora hay UNA.
+
+       UI.puertaAdulto({
+         contenedor,        // dónde se monta (la fila o la pantalla)
+         aviso,             // línea de arriba (opcional)
+         textoEntrar,       // botón correcto ("Activar" por defecto)
+         textoCancelar,     // botón de atrás ("Cancelar" por defecto)
+         alEntrar,          // callback si acierta
+         alCancelar         // callback si cancela (opcional)
+       })
+     ======================================================================== */
+  function puertaAdulto({ contenedor, aviso, textoEntrar, textoCancelar,
+                          alEntrar, alCancelar }) {
+    if (!contenedor) return null;
+    if (contenedor.querySelector(".puerta-adulto")) return null;   // ya hay una
+
+    const a = 4 + Math.floor(Math.random() * 6);      // 4..9
+    const b = 3 + Math.floor(Math.random() * 6);      // 3..8
+
+    const panel = document.createElement("div");
+    panel.className = "puerta-adulto";
+
+    const lineaAviso = document.createElement("p");
+    lineaAviso.className = "nota-ajustes";
+    lineaAviso.textContent = aviso ||
+      "Puerta de adulto: confirma antes de mostrar el contenido.";
+
+    const pregunta = document.createElement("p");
+    pregunta.className = "pregunta-adulto";
+    pregunta.textContent = `¿Cuánto es ${a} × ${b}?`;
+
+    const campo = document.createElement("input");
+    campo.type = "number";
+    campo.inputMode = "numeric";
+    campo.min = "0";
+    campo.setAttribute("aria-label", "Respuesta");
+
+    const avisos = document.createElement("span");
+    avisos.className = "nota-ajustes";
+
+    const botones = document.createElement("div");
+    botones.className = "acciones";
+    const entrar = UI.boton(textoEntrar || "Activar", "boton-primario", () => {
+      if (Number(campo.value) === a * b) {
+        panel.remove();
+        if (alEntrar) alEntrar();
+      } else {
+        avisos.textContent = "Respuesta incorrecta. Inténtalo de nuevo.";
+        campo.value = "";
+        campo.focus();
+      }
+    });
+    const cancelar = UI.boton(textoCancelar || "Cancelar", "boton-secundario", () => {
+      panel.remove();
+      if (alCancelar) alCancelar();
+    });
+    botones.append(entrar, cancelar);
+
+    panel.append(lineaAviso, pregunta, campo, avisos, botones);
+    contenedor.appendChild(panel);
+    campo.focus();
+    return panel;
+  }
+
   return { urlPicto, imagenPicto, tarjetaPictograma, tarjetaPalabra, tarjetaNivel,
-           boton, barajar, anunciar, mostrarAviso, felicitar, burbuja };
+           boton, barajar, anunciar, mostrarAviso, felicitar, burbuja,
+           puertaAdulto };
 })();

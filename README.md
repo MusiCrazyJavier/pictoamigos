@@ -126,6 +126,8 @@ familias en esta situación, y por eso **me comprometo públicamente** a que est
 - **Cuánto contenido ve el niño** se elige en **Ajustes → Contenido** (*Básico · Medio · Avanzado*,
   por defecto Básico): **Medio** añade 10 niveles nuevos con las ~1.800 palabras más útiles del
   catálogo de ARASAAC (con su voz) y **Avanzado** añade un **buscador** con las ~7.200 restantes.
+- **Modo Alumno / Docente** (en **Ajustes**, con pregunta de adulto): en **Alumno** el menú es tal y como lo ve el niño; en **Docente** aparece un filtro con los **4 Campos Formativos de la Nueva Escuela Mexicana** (Lenguajes · Saberes y Pensamiento Científico · Ética, Naturaleza y Sociedades · De lo Humano y lo Comunitario) para agrupar los mismos temas y encuadrarlos en la planeación. La clasificación es **orientativa**: la SEP no publica un mapeo oficial de tema → campo.
+- **Tamaño de las tarjetas ajustable**: en **Ajustes → Contenido** se puede pedir **1, 2 o 3 pictogramas por fila** en los niveles (para baja visión o dificultad motriz).
 - **Cada pictograma se pronuncia** al tocarlo: la app incluye los audios en español de
   **todas** las palabras que puede mostrar el nivel Avanzado (**9.272 MP3**, generados con
   **Piper TTS**, voz neuronal), así que suenan aunque el dispositivo no tenga voces

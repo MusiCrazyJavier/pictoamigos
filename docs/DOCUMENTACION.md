@@ -34,7 +34,7 @@ REGLAS A RESPETAR:
 | **NÚCLEO-HTML** | `index.html` | Estructura base: cabecera, área de pantalla, avisos y orden de los `<script>`. |
 | **SISTEMA-DISEÑO** | `css/styles.css` | Todo el aspecto visual: colores, tarjetas redondeadas, tipografía, animaciones, móvil/tablet/PC, accesibilidad. |
 | **DATOS-PICTOGRAMAS** | `js/data/pictos.js` | Relación `palabra → ID de pictograma ARASAAC` del nivel **Básico** (153 palabras, todas verificadas; en runtime `cuerpo.js` le suma sus 69 → 217). |
-| **DATOS-NIVELES** | `js/data/niveles.js` | Los niveles del HOME (Familia, Necesidades, Colores, Formas, Números, Animales, Comidas, Emociones, Ropa, Escuela) y sus palabras. |
+| **DATOS-NIVELES** | `js/data/niveles.js` | Los niveles del HOME (Familia, Necesidades, Colores, Formas, Números, Animales, Comidas, Emociones, Ropa, Escuela) y sus palabras. Al final, **CAMPOS-FORMATIVOS-SEP**: los4 campos de la NEM y el mapa `CAMPO_DE_NIVEL` (nivel → campo), solo para el Modo Docente. |
 | **NIVEL-DE-CONTENIDO** | `js/contenido.js` | Ajuste triple **Básico · Medio · Avanzado** (por defecto Básico, guardado en el dispositivo): cuántas palabras enseña la app, qué niveles extra añade al HOME y si enseña el buscador del catálogo. |
 | **DATOS-MEDIO** | `js/data/niveles-medio.js` | Vocabulario del nivel **Medio**: `PICTOS_MEDIO` (1 783 palabra→ID) y `NIVELES_MEDIO` (10 niveles nuevos del HOME). Lo genera `tools/niveles-arasaac.py`; **no editar a mano**. |
 | **DATOS-CATALOGO** | `js/data/catalogo.js` | Vocabulario del nivel **Avanzado**: `CATALOGO` (7 225 palabra→ID) para el buscador. Lo genera `tools/niveles-arasaac.py`; **no editar a mano**. |
@@ -69,16 +69,20 @@ REGLAS A RESPETAR:
 
 | NOMBRE DE SECCIÓN | Qué controla |
 |---|---|
-| **PANTALLA-HOME** | Menú principal con las tarjetas de nivel y «Formar Frases». |
+| **PANTALLA-HOME** | Menú principal con las tarjetas de nivel y «Formar Frases». En **Modo Docente** añade arriba la fila **FILTRO-SEP** (los4 Campos Formativos); en Modo Alumno no se ve. |
 | **PANTALLA-NIVEL** | Rejilla de pictogramas que suenan al tocarlos (para cambiar de nivel se vuelve al menú con la casita). |
 | **PRACTICA-DE-PRONUNCIACION** | Botón de micrófono de cada tarjeta: escucha, compara, felicita o pide repetir. |
 | **PANTALLA-FRASES** | Lógica de «arma la frase»: imagen, huecos, opciones, acierto/error, frase completa. |
-| **PANTALLA-AJUSTES** | Velocidad de la voz, origen de la voz, micrófono, sonido y probar voz. |
+| **PANTALLA-AJUSTES** | Agrupado en **6 bloques con título** (**BLOQUES-DE-AJUSTES**): Modo de uso · Contenido · Secciones con supervisión de adulto · Voz y sonido · Micrófono · Acerca de. Dentro van el nivel (Básico/Medio/Avanzado), la densidad de tarjetas, la velocidad y el origen de la voz, el micrófono y el sonido. |
 | **AJUSTE-DE-CONTENIDO** | Pastilla dividida en tres (**Básico · Medio · Avanzado**) al principio de Ajustes: cuántas palabras enseña la app. Básico viene elegido por defecto y se guarda en el dispositivo. |
 | **BUSCADOR-DE-CATALOGO** | Pantalla «catalogo»: caja de texto + rejilla con las palabras del catálogo de ARASAAC que empiezan igual. Solo aparece en el nivel **Avanzado**. |
 | **PANTALLA-CREDITOS** | Autoría (Francisco Javier Fuentes Rodriguez), licencias de ARASAAC/piper/Vosk y **CREDITOS-DE-IA**. Botón «Créditos y licencias» al final de Ajustes. |
-| **PUERTA-DE-ADULTO** | Dos interruptores (apagados por defecto) con pregunta de adulto: *Autocuidado* (Mi cuerpo + Higiene) y *Temas sensibles* (privacidad, límites, pubertad). |
+| **PUERTA-DE-ADULTO** | Componente ÚNICO en **`js/ui.js` → `UI.puertaAdulto()`**: pregunta de adulto (multiplicación) que hay que acertar antes de activar algo. Lo usan **los3 sitios**: los dos interruptores de Ajustes (*Autocuidado* y *Temas sensibles*, apagados por defecto), el **Modo Docente** e **Imprimir Pictos**. Antes había3 copias del panel; ahora solo una. |
 | **AJUSTES-DEL-MICRÓFONO** | Interruptor del micrófono, exigencia (fácil/normal/estricto), motor y descarga sin conexión. |
+| **BLOQUES-DE-AJUSTES** | Agrupa las filas de Ajustes en6 bloques con un `p.titulo-bloque`. Solo reordena: no quita ningún ajuste. |
+| **MODO-DE-USO** | Pastilla **Alumno · Docente** (en `js/contenido.js`, clave `pictoamigos.modo`). Alumno por defecto. Activar Docente pide puerta de adulto; volver a Alumno es inmediato. |
+| **DENSIDAD-DE-TARJETAS** | Cuántos pictogramas por fila en la rejilla de un nivel (`pictoamigos.densidad`): automática (defecto) o **1 · 2 · 3**. Clase `.densidad-N` sobre `.rejilla-pictogramas` → gana a los media query responsivos. |
+| **FILTRO-SEP** | Fila de *chips* con los4 Campos Formativos que solo se pinta en Modo Docente. Filtra `fusion.base` y `fusion.nuevos`; las herramientas (Formar Frases, Buscar, Pizarra, Imprimir) y las secciones de adulto **no se filtran**. |
 
 ### Subsecciones dentro de **MICRÓFONO-PRACTICA** (`js/mic.js`)
 

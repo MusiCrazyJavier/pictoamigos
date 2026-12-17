@@ -109,76 +109,131 @@ window.Pantallas = (function () {
     bienvenida.textContent = "Elige una opción para empezar";
     raiz.appendChild(bienvenida);
 
+    /* ======================================================================
+       SECCIÓN: FILTRO-SEP  (dentro de PANTALLA-HOME)
+       Solo en MODO DOCENTE (Contenido.modo() === "docente"), que se activa en
+       Ajustes tras una puerta de adulto. El niño (modo Alumno, por defecto)
+       nunca ve esta fila.
+
+       Los4 Campos Formativos salen de js/data/niveles.js (SECCIÓN:
+       CAMPOS-FORMATIVOS-SEP). La clasificación es ORIENTATIVA: la SEP no
+       publica un mapeo oficial de temas de app → campo.
+       ==================================================================== */
+    let filtroCampo = null;
+    const esDocente = !!(window.Contenido && Contenido.modo() === "docente");
+
+    if (esDocente && window.CAMPOS_FORMATIVOS) {
+      const filaCampos = document.createElement("div");
+      filaCampos.className = "fila-campos";
+      filaCampos.setAttribute("role", "group");
+      filaCampos.setAttribute("aria-label", "Filtrar por Campo Formativo");
+
+      const chips = [];
+      const crearChip = (id, texto, color) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "chip-campo";
+        b.textContent = texto;
+        b.dataset.campo = id || "";
+        if (color) b.style.setProperty("--color-chip", color);
+        b.setAttribute("aria-pressed", String(filtroCampo === (id || "")));
+        b.addEventListener("click", () => {
+          filtroCampo = id || null;
+          chips.forEach(x =>
+            x.setAttribute("aria-pressed", String(x.dataset.campo === (id || ""))));
+          pintarRejilla();
+          UI.anunciar("Filtro: " + texto);
+        });
+        chips.push(b);
+        return b;
+      };
+
+      filaCampos.appendChild(crearChip(null, "Todos", null));
+      window.CAMPOS_FORMATIVOS.forEach(c =>
+        filaCampos.appendChild(crearChip(c.id, c.nombre, c.color)));
+      raiz.appendChild(filaCampos);
+    }
+
     const rejilla = document.createElement("div");
     rejilla.className = "rejilla-niveles";
     raiz.appendChild(rejilla);
 
-    // Tarjeta especial: Formar Frases (siempre la primera)
-    const tarjetaFrases = UI.tarjetaNivel({
-      nombre: "Formar Frases",
-      icono: "niño",
-      color: "#E7F1FF"
-    }, () => ctx.irA("frases", { fraseIdx: 0 }));
-    tarjetaFrases.classList.add("tarjeta-destacada");
-    rejilla.appendChild(tarjetaFrases);
+    /* Todo el montaje de tarjetas vive aquí dentro para poder REPINTARLO
+       cuando se cambia el filtro (los botones de arriba). */
+    function pintarRejilla() {
+      rejilla.innerHTML = "";
 
-    /* SECCIÓN: NIVEL-DE-CONTENIDO — una tarjeta POR TEMA. Si Medio/Avanzado
-       trae un tema que ya está (p. ej. "Animales"), las palabras se SUMAN a
-       la tarjeta existente en vez de abrir una segunda; ver
-       nivelesFusionados(). Los temas que sí son nuevos salen debajo, con su
-       separador. */
-    const fusion = nivelesFusionados();
-    fusion.base.forEach(n => {
-      rejilla.appendChild(UI.tarjetaNivel(n, () => ctx.irA("nivel", { nivelId: n.id })));
-    });
-    if (fusion.nuevos.length) {
-      const separador = document.createElement("p");
-      separador.className = "seccion-restringida";
-      separador.textContent = "Más palabras (nivel " + nombreNivelContenido() + ")";
-      rejilla.appendChild(separador);
-      fusion.nuevos.forEach(n => {
+      // Tarjeta especial: Formar Frases (siempre la primera, no se filtra)
+      const tarjetaFrases = UI.tarjetaNivel({
+        nombre: "Formar Frases",
+        icono: "niño",
+        color: "#E7F1FF"
+      }, () => ctx.irA("frases", { fraseIdx: 0 }));
+      tarjetaFrases.classList.add("tarjeta-destacada");
+      rejilla.appendChild(tarjetaFrases);
+
+      /* SECCIÓN: NIVEL-DE-CONTENIDO — una tarjeta POR TEMA. Si Medio/Avanzado
+         trae un tema que ya está (p. ej. "Animales"), las palabras se SUMAN a
+         la tarjeta existente en vez de abrir una segunda; ver
+         nivelesFusionados(). */
+      const fusion = nivelesFusionados();
+      const pasa = (n) => !filtroCampo ||
+        (window.campoDeNivel && window.campoDeNivel(n.id) === filtroCampo);
+
+      const base = fusion.base.filter(pasa);
+      const nuevos = fusion.nuevos.filter(pasa);
+
+      base.forEach(n => {
         rejilla.appendChild(UI.tarjetaNivel(n, () => ctx.irA("nivel", { nivelId: n.id })));
       });
+      if (nuevos.length) {
+        const separador = document.createElement("p");
+        separador.className = "seccion-restringida";
+        separador.textContent = "Más palabras (nivel " + nombreNivelContenido() + ")";
+        rejilla.appendChild(separador);
+        nuevos.forEach(n => {
+          rejilla.appendChild(UI.tarjetaNivel(n, () => ctx.irA("nivel", { nivelId: n.id })));
+        });
+      }
+
+      /* SECCIÓN: BUSCADOR-DE-CATALOGO — solo en el nivel Avanzado. */
+      if (window.Contenido && Contenido.conBuscador()) {
+        const tarjetaBuscador = UI.tarjetaNivel(
+          { nombre: "Buscar palabras", icono: "hablar", color: "#EEF3F7" },
+          () => ctx.irA("catalogo", { q: "" }));
+        tarjetaBuscador.classList.add("tarjeta-buscador");
+        rejilla.appendChild(tarjetaBuscador);
+
+        /* SECCIÓN: PANTALLA-PIZARRA — también solo en el nivel Avanzado. */
+        const tarjetaPizarra = UI.tarjetaNivel(
+          { nombre: "Pizarra", icono: "lápiz", color: "#EAF7EF" },
+          () => ctx.irA("pizarra", {}));
+        tarjetaPizarra.classList.add("tarjeta-buscador");
+        rejilla.appendChild(tarjetaPizarra);
+      }
+
+      /* SECCIÓN: IMPRIMIR-PICTOS — en TODOS los niveles. Detrás de PUERTA DE
+         ADULTO: es una herramienta para el adulto, no un juego del niño. */
+      const tarjetaImprimir = UI.tarjetaNivel(
+        { nombre: "Imprimir Pictos", icono: "cuaderno", color: "#F3EEFF" },
+        () => ctx.irA("imprimir", {}));
+      tarjetaImprimir.classList.add("tarjeta-buscador");
+      rejilla.appendChild(tarjetaImprimir);
+
+      // SECCIÓN: DATOS-CUERPO-Y-SEGURIDAD — solo lo que un adulto activó
+      const restringidos = nivelesRestringidos();
+      if (restringidos.length) {
+        const separador = document.createElement("p");
+        separador.className = "seccion-restringida";
+        separador.textContent = "Sección activada por un adulto";
+        rejilla.appendChild(separador);
+        restringidos.forEach(n => {
+          rejilla.appendChild(UI.tarjetaNivel(n, () => ctx.irA("nivel", { nivelId: n.id })));
+        });
+      }
     }
 
-    /* SECCIÓN: BUSCADOR-DE-CATALOGO — solo en el nivel Avanzado: permite buscar
-       cualquier palabra del catálogo de ARASAAC. Ver SECCIÓN: NIVEL-DE-CONTENIDO. */
-    if (window.Contenido && Contenido.conBuscador()) {
-      const tarjetaBuscador = UI.tarjetaNivel(
-        { nombre: "Buscar palabras", icono: "hablar", color: "#EEF3F7" },
-        () => ctx.irA("catalogo", { q: "" }));
-      tarjetaBuscador.classList.add("tarjeta-buscador");
-      rejilla.appendChild(tarjetaBuscador);
-
-      /* SECCIÓN: PANTALLA-PIZARRA — también solo en el nivel Avanzado: el
-         niño arma sus propias frases en una cuadrícula con carrusel predictivo. */
-      const tarjetaPizarra = UI.tarjetaNivel(
-        { nombre: "Pizarra", icono: "lápiz", color: "#EAF7EF" },
-        () => ctx.irA("pizarra", {}));
-      tarjetaPizarra.classList.add("tarjeta-buscador");
-      rejilla.appendChild(tarjetaPizarra);
-    }
-
-    /* SECCIÓN: IMPRIMIR-PICTOS — en TODOS los niveles (Básico, Medio y
-       Avanzado), no depende de conBuscador(). Detrás de PUERTA DE ADULTO:
-       es una herramienta para el adulto, no un juego del niño. */
-    const tarjetaImprimir = UI.tarjetaNivel(
-      { nombre: "Imprimir Pictos", icono: "cuaderno", color: "#F3EEFF" },
-      () => ctx.irA("imprimir", {}));
-    tarjetaImprimir.classList.add("tarjeta-buscador");
-    rejilla.appendChild(tarjetaImprimir);
-
-    // SECCIÓN: DATOS-CUERPO-Y-SEGURIDAD — solo aparece lo que un adulto activó
-    const restringidos = nivelesRestringidos();
-    if (restringidos.length) {
-      const separador = document.createElement("p");
-      separador.className = "seccion-restringida";
-      separador.textContent = "Sección activada por un adulto";
-      rejilla.appendChild(separador);
-      restringidos.forEach(n => {
-        rejilla.appendChild(UI.tarjetaNivel(n, () => ctx.irA("nivel", { nivelId: n.id })));
-      });
-    }
+    pintarRejilla();
 
     const pista = document.createElement("p");
     pista.className = "pista-ayuda";
@@ -288,6 +343,11 @@ window.Pantallas = (function () {
 
     const rejilla = document.createElement("div");
     rejilla.className = "rejilla-pictogramas";
+    /* SECCIÓN: DENSIDAD-DE-TARJETAS — si en Ajustes se pidió1/2/3 por fila
+       (baja visión, motricidad), la rejilla sale de su modo automático. */
+    if (window.Contenido && Contenido.densidad() !== "auto") {
+      rejilla.classList.add("densidad-" + Contenido.densidad());
+    }
     const puedePracticar = !!(window.Mic && Mic.activo());
     nivel.palabras.forEach(palabra => {
       rejilla.appendChild(UI.tarjetaPictograma({
@@ -973,12 +1033,104 @@ window.Pantallas = (function () {
     // Botón de prueba
     const prueba = UI.boton("Probar la voz", "boton-primario", () => Voz.hablar("Hola, soy tu voz"));
 
-    ficha.append(...filasContenido, filaVel, filaOrigen, estadoFila,
-      ...filasMic, ...filasCuerpo, filaVoz, filaCampana, prueba);
+    /* ======================================================================
+       SECCIÓN: BLOQUES-DE-AJUSTES  (dentro de PANTALLA-AJUSTES)
+       Antes era una lista plana de filas. Ahora van agrupados en6 bloques
+       con título, porque se han ido sumando ajustes (modo, densidad, dos
+       secciones de adulto, micrófono…). Solo se reordenan las MISMAS filas:
+       no se quita ningún ajuste.
+       ==================================================================== */
+    const bloque = (titulo, ayuda) => {
+      const p = document.createElement("p");
+      p.className = "titulo-bloque";
+      p.textContent = titulo;
+      if (ayuda) {
+        const n = document.createElement("span");
+        n.className = "nota-ajustes";
+        n.textContent = ayuda;
+        p.appendChild(n);
+      }
+      return p;
+    };
+
+    /* ---------- BLOQUE1: MODO DE USO (Alumno · Docente) ----------
+       El autor: se activa AQUÍ, no en el HOME. «Docente» pide puerta de
+       adulto; volver a «Alumno» es inmediato (es el modo simple). */
+    let filaModo = null;
+    if (window.Contenido) {
+      filaModo = document.createElement("div");
+      filaModo.className = "fila-ajuste";
+      const etiquetaModo = document.createElement("span");
+      etiquetaModo.textContent = "Modo de uso";
+      const ayudaModo = document.createElement("span");
+      ayudaModo.className = "nota-ajustes";
+
+      /* pintarModo vive FUERA del callback: la pastilla hay que poder
+         repintarla tanto al cambiar de modo como al cancelar la puerta. */
+      let segmentosModo = null;
+      const pintarModo = () => {
+        const esDocente = Contenido.modo() === "docente";
+        ayudaModo.textContent = esDocente
+          ? "Docente: el HOME añade el filtro por Campos Formativos de la SEP."
+          : "Alumno (por defecto): el HOME tal y como lo ve el niño.";
+        if (segmentosModo) {
+          segmentosModo.querySelectorAll(".segmento").forEach(seg =>
+            seg.setAttribute("aria-pressed", String(seg.dataset.valor === Contenido.modo())));
+        }
+      };
+
+      segmentosModo = crearSegmentos(
+        [["alumno", "Alumno"], ["docente", "Docente"]],
+        Contenido.modo(),
+        (id) => {
+          if (id === "docente" && Contenido.modo() !== "docente") {
+            UI.puertaAdulto({
+              contenedor: filaModo,
+              aviso: "Puerta de adulto: el modo Docente añade opciones de planeación.",
+              textoEntrar: "Activar",
+              textoCancelar: "Cancelar",
+              alEntrar: () => {
+                Contenido.establecerModo("docente");
+                pintarModo();
+                UI.mostrarAviso("Modo Docente activado");
+                UI.anunciar("Modo Docente activado");
+              },
+              alCancelar: pintarModo          // deshace la pastilla
+            });
+          } else {
+            Contenido.establecerModo(id);
+            pintarModo();
+            UI.mostrarAviso("Modo: " + (id === "docente" ? "Docente" : "Alumno"));
+            UI.anunciar("Modo " + (id === "docente" ? "Docente" : "Alumno"));
+          }
+        });
+      pintarModo();
+      filaModo.append(etiquetaModo, segmentosModo, ayudaModo);
+    }
+
+    /* ---------- BLOQUE2: CONTENIDO (nivel + tamaño de las tarjetas) ----------
+       La densidad es el "1/2/3 pictogramas por fila" que pidió el autor para
+       aulas con baja visión o dificultad motriz. */
+    let filaDensidad = null;
+    if (window.Contenido) {
+      filaDensidad = crearSelector(
+        "Pictogramas por fila en cada nivel",
+        [["auto", "Automática (según la pantalla)"],
+         ["1", "1 por fila (muy grandes)"],
+         ["2", "2 por fila (grandes)"],
+         ["3", "3 por fila (medianas)"]],
+        Contenido.densidad(),
+        (v) => {
+          Contenido.establecerDensidad(v);
+          UI.mostrarAviso("Tamaño de las tarjetas actualizado");
+          UI.anunciar("Pictogramas por fila: " + (v === "auto" ? "automático" : v));
+        });
+    }
+
+    /* ---------- el resto de filas, en su bloque ---------- */
     const botonCreditos = UI.boton("Créditos y licencias", "boton-secundario",
       () => ctx.irA("creditos"));
     botonCreditos.classList.add("boton-ancho");
-    ficha.appendChild(botonCreditos);
 
     /* SECCIÓN: ENLACE-AL-REPOSITORIO — círculo pequeño con el GATITO de
        GitHub (octocat) que abre el repositorio. Va JUNTO A LA VERSIÓN (el
@@ -996,9 +1148,8 @@ window.Pantallas = (function () {
       '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' +
       '<path d="' + REPO_PATH + '"/></svg>';
 
-    /* SECCIÓN: VERSIÓN — al FINAL de Ajustes. La fuente es js/data/version.js
-       (la reescribe tools/preparar-dist.mjs desde tauri.conf.json), así que
-       coincide siempre con la del release. */
+    /* SECCIÓN: VERSIÓN — la fuente es js/data/version.js (la reescribe
+       tools/preparar-dist.mjs desde tauri.conf.json). */
     const cajaVersion = document.createElement("p");
     cajaVersion.className = "nota-ajustes version-app";
     cajaVersion.id = "version-app";
@@ -1006,16 +1157,40 @@ window.Pantallas = (function () {
     cajaVersion.textContent = num
       ? "PictoAmigos · versión " + num + " (alpha)"
       : "PictoAmigos · versión no disponible";
-    if (window.__BUILD_STAMP__) {
-      cajaVersion.title = "Compilación: " + window.__BUILD_STAMP__;
-    }
+    if (window.__BUILD_STAMP__) cajaVersion.title = "Compilación: " + window.__BUILD_STAMP__;
 
-    /* Va DENTRO de la ficha (el menú), no fuera: el autor vio el icono
-       suelto debajo de la tarjeta. */
     const filaVersion = document.createElement("div");
     filaVersion.className = "fila-version";
     filaVersion.append(cajaVersion, enlaceRepo);
-    ficha.appendChild(filaVersion);
+
+    /* ---------- montaje ---------- */
+    if (filaModo) {
+      ficha.appendChild(bloque("Modo de uso"));
+      ficha.appendChild(filaModo);
+    }
+
+    ficha.appendChild(bloque("Contenido",
+      "Cuántas palabras enseña la app y de qué tamaño se ven."));
+    ficha.append(...filasContenido);
+    if (filaDensidad) ficha.appendChild(filaDensidad);
+
+    if (filasCuerpo.length) {
+      ficha.appendChild(bloque("Secciones con supervisión de adulto",
+        "Se encienden con una pregunta de adulto y sus tarjetas aparecen al final del HOME."));
+      ficha.append(...filasCuerpo);
+    }
+
+    ficha.appendChild(bloque("Voz y sonido"));
+    ficha.append(filaVel, filaOrigen, estadoFila, filaVoz, filaCampana, prueba);
+
+    if (filasMic.length) {
+      ficha.appendChild(bloque("Micrófono",
+        "Practicar la pronunciación: escucha, compara y felicita."));
+      ficha.append(...filasMic);
+    }
+
+    ficha.appendChild(bloque("Acerca de"));
+    ficha.append(botonCreditos, filaVersion);
 
     raiz.appendChild(ficha);
 
@@ -1158,54 +1333,21 @@ window.Pantallas = (function () {
     pintar();
 
     function abrirPuerta() {
-      if (fila.querySelector(".puerta-adulto")) return;
-      const a = 4 + Math.floor(Math.random() * 6);     //4..9
-      const b = 3 + Math.floor(Math.random() * 6);     //3..8
-
-      const panel = document.createElement("div");
-      panel.className = "puerta-adulto";
-
-      const avisoPuerta = document.createElement("p");
-      avisoPuerta.className = "nota-ajustes";
-      avisoPuerta.textContent = "Puerta de adulto: confirma antes de mostrar el contenido.";
-
-      const pregunta = document.createElement("p");
-      pregunta.className = "pregunta-adulto";
-      pregunta.textContent = `¿Cuánto es ${a} × ${b}?`;
-
-      const campo = document.createElement("input");
-      campo.type = "number";
-      campo.inputMode = "numeric";
-      campo.min = "0";
-      campo.setAttribute("aria-label", "Respuesta");
-
-      const avisos = document.createElement("span");
-      avisos.className = "nota-ajustes";
-
-      const botones = document.createElement("div");
-      botones.className = "acciones";
-      const aceptar = UI.boton("Activar", "boton-primario", () => {
-        if (Number(campo.value) === a * b) {
+      /* El panel vive en UI.puertaAdulto (js/ui.js): antes había dos copias
+         dentro de Ajustes y una en Imprimir Pictos. */
+      UI.puertaAdulto({
+        contenedor: fila,
+        aviso: "Puerta de adulto: confirma antes de mostrar el contenido.",
+        textoEntrar: "Activar",
+        textoCancelar: "Cancelar",
+        alEntrar: () => {
           window.Cuerpo.activar(grupo);
-          panel.remove();
           pintar();
           UI.mostrarAviso("Activado: sus tarjetas aparecen en el HOME.");
           UI.anunciar(titulo + " activado");
-        } else {
-          avisos.textContent = "Respuesta incorrecta. Inténtalo de nuevo.";
-          campo.value = "";
-          campo.focus();
-        }
+        },
+        alCancelar: pintar
       });
-      const cancelar = UI.boton("Cancelar", "boton-secundario", () => {
-        panel.remove();
-        pintar();
-      });
-      botones.append(aceptar, cancelar);
-
-      panel.append(avisoPuerta, pregunta, campo, avisos, botones);
-      fila.appendChild(panel);
-      campo.focus();
     }
 
     casilla.addEventListener("change", () => {
@@ -1784,48 +1926,20 @@ window.Pantallas = (function () {
 
     /* ---------------- PUERTA DE ADULTO ---------------- */
     function puerta() {
-      const panel = document.createElement("div");
-      panel.className = "puerta-adulto puerta-imprimir";
-
-      const aviso = document.createElement("p");
-      aviso.className = "nota-ajustes";
-      aviso.textContent = "Herramienta de un adulto: imprime pictogramas para " +
-        "usarlos fuera de la app (recortes, horarios, tableros).";
-
-      const pregunta = document.createElement("p");
-      pregunta.className = "pregunta-adulto";
-      const a = 4 + Math.floor(Math.random() * 6);      //4..9
-      const b = 3 + Math.floor(Math.random() * 6);      //3..8
-      pregunta.textContent = `¿Cuánto es ${a} × ${b}?`;
-
-      const campo = document.createElement("input");
-      campo.type = "number";
-      campo.inputMode = "numeric";
-      campo.min = "0";
-      campo.setAttribute("aria-label", "Respuesta");
-
-      const avisos = document.createElement("span");
-      avisos.className = "nota-ajustes";
-
-      const acciones = document.createElement("div");
-      acciones.className = "acciones";
-      const entrar = UI.boton("Entrar", "boton-primario", () => {
-        if (Number(campo.value) === a * b) {
-          panel.remove();
+      /* Igual que en Ajustes, pero con sus textos: el componente es único
+         (UI.puertaAdulto). «Volver» lleva al menú en vez de cancelar. */
+      UI.puertaAdulto({
+        contenedor: raiz,
+        aviso: "Herramienta de un adulto: imprime pictogramas para usarlos " +
+               "fuera de la app (recortes, horarios, tableros).",
+        textoEntrar: "Entrar",
+        textoCancelar: "Volver",
+        alEntrar: () => {
           herramienta();
           UI.anunciar("Imprimir pictos");
-        } else {
-          avisos.textContent = "Respuesta incorrecta. Inténtalo de nuevo.";
-          campo.value = "";
-          campo.focus();
-        }
+        },
+        alCancelar: () => ctx.irA("home", {})
       });
-      const volver = UI.boton("Volver", "boton-secundario", () => ctx.irA("home", {}));
-      acciones.append(entrar, volver);
-
-      panel.append(aviso, pregunta, campo, avisos, acciones);
-      raiz.appendChild(panel);
-      campo.focus();
     }
 
     /* ---------------- HERRAMIENTA (tras la puerta) ---------------- */

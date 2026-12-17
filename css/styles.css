@@ -622,6 +622,13 @@ button { font-family: inherit; }
   gap: var(--gap);
 }
 
+/* SECCIÓN: DENSIDAD-DE-TARJETAS (Ajustes → Contenido). Especificidad
+   superior a .rejilla-pictogramas, así que gana también a los media query
+   responsivos de abajo: si el adulto pide2 por fila, son2. */
+.rejilla-pictogramas.densidad-1 { grid-template-columns: repeat(1, 1fr); }
+.rejilla-pictogramas.densidad-2 { grid-template-columns: repeat(2, 1fr); }
+.rejilla-pictogramas.densidad-3 { grid-template-columns: repeat(3, 1fr); }
+
 .cabecera-nivel {
   display: flex;
   align-items: baseline;
@@ -1360,7 +1367,9 @@ button { font-family: inherit; }
 .pantalla-imprimir { display: flex; flex-direction: column; gap: 12px; }
 
 /* la puerta, centrada y con el mismo estilo que la de Ajustes */
-.puerta-imprimir {
+/* El panel lo crea UI.puertaAdulto: aquí solo se le da su sitio dentro de
+   la pantalla de Imprimir Pictos (en Ajustes ya lo dimensiona .fila-ajuste). */
+.pantalla-imprimir > .puerta-adulto {
   margin: 8px auto;
   width: min(430px, 100%);
 }
@@ -1713,6 +1722,58 @@ button { font-family: inherit; }
     text-align: center;
   }
 }
+
+/* ============ O) BLOQUES DE AJUSTES Y FILTRo SEP =========================
+   Ajustes está agrupado en bloques con título (SECCIÓN: BLOQUES-DE-AJUSTES)
+   y el HOME puede mostrar los4 Campos Formativos de la SEP cuando el modo es
+   Docente (SECCIÓN: FILTRO-SEP). */
+.titulo-bloque {
+  margin: 8px 0 -4px;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: .2px;
+  color: var(--tinta-suave);
+}
+.titulo-bloque .nota-ajustes {
+  display: block;
+  margin-top: 2px;
+  font-weight: 400;
+}
+
+.fila-campos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+.chip-campo {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 38px;
+  padding: 6px 12px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--tinta);
+  background: var(--color-chip, #F4F6FA);
+  border: 2px solid var(--linea);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.chip-campo::before {
+  content: "";
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--color-chip, #C9D2DD);
+  border: 1px solid rgba(0, 0, 0, .18);
+}
+.chip-campo[aria-pressed="true"] {
+  background: var(--primaria);
+  border-color: var(--primaria);
+  color: #FFFFFF;
+}
+.chip-campo[aria-pressed="true"]::before { background: #FFFFFF; }
 
 /* =========================== K) ACCIBILIDAD =========================== */
 :focus-visible {

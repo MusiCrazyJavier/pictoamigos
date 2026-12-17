@@ -77,11 +77,14 @@ index.html            carga de scripts en orden
 js/main.js            arranque, navegación, ctx.irA(pantalla, datos)
 js/screens.js         TODAS las pantallas (home, nivel, frases, catalogo,
                       pizarra, imprimir, ajustes, creditos)
-js/contenido.js       niveles, vocabulario(), idDe(), buscar(), SIN_PICTO
+js/contenido.js       niveles, vocabulario(), idDe(), buscar(), SIN_PICTO,
+                      y además MODO (alumno/docente) y DENSIDAD de tarjetas
+                      (las3 preferencias que viven en localStorage)
 js/ui.js              tarjetaPictograma(), boton(), imagenPicto(), avisos
 js/audio.js           Voz: hablar(), hablarSecuencia() (palabra por palabra)
 js/mic.js             práctica de pronunciación
-js/data/*.js          niveles, frases, pictos (ids), predictivo, sonidos…
+js/data/*.js          niveles (+ CAMPOS FORMATIVOS de la SEP), frases,
+                      pictos (ids), predictivo, sonidos…
 css/styles.css        todo el CSS, con secciones A)…N) comentadas
 tools/*.py|.mjs|.sh   generadores (audios, pictos, escenas, dist, release)
 docs/DOCUMENTACION.md recetas paso a paso (añadir nivel, cambiar voz…)
