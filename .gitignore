@@ -52,3 +52,6 @@ squashfs-root/
 *.p12
 *.pfx
 secrets.*
+
+# Modelo de Vosk descomprimido (el .tar.gz sí está trackeado; esto no)
+modelos/vosk-model-small-es-0.3/
