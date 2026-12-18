@@ -1,0 +1,175 @@
+#!/usr/bin/env python3
+"""Genera js/data/fonemas.js — los tokens de fonemas de KittenTTS2 para cada
+texto que la app sabe hablar.
+
+SECCIÓN: GENERADOR-DE-FONEMAS  (Fase E1a de la Fase E «Voz sin189 MB de MP3»)
+----------------------------------------------------------------------------
+Por qué existe: KittenTTS2 Nano int4 · Sofia (Apache-2.0) va a ser el motor de
+voz LOCAL de la app (~10,4 MB en vez de189 MB de MP3). El modelo NO fonetiza
+en el dispositivo: el español lo hace espeak-ng (es-419) y esa librería C no
+queremos cargarla ni en WebKit ni en Android. Así que los fonemas se
+PRECALCULAN aquí, una sola vez, y en la app solo quedan estos tokens.
+
+Qué escribe:  window.FONEMAS = { "<texto>": [[ids…], …], … }   (un array de
+chunks por texto; los textos largos (>350 fonemas) los parte el frontend en
+varios, igual que al generar).
+
+CONTRATO EXACTO con el modelo (para quien porte esto a Rust/WASM — leído de
+kittenml/kittentts2_tiny/model.py, hay que reproducirlo AL PIE DE LA LETRA):
+  1. Fonemas: frontend v1 con ESPEAK_VOICE["es"] = "es-419" (español de
+     México; el valor por defecto es "es", España — NO usarlo).
+  2. Tokens por chunk:  [0] + [vocab[c] for c en fonemas] + [10, 0]
+     (10 = END_TOKEN; "(" y ")" se mapean a ","; lo que no esté en vocab ya
+     lo ha eliminado el frontend).
+  3. ONNX (kitten_tts_2_nano_es_int4.onnx, opset21 → onnxruntime ≥1.20):
+       entradas: input_ids int64 [1,L] · style float32 [1,256] · speed [1]
+       salidas:  wav float32 · dur int64
+  4. style = voices_es.npz["sofia"] (float32 (510,256)) → fila
+     min(len(tokens)-1, 509)  [si solo se empaqueta Sofia, extraer esa
+     matriz a un .bin crudo de510*256*4 = 522 KB].
+  5. Post: clip a [-1,1]; recortar lead/trail usando dur
+     (muestras-por-frame = len(wav)/sum(dur)); fades de ~5 ms (min(120,
+     len//8)); GAP_S = 0.15 s entre chunks.
+  6. Sample rate: 24000 Hz.
+
+Uso:
+    uv run --with kittenml python tools/fonemas.py            # escribe el fichero
+    uv run --with kittenml python tools/fonemas.py --solo "hola, ¿cómo estás?"
+    uv run --with kittenml python tools/fonemas.py --salida /tmp/fonemas.js
+
+Requisitos: `uv` (o un venv con `pip install kittenml`); kittenml trae
+onnxruntime, phonemizer y espeakng-loader (espeak-ng con datos, sin instalar
+nada en el sistema). La primera ejecución baja los ~60 MB del modelo desde
+HuggingFace; después usa la caché (~/.cache/huggingface).
+"""
+
+import argparse
+import glob
+import json
+import os
+import re
+import sys
+import time
+
+RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SONIDOS = os.path.join(RAIZ, "js", "data", "sonidos.js")
+SALIDA = os.path.join(RAIZ, "js", "data", "fonemas.js")
+
+REPO = "KittenML/kitten-tts-2-nano"
+ESPEAK_MX = "es-419"          # español de México (el default de kittenml es "es")
+END_TOKEN = 10                # kittenml/kittentts2_tiny/model.py: END_TOKEN = 10
+
+
+def cargar_frontend():
+    """Frontend v1 con la voz es-419 de espeak-ng, como en la batería de la
+    otra sesión (así los MP3 ya generados y estos tokens coinciden)."""
+    from huggingface_hub import snapshot_download
+    from kittenml.kittentts2_tiny.frontend import Frontend, phonemize_v1
+
+    # ANTES de la primera llamada: get_g2p memoriza el g2p con su voz.
+    phonemize_v1.ESPEAK_VOICE["es"] = ESPEAK_MX
+    phonemize_v1._CACHE.clear()
+
+    snap = snapshot_download(REPO)
+    with open(os.path.join(snap, "vocab.json"), encoding="utf-8") as f:
+        vocab = json.load(f)
+    return Frontend("v1", vocab, os.path.join(snap, "g2p")), vocab
+
+
+def tokens_de(fonemas, vocab):
+    """model.py::_tokens — el contrato exacto de la app."""
+    ids = []
+    for c in fonemas:
+        if c in vocab:
+            ids.append(vocab[c])
+        elif c in "()":
+            ids.append(vocab[","])
+    return [0] + ids + [END_TOKEN, 0]
+
+
+def textos_de_sonidos():
+    """Las claves de js/data/sonidos.js: TODO lo que la app sabe hablar."""
+    txt = open(SONIDOS, encoding="utf-8").read()
+    return [m.group(1) for m in
+            re.finditer(r'"((?:[^"\\]|\\.)+)"\s*:\s*"[^"]+\.mp3"', txt)]
+
+
+def main():
+    ap = argparse.ArgumentParser(description="Genera js/data/fonemas.js (Fase E1a)")
+    ap.add_argument("--solo", metavar="TEXTOS",
+                    help="no escribe nada: muestra fonemas y tokens de estos textos "
+                         "(separados por comas)")
+    ap.add_argument("--salida", default=SALIDA, help="ruta de salida")
+    args = ap.parse_args()
+
+    t0 = time.time()
+    print("Cargando frontend (espeak-ng " + ESPEAK_MX + ")…")
+    frontend, vocab = cargar_frontend()
+
+    if args.solo:
+        for texto in [t.strip() for t in args.solo.split(",") if t.strip()]:
+            chunks, rep = frontend(texto, "es")
+            print(f"\n  texto:    {texto!r}")
+            print(f"  fonemas:  {rep.phonemes}")
+            print(f"  chunks:   {len(chunks)}")
+            for i, c in enumerate(chunks):
+                print(f"    [{i}] {c!r} -> {tokens_de(c, vocab)}")
+        return 0
+
+    textos = textos_de_sonidos()
+    print(f"Textos en sonidos.js: {len(textos)}")
+
+    fonemas = {}
+    vacios = []
+    por_chunk = 0
+    total_tokens = 0
+    for i, texto in enumerate(textos, 1):
+        try:
+            chunks, _rep = frontend(texto, "es")
+        except Exception as e:                      # espeak no debería fallar
+            vacios.append((texto, str(e)[:80]))
+            continue
+        lista = [tokens_de(c, vocab) for c in chunks if c]
+        if not lista:
+            vacios.append((texto, "sin fonemas"))
+            continue
+        fonemas[texto] = lista
+        por_chunk += len(lista)
+        total_tokens += sum(len(t) for t in lista)
+        if i % 3000 == 0:
+            print(f"  {i}/{len(textos)}… ({time.time()-t0:.0f}s)")
+
+    if vacios:
+        print(f"\n⚠ {len(vacios)} textos sin fonemas:", file=sys.stderr)
+        for t, motivo in vacios[:20]:
+            print(f"   · {t!r}: {motivo}", file=sys.stderr)
+        return 1
+
+    cuerpo = json.dumps(fonemas, ensure_ascii=False, separators=(",", ":"))
+    cabecera = (
+        "/* ============================================================================\n"
+        "   SECCIÓN: GENERADOR-DE-FONEMAS  (js/data/fonemas.js — GENERADO, NO EDITAR)\n"
+        "   ---------------------------------------------------------------------------\n"
+        "   Tokens de fonemas de KittenTTS2 Nano es int4 · Sofia para cada texto de\n"
+        "   sonidos.js. Lo escribe tools/fonemas.py (Fase E1a); regenerar con:\n"
+        "       uv run --with kittenml python tools/fonemas.py\n"
+        "   Fonemas con espeak-ng es-419 (español de México). El contrato completo\n"
+        "   con el modelo (tokens, estilo, recortes, pausa entre chunks) está en la\n"
+        "   cabecera de esa herramienta. NO va en index.html: la app lo carga bajo\n"
+        "   demanda cuando el origen de la voz es «Voz local».\n"
+        "   Licencia de los pesos: Apache-2.0 (KittenML) — ver Créditos.\n"
+        "   ========================================================================== */\n"
+        "window.FONEMAS = " + cuerpo + ";\n"
+    )
+    with open(args.salida, "w", encoding="utf-8") as f:
+        f.write(cabecera)
+
+    kb = len(cabecera.encode("utf-8")) / 1024
+    print(f"\nListo: {len(fonemas)} textos · {por_chunk} chunks · "
+          f"{total_tokens} tokens · {kb:.0f} KB · {time.time()-t0:.0f}s")
+    print(f"Fichero: {args.salida}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
