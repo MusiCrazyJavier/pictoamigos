@@ -1788,6 +1788,14 @@ button { font-family: inherit; }
 .pantalla-agendas .pista-ayuda { margin: 4px 0 0; }
 
 /* --- tarjeta de agenda en la lista (contador de pasos) --- */
+.titulo-con-volver {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;                 /* que el título pueda cortarse sin desbordar */
+}
+.titulo-con-volver h2 { margin: 0; }
+.pantalla-agendas .contador { flex: 0 0 auto; }
 .pantalla-agendas .tarjeta-nivel { position: relative; }
 .contador-pasos {
   position: absolute;

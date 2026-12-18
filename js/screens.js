@@ -2380,11 +2380,33 @@ window.Pantallas = (function () {
 
       const cabecera = document.createElement("div");
       cabecera.className = "cabecera-nivel";
+
+      /* SECCIÓN: BOTON-VOLVER-A-AGENDAS — flecha JUNTO AL TÍTULO que va
+         DIRECTO a la lista «Primero – Después». Sin ella, para cambiar de
+         agenda había que salir al menú con la casita y entrar otra vez
+         (así lo pidió el autor). */
+      const volver = document.createElement("button");
+      volver.type = "button";
+      volver.className = "boton-icono boton-volver-agenda";
+      volver.setAttribute("aria-label", "Volver a la lista de agendas");
+      volver.title = "Volver a Primero – Después";
+      volver.innerHTML =
+        '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+        '<path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" ' +
+        'stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      volver.addEventListener("click", () =>
+        ctx.irA("agendas", { agendaId: null, editorAgendas: false }));
+
       const h2 = document.createElement("h2");
       h2.textContent = agenda.nombre;
+
+      const izquierda = document.createElement("div");
+      izquierda.className = "titulo-con-volver";
+      izquierda.append(volver, h2);
+
       const contador = document.createElement("span");
       contador.className = "contador";
-      cabecera.append(h2, contador);
+      cabecera.append(izquierda, contador);
 
       const zona = document.createElement("div");
       zona.className = "pasos-agenda";
