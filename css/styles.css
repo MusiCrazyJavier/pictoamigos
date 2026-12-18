@@ -636,7 +636,7 @@ button { font-family: inherit; }
   gap: 10px;
   margin-bottom: 12px;
 }
-.cabecera-nivel h2 { margin: 0; font-size: 26px; }
+.cabecera-nivel h2 { margin: 0; font-size: 26px; line-height: 1.15; }
 
 /* ========================= F) PANTALLA-FRASES ========================= */
 .pantalla-frases { display: flex; flex-direction: column; gap: 14px; }
