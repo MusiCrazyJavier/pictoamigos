@@ -146,7 +146,8 @@ familias en esta situación, y por eso **me comprometo públicamente** a que est
     si se salta, una burbuja suave dice «Primero va…» (nunca castigos) y al terminar sale la
     felicitación de siempre. Trae **5 rutinas de ejemplo** (mañana, noche, baño, escuela,
     comer/jugar) y el adulto puede **crear o borrar agendas** con pregunta de adulto: nombre,
-    buscador de palabras y pasos con **↑ ↓ ✕** (de 2 a 8). Lo que el niño va cumpliendo
+    buscador de palabras y pasos con **↑ ↓ ✕** (de 2 a 8). Un botón **«Imprimir»** saca la
+    rutina en **papel** (hoja Carta con la cita de ARASAAC). Lo que el niño va cumpliendo
     **se queda guardado**: si cierra la app a mitad de la rutina, al volver sigue donde
     estaba (cada día empieza de nuevo; «Reiniciar» lo borra). Todo **solo en el dispositivo**.
   - **¿Cómo me siento?** (emociones y calma): el niño elige entre **9 emociones** y la app

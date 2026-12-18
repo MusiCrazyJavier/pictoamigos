@@ -231,7 +231,7 @@ window.Pantallas = (function () {
          ADULTO: es una herramienta para el adulto, no un juego del niño. */
       const tarjetaImprimir = UI.tarjetaNivel(
         { nombre: "Imprimir Pictos", icono: "cuaderno", color: "#F3EEFF" },
-        () => ctx.irA("imprimir", {}));
+        () => ctx.irA("imprimir", { agendaId: null }));
       tarjetaImprimir.classList.add("tarjeta-buscador");
       rejilla.appendChild(tarjetaImprimir);
 
@@ -1913,6 +1913,9 @@ window.Pantallas = (function () {
      - «Aceptar» SIEMPRE habilitado, aunque no se llene la hoja.
      - Al aceptar se vuelve a esta pantalla con la cuadrícula rellena y el
        botón «Imprimir ahora» abajo.
+     - SECCIÓN: IMPRIMIR-AGENDAS — si llega `agendaId` (desde el botón
+       «Imprimir» de una agenda) sus pasos se precargan EN ORDEN con el
+       tipo 3×4; el estado se limpia al leerlo.
      ========================================================================== */
   function imprimir(ctx) {
     const raiz = document.createElement("section");
@@ -1939,6 +1942,14 @@ window.Pantallas = (function () {
     let tipo = null;
     let elegidos = [];                 // [{ palabra, id }]
 
+    /* SECCIÓN: IMPRIMIR-AGENDAS — llega de la vista de una agenda (botón
+       «Imprimir»): sus pasos se precargan en la hoja. Se LIMPIA el estado
+       después de leerlo para que una visita normal desde el HOME no arrastre
+       la agenda anterior. */
+    const agendaPre = ctx.estado.agendaId
+      ? buscarAgenda(ctx.estado.agendaId) : null;
+    ctx.estado.agendaId = null;
+
     /* ---------------- PUERTA DE ADULTO ---------------- */
     function puerta() {
       /* Igual que en Ajustes, pero con sus textos: el componente es único
@@ -1959,6 +1970,14 @@ window.Pantallas = (function () {
 
     /* ---------------- HERRAMIENTA (tras la puerta) ---------------- */
     function herramienta() {
+      /* Impresión de una agenda (SECCIÓN: IMPRIMIR-AGENDAS): sus pasos en
+         orden, con3×4 elegido (12 huecos: aguanta los8 de cualquier
+         agenda). El adulto puede quitar o añadir lo que quiera después. */
+      if (agendaPre) {
+        tipo = "3x4";
+        elegidos = agendaPre.pasos.map(p => ({ palabra: p, id: idDe(p) }));
+      }
+
       /* ---- cabecera:3 tipos + la lupa ---- */
       const barra = document.createElement("div");
       barra.className = "barra-imprimir";
@@ -2501,6 +2520,10 @@ window.Pantallas = (function () {
           pintarPasos();
           UI.anunciar("Agenda reiniciada");
         }),
+        /* SECCIÓN: IMPRIMIR-AGENDAS — manda la rutina a la hoja de Imprimir
+           Pictos (con su puerta de adulto) ya rellena con sus pasos. */
+        UI.boton("Imprimir", "boton-secundario", () =>
+          ctx.irA("imprimir", { agendaId: agenda.id })),
         UI.boton("Ver todas", "boton-secundario", () =>
           ctx.irA("agendas", { agendaId: null, editorAgendas: false }))
       );
