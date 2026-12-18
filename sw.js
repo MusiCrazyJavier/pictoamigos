@@ -12,8 +12,8 @@
    doble clic) para que el modo offline active.
    ========================================================================== */
 
-const CACHE_VERSION = "pictoamigos-v28";   // v28: pantalla «Imprimir Pictos» (hoja Carta 2×3/3×4/4×6),
-                                            //      filas iguales al imprimir + versión junto al título
+const CACHE_VERSION = "pictoamigos-v29";   // v29: Fase C — Agendas «Primero – Después» + módulo
+                                           //      Emociones/calma (js/data/agendas.js)
 const CACHE = CACHE_VERSION;
 
 // En localhost se usa "red primero" para que los cambios se vean al instante
@@ -32,6 +32,7 @@ const SHELL = [
   "./js/data/predictivo.js",
   "./js/data/sonidos.js",
   "./js/data/cuerpo.js",
+  "./js/data/agendas.js",
   "./js/data/niveles-medio.js",
   "./js/data/catalogo.js",
   "./js/contenido.js",

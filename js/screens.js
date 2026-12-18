@@ -212,6 +212,21 @@ window.Pantallas = (function () {
         rejilla.appendChild(tarjetaPizarra);
       }
 
+      /* SECCIÓN: FASE-C — Agendas «Primero – Después» y Emociones/calma:
+         en TODOS los niveles, como Imprimir Pictos. Son actividades, no
+         vocabulario, así que el filtro por Campos Formativos no las toca.
+         La CREACIÓN de agendas va tras la puerta de adulto (dentro de la
+         pantalla); usarlas es libre. */
+      const tarjetaAgendas = UI.tarjetaNivel(
+        { nombre: "Primero – Después", icono: "cuaderno", color: "#FFF1DC" },
+        () => ctx.irA("agendas", { agendaId: null, editorAgendas: false }));
+      rejilla.appendChild(tarjetaAgendas);
+
+      const tarjetaEmociones = UI.tarjetaNivel(
+        { nombre: "¿Cómo me siento?", icono: "cara", color: "#FFE9F2" },
+        () => ctx.irA("emociones", {}));
+      rejilla.appendChild(tarjetaEmociones);
+
       /* SECCIÓN: IMPRIMIR-PICTOS — en TODOS los niveles. Detrás de PUERTA DE
          ADULTO: es una herramienta para el adulto, no un juego del niño. */
       const tarjetaImprimir = UI.tarjetaNivel(
@@ -2178,5 +2193,603 @@ window.Pantallas = (function () {
     return raiz;
   }
 
-  return { home, nivel, frases, catalogo, pizarra, imprimir, ajustes, creditos };
+  /* ==========================================================================
+     SECCIÓN: PANTALLA-AGENDAS  (pantalla «agendas») — FASE C
+     --------------------------------------------------------------------------
+     Qué hace: agendas visuales «Primero – Después» (rutinas y secuencias).
+       · LISTA   → las plantillas de js/data/agendas.js (SECCIÓN:
+                   DATOS-AGENDAS-Y-CALMA) + las que el adulto creó.
+       · VISTA   → los pasos en orden; el primero se etiqueta «Primero» y el
+                   resto «Después». Tocar un paso lo PRONUNCIA; si es el que
+                   toca se marca ✓, y si no, una burbuja suave dice cuál va
+                   primero (nada de castigos ni colores rojos). Al completar
+                   todos: felicitación (SECCIÓN: FELICITACIONES) + «muy bien».
+       · EDITOR  → detrás de PUERTA DE ADULTO (js/ui.js): nombra la agenda,
+                   busca palabras con Contenido.buscar() y ordena los pasos
+                   con ↑ ↓ ✕. También se borran aquí las agendas creadas.
+
+     Guardado: SOLO en localStorage del dispositivo (clave pictoamigos.agendas).
+     Sin nombres de niños, sin red, sin recolección (SECCIÓN: PRIVACIDAD).
+     ======================================================================== */
+  const CLAVE_AGENDAS = "pictoamigos.agendas";
+  const AGENDAS_MIN = 2;                 // «Primero – Después» necesita2+
+  const AGENDAS_MAX = 8;                 // tope para que la vista quepa sin scroll
+
+  function agendasGuardadas() {
+    try {
+      const g = JSON.parse(localStorage.getItem(CLAVE_AGENDAS) || "null");
+      if (Array.isArray(g)) {
+        return g.filter(a => a && typeof a.id === "string" &&
+          typeof a.nombre === "string" && a.nombre.trim() &&
+          Array.isArray(a.pasos) && a.pasos.length >= AGENDAS_MIN &&
+          a.pasos.length <= AGENDAS_MAX &&
+          a.pasos.every(p => typeof p === "string" && p));
+      }
+    } catch (e) { /* datos corruptos: se empieza de cero */ }
+    return [];
+  }
+
+  function guardarAgendas(lista) {
+    // Solo en el dispositivo: no hay red por medio.
+    try { localStorage.setItem(CLAVE_AGENDAS, JSON.stringify(lista)); } catch (e) {}
+  }
+
+  function buscarAgenda(id) {
+    const todas = (window.AGENDAS_PLANTILLA || []).concat(agendasGuardadas());
+    return todas.find(a => a.id === id) || null;
+  }
+
+  function agendas(ctx) {
+    const raiz = document.createElement("section");
+    raiz.className = "pantalla pantalla-agendas";
+
+    if (ctx.estado.editorAgendas) {
+      editor();
+    } else if (ctx.estado.agendaId && buscarAgenda(ctx.estado.agendaId)) {
+      vista(ctx.estado.agendaId);
+    } else {
+      lista();
+    }
+    return raiz;
+
+    /* ---------------- LISTA DE AGENDAS ---------------- */
+    function lista() {
+      let guardadas = agendasGuardadas();
+
+      const cabecera = document.createElement("div");
+      cabecera.className = "cabecera-nivel";
+      const h2 = document.createElement("h2");
+      h2.textContent = "Primero – Después";
+      const contador = document.createElement("span");
+      contador.className = "contador";
+      cabecera.append(h2, contador);
+
+      const rejilla = document.createElement("div");
+      rejilla.className = "rejilla-niveles";
+
+      const acciones = document.createElement("div");
+      acciones.className = "acciones";
+      /* Crear/borrar va tras PUERTA DE ADULTO: el niño solo USA las agendas. */
+      acciones.appendChild(UI.boton("Crear o borrar agendas", "boton-secundario", () => {
+        UI.puertaAdulto({
+          contenedor: raiz,
+          aviso: "Las agendas se crean y se borran con la puerta de adulto.",
+          textoEntrar: "Entrar",
+          textoCancelar: "Cancelar",
+          alEntrar: () => ctx.irA("agendas", { agendaId: null, editorAgendas: true }),
+          alCancelar: () => UI.anunciar("Sin cambios")
+        });
+      }));
+
+      const pista = document.createElement("p");
+      pista.className = "pista-ayuda";
+      pista.textContent = "Toca una agenda para seguir sus pasos";
+
+      function tarjetaAgenda(agenda, propia) {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "tarjeta tarjeta-nivel" + (propia ? " agenda-propia" : "");
+        b.style.background = propia ? "#F3EEFF" : "#FFF1DC";
+        b.setAttribute("aria-label", "Abrir la agenda " + agenda.nombre +
+          ", " + agenda.pasos.length + " pasos");
+        b.appendChild(UI.imagenPicto(idDe(agenda.pasos[0]), agenda.pasos[0], 300));
+
+        const t = document.createElement("span");
+        t.className = "etiqueta";
+        t.textContent = agenda.nombre;
+        b.appendChild(t);
+
+        const n = document.createElement("span");
+        n.className = "contador-pasos";
+        n.setAttribute("aria-hidden", "true");
+        n.textContent = agenda.pasos.length + " pasos";
+        b.appendChild(n);
+
+        b.addEventListener("click", () =>
+          ctx.irA("agendas", { agendaId: agenda.id, editorAgendas: false }));
+        return b;
+      }
+
+      function pintar() {
+        guardadas = agendasGuardadas();
+        rejilla.innerHTML = "";
+        (window.AGENDAS_PLANTILLA || []).forEach(a =>
+          rejilla.appendChild(tarjetaAgenda(a, false)));
+        guardadas.forEach(a => rejilla.appendChild(tarjetaAgenda(a, true)));
+        contador.textContent =
+          ((window.AGENDAS_PLANTILLA || []).length + guardadas.length) + " agendas";
+      }
+
+      pintar();
+      raiz.append(cabecera, rejilla, acciones, pista);
+    }
+
+    /* ---------------- VISTA (la usa el niño) ---------------- */
+    function vista(id) {
+      const agenda = buscarAgenda(id);
+      const pasos = agenda.pasos;
+      let avanzados = 0;                 // los primeros N están hechos, en orden
+
+      const cabecera = document.createElement("div");
+      cabecera.className = "cabecera-nivel";
+      const h2 = document.createElement("h2");
+      h2.textContent = agenda.nombre;
+      const contador = document.createElement("span");
+      contador.className = "contador";
+      cabecera.append(h2, contador);
+
+      const zona = document.createElement("div");
+      zona.className = "pasos-agenda";
+
+      function pintarPasos() {
+        zona.innerHTML = "";
+        contador.textContent = avanzados + " de " + pasos.length + " pasos";
+
+        pasos.forEach((palabra, i) => {
+          if (i > 0) {
+            const flecha = document.createElement("span");
+            flecha.className = "flecha-paso";
+            flecha.setAttribute("aria-hidden", "true");
+            flecha.textContent = "→";
+            zona.appendChild(flecha);
+          }
+
+          const hecho = i < avanzados;
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "paso-agenda" + (hecho ? " hecho" : "");
+          b.dataset.paso = String(i);
+          b.setAttribute("aria-label",
+            (i === 0 ? "Primero: " : "Después: ") + palabra +
+            (hecho ? " (listo)" : ""));
+
+          const numero = document.createElement("span");
+          numero.className = "paso-numero";
+          numero.setAttribute("aria-hidden", "true");
+          numero.textContent = hecho ? "✓" : String(i + 1);
+          b.appendChild(numero);
+
+          b.appendChild(UI.imagenPicto(idDe(palabra), palabra, 300));
+
+          const etiqueta = document.createElement("span");
+          etiqueta.className = "etiqueta";
+          etiqueta.textContent = palabra;
+          b.appendChild(etiqueta);
+
+          const relacion = document.createElement("span");
+          relacion.className = "paso-relacion";
+          relacion.setAttribute("aria-hidden", "true");
+          relacion.textContent = i === 0 ? "Primero" : "Después";
+          b.appendChild(relacion);
+
+          b.addEventListener("click", () => {
+            Voz.hablar(palabra);              // siempre se escucha lo tocado
+            UI.anunciar(palabra);
+            if (i < avanzados) return;        // ya estaba listo
+            if (i > avanzados) {              // fuera de orden: sin castigo,
+              UI.burbuja(b,                   // solo se dice cuál va primero
+                "Primero va «" + pasos[avanzados] + "»", true);
+              return;
+            }
+            avanzados++;
+            pintarPasos();
+            // foco al siguiente paso (teclado/lector de pantalla)
+            const sig = zona.querySelector('[data-paso="' + avanzados + '"]');
+            if (sig) { try { sig.focus({ preventScroll: true }); } catch (e) {} }
+            if (avanzados >= pasos.length) completar();
+          });
+
+          zona.appendChild(b);
+        });
+      }
+
+      function completar() {
+        Voz.sonidoExito();                   // campanita suave
+        Voz.hablar("muy bien");
+        UI.felicitar(zona, "¡Muy bien!");
+        UI.anunciar("¡Agenda completa! " + agenda.nombre);
+      }
+
+      const acciones = document.createElement("div");
+      acciones.className = "acciones";
+      acciones.append(
+        UI.boton("Escuchar todo", "boton-secundario", () => Voz.hablarSecuencia(pasos)),
+        UI.boton("Reiniciar", "boton-secundario", () => {
+          avanzados = 0;
+          pintarPasos();
+          UI.anunciar("Agenda reiniciada");
+        }),
+        UI.boton("Ver todas", "boton-secundario", () =>
+          ctx.irA("agendas", { agendaId: null, editorAgendas: false }))
+      );
+
+      const pista = document.createElement("p");
+      pista.className = "pista-ayuda";
+      pista.textContent = "Toca los pasos en orden: el primero es «Primero» " +
+        "y el resto «Después»";
+
+      pintarPasos();
+      raiz.append(cabecera, zona, acciones, pista);
+    }
+
+    /* ---------------- EDITOR (tras la puerta de adulto) ---------------- */
+    function editor() {
+      let pasos = [];
+
+      const cabecera = document.createElement("div");
+      cabecera.className = "cabecera-nivel";
+      const h2 = document.createElement("h2");
+      h2.textContent = "Crear o borrar agendas";
+      cabecera.appendChild(h2);
+
+      const campoNombre = document.createElement("input");
+      campoNombre.type = "text";
+      campoNombre.className = "caja-busqueda";
+      campoNombre.placeholder = "Nombre de la agenda (opcional)";
+      campoNombre.maxLength = 40;
+      campoNombre.autocomplete = "off";
+      campoNombre.setAttribute("aria-label", "Nombre de la agenda");
+
+      const campoBuscar = document.createElement("input");
+      campoBuscar.type = "search";
+      campoBuscar.className = "caja-busqueda";
+      campoBuscar.placeholder = "Busca una palabra para añadirla…";
+      campoBuscar.autocomplete = "off";
+      campoBuscar.setAttribute("aria-label", "Buscar palabra para añadir un paso");
+
+      const zonaPasos = document.createElement("div");
+      zonaPasos.className = "editor-pasos";
+
+      const resultados = document.createElement("div");
+      resultados.className = "rejilla-pictogramas";
+
+      const acciones = document.createElement("div");
+      acciones.className = "acciones";
+      acciones.append(
+        UI.boton("Guardar", "boton-primario", () => {
+          if (pasos.length < AGENDAS_MIN) {
+            UI.mostrarAviso("Añade al menos " + AGENDAS_MIN + " pasos");
+            return;
+          }
+          const lista = agendasGuardadas();
+          lista.push({
+            id: "c" + Date.now(),
+            nombre: (campoNombre.value || "").trim() || "Mi agenda",
+            pasos: pasos.slice()
+          });
+          guardarAgendas(lista);
+          UI.mostrarAviso("Agenda guardada");
+          ctx.irA("agendas", { agendaId: null, editorAgendas: false });
+        }),
+        UI.boton("Cancelar", "boton-secundario", () =>
+          ctx.irA("agendas", { agendaId: null, editorAgendas: false }))
+      );
+
+      function pintarPasos() {
+        zonaPasos.innerHTML = "";
+        if (!pasos.length) {
+          const vacio = document.createElement("p");
+          vacio.className = "nota-ajustes";
+          vacio.textContent = "Añade al menos " + AGENDAS_MIN +
+            " pasos (máximo " + AGENDAS_MAX + ").";
+          zonaPasos.appendChild(vacio);
+          return;
+        }
+        pasos.forEach((palabra, i) => {
+          const fila = document.createElement("div");
+          fila.className = "fila-paso";
+
+          const num = document.createElement("span");
+          num.className = "paso-numero";
+          num.textContent = String(i + 1);
+
+          const t = document.createElement("span");
+          t.className = "etiqueta";
+          t.textContent = palabra;
+
+          const mover = (desplazamiento, etiqueta) => {
+            const j = i + desplazamiento;
+            if (j < 0 || j >= pasos.length) return;
+            const tmp = pasos[i];
+            pasos[i] = pasos[j];
+            pasos[j] = tmp;
+            pintarPasos();
+            UI.anunciar(etiqueta + " " + palabra);
+          };
+
+          const subir = UI.boton("↑", "boton-mini", () => mover(-1, "Movido antes:"));
+          subir.setAttribute("aria-label", "Mover " + palabra + " antes");
+          subir.disabled = i === 0;
+          const bajar = UI.boton("↓", "boton-mini", () => mover(1, "Movido después:"));
+          bajar.setAttribute("aria-label", "Mover " + palabra + " después");
+          bajar.disabled = i === pasos.length - 1;
+          const quitar = UI.boton("✕", "boton-mini boton-quitar", () => {
+            pasos.splice(i, 1);
+            pintarPasos();
+            UI.anunciar("Quitado: " + palabra);
+          });
+          quitar.setAttribute("aria-label", "Quitar " + palabra + " de la agenda");
+
+          fila.append(num, t, subir, bajar, quitar);
+          zonaPasos.appendChild(fila);
+        });
+      }
+
+      function anadir(palabra) {
+        if (pasos.indexOf(palabra) >= 0) {
+          UI.mostrarAviso("«" + palabra + "» ya está en la agenda");
+          return;
+        }
+        if (pasos.length >= AGENDAS_MAX) {
+          UI.mostrarAviso("Máximo " + AGENDAS_MAX + " pasos por agenda");
+          return;
+        }
+        pasos.push(palabra);
+        pintarPasos();
+        UI.anunciar("Añadido: " + palabra);
+      }
+
+      function pintarResultados() {
+        const q = (campoBuscar.value || "").trim();
+        resultados.innerHTML = "";
+        if (q.length < 2) {
+          const p = document.createElement("p");
+          p.className = "nota-ajustes";
+          p.textContent = "Escribe al menos dos letras para buscar.";
+          resultados.appendChild(p);
+          return;
+        }
+        const encontradas = (window.Contenido ? Contenido.buscar(q, 40) : []);
+        if (!encontradas.length) {
+          const p = document.createElement("p");
+          p.className = "nota-ajustes";
+          p.textContent = "No hay palabras que empiecen por «" + q + "».";
+          resultados.appendChild(p);
+          return;
+        }
+        encontradas.forEach(({ palabra, id }) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "tarjeta tarjeta-seleccion tarjeta-anadir";
+          b.setAttribute("aria-label", "Añadir " + palabra + " a la agenda");
+          b.appendChild(UI.imagenPicto(id, palabra, 300));
+
+          const t = document.createElement("span");
+          t.className = "etiqueta";
+          t.textContent = palabra;
+          b.appendChild(t);
+
+          const tick = document.createElement("span");
+          tick.className = "tick-seleccion";
+          tick.setAttribute("aria-hidden", "true");
+          tick.textContent = "+";
+          b.appendChild(tick);
+
+          b.addEventListener("click", () => anadir(palabra));
+          resultados.appendChild(b);
+        });
+      }
+
+      /* ---- agendas creadas (se borran aquí, ya dentro de la puerta) ---- */
+      const propias = document.createElement("div");
+      propias.className = "editor-propias";
+
+      function pintarPropias() {
+        propias.innerHTML = "";
+        const lista = agendasGuardadas();
+        if (!lista.length) return;
+
+        const titulo = document.createElement("h3");
+        titulo.textContent = "Tus agendas";
+        propias.appendChild(titulo);
+
+        lista.forEach(a => {
+          const fila = document.createElement("div");
+          fila.className = "fila-paso";
+
+          const t = document.createElement("span");
+          t.className = "etiqueta";
+          t.textContent = a.nombre + " (" + a.pasos.length + " pasos)";
+
+          const borrar = UI.boton("✕", "boton-mini boton-quitar", () => {
+            guardarAgendas(agendasGuardadas().filter(x => x.id !== a.id));
+            pintarPropias();
+            UI.mostrarAviso("Agenda borrada");
+          });
+          borrar.setAttribute("aria-label", "Borrar la agenda " + a.nombre);
+
+          fila.append(t, borrar);
+          propias.appendChild(fila);
+        });
+      }
+
+      let retardo = null;
+      campoBuscar.addEventListener("input", () => {
+        clearTimeout(retardo);
+        retardo = setTimeout(pintarResultados, 180);
+      });
+      campoBuscar.addEventListener("search", pintarResultados);
+
+      pintarPasos();
+      pintarResultados();
+      pintarPropias();
+      raiz.append(cabecera, campoNombre, campoBuscar, zonaPasos, resultados,
+                  acciones, propias);
+      setTimeout(() => campoNombre.focus(), 60);
+    }
+  }
+
+  /* ==========================================================================
+     SECCIÓN: PANTALLA-EMOCIONES  (pantalla «emociones») — FASE C
+     --------------------------------------------------------------------------
+     Qué hace: módulo de emociones y autorregulación (NO es el nivel de
+     vocabulario «Emociones» del HOME: esa es una rejilla de palabras).
+       1) ELEGIR → «¿Cómo me siento?» con las9 emociones de
+          js/data/agendas.js (SECCIÓN: DATOS-AGENDAS-Y-CALMA): mismos pictos
+          y MP3 que el nivel de siempre.
+       2) CALMA  → la elegida en grande + un EJERCICIO DE RESPIRACIÓN (círculo
+          que crece y encoge con «Inhala… / Suelta…», animación SOLO con CSS
+          para que no quede ningún temporizador vivo al cambiar de pantalla)
+          + estrategias de calma que se pronuncian al tocarlas.
+
+     Nada de puntuaciones, cronómetros ni castigos: es un espacio para
+     bajar el ritmo. Sin datos personales (ver SECCIÓN: PRIVACIDAD).
+     ======================================================================== */
+  function emociones(ctx) {
+    const raiz = document.createElement("section");
+    raiz.className = "pantalla pantalla-emociones";
+    let elegida = null;
+
+    const datos = window.EMOCIONES || { palabras: [], calma: [] };
+
+    function cabecera(texto, extra) {
+      const c = document.createElement("div");
+      c.className = "cabecera-nivel";
+      const h2 = document.createElement("h2");
+      h2.textContent = texto;
+      c.appendChild(h2);
+      if (extra) c.appendChild(extra);
+      return c;
+    }
+
+    function rejilla() {
+      const r = document.createElement("div");
+      r.className = "rejilla-pictogramas";
+      // SECCIÓN: DENSIDAD-DE-TARJETAS — igual que en los niveles.
+      if (window.Contenido && Contenido.densidad() !== "auto") {
+        r.classList.add("densidad-" + Contenido.densidad());
+      }
+      return r;
+    }
+
+    function pintar() {
+      raiz.innerHTML = "";
+      if (elegida) faseCalma();
+      else faseElegir();
+    }
+
+    /* ----1) ¿Cómo me siento? ---- */
+    function faseElegir() {
+      raiz.appendChild(cabecera("¿Cómo me siento?"));
+
+      const pista = document.createElement("p");
+      pista.className = "pista-ayuda";
+      pista.textContent = "Toca la cara que sientes ahora";
+      raiz.appendChild(pista);
+
+      const r = rejilla();
+      datos.palabras.forEach(palabra => {
+        r.appendChild(UI.tarjetaPictograma({
+          palabra,
+          pictoId: idDe(palabra),
+          onClic: () => {
+            Voz.hablar(palabra);
+            UI.anunciar(palabra);
+            elegida = palabra;
+            pintar();
+          }
+        }));
+      });
+      raiz.appendChild(r);
+    }
+
+    /* ----2) Calma: respiración + estrategias ---- */
+    function faseCalma() {
+      raiz.appendChild(cabecera("Respira un momento"));
+
+      // la elegida, en grande (se toca para volver a escucharla)
+      const zonaEmocion = document.createElement("div");
+      zonaEmocion.className = "emocion-grande";
+      zonaEmocion.appendChild(UI.tarjetaPictograma({
+        palabra: elegida,
+        pictoId: idDe(elegida),
+        onClic: () => { Voz.hablar(elegida); UI.anunciar(elegida); }
+      }));
+      raiz.appendChild(zonaEmocion);
+
+      /* SECCIÓN: EJERCICIO-DE-RESPIRACION — todo con CSS: el círculo tarda
+         8 s (4 creciendo, 4 encogiendo) y los textos «Inhala…»/«Suelta…»
+         cambian a la misma velocidad. Sin timers de JS, al salir de la
+         pantalla no queda nada corriendo. Con movimiento reducido se queda
+         estático y se enseña «Respira despacio». */
+      const respira = document.createElement("div");
+      respira.className = "zona-respira";
+      respira.setAttribute("role", "img");
+      respira.setAttribute("aria-label",
+        "Ejercicio de respiración: inhala cuando el círculo crece y suelta " +
+        "cuando se hace pequeño");
+
+      const circulo = document.createElement("div");
+      circulo.className = "circulo-respira";
+
+      const textos = document.createElement("div");
+      textos.className = "textos-respira";
+      textos.setAttribute("aria-hidden", "true");
+      textos.innerHTML =
+        '<span class="texto-inhala">Inhala…</span>' +
+        '<span class="texto-suelta">Suelta…</span>' +
+        '<span class="texto-estatico">Respira despacio</span>';
+      respira.append(circulo, textos);
+      raiz.appendChild(respira);
+
+      const pistaRespira = document.createElement("p");
+      pistaRespira.className = "pista-ayuda";
+      pistaRespira.textContent = "Sigue el círculo: inhala cuando crece, " +
+        "suelta cuando se hace pequeño";
+      raiz.appendChild(pistaRespira);
+
+      // estrategias de calma
+      const titulo = document.createElement("h3");
+      titulo.className = "subtitulo-calma";
+      titulo.textContent = "¿Qué me ayuda?";
+      raiz.appendChild(titulo);
+
+      const r = rejilla();
+      (datos.calma || []).forEach(palabra => {
+        r.appendChild(UI.tarjetaPictograma({
+          palabra,
+          pictoId: idDe(palabra),
+          onClic: () => { Voz.hablar(palabra); UI.anunciar(palabra); }
+        }));
+      });
+      raiz.appendChild(r);
+
+      const acciones = document.createElement("div");
+      acciones.className = "acciones";
+      acciones.append(
+        UI.boton("Elegir otra", "boton-secundario", () => {
+          elegida = null;
+          pintar();
+        }),
+        UI.boton("Listo", "boton-primario", () => ctx.irA("home", {}))
+      );
+      raiz.appendChild(acciones);
+    }
+
+    pintar();
+    return raiz;
+  }
+
+  return { home, nivel, frases, catalogo, pizarra, imprimir, ajustes, creditos,
+           agendas, emociones };
 })();

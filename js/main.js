@@ -3,7 +3,8 @@
    ---------------------------------------------------------------------------
    Qué controla: en qué pantalla estamos, cómo se navega y el arranque de la app.
    - Estado: { pantalla, nivelId, fraseIdx, retorno }
-   - Pantallas disponibles: "home" | "nivel" | "frases" | "ajustes"
+   - Pantallas disponibles: "home" | "nivel" | "frases" | "catalogo" |
+     "pizarra" | "imprimir" | "agendas" | "emociones" | "ajustes" | "creditos"
    - Cambia el título de la cabecera y muestra/oculta el botón de atrás.
    - Arranca el service worker (SECCIÓN: PWA-OFFLINE).
    Cómo modificar:
@@ -38,6 +39,8 @@
     catalogo: "Buscar palabras",
     pizarra: "Pizarra",
     imprimir: "Imprimir Pictos",
+    agendas: () => (estado.editorAgendas ? "Crear agendas" : "Primero – Después"),
+    emociones: "¿Cómo me siento?",
     ajustes: "Ajustes",
     creditos: "Créditos"
   };
@@ -49,6 +52,8 @@
     catalogo: () => Pantallas.catalogo(ctx),
     pizarra: () => Pantallas.pizarra(ctx),
     imprimir: () => Pantallas.imprimir(ctx),
+    agendas: () => Pantallas.agendas(ctx),
+    emociones: () => Pantallas.emociones(ctx),
     ajustes: () => Pantallas.ajustes(ctx),
     creditos: () => Pantallas.creditos(ctx)
   };

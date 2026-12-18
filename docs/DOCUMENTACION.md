@@ -33,14 +33,15 @@ REGLAS A RESPETAR:
 |---|---|---|
 | **NÚCLEO-HTML** | `index.html` | Estructura base: cabecera, área de pantalla, avisos y orden de los `<script>`. |
 | **SISTEMA-DISEÑO** | `css/styles.css` | Todo el aspecto visual: colores, tarjetas redondeadas, tipografía, animaciones, móvil/tablet/PC, accesibilidad. |
-| **DATOS-PICTOGRAMAS** | `js/data/pictos.js` | Relación `palabra → ID de pictograma ARASAAC` del nivel **Básico** (153 palabras, todas verificadas; en runtime `cuerpo.js` le suma sus 69 → 217). |
+| **DATOS-PICTOGRAMAS** | `js/data/pictos.js` | Relación `palabra → ID de pictograma ARASAAC` del nivel **Básico** (160 palabras, todas verificadas; en runtime `cuerpo.js` le suma sus 65 → 225). |
 | **DATOS-NIVELES** | `js/data/niveles.js` | Los niveles del HOME (Familia, Necesidades, Colores, Formas, Números, Animales, Comidas, Emociones, Ropa, Escuela) y sus palabras. Al final, **CAMPOS-FORMATIVOS-SEP**: los4 campos de la NEM y el mapa `CAMPO_DE_NIVEL` (nivel → campo), solo para el Modo Docente. |
 | **NIVEL-DE-CONTENIDO** | `js/contenido.js` | Ajuste triple **Básico · Medio · Avanzado** (por defecto Básico, guardado en el dispositivo): cuántas palabras enseña la app, qué niveles extra añade al HOME y si enseña el buscador del catálogo. |
 | **DATOS-MEDIO** | `js/data/niveles-medio.js` | Vocabulario del nivel **Medio**: `PICTOS_MEDIO` (1 783 palabra→ID) y `NIVELES_MEDIO` (10 niveles nuevos del HOME). Lo genera `tools/niveles-arasaac.py`; **no editar a mano**. |
-| **DATOS-CATALOGO** | `js/data/catalogo.js` | Vocabulario del nivel **Avanzado**: `CATALOGO` (7 225 palabra→ID) para el buscador. Lo genera `tools/niveles-arasaac.py`; **no editar a mano**. |
+| **DATOS-CATALOGO** | `js/data/catalogo.js` | Vocabulario del nivel **Avanzado**: `CATALOGO` (11 473 palabra→ID, con sinónimos) para el buscador. Lo genera `tools/niveles-arasaac.py`; **no editar a mano**. |
 | **DATOS-FRASES** | `js/data/frases.js` | Las 12 frases de 3–4 palabras de la sección «Formar Frases». |
 | **DATOS-CUERPO-Y-SEGURIDAD** | `js/data/cuerpo.js` | ⚠ **Sección restringida, desactivada por defecto**: Mi cuerpo · Higiene · Público y privado · Límites y seguridad · Pubertad. |
-| **SONIDOS-LOCALES** | `js/data/sonidos.js` | Mapa `texto → MP3 incluido` (9 272 audios: Básico + Medio + todo el catálogo). Se genera solo; **no editar a mano**. |
+| **DATOS-AGENDAS-Y-CALMA** | `js/data/agendas.js` | Fase C: `AGENDAS_PLANTILLA` (5 rutinas de ejemplo de «Primero – Después», todas con palabras de `PICTOS` para que tengan imagen y MP3 en **cualquier** paquete) y `EMOCIONES` (las9 emociones + las5 estrategias de calma). Solo datos, sin lógica. Las agendas del adulto NO viven aquí: van en `localStorage` (`pictoamigos.agendas`). |
+| **SONIDOS-LOCALES** | `js/data/sonidos.js` | Mapa `texto → MP3 incluido` (13 509 audios: Básico + Medio + todo el catálogo). Se genera solo; **no editar a mano**. |
 | **GENERADOR-DE-AUDIOS** | `tools/generar-audios.py` | Regenera los MP3 de voz con **Piper (la voz de la app)**, Kokoro o espeak-ng; verifica con Vosk y corrige palabras raras. `--sin-borrar` añade sin tocar los existentes, `--desde-fichero` lee `tools/audios-nuevos.txt`. |
 | **CORRECCIONES-DE-VOZ** | `tools/pronunciacion.json` | Grafía/velocidad alternativa por palabra cuando el motor la pronuncia mal (la busca y la guarda `--probar`). |
 | **AUDIOS-NUEVOS** | `tools/audios-nuevos.txt` | Lista de palabras del nivel Medio que aún no tienen MP3. La escribe `tools/niveles-arasaac.py` y se la come `generar-audios.py --desde-fichero`. |
@@ -54,9 +55,11 @@ REGLAS A RESPETAR:
 | **EMPACADO-TAURI** | `src-tauri/` + `tools/preparar-dist.mjs` | Versión de escritorio/móvil (Tauri v2) que no depende de un navegador. `preparar-dist.mjs --nivel` elige qué contenido va dentro; `tauri.conf.json` fija **`--nivel completo`** (catálogo ARASAAC entero: 14.090 imágenes + 9.272 audios). |
 | **MOTOR-DE-VOZ** | `js/audio.js` | Todo el sonido: voz incluida (MP3) y voz del dispositivo (Web Speech API), velocidad, campanita. **En la app de escritorio (Tauri) usa solo los MP3** por `EN_ESCRITORIO`, para evitar bloqueos de WebKitGTK. |
 | **COMPONENTES-UI** | `js/ui.js` | Tarjetas, botones, imágenes con respaldo, avisos y barajado. |
-| **PANTALLAS** | `js/screens.js` | Contenido y lógica de las8 pantallas: home, nivel, frases, catalogo, pizarra, imprimir, ajustes y créditos (ver subsecciones abajo). |
+| **PANTALLAS** | `js/screens.js` | Contenido y lógica de las10 pantallas: home, nivel, frases, catalogo, pizarra, imprimir, agendas, emociones, ajustes y créditos (ver subsecciones abajo). |
 | **PANTALLA-PIZARRA** | `js/screens.js` + `js/data/predictivo.js` | Sección **Pizarra** (solo nivel Avanzado): el niño arma sus propias frases. Cuadrícula de huecos con un recuadro **«+»** que añade más (máx. 10), **carrusel predictivo** abajo (al colocar una palabra salen primero las que suelen venir después: `PREDICTIVO` + bigramas de `DATOS-FRASES`), **botón verde «Escuchar»** que lee la secuencia, **✕** o arrastrar fuera para devolver el picto al carrusel, y **«Limpiar»** en la esquina. Se guarda en `localStorage` (`pictoamigos.pizarra`) → **solo en el dispositivo** (la versión web no envía nada: promesa de no recolección de datos). |
 | **PANTALLA-IMPRIMIR** | `js/screens.js` | Sección **Imprimir Pictos**: herramienta de **adulto** con **puerta de adulto** y visible en **cualquier nivel** (Básico/Medio/Avanzado). Cabecera de **4 botones** (2×3 · 3×4 · 4×6 + lupa); al elegir el tipo se dibuja la **cuadrícula vacía**. La lupa abre una **ventana flotante** con buscador y contador **«N de M»**: tocar un picto alterna **✅** (al cambiar de búsqueda sigue marcado) y, si la hoja está llena, ese picto **vibra** y se pone rojo. **«Aceptar» siempre habilitado** aunque no se llene; al volver se ve la hoja rellena y el botón **«Imprimir ahora»**. Imprime **hoja Carta** con la **cita de ARASAAC al pie** (`@page` + `position:fixed`, en todas las páginas: obligatorio por CC BY-NC-SA). Claves de la impresión: filas `minmax(0,1fr)` y picto **posicionado**, por eso **no se recortan ni cambian de tamaño** aunque las imágenes carguen tarde; margen de4 mm dentro de cada celda. |
+| **PANTALLA-AGENDAS** | `js/screens.js` + `js/data/agendas.js` | Sección **Primero – Después** (FASE C): agendas visuales. **LISTA** con las plantillas + las creadas (contador «N agendas»); **VISTA** con los pasos en orden —el primero etiquetado «Primero» y el resto «Después»—: tocar un paso lo **pronuncia**, si es el que toca se marca ✓ y si no sale una burbuja suave «Primero va «X»» (sin castigos); «Escuchar todo» usa `Voz.hablarSecuencia`, y al terminar: `Voz.sonidoExito` + felicitación. **EDITOR** detrás de puerta de adulto (botón «Crear o borrar agendas»): nombre, buscador `Contenido.buscar()` y pasos con **↑ ↓ ✕** (2–8 pasos, sin duplicados). Se guarda en `localStorage` (`pictoamigos.agendas`) → **solo en el dispositivo**. |
+| **PANTALLA-EMOCIONES** | `js/screens.js` + `js/data/agendas.js` | Sección **¿Cómo me siento?** (FASE C, módulo de autorregulación; NO confundir con el nivel de vocabulario «Emociones»). **1)** rejilla con las9 emociones de `EMOCIONES.palabras` (mismos pictos/MP3 que el nivel). **2)** al elegir: la tarjeta en grande + **EJERCICIO-DE-RESPIRACION** (círculo que crece/encoge8 s con «Inhala…/Suelta…», **animación solo con CSS**: ningún temporizador de JS queda vivo al cambiar de pantalla; con `prefers-reduced-motion` se queda estático con «Respira despacio») + estrategias `EMOCIONES.calma` que suenan al tocarlas. Sin puntuaciones, cronómetros ni castigos. |
 | **MICRÓFONO-PRACTICA** | `js/mic.js` | Práctica de pronunciación: comparador de voz, motor del navegador y motor offline (Vosk). Códigos de error: `sin-permiso`, `sin-voz`, `tiempo`, `red`, `sin-motor`, `modelo-no-encontrado`, `modelo-fallo`, `sin-biblioteca`, `sin-modelo`, `escritorio-sin-mic`. En la app de escritorio funciona desde la **0.1.4**: la CSP lleva `script-src … 'unsafe-eval'` (sin él el trabajador de Vosk no arrancaba) y el modelo se le pasa por URL directa (`tauri://`). |
 | **CONTROLADOR-PRINCIPAL** | `js/main.js` | Estado, navegación, cabecera, arranque y registro del modo offline. |
 | **VOZ-OFFLINE (Vosk)** | `js/vendor/vosk.js` | Biblioteca de reconocimiento sin conexión (fichero de terceros, no editar). |
@@ -70,7 +73,7 @@ REGLAS A RESPETAR:
 
 | NOMBRE DE SECCIÓN | Qué controla |
 |---|---|
-| **PANTALLA-HOME** | Menú principal con las tarjetas de nivel y «Formar Frases». En **Modo Docente** añade arriba la fila **FILTRO-SEP** (los4 Campos Formativos); en Modo Alumno no se ve. |
+| **PANTALLA-HOME** | Menú principal con las tarjetas de nivel, «Formar Frases» y, al final (como Imprimir, **en todos los niveles** y sin que las toque el filtro SEP), las actividades **Primero – Después** y **¿Cómo me siento?**. En **Modo Docente** añade arriba la fila **FILTRO-SEP** (los4 Campos Formativos); en Modo Alumno no se ve. |
 | **PANTALLA-NIVEL** | Rejilla de pictogramas que suenan al tocarlos (para cambiar de nivel se vuelve al menú con la casita). |
 | **PRACTICA-DE-PRONUNCIACION** | Botón de micrófono de cada tarjeta: escucha, compara, felicita o pide repetir. |
 | **PANTALLA-FRASES** | Lógica de «arma la frase»: imagen, huecos, opciones, acierto/error, frase completa. |
@@ -78,12 +81,14 @@ REGLAS A RESPETAR:
 | **AJUSTE-DE-CONTENIDO** | Pastilla dividida en tres (**Básico · Medio · Avanzado**) al principio de Ajustes: cuántas palabras enseña la app. Básico viene elegido por defecto y se guarda en el dispositivo. |
 | **BUSCADOR-DE-CATALOGO** | Pantalla «catalogo»: caja de texto + rejilla con las palabras del catálogo de ARASAAC que empiezan igual. Solo aparece en el nivel **Avanzado**. |
 | **PANTALLA-CREDITOS** | Autoría (Francisco Javier Fuentes Rodriguez), licencias de ARASAAC/piper/Vosk y **CREDITOS-DE-IA**. Botón «Créditos y licencias» al final de Ajustes. |
-| **PUERTA-DE-ADULTO** | Componente ÚNICO en **`js/ui.js` → `UI.puertaAdulto()`**: pregunta de adulto (multiplicación) que hay que acertar antes de activar algo. Lo usan **los3 sitios**: los dos interruptores de Ajustes (*Autocuidado* y *Temas sensibles*, apagados por defecto), el **Modo Docente** e **Imprimir Pictos**. Antes había3 copias del panel; ahora solo una. |
+| **PUERTA-DE-ADULTO** | Componente ÚNICO en **`js/ui.js` → `UI.puertaAdulto()`**: pregunta de adulto (multiplicación) que hay que acertar antes de activar algo. Lo usan **los4 sitios**: los dos interruptores de Ajustes (*Autocuidado* y *Temas sensibles*, apagados por defecto), el **Modo Docente**, **Imprimir Pictos** y **Crear o borrar agendas** (PANTALLA-AGENDAS). Antes había3 copias del panel; ahora solo una. |
 | **AJUSTES-DEL-MICRÓFONO** | Interruptor del micrófono, exigencia (fácil/normal/estricto), motor y descarga sin conexión. |
 | **BLOQUES-DE-AJUSTES** | Agrupa las filas de Ajustes en6 bloques con un `p.titulo-bloque`. Solo reordena: no quita ningún ajuste. |
 | **MODO-DE-USO** | Pastilla **Alumno · Docente** (en `js/contenido.js`, clave `pictoamigos.modo`). Alumno por defecto. Activar Docente pide puerta de adulto; volver a Alumno es inmediato. |
 | **DENSIDAD-DE-TARJETAS** | Cuántos pictogramas por fila en la rejilla de un nivel (`pictoamigos.densidad`): automática (defecto) o **1 · 2 · 3**. Clase `.densidad-N` sobre `.rejilla-pictogramas` → gana a los media query responsivos. |
 | **FILTRO-SEP** | Fila de *chips* con los4 Campos Formativos que solo se pinta en Modo Docente. Filtra `fusion.base` y `fusion.nuevos`; las herramientas (Formar Frases, Buscar, Pizarra, Imprimir) y las secciones de adulto **no se filtran**. |
+| **PANTALLA-AGENDAS** | Agendas «Primero – Después»: lista, vista con pasos en orden (Primero/Después, ✓ y burbuja «Primero va…») y editor tras puerta de adulto. Clave `pictoamigos.agendas` en `localStorage`. |
+| **PANTALLA-EMOCIONES** | «¿Cómo me siento?»:9 emociones → tarjeta en grande + ejercicio de respiración (solo CSS) + estrategias de calma. |
 
 ### Subsecciones dentro de **MICRÓFONO-PRACTICA** (`js/mic.js`)
 
@@ -103,9 +108,12 @@ REGLAS A RESPETAR:
 
 ### Subsecciones dentro de **SISTEMA-DISEÑO** (`css/styles.css`)
 
-`A) TOKENS` · `B) BASE` · `C) CABECERA` · `D) TARJETAS` · `E) REJILLAS` ·
-`F) PANTALLA-FRASES` · `G) AJUSTES` · `H) AVISOS` · `I) ANIMACIONES` ·
-`J) RESPONSIVE` (tablet/PC/móvil pequeño) · `K) ACCIBILIDAD` (foco, contraste, movimiento reducido)
+`A) TOKENS` · `B) BASE` · `C) CABECERA` · `D) TARJETAS` · `D2) MICRÓFONO Y FELICITACIONES` ·
+`E) REJILLAS` · `F) PANTALLA-FRASES` · `F2) PANTALLA-PIZARRA` · `G) AJUSTES` ·
+`H) AVISOS` · `I) ANIMACIONES` · `J) RESPONSIVE` (tablet/PC/móvil pequeño) ·
+`M) PIZARRA EN MÓVIL` · `N) PANTALLA CORTA` (móvil apaisado) ·
+`O) IMPRIMIR PICTOS` · `P) IMPRESIÓN (hoja Carta)` · `O) BLOQUES DE AJUSTES Y FILTRO SEP` ·
+`Q) FASE C — AGENDAS Y CALMA` · `K) ACCIBILIDAD` (foco, contraste, movimiento reducido)
 
 ---
 
@@ -134,6 +142,21 @@ Archivo: **DATOS-FRASES** (`js/data/frases.js`)
 - `t` = texto que se muestra y se pronuncia.
 - `p` = clave de **DATOS-PICTOGRAMAS** (opcional; sin `p` es tarjeta de solo texto, ideal para artículos).
 - `imagen` = ID ARASAAC de la imagen grande (pista).
+
+### 3ter. Añadir una agenda de ejemplo (Fase C)
+Archivo: **DATOS-AGENDAS-Y-CALMA** (`js/data/agendas.js`)
+```js
+{ id: "pl-cumple", nombre: "Día de cumpleaños",
+  pasos: ["familia", "comer", "jugar"] },
+```
+- Cada paso tiene que ser una palabra de **DATOS-PICTOGRAMAS** (vocabulario
+  Básico): así hay imagen y MP3 en **cualquier** paquete, incluso el Básico,
+  que no lleva `catalogo.js`. Si falta, la tarjeta sale sin imagen.
+- De **2 a 8 pasos** (más de8 y la vista no cabe sin scroll). El `id` de
+  plantilla empieza por `pl-`; las que crea el adulto llevan `c<timestamp>`
+  y viven en `localStorage` (`pictoamigos.agendas`), nunca en este fichero.
+- Las **emociones** y las **estrategias de calma** están en el mismo archivo,
+  en el objeto `EMOCIONES` (`palabras` y `calma`): mismas reglas de palabras.
 
 ### 3bis. Elegir cuánto contenido ve el niño (en el dispositivo)
 Ajustes → **Contenido** → pastilla de tres (*Básico · Medio · Avanzado*).
@@ -544,13 +567,14 @@ index.html
          ├── data/pictos.js .......... DATOS-PICTOGRAMAS  (palabra → ID ARASAAC)
          ├── data/niveles.js ......... DATOS-NIVELES      (qué se ve en el HOME)
          ├── data/frases.js .......... DATOS-FRASES       (frases de 3-4 palabras)
+         ├── data/agendas.js ......... DATOS-AGENDAS-Y-CALMA (Fase C: agendas y emociones)
          ├── data/sonidos.js ......... SONIDOS-LOCALES    (texto → MP3 incluido)
          ├── data/niveles-medio.js ... DATOS-MEDIO        (palabras + niveles del nivel Medio)
          ├── data/catalogo.js ........ DATOS-CATALOGO     (vocabulario del buscador, Avanzado)
          ├── contenido.js ............ NIVEL-DE-CONTENIDO (Básico / Medio / Avanzado)
          ├── audio.js ................ MOTOR-DE-VOZ       (habla, detiene, campanita)
          ├── ui.js ................... COMPONENTES-UI     (tarjetas, botones, avisos)
-         ├── screens.js .............. PANTALLAS          (home, nivel, frases, catalogo, ajustes)
+         ├── screens.js .............. PANTALLAS          (home, nivel, frases, catalogo, agendas, emociones, ajustes)
          └── main.js ................. CONTROLADOR-PRINCIPAL (estado + navegación)
 
 Imágenes: https://static.arasaac.org/pictograms/{ID}/{ID}_300.png  (y _500.png)
@@ -647,13 +671,14 @@ App Autismo/
 │   ├── vendor/
 │   │   └── vosk.js          VOZ-OFFLINE (Vosk, 5,6 MB, no editar)
 │   ├── ui.js                COMPONENTES-UI (incluye BOTÓN-DE-MICRÓFONO y FELICITACIONES)
-│   ├── screens.js           PANTALLAS (+ 7 subsecciones)
+│   ├── screens.js           PANTALLAS (+ 9 subsecciones)
 │   ├── main.js              CONTROLADOR-PRINCIPAL
 │   └── data/
 │       ├── pictos.js        DATOS-PICTOGRAMAS (nivel Básico)
 │       ├── cuerpo.js        DATOS-CUERPO-Y-SEGURIDAD (restringida)
 │       ├── niveles.js       DATOS-NIVELES
 │       ├── frases.js        DATOS-FRASES
+│       ├── agendas.js       DATOS-AGENDAS-Y-CALMA (Fase C)
 │       ├── niveles-medio.js DATOS-MEDIO (generado)
 │       ├── catalogo.js      DATOS-CATALOGO (generado, buscador del nivel Avanzado)
 │       └── sonidos.js       SONIDOS-LOCALES (mapa, generado)

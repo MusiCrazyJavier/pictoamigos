@@ -136,16 +136,22 @@ function audiosMedio() {
   return archivos;
 }
 
-/** MP3 del catálogo COMPLETO (tools/audios-catalogo.txt): solo van en el
- *  paquete Avanzado. Si no se filtraran, los ~66 MB del catálogo inflarían
- *  también el paquete Básico, que solo necesita el vocabulario básico. */
+/** MP3 del catálogo COMPLETO (js/data/catalogo.js): solo van en el
+ *  paquete Avanzado. Si no se filtraran, los ~80 MB del catálogo inflarían
+ *  también el paquete Básico, que solo necesita el vocabulario básico.
+ *
+ *  OJO (bug de la 0.2.3): antes leía tools/audios-catalogo.txt, una lista
+ *  huérfana que ya no regeneraba NINGUNA herramienta. Con los +4.247
+ *  sinónimos del «paso A» le faltaban 4.253 palabras y se colaban 4.267 MP3
+ *  de catálogo en los paquetes Básico y Medio (+80 MB de más). Ahora la
+ *  fuente única es el propio catalogo.js. Las palabras BASE no están ahí
+ *  (viven en pictos.js/cuerpo.js: comprobado, están disjuntos), así que el
+ *  vocabulario de siempre no se queda mudo. */
 function audiosCatalogo() {
   const archivos = new Set();
   const palabras = new Set();
-  for (const l of leer(join(RAIZ, "tools", "audios-catalogo.txt")).split("\n")) {
-    const t = l.trim();
-    if (t && !t.startsWith("#")) palabras.add(t);
-  }
+  for (const m of leer(join(RAIZ, "js", "data", "catalogo.js"))
+        .matchAll(/"((?:[^"\\]|\\.)+)"\s*:\s*\d/g)) palabras.add(m[1]);
   if (!palabras.size) return archivos;
   // Los literales de la app (botones, avisos, cifras) NUNCA se quitan del
   // paquete Básico: si faltaran, esos botones quedarían mudos.

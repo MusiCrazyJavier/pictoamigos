@@ -117,19 +117,19 @@ familias en esta situación, y por eso **me comprometo públicamente** a que est
   se prepara, se muestra un indicador (nunca más de 6 s; sin internet también sale).
 - **Pictogramas incluidos en el paquete** (`pictos/`): salen al instante y
   **funcionan sin internet**. El instalador lleva el **catálogo completo de ARASAAC**
-  (14.090 imágenes, 107 MB) y todos los audios (9.272 MP3), para que el niño pueda ver
+  (14.095 imágenes, 137 MB) y todos los audios (13.508 MP3, 189 MB), para que el niño pueda ver
   y oír cualquier palabra sin conexión. La versión ligera
-  (`node tools/preparar-dist.mjs --nivel basico`) lleva 219 imágenes y 311 audios; en
+  (`node tools/preparar-dist.mjs --nivel basico`) lleva 226 imágenes y 336 audios; en
   ese caso lo que falte se pide al CDN de ARASAAC (y se queda guardado) y, si no hay
   red, queda el texto.
 - **HOME** con los niveles: Familia · Necesidades · Colores · Formas · Números · Animales · Comidas · Emociones · Ropa · Escuela · **Comunicación** (con los pronombres) + **Formar Frases**. **Una tarjeta por tema**: al activar Medio o Avanzado las palabras nuevas se **suman dentro** de su sección (p. ej. *Animales* pasa de12 a40) en vez de abrir una segunda tarjeta igual.
 - **Cuánto contenido ve el niño** se elige en **Ajustes → Contenido** (*Básico · Medio · Avanzado*,
   por defecto Básico): **Medio** añade 10 niveles nuevos con las ~1.800 palabras más útiles del
-  catálogo de ARASAAC (con su voz) y **Avanzado** añade un **buscador** con las ~7.200 restantes.
+  catálogo de ARASAAC (con su voz) y **Avanzado** añade un **buscador** con las ~11.400 restantes (incluidos sus sinónimos).
 - **Modo Alumno / Docente** (en **Ajustes**, con pregunta de adulto): en **Alumno** el menú es tal y como lo ve el niño; en **Docente** aparece un filtro con los **4 Campos Formativos de la Nueva Escuela Mexicana** (Lenguajes · Saberes y Pensamiento Científico · Ética, Naturaleza y Sociedades · De lo Humano y lo Comunitario) para agrupar los mismos temas y encuadrarlos en la planeación. La clasificación es **orientativa**: la SEP no publica un mapeo oficial de tema → campo.
 - **Tamaño de las tarjetas ajustable**: en **Ajustes → Contenido** se puede pedir **1, 2 o 3 pictogramas por fila** en los niveles (para baja visión o dificultad motriz).
 - **Cada pictograma se pronuncia** al tocarlo: la app incluye los audios en español de
-  **todas** las palabras que puede mostrar el nivel Avanzado (**9.272 MP3**, generados con
+  **todas** las palabras que puede mostrar el nivel Avanzado (**13.508 MP3**, generados con
   **Piper TTS**, voz neuronal), así que suenan aunque el dispositivo no tenga voces
   instaladas ni internet. En el navegador también puede usar la voz del dispositivo.
 - **Micrófono en cada tarjeta** para practicar la pronunciación: el niño dice la palabra, la app la compara y, si acierta, sale una **animación de felicitación** («¡Muy bien!» con estrellas). Si falla, una burbuja suave «¡Otra vez!» y vuelve a pronunciar la palabra. **Nunca hay castigos ni errores en rojo.**
@@ -141,6 +141,16 @@ familias en esta situación, y por eso **me comprometo públicamente** a que est
 - **Formar Frases**: imagen + 3 o 4 palabras desordenadas → el niño las **arrastra** (o las toca) en orden (p. ej. *«El perro juega»*, *«El niño come dulces»*) y al terminar se lee la frase completa con un refuerzo positivo.
 - **Pizarra** (nivel **Avanzado**): el niño arma sus propias frases en una cuadrícula con un recuadro **«+»** para añadir huecos. Abajo va un **carrusel predictivo** (pone primero las palabras que suelen venir después) con **búsqueda**; se **arrastra** o se toca un picto para colocarlo, la **✕** lo devuelve, el botón verde **«Escuchar»** lee la frase **palabra por palabra** y **«Limpiar»** la vacía. Todo se guarda **solo en el dispositivo**.
 - **Imprimir Pictos** (herramienta de **adulto**: pide una pregunta de adulto y aparece en **cualquier nivel**): eliges el tipo de hoja **2×3 · 3×4 · 4×6** (**Carta**), buscas los pictos en una ventana flotante y los marcas con **✅** (contador «N de M»; si la hoja está llena el picto vibra y se pone rojo). Al aceptar los ves en la cuadrícula y **«Imprimir ahora»** saca la hoja con la **cita de ARASAAC al pie**, obligatoria por la licencia CC BY-NC-SA. Sale en **una sola página**, sin recortes.
+  - **Agendas «Primero – Después»**: rutinas visuales con los pasos en orden — el primero
+    se etiqueta **«Primero»** y el resto **«Después»**. El niño toca cada paso y lo escucha;
+    si se salta, una burbuja suave dice «Primero va…» (nunca castigos) y al terminar sale la
+    felicitación de siempre. Trae **5 rutinas de ejemplo** (mañana, noche, baño, escuela,
+    comer/jugar) y el adulto puede **crear o borrar agendas** con pregunta de adulto: nombre,
+    buscador de palabras y pasos con **↑ ↓ ✕** (de 2 a 8). Todo se guarda **solo en el dispositivo**.
+  - **¿Cómo me siento?** (emociones y calma): el niño elige entre **9 emociones** y la app
+    propone un **ejercicio de respiración** — un círculo que crece y encoge con *«Inhala… /
+    Suelta…»* — junto a **estrategias de calma** (agua, abrazar, cantar, jugar, dormir) que se
+    pronuncian al tocarlas. Sin puntuaciones, cronómetros ni prisa.
 - **Botón de inicio (casita)** en la cabecera: vuelve al menú principal desde cualquier pantalla. (Los gestos de deslizar se eliminaron: cambiaban de pantalla sin querer.)
 - **Tarjetas amigables** de esquinas redondeadas, fondos claros, sin parpadeos ni estímulos que distraigan.
 - **PWA**: se instala como app en el móvil/tablet. Funciona **sin internet con lo

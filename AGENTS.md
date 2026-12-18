@@ -76,7 +76,7 @@ que termine la anterior si va a tocar el release.
 index.html            carga de scripts en orden
 js/main.js            arranque, navegación, ctx.irA(pantalla, datos)
 js/screens.js         TODAS las pantallas (home, nivel, frases, catalogo,
-                      pizarra, imprimir, ajustes, creditos)
+                      pizarra, imprimir, agendas, emociones, ajustes, creditos)
 js/contenido.js       niveles, vocabulario(), idDe(), buscar(), SIN_PICTO,
                       y además MODO (alumno/docente) y DENSIDAD de tarjetas
                       (las3 preferencias que viven en localStorage)
@@ -84,7 +84,7 @@ js/ui.js              tarjetaPictograma(), boton(), imagenPicto(), avisos
 js/audio.js           Voz: hablar(), hablarSecuencia() (palabra por palabra)
 js/mic.js             práctica de pronunciación
 js/data/*.js          niveles (+ CAMPOS FORMATIVOS de la SEP), frases,
-                      pictos (ids), predictivo, sonidos…
+                      pictos (ids), predictivo, sonidos, agendas (Fase C)…
 css/styles.css        todo el CSS, con secciones A)…N) comentadas
 tools/*.py|.mjs|.sh   generadores (audios, pictos, escenas, dist, release)
 docs/DOCUMENTACION.md recetas paso a paso (añadir nivel, cambiar voz…)
@@ -163,6 +163,12 @@ gh run watch <id> --repo MusiCrazyJavier/pictoamigos --exit-status
 - **`pkill -f <patrón>`** mata el propio shell si el patrón aparece en la
   línea de comando.
 - **Heredocs `<<'EOF'`** a veces fallan al cerrar → preferible Python.
+- **Listas huérfanas en `tools/*.txt`**: son COLAS de trabajo, no fuentes de
+  verdad. `preparar-dist.mjs` filtraba los MP3 con `tools/audios-catalogo.txt`
+  (ninguna herramienta la regeneraba): con los +4.247 sinónimos le faltaban
+  4.253 palabras y se colaban 4.267 MP3 en los paquetes Básico/Medio
+  (+80 MB). Ahora lee `catalogo.js` directo. Si añades palabras a un mapa,
+  revisa QUIÉN lo consume antes de darlo por bueno.
 - **`idDe()` busca en TODOS los mapas** (PICTOS/PICTOS_MEDIO/CATALOGO): si
   añades un id en `pictos.js` prevalece sobre el catálogo generado.
 - **El carrusel de la Pizarra**: `touch-action: none` en las tarjetas (se
