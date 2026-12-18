@@ -1,0 +1,50 @@
+# ============================================================================
+# SECCIÓN: CI-CODEQL  (.github/workflows/codeql.yml)
+# ---------------------------------------------------------------------------
+# Qué controla: análisis de seguridad estático (CodeQL) del código de la app
+# en cada push a main, en cada PR y una vez por semana.
+#   - Lenguaje: SOLO javascript (el código de la app web: js/*.js, tools…).
+#     El Rust de src-tauri se queda fuera a propósito: analizarlo exigiría
+#     compilar todo Tauri en el runner y build.yml ya tarda15-50 min.
+#   - `security-extended` amplía las reglas de seguridad (más allá de las
+#     por defecto) sin ser tan ruidoso como security-and-quality.
+#   - results se suben al Security tab del repo (requiere permissions:
+#     security-events: write).
+# No toca build.yml ni el release: es un workflow aparte, así que puede
+# correr EN PARALELO sin pisar la compilación (ver AGENTS.md sobre CI).
+# ============================================================================
+name: CodeQL
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+  schedule:
+    - cron: "17 6 * * 1"   # los lunes a las 06:17 UTC
+
+permissions:
+  contents: read
+  actions: read
+  security-events: write
+
+jobs:
+  analizar:
+    name: Analizar JavaScript
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Iniciar CodeQL
+        uses: github/codeql-action/init@v3
+        with:
+          languages: javascript
+          queries: security-extended
+
+      # Sin paso de build: CodeQL analiza el JS tal cual está en el repo.
+      - name: Analizar
+        uses: github/codeql-action/analyze@v3
+        with:
+          category: "/language:javascript"

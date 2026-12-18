@@ -67,6 +67,19 @@ Por eso una vulnerabilidad aquí suele ser de dos tipos:
 - **Secret scanning** + **push protection**: bloquean la subida de secretos
   por accidente.
 - **CI** en cada *push* a `main` (`.github/workflows/build.yml`).
+- **CodeQL** (`.github/workflows/codeql.yml`): análisis de seguridad del
+  código en cada *push*/PR y una vez por semana; los resultados van al
+  *Security tab* del repositorio.
+- **Atestación de procedencia (SLSA)**: cada instalador y el APK se
+  atestiguan con `actions/attest-build-provenance` (firma con el OIDC del
+  runner de la CI). Cualquiera puede comprobar que un binario salió de
+  este repositorio y de este *commit*:
+  ```bash
+  gh attestation verify pictoamigos_*.exe -o MusiCrazyJavier/pictoamigos
+  ```
+- **Firmado de instaladores** *(pendiente)*: los certificados de firma de
+  código (Windows/macOS) los tiene que aportar el autor; el workflow está
+  previsto pero no se activa sin ellos.
 
 ## 🤝 Divulgación coordinada
 
