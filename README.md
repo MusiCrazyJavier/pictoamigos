@@ -128,7 +128,10 @@ familias en esta situación, y por eso **me comprometo públicamente** a que est
   catálogo de ARASAAC (con su voz) y **Avanzado** añade un **buscador** con las ~11.400 restantes (incluidos sus sinónimos).
 - **Modo Alumno / Docente** (en **Ajustes**, con pregunta de adulto): en **Alumno** el menú es tal y como lo ve el niño; en **Docente** aparece un filtro con los **4 Campos Formativos de la Nueva Escuela Mexicana** (Lenguajes · Saberes y Pensamiento Científico · Ética, Naturaleza y Sociedades · De lo Humano y lo Comunitario) para agrupar los mismos temas y encuadrarlos en la planeación. La clasificación es **orientativa**: la SEP no publica un mapeo oficial de tema → campo.
 - **Tamaño de las tarjetas ajustable**: en **Ajustes → Contenido** se puede pedir **1, 2 o 3 pictogramas por fila** en los niveles (para baja visión o dificultad motriz).
-- **Cada pictograma se pronuncia** al tocarlo: la app incluye los audios en español de
+- **Tres orígenes de voz** en **Ajustes → Origen de la voz**: la voz de la app (MP3 incluidos),
+  **la voz local** —solo en el instalador—, que sintetiza con el modelo **KittenTTS2 (10 MB
+  incluidos)** en el dispositivo sin necesidad de MP3 ni de internet, y la voz del dispositivo.
+  Además, **cada pictograma se pronuncia** al tocarlo: la app incluye los audios en español de
   **todas** las palabras que puede mostrar el nivel Avanzado (**13.508 MP3**, generados con
   **Piper TTS**, voz neuronal), así que suenan aunque el dispositivo no tenga voces
   instaladas ni internet. En el navegador también puede usar la voz del dispositivo.

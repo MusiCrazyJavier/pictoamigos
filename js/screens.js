@@ -890,16 +890,26 @@ window.Pantallas = (function () {
     filaOrigen.innerHTML = `<span>Origen de la voz</span>`;
     const selector = document.createElement("select");
     selector.className = "selector-voz";
-    [
+    const origenes = [
       ["auto", "Automática (recomendada)"],
-      ["local", "Voz de la app (incluida)"],
-      ["sistema", "Voz del dispositivo"]
-    ].forEach(([valor, texto]) => {
+      ["local", "Voz de la app (incluida)"]
+    ];
+    // SECCIÓN: VOZ-LOCAL-KITTEN (Fase E1b): el modelo empaquetado solo
+    // existe en la app (Tauri); en el navegador ni se ofrece.
+    if (Voz.tauri) {
+      origenes.push(["kitten", "Voz local (sintetizada en el dispositivo)"]);
+    }
+    origenes.push(["sistema", "Voz del dispositivo"]);
+    origenes.forEach(([valor, texto]) => {
       const op = document.createElement("option");
       op.value = valor; op.textContent = texto;
       selector.appendChild(op);
     });
     selector.value = Voz.config.modo || "auto";
+    // modo guardado que no está disponible aquí (p. ej. kitten en el navegador)
+    if (!Array.from(selector.options).some(o => o.value === selector.value)) {
+      selector.value = "auto";
+    }
     selector.addEventListener("change", () => {
       Voz.configurar({ modo: selector.value });
       Voz.hablar("Hola, soy tu voz");
@@ -911,7 +921,11 @@ window.Pantallas = (function () {
     const estadoVoz = Voz.estado();
     const estadoFila = document.createElement("p");
     estadoFila.className = "nota-ajustes";
-    if (estadoVoz.enEscritorio) {
+    if (Voz.config.modo === "kitten") {
+      estadoFila.textContent =
+        "Voz local: el modelo KittenTTS (incluido, unos 10 MB) sintetiza la voz " +
+        "en el dispositivo: sin MP3 ni internet, con reserva a la voz incluida.";
+    } else if (estadoVoz.enEscritorio) {
       estadoFila.textContent =
         "App de escritorio: se usa la voz incluida (MP3) porque consultar la voz " +
         "del sistema puede bloquear la ventana. Puedes cambiarlo en «Origen de la voz».";

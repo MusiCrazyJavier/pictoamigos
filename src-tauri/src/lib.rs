@@ -12,6 +12,9 @@
 
 use tauri::webview::{PermissionKind, PermissionResponse};
 
+/* SECCIÓN: VOZ-LOCAL — KittenTTS2 como motor de voz empaquetado (Fase E1b). */
+mod voz;
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     // RENDERIZADO SEGURO (solo escritorio Linux/Wayland): el renderizador
@@ -49,7 +52,12 @@ pub fn run() {
             PermissionKind::Microphone => PermissionResponse::Allow,
             _ => PermissionResponse::Default,
         })
-        // No se usan APIs nativas de Tauri: toda la lógica está en js/
+        // SECCIÓN: VOZ-LOCAL — Estado con la sesión ONNX de KittenTTS2
+        // (se crea perezosamente en la primera síntesis) y su comando.
+        .manage(voz::VozLocal::nueva())
+        .invoke_handler(tauri::generate_handler![voz::sintetizar])
+        // El resto de la lógica sigue en js/ (ver js/audio.js → SECCIÓN:
+        // VOZ-LOCAL-KITTEN, que llama a `sintetizar` y reserva a MP3).
         .run(tauri::generate_context!())
         .expect("error al iniciar PictoAmigos");
 }

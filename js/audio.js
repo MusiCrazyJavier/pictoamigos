@@ -187,7 +187,91 @@ window.Voz = (function () {
     }
   }
 
+  /* ======================================================================
+     SECCIÓN: VOZ-LOCAL-KITTEN  (js/audio.js) — Fase E1b de la Fase E
+     ---------------------------------------------------------------------------
+     Tercer origen de voz: KittenTTS 2 Nano es int4 · Sofia, empaquetado en
+     el binario (src-tauri/src/voz.rs → comando `sintetizar`). La app NO
+     carga espeak: los fonemas vienen precalculados en js/data/fonemas.js
+     (tools/fonemas.py), que se trae bajo demanda en la primera palabra.
+     Solo existe en la app (Tauri): en el navegador este origen no se ofrece.
+
+     Cadena de reserva: kitten → MP3 incluido → voz del sistema (la de
+     siempre). Todo en el dispositivo: sin red ni servicios.
+     ==================================================================== */
+  let fonemasListo = false;              // se intentó cargar (bien o mal)
+  let kittenPendiente = false;           // síntesis en vuelo (hablarSecuencia)
+  const cacheKitten = {};
+
+  function cargarFonemas() {
+    if (window.FONEMAS) return Promise.resolve(true);
+    if (fonemasListo) return Promise.resolve(false);
+    return new Promise((resolver) => {
+      const s = document.createElement("script");
+      s.src = "js/data/fonemas.js";
+      s.onload = () => { fonemasListo = true; resolver(!!window.FONEMAS); };
+      s.onerror = () => { fonemasListo = true; resolver(false); };
+      document.head.appendChild(s);
+    });
+  }
+
+  /** Sintetiza `t` con el modelo empaquetado y lo reproduce en el MISMO
+   *  <audio> que los MP3 (así hablarSecuencia sigue funcionando).
+   *  Devuelve true si la palabra quedó atendida (aunque sea para abandonarla
+   *  por una más reciente); false → quien llama reserva. */
+  async function hablarKitten(t) {
+    const orden = ++contadorReproduccion;
+    kittenPendiente = true;
+    const soltar = () => { if (orden === contadorReproduccion) kittenPendiente = false; };
+    try {
+      let url = cacheKitten[t];
+      if (!url) {
+        if (!(await cargarFonemas())) { soltar(); return false; }
+        const chunks = window.FONEMAS[t];
+        if (!chunks || !chunks.length) { soltar(); return false; }   // sin fonemas
+        const wav = await window.__TAURI_INTERNALS__.invoke("sintetizar",
+          { chunks, velocidad: cfg.velocidad });
+        url = URL.createObjectURL(new Blob([new Uint8Array(wav)],
+                                           { type: "audio/wav" }));
+        cacheKitten[t] = url;
+      }
+      soltar();
+      if (orden !== contadorReproduccion) return true;   // ya se pidió otra
+      if (!elementoAudio) {
+        elementoAudio = new Audio();
+        elementoAudio.preload = "auto";
+      }
+      elementoAudio.pause();
+      elementoAudio.src = url;
+      try { elementoAudio.currentTime = 0; } catch (e) {}
+      window.Diag && Diag("kitten: reproduciendo " + t);
+      const p = elementoAudio.play();
+      if (p && p.catch) p.catch(err =>
+        window.Diag && Diag("kitten play rechazado: " + (err && err.name)));
+      return true;
+    } catch (e) {
+      soltar();
+      window.Diag && Diag("kitten ERROR: " + (e && e.message));
+      return false;
+    }
+  }
+
   function hablar(texto) {
+    const t = String(texto || "").trim();
+    if (!t || !cfg.activado) return;
+
+    // SECCIÓN: VOZ-LOCAL-KITTEN — origen local; si algo falla, se sigue con
+    // la cadena de siempre (hablarNormal: MP3 → voz del sistema).
+    if (cfg.modo === "kitten" && ES_TAURI) {
+      window.Diag && Diag("hablar(kitten): " + t);
+      hablarKitten(t).then(ok => { if (!ok) hablarNormal(t); });
+      return;
+    }
+    hablarNormal(t);
+  }
+
+  /** La cadena de siempre, sin el origen kitten. */
+  function hablarNormal(texto) {
     const t = String(texto || "").trim();
     if (!t || !cfg.activado) return;
 
@@ -259,8 +343,9 @@ window.Voz = (function () {
       const mirar = () => {
         // si otra cosa pidió voz (detener, otra palabra), no seguimos
         if (contadorReproduccion !== pedido) return;
-        const enAudio = elementoAudio && !elementoAudio.paused &&
-                        elementoAudio.currentTime < (elementoAudio.duration || 0) - 0.08;
+        const enAudio = (elementoAudio && !elementoAudio.paused &&
+                                          elementoAudio.currentTime < (elementoAudio.duration || 0) - 0.08)
+                                          || kittenPendiente;   // síntesis local en vuelo (E1b):
         const enSistema = window.speechSynthesis &&
                           (window.speechSynthesis.speaking ||
                            window.speechSynthesis.pending);
@@ -278,6 +363,10 @@ window.Voz = (function () {
   }
 
   function detener() {
+    // Invalida lo que esté en vuelo: una síntesis kitten o una carga de MP3
+    // pendiente NO debe empezar a sonar después de cambiar de pantalla.
+    contadorReproduccion++;
+    kittenPendiente = false;
     window.Diag && Diag("detener() sistemaUsado=" + sistemaUsado);
     if (sistemaUsado && soportado()) {
       try { window.speechSynthesis.cancel(); } catch (e) {}
@@ -465,7 +554,7 @@ window.Voz = (function () {
   cargarGuardado();
 
   return { hablar, hablarSecuencia, detener, configurar, sonidoExito, desbloquearAudio,
-           precargar, soportado, estado, movil: ES_MOVIL,
+           precargar, soportado, estado, movil: ES_MOVIL, tauri: ES_TAURI,
            get config() { return Object.assign({}, cfg); },
          get escritorio() { return EN_ESCRITORIO; },
          estadoReproduccion() {

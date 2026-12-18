@@ -81,7 +81,8 @@ js/contenido.js       niveles, vocabulario(), idDe(), buscar(), SIN_PICTO,
                       y además MODO (alumno/docente) y DENSIDAD de tarjetas
                       (las3 preferencias que viven en localStorage)
 js/ui.js              tarjetaPictograma(), boton(), imagenPicto(), avisos
-js/audio.js           Voz: hablar(), hablarSecuencia() (palabra por palabra)
+js/audio.js           Voz: hablar(), hablarSecuencia() (palabra por palabra) y el origen
+                      «kitten» (voz local con el modelo empaquetado, Fase E)
 js/mic.js             práctica de pronunciación
 js/data/*.js          niveles (+ CAMPOS FORMATIVOS de la SEP), frases,
                       pictos (ids), predictivo, sonidos, agendas (Fase C)…
