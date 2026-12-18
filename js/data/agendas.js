@@ -59,11 +59,30 @@ window.AGENDAS_PLANTILLA = [
    `respira` = emociones que piden LA PAUSA DE RESPIRACIÓN (las que
    necesitan bajar el ritmo). Las que no están en la lista —feliz, alegre,
    sorprendido— pasan directo a las estrategias: no tiene sentido pedirle
-   «suelta» a quien está contento. Las estrategias no cambian con la
-   emoción: el módulo no es un test, es el mismo espacio de calma.      */
+   «suelta» a quien está contento.
+   `estrategias` = lista POR EMOCIÓN (el autor pidió ajustar la sección a
+   cada emoción y buscamos fuentes): marcos reconocidos adaptados a las
+   palabras del vocabulario Básico — Zones of Regulation (zona azul =
+   triste/cansado/aburrido, amarilla = enojado/nervioso, verde = contento),
+   apoyos de calma del ámbito TEA (abrazo, contarle a un adulto, ayuda) y la
+   ESE de preescolar (validación + estrategias explícitas). NO es una lista
+   de la SEP: verificado, la SEP no publica una por emoción (su «ABC de las
+   emociones» es para14-18 años). Si a una emoción le falta la suya, se usan
+   las `calma` de siempre como respaldo.                                    */
 window.EMOCIONES = {
   palabras: ["feliz", "alegre", "triste", "enfadado", "asustado",
              "sorprendido", "cansado", "aburrido", "nervioso"],
   respira: ["triste", "enfadado", "asustado", "nervioso", "cansado", "aburrido"],
+  estrategias: {
+    triste:     ["abrazar", "familia", "dormir", "cantar"],
+    enfadado:   ["esperar", "saltar", "agua", "contar a alguien"],
+    asustado:   ["abrazar", "familia", "contar a alguien", "ayuda"],
+    nervioso:   ["esperar", "cantar", "abrazar", "ayuda"],
+    cansado:    ["dormir", "agua", "leer"],
+    aburrido:   ["jugar", "bailar", "cantar", "leer"],
+    feliz:      ["jugar", "bailar", "cantar", "familia"],
+    alegre:     ["jugar", "bailar", "cantar", "familia"],
+    sorprendido: ["jugar", "bailar", "cantar", "familia"]
+  },
   calma: ["agua", "abrazar", "cantar", "jugar", "dormir"]
 };

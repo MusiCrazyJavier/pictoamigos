@@ -2730,13 +2730,14 @@ window.Pantallas = (function () {
        1) ELEGIR → «¿Cómo me siento?» con las9 emociones de
           js/data/agendas.js (SECCIÓN: DATOS-AGENDAS-Y-CALMA): mismos pictos
           y MP3 que el nivel de siempre.
-       2) CALMA  → la elegida en grande + las ESTRATEGIAS de calma que se
-          pronuncian al tocarlas. Además —SOLO para las emociones de
-          EMOCIONES.respira (las que piden bajar el ritmo)— un EJERCICIO DE
-          RESPIRACIÓN (círculo que crece y encoge con «Inhala… / Suelta…»,
-          animación SOLO con CSS para que no quede ningún temporizador vivo
-          al cambiar de pantalla). Feliz, alegre y sorprendido pasan
-          directo a las estrategias: no se les pide «suelta».
+       2) CALMA  → la elegida en grande + las ESTRATEGIAS de la emoción
+          elegida (EMOCIONES.estrategias) que se pronuncian al tocarlas, con
+          las de siempre (EMOCIONES.calma) de respaldo. Además —SOLO para las
+          emociones de EMOCIONES.respira (las que piden bajar el ritmo)— un
+          EJERCICIO DE RESPIRACIÓN (círculo que crece y encoge con
+          «Inhala… / Suelta…», animación SOLO con CSS para que no quede ningún
+          temporizador vivo al cambiar de pantalla). Feliz, alegre y sorprendido
+          pasan directo a las estrategias: no se les pide «suelta».
 
      Nada de puntuaciones, cronómetros ni castigos: es un espacio para
      bajar el ritmo. Sin datos personales (ver SECCIÓN: PRIVACIDAD).
@@ -2805,9 +2806,11 @@ window.Pantallas = (function () {
          EMOCIONES.respira (las que piden bajar el ritmo: triste, enfadado,
          asustado, nervioso, cansado, aburrido). Feliz, alegre y sorprendido
          pasan directo a las estrategias: pedirle «suelta» a quien está
-         contento no tiene sentido. Las estrategias son las MISMAS para
-         cualquier emoción a propósito: el módulo no es un test, es el mismo
-         espacio de calma (SECCIÓN: DATOS-AGENDAS-Y-CALMA). */
+         contento no tiene sentido. Las ESTRATEGIAS son las de la EMOCIÓN
+         ELEGIDA (EMOCIONES.estrategias, tabla basada en Zones of
+         Regulation + apoyos de calma del ámbito TEA + ESE de preescolar) y
+         si alguna emoción no trae la suya se usan las de siempre
+         (EMOCIONES.calma). Ver SECCIÓN: DATOS-AGENDAS-Y-CALMA. */
       const conRespirar = (datos.respira || []).indexOf(elegida) >= 0;
 
       raiz.appendChild(cabecera(conRespirar ? "Respira un momento"
@@ -2864,8 +2867,12 @@ window.Pantallas = (function () {
         raiz.appendChild(titulo);
       }
 
+      // estrategias de calma: las de la emoción elegida (EMOCIONES
+      // .estrategias) o, si esta no trae lista, las de siempre (.calma)
       const r = rejilla();
-      (datos.calma || []).forEach(palabra => {
+      const lista = (datos.estrategias && datos.estrategias[elegida]) ||
+                    datos.calma || [];
+      lista.forEach(palabra => {
         r.appendChild(UI.tarjetaPictograma({
           palabra,
           pictoId: idDe(palabra),

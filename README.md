@@ -150,11 +150,14 @@ familias en esta situación, y por eso **me comprometo públicamente** a que est
     **se queda guardado**: si cierra la app a mitad de la rutina, al volver sigue donde
     estaba (cada día empieza de nuevo; «Reiniciar» lo borra). Todo **solo en el dispositivo**.
   - **¿Cómo me siento?** (emociones y calma): el niño elige entre **9 emociones** y la app
-    propone **estrategias de calma** (agua, abrazar, cantar, jugar, dormir) que se pronuncian
-    al tocarlas y, cuando la emoción pide bajar el ritmo (triste, enfadado, asustado,
-    nervioso, cansado, aburrido), un **ejercicio de respiración** — un círculo que crece y
-    encoge con *«Inhala… / Suelta…»* —; con feliz, alegre o sorprendido se pasa directo a
-    las estrategias. Sin puntuaciones, cronómetros ni prisa.
+    propone **estrategias para ESA emoción** —abrazar y familia si está *triste*; esperar,
+    saltar y *contar a alguien* si está *enfadado*; jugar y bailar si está *feliz*…— según
+    marcos reconocidos (Zones of Regulation, apoyos de calma para TEA y educación
+    socioemocional de preescolar; no es una lista de la SEP). Se pronuncian al tocarlas y,
+    cuando la emoción pide bajar el ritmo (triste, enfadado, asustado, nervioso, cansado,
+    aburrido), un **ejercicio de respiración** — un círculo que crece y encoge con
+    *«Inhala… / Suelta…»* —; con feliz, alegre o sorprendido se pasa directo a las
+    estrategias. Sin puntuaciones, cronómetros ni prisa.
 - **Botón de inicio (casita)** en la cabecera: vuelve al menú principal desde cualquier pantalla. (Los gestos de deslizar se eliminaron: cambiaban de pantalla sin querer.)
 - **Tarjetas amigables** de esquinas redondeadas, fondos claros, sin parpadeos ni estímulos que distraigan.
 - **PWA**: se instala como app en el móvil/tablet. Funciona **sin internet con lo
