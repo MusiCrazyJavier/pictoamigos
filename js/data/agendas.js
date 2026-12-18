@@ -28,7 +28,7 @@ window.AGENDAS_PLANTILLA = [
   {
     id: "pl-manana",
     nombre: "Rutina de la mañana",
-    pasos: ["cepillarse los dientes", "ducharse", "comer", "mochila", "escuela"]
+    pasos: ["ducharse", "comer", "cepillarse los dientes", "mochila", "escuela"]
   },
   {
     id: "pl-noche",
@@ -55,9 +55,15 @@ window.AGENDAS_PLANTILLA = [
 /* ---- Emociones (SECCIÓN: PANTALLA-EMOCIONES) -----------------------------
    `palabras` son las9 emociones del nivel «Emociones» del HOME (mismos
    pictos y MP3). `calma` son las estrategias de autorregulación que se
-   ofrecen junto al ejercicio de respiración.                               */
+   ofrecen SIEMPRE, junto a la pausa de respiración.
+   `respira` = emociones que piden LA PAUSA DE RESPIRACIÓN (las que
+   necesitan bajar el ritmo). Las que no están en la lista —feliz, alegre,
+   sorprendido— pasan directo a las estrategias: no tiene sentido pedirle
+   «suelta» a quien está contento. Las estrategias no cambian con la
+   emoción: el módulo no es un test, es el mismo espacio de calma.      */
 window.EMOCIONES = {
   palabras: ["feliz", "alegre", "triste", "enfadado", "asustado",
              "sorprendido", "cansado", "aburrido", "nervioso"],
+  respira: ["triste", "enfadado", "asustado", "nervioso", "cansado", "aburrido"],
   calma: ["agua", "abrazar", "cantar", "jugar", "dormir"]
 };

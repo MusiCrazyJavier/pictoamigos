@@ -2204,6 +2204,9 @@ window.Pantallas = (function () {
                    toca se marca ✓, y si no, una burbuja suave dice cuál va
                    primero (nada de castigos ni colores rojos). Al completar
                    todos: felicitación (SECCIÓN: FELICITACIONES) + «muy bien».
+                   El NIÑO SOLO SIGUE la rutina (no la acomoda): es agenda
+                   visual de apoyo, no un ejercicio de ordenar. Lo que va
+                   marcando SE GUARDA (SECCIÓN: PROGRESO-DE-AGENDAS).
        · EDITOR  → detrás de PUERTA DE ADULTO (js/ui.js): nombra la agenda,
                    busca palabras con Contenido.buscar() y ordena los pasos
                    con ↑ ↓ ✕. También se borran aquí las agendas creadas.
@@ -2214,6 +2217,48 @@ window.Pantallas = (function () {
   const CLAVE_AGENDAS = "pictoamigos.agendas";
   const AGENDAS_MIN = 2;                 // «Primero – Después» necesita2+
   const AGENDAS_MAX = 8;                 // tope para que la vista quepa sin scroll
+
+  /* ======================================================================
+     SECCIÓN: PROGRESO-DE-AGENDAS  (dentro de PANTALLA-AGENDAS)
+     ---------------------------------------------------------------------------
+     Qué controla: cuántos pasos lleva cumplidos el niño EN CADA AGENDA, para
+     que si cierra la app a mitad de la rutina, al volver siga donde estaba
+     («el niño va seleccionando las que ya cumplió»: así lo pidió el autor).
+
+     Guardado: localStorage, clave pictoamigos.agendas-progreso =
+       { "<id-agenda>": { "fecha": "2026-12-18", "hechos": 2 } }
+     → SOLO en el dispositivo, sin nombres de nada (solo conteos).
+
+     Al cambiar de DÍA se empieza de cero: las rutinas son diarias (la de la
+     mañana vuelve a estar vacía mañana por la mañana). «Reiniciar» lo borra
+     a mano en cualquier momento.
+     ==================================================================== */
+  const CLAVE_PROGRESO = "pictoamigos.agendas-progreso";
+
+  function hoy() {
+    const d = new Date();
+    return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
+  }
+
+  function leerProgreso(id) {
+    try {
+      const g = JSON.parse(localStorage.getItem(CLAVE_PROGRESO) || "null");
+      const e = g && g[id];
+      if (e && e.fecha === hoy() && typeof e.hechos === "number") {
+        return Math.min(Math.max(0, e.hechos), AGENDAS_MAX);
+      }
+    } catch (e) { /* datos corruptos: se empieza de cero */ }
+    return 0;
+  }
+
+  function guardarProgreso(id, hechos) {
+    try {
+      const g = JSON.parse(localStorage.getItem(CLAVE_PROGRESO) || "null") || {};
+      if (hechos <= 0) delete g[id];                    // sin pasos: no estorba
+      else g[id] = { fecha: hoy(), hechos: hechos };
+      localStorage.setItem(CLAVE_PROGRESO, JSON.stringify(g));
+    } catch (e) { /* sin almacenamiento: solo en memoria */ }
+  }
 
   function agendasGuardadas() {
     try {
@@ -2328,7 +2373,10 @@ window.Pantallas = (function () {
     function vista(id) {
       const agenda = buscarAgenda(id);
       const pasos = agenda.pasos;
-      let avanzados = 0;                 // los primeros N están hechos, en orden
+      /* Los primeros N están hechos, en orden. Se RESTAURA de localStorage
+         (SECCIÓN: PROGRESO-DE-AGENDAS): si el niño cerró la app a mitad,
+         al volver sigue donde estaba. */
+      let avanzados = Math.min(leerProgreso(agenda.id), pasos.length);
 
       const cabecera = document.createElement("div");
       cabecera.className = "cabecera-nivel";
@@ -2383,7 +2431,15 @@ window.Pantallas = (function () {
           b.appendChild(relacion);
 
           b.addEventListener("click", () => {
-            Voz.hablar(palabra);              // siempre se escucha lo tocado
+            /* El último paso es el que completa la agenda: ahí la palabra y
+               «muy bien» NO se llaman por separado (compitían y la
+               felicitación salía ANTES del pictograma). hablarSecuencia()
+               espera a que termine cada una → primero el paso, después
+               «muy bien». La campanita suene al instante, igual que en
+               Formar Frases (SECCIÓN: PANTALLA-FRASES → comprobar()). */
+            const completaAqui = i === avanzados && i + 1 >= pasos.length;
+            if (completaAqui) Voz.hablarSecuencia([palabra, "muy bien"], 400);
+            else Voz.hablar(palabra);
             UI.anunciar(palabra);
             if (i < avanzados) return;        // ya estaba listo
             if (i > avanzados) {              // fuera de orden: sin castigo,
@@ -2392,20 +2448,23 @@ window.Pantallas = (function () {
               return;
             }
             avanzados++;
+            guardarProgreso(agenda.id, avanzados);   // queda guardado aunque cierre
             pintarPasos();
             // foco al siguiente paso (teclado/lector de pantalla)
             const sig = zona.querySelector('[data-paso="' + avanzados + '"]');
             if (sig) { try { sig.focus({ preventScroll: true }); } catch (e) {} }
-            if (avanzados >= pasos.length) completar();
+            if (avanzados >= pasos.length) completar(completaAqui);
           });
 
           zona.appendChild(b);
         });
       }
 
-      function completar() {
+      function completar(vozYaLanzada) {
+        // Si la voz se lanzó con hablarSecuencia([paso, "muy bien"]) aquí NO
+        // se vuelve a hablar «muy bien»: saldría antes que el pictograma.
+        if (!vozYaLanzada) Voz.hablar("muy bien");
         Voz.sonidoExito();                   // campanita suave
-        Voz.hablar("muy bien");
         UI.felicitar(zona, "¡Muy bien!");
         UI.anunciar("¡Agenda completa! " + agenda.nombre);
       }
@@ -2416,6 +2475,7 @@ window.Pantallas = (function () {
         UI.boton("Escuchar todo", "boton-secundario", () => Voz.hablarSecuencia(pasos)),
         UI.boton("Reiniciar", "boton-secundario", () => {
           avanzados = 0;
+          guardarProgreso(agenda.id, 0);
           pintarPasos();
           UI.anunciar("Agenda reiniciada");
         }),
@@ -2613,6 +2673,7 @@ window.Pantallas = (function () {
 
           const borrar = UI.boton("✕", "boton-mini boton-quitar", () => {
             guardarAgendas(agendasGuardadas().filter(x => x.id !== a.id));
+            guardarProgreso(a.id, 0);                 // su progreso también se va
             pintarPropias();
             UI.mostrarAviso("Agenda borrada");
           });
@@ -2647,10 +2708,13 @@ window.Pantallas = (function () {
        1) ELEGIR → «¿Cómo me siento?» con las9 emociones de
           js/data/agendas.js (SECCIÓN: DATOS-AGENDAS-Y-CALMA): mismos pictos
           y MP3 que el nivel de siempre.
-       2) CALMA  → la elegida en grande + un EJERCICIO DE RESPIRACIÓN (círculo
-          que crece y encoge con «Inhala… / Suelta…», animación SOLO con CSS
-          para que no quede ningún temporizador vivo al cambiar de pantalla)
-          + estrategias de calma que se pronuncian al tocarlas.
+       2) CALMA  → la elegida en grande + las ESTRATEGIAS de calma que se
+          pronuncian al tocarlas. Además —SOLO para las emociones de
+          EMOCIONES.respira (las que piden bajar el ritmo)— un EJERCICIO DE
+          RESPIRACIÓN (círculo que crece y encoge con «Inhala… / Suelta…»,
+          animación SOLO con CSS para que no quede ningún temporizador vivo
+          al cambiar de pantalla). Feliz, alegre y sorprendido pasan
+          directo a las estrategias: no se les pide «suelta».
 
      Nada de puntuaciones, cronómetros ni castigos: es un espacio para
      bajar el ritmo. Sin datos personales (ver SECCIÓN: PRIVACIDAD).
@@ -2713,9 +2777,19 @@ window.Pantallas = (function () {
       raiz.appendChild(r);
     }
 
-    /* ----2) Calma: respiración + estrategias ---- */
+    /* ----2) Calma: respiración (según la emoción) + estrategias ---- */
     function faseCalma() {
-      raiz.appendChild(cabecera("Respira un momento"));
+      /* La PAUSA DE RESPIRACIÓN sale solo para las emociones de
+         EMOCIONES.respira (las que piden bajar el ritmo: triste, enfadado,
+         asustado, nervioso, cansado, aburrido). Feliz, alegre y sorprendido
+         pasan directo a las estrategias: pedirle «suelta» a quien está
+         contento no tiene sentido. Las estrategias son las MISMAS para
+         cualquier emoción a propósito: el módulo no es un test, es el mismo
+         espacio de calma (SECCIÓN: DATOS-AGENDAS-Y-CALMA). */
+      const conRespirar = (datos.respira || []).indexOf(elegida) >= 0;
+
+      raiz.appendChild(cabecera(conRespirar ? "Respira un momento"
+                                            : "¿Qué me ayuda?"));
 
       // la elegida, en grande (se toca para volver a escucharla)
       const zonaEmocion = document.createElement("div");
@@ -2727,42 +2801,46 @@ window.Pantallas = (function () {
       }));
       raiz.appendChild(zonaEmocion);
 
-      /* SECCIÓN: EJERCICIO-DE-RESPIRACION — todo con CSS: el círculo tarda
-         8 s (4 creciendo, 4 encogiendo) y los textos «Inhala…»/«Suelta…»
-         cambian a la misma velocidad. Sin timers de JS, al salir de la
-         pantalla no queda nada corriendo. Con movimiento reducido se queda
-         estático y se enseña «Respira despacio». */
-      const respira = document.createElement("div");
-      respira.className = "zona-respira";
-      respira.setAttribute("role", "img");
-      respira.setAttribute("aria-label",
-        "Ejercicio de respiración: inhala cuando el círculo crece y suelta " +
-        "cuando se hace pequeño");
+      if (conRespirar) {
+        /* SECCIÓN: EJERCICIO-DE-RESPIRACION — todo con CSS: el círculo tarda
+           8 s (4 creciendo, 4 encogiendo) y los textos «Inhala…»/«Suelta…»
+           cambian a la misma velocidad. Sin timers de JS, al salir de la
+           pantalla no queda nada corriendo. Con movimiento reducido se queda
+           estático y se enseña «Respira despacio». */
+        const respira = document.createElement("div");
+        respira.className = "zona-respira";
+        respira.setAttribute("role", "img");
+        respira.setAttribute("aria-label",
+          "Ejercicio de respiración: inhala cuando el círculo crece y suelta " +
+          "cuando se hace pequeño");
 
-      const circulo = document.createElement("div");
-      circulo.className = "circulo-respira";
+        const circulo = document.createElement("div");
+        circulo.className = "circulo-respira";
 
-      const textos = document.createElement("div");
-      textos.className = "textos-respira";
-      textos.setAttribute("aria-hidden", "true");
-      textos.innerHTML =
-        '<span class="texto-inhala">Inhala…</span>' +
-        '<span class="texto-suelta">Suelta…</span>' +
-        '<span class="texto-estatico">Respira despacio</span>';
-      respira.append(circulo, textos);
-      raiz.appendChild(respira);
+        const textos = document.createElement("div");
+        textos.className = "textos-respira";
+        textos.setAttribute("aria-hidden", "true");
+        textos.innerHTML =
+          '<span class="texto-inhala">Inhala…</span>' +
+          '<span class="texto-suelta">Suelta…</span>' +
+          '<span class="texto-estatico">Respira despacio</span>';
+        respira.append(circulo, textos);
+        raiz.appendChild(respira);
 
-      const pistaRespira = document.createElement("p");
-      pistaRespira.className = "pista-ayuda";
-      pistaRespira.textContent = "Sigue el círculo: inhala cuando crece, " +
-        "suelta cuando se hace pequeño";
-      raiz.appendChild(pistaRespira);
+        const pistaRespira = document.createElement("p");
+        pistaRespira.className = "pista-ayuda";
+        pistaRespira.textContent = "Sigue el círculo: inhala cuando crece, " +
+          "suelta cuando se hace pequeño";
+        raiz.appendChild(pistaRespira);
 
-      // estrategias de calma
-      const titulo = document.createElement("h3");
-      titulo.className = "subtitulo-calma";
-      titulo.textContent = "¿Qué me ayuda?";
-      raiz.appendChild(titulo);
+        // con respiración el título de arriba es «Respira un momento»:
+        // aquí va el de las estrategias. Sin respiración, ese título es ya
+        // el de la cabecera y este subtítulo se ahorraría.
+        const titulo = document.createElement("h3");
+        titulo.className = "subtitulo-calma";
+        titulo.textContent = "¿Qué me ayuda?";
+        raiz.appendChild(titulo);
+      }
 
       const r = rejilla();
       (datos.calma || []).forEach(palabra => {

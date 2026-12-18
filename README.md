@@ -146,11 +146,15 @@ familias en esta situación, y por eso **me comprometo públicamente** a que est
     si se salta, una burbuja suave dice «Primero va…» (nunca castigos) y al terminar sale la
     felicitación de siempre. Trae **5 rutinas de ejemplo** (mañana, noche, baño, escuela,
     comer/jugar) y el adulto puede **crear o borrar agendas** con pregunta de adulto: nombre,
-    buscador de palabras y pasos con **↑ ↓ ✕** (de 2 a 8). Todo se guarda **solo en el dispositivo**.
+    buscador de palabras y pasos con **↑ ↓ ✕** (de 2 a 8). Lo que el niño va cumpliendo
+    **se queda guardado**: si cierra la app a mitad de la rutina, al volver sigue donde
+    estaba (cada día empieza de nuevo; «Reiniciar» lo borra). Todo **solo en el dispositivo**.
   - **¿Cómo me siento?** (emociones y calma): el niño elige entre **9 emociones** y la app
-    propone un **ejercicio de respiración** — un círculo que crece y encoge con *«Inhala… /
-    Suelta…»* — junto a **estrategias de calma** (agua, abrazar, cantar, jugar, dormir) que se
-    pronuncian al tocarlas. Sin puntuaciones, cronómetros ni prisa.
+    propone **estrategias de calma** (agua, abrazar, cantar, jugar, dormir) que se pronuncian
+    al tocarlas y, cuando la emoción pide bajar el ritmo (triste, enfadado, asustado,
+    nervioso, cansado, aburrido), un **ejercicio de respiración** — un círculo que crece y
+    encoge con *«Inhala… / Suelta…»* —; con feliz, alegre o sorprendido se pasa directo a
+    las estrategias. Sin puntuaciones, cronómetros ni prisa.
 - **Botón de inicio (casita)** en la cabecera: vuelve al menú principal desde cualquier pantalla. (Los gestos de deslizar se eliminaron: cambiaban de pantalla sin querer.)
 - **Tarjetas amigables** de esquinas redondeadas, fondos claros, sin parpadeos ni estímulos que distraigan.
 - **PWA**: se instala como app en el móvil/tablet. Funciona **sin internet con lo
