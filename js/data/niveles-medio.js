@@ -1782,7 +1782,7 @@ window.PICTOS_MEDIO = {
   "yayo": 23718,
   "yegua": 2294,
   "yogur": 2618,
-  "yuyo": 3113,
+  "yuyo": 3113, "hierba": 3113,
   "¡buen provecho!": 11627,
   "¡es gracioso!": 11645,
   "¿cómo estás?": 10273,
@@ -1877,7 +1877,7 @@ window.NIVELES_MEDIO = [
     nombre: "Naturaleza",
     icono: "árbol",
     color: "#E9F5FF",
-    palabras: ["árbol", "verano", "bosque", "invierno", "primavera", "yuyo", "margarita", "otoño", "muérdago", "planta", "flor", "raíz", "hoja", "mundo", "Norte", "Oeste", "Sur", "cima", "mapa", "cielo", "atmósfera", "césped", "pino", "roca", "trigo", "Noreste", "Noroeste", "diamante"]
+    palabras: ["árbol", "verano", "bosque", "invierno", "primavera", "hierba", "margarita", "otoño", "muérdago", "planta", "flor", "raíz", "hoja", "mundo", "Norte", "Oeste", "Sur", "cima", "mapa", "cielo", "atmósfera", "césped", "pino", "roca", "trigo", "Noreste", "Noroeste", "diamante"]
   },
 ];
 

@@ -121,7 +121,11 @@ MALOS_CARS = re.compile(r"[^a-záéíóúüñ¿?¡!'+\-\sàòèâêîôûäëï�
 #   3420   se llama ":"  -> nadie lo escribe en el buscador y Piper no lo pronuncia
 #   6193   publicado como "`psicomotricidad" (acento grave de más)
 #   39365  es la hora 23:15 y aparece como "23:!5h" (la tecla ! por el 1)
-CORREGIDOS = {3420: "dos puntos", 6193: "aula de psicomotricidad", 39365: "23:15h"}
+# 3113: ARASAAC lo llama «yuyo» (voz rioplatense); en español de México la
+# tarjeta dice «hierba» — sinónimo OFICIAL del propio picto. No se renombran
+# los ids (regla del AGENTS), solo la palabra que se enseña.
+CORREGIDOS = {3420: "dos puntos", 6193: "aula de psicomotricidad", 39365: "23:15h",
+              3113: "hierba"}
 
 
 def norm(t):
