@@ -253,6 +253,29 @@ jobs:
       # tiene nada que ver con el código (ya ha pasado una vez). Se
       # reintenta hasta3 veces con espera creciente; el progreso de
       # Gradle queda en caché, así que el2º intento suele ser rápido.
+      # SECCIÓN: FIRMA-ANDROID — firma FIJA entre builds.
+      # Sin esta pieza, Gradle firma con la debug key del runner (efímera):
+      # cada corrida sale con una firma DISTINTA y Android se niega a
+      # actualizar la instalada («conflicto con un paquete»: el error que vio
+      # el autor con la v0.3.0). El keystore vive SOLO como secreto del repo
+      # (jamás en git): ANDROID_KEYSTORE_B64 + ANDROID_KEYSTORE_PASSWORD.
+      # Ojo: al activarlo, la primera instalación pedirá desinstalar la que
+      # esté firmada con la clave vieja; a partir de ahí, actualiza limpio.
+      - name: Preparar la firma del APK (keystore fijo)
+        shell: bash
+        env:
+          KS_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+          KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          if [ -z "$KS_B64" ]; then
+            echo "Sin secreto: se firma con la debug key del runner (puede cambiar entre builds)."
+            exit 0
+          fi
+          echo "$KS_B64" | base64 -d > src-tauri/gen/android/app/keystore.jks
+          printf 'storeFile=keystore.jks\nstorePassword=%s\nkeyAlias=pictoamigos\nkeyPassword=%s\n' \
+            "$KS_PASS" "$KS_PASS" > src-tauri/gen/android/app/key.properties
+          echo "Firma fija lista (alias pictoamigos)."
+
       - name: Compilar APK
         shell: bash
         run: |

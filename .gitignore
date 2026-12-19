@@ -33,6 +33,9 @@ src-tauri/gen/*
 src-tauri/gen/android/build/
 src-tauri/gen/android/.gradle/
 src-tauri/gen/android/local.properties
+# Firma de Android: NUNCA al repo (viven como secretos de GitHub)
+src-tauri/gen/android/app/key.properties
+src-tauri/gen/android/app/keystore.jks
 src-tauri/gen/android/app/build/
 src-tauri/gen/android/.idea/
 src-tauri/gen/android/.kotlin/
