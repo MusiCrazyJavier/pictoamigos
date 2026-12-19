@@ -12,7 +12,10 @@ PRECALCULAN aquí, una sola vez, y en la app solo quedan estos tokens.
 
 Qué escribe:  window.FONEMAS = { "<texto>": [[ids…], …], … }   (un array de
 chunks por texto; los textos largos (>350 fonemas) los parte el frontend en
-varios, igual que al generar).
+varios, igual que al generar). La FUENTE son los vocabularios (pictos,
+   cuerpo, niveles, medio, catálogo) + fonemas.js + los literales de js/ —
+   NO sonidos.js: desde la E3 ese mapa está vacío y usarlo como fuente
+   borraría los fonemas (ver textos_de_vocabulario).
 
 CONTRATO EXACTO con el modelo (para quien porte esto a Rust/WASM — leído de
 kittenml/kittentts2_tiny/model.py, hay que reproducirlo AL PIE DE LA LETRA):
@@ -87,11 +90,63 @@ def tokens_de(fonemas, vocab):
     return [0] + ids + [END_TOKEN, 0]
 
 
-def textos_de_sonidos():
-    """Las claves de js/data/sonidos.js: TODO lo que la app sabe hablar."""
-    txt = open(SONIDOS, encoding="utf-8").read()
-    return [m.group(1) for m in
-            re.finditer(r'"((?:[^"\\]|\\.)+)"\s*:\s*"[^"]+\.mp3"', txt)]
+def textos_de_vocabulario():
+    """TODO lo que la app puede hablar: la unión de todas las fuentes.
+
+    OJO (E3): ya NO se usa sonidos.js como fuente — está vacío a propósito
+    (sin MP3) y regenerar desde él BORRARÍA los fonemas y dejaría la app
+    muda. Fuentes: los mapas con id (pictos, cuerpo, medio, catálogo), las
+    listas `palabras:` de los niveles, las claves de sonidos.js (excepciones
+    E2), los textos que ya traía fonemas.js (nunca se pierde ninguno) y los
+    literales que la app habla desde js/*.js.
+    """
+    textos = set()
+
+    def mapa_ids(ruta):
+        if not os.path.exists(ruta):
+            return
+        txt = open(ruta, encoding="utf-8").read()
+        for m in re.finditer(r'"((?:[^"\\]|\\.)+)"\s*:\s*\d+', txt):
+            textos.add(m.group(1))
+
+    def listas_palabras(ruta):
+        if not os.path.exists(ruta):
+            return
+        txt = open(ruta, encoding="utf-8").read()
+        for bloque in re.finditer(r'palabras:\s*\[([^\]]*)\]', txt):
+            for m in re.finditer(r'"((?:[^"\\]|\\.)+)"', bloque.group(1)):
+                textos.add(m.group(1))
+
+    base = os.path.join(RAIZ, "js", "data")
+    for fich in ("pictos.js", "cuerpo.js", "catalogo.js", "niveles-medio.js"):
+        mapa_ids(os.path.join(base, fich))
+    for fich in ("niveles.js", "niveles-medio.js", "cuerpo.js"):
+        listas_palabras(os.path.join(base, fich))
+
+    # claves de sonidos.js (hoy vacío; en E2, las excepciones)
+    if os.path.exists(SONIDOS):
+        txt = open(SONIDOS, encoding="utf-8").read()
+        for m in re.finditer(r'"((?:[^"\\]|\\.)+)"\s*:\s*"[^"]+\.mp3"', txt):
+            textos.add(m.group(1))
+
+    # lo que ya tiene fonemas: NUNCA se pierde un texto
+    if os.path.exists(SALIDA):
+        txt = open(SALIDA, encoding="utf-8").read()
+        for m in re.finditer(r'"((?:[^"\\]|\\.)+)"\s*:\s*\[\[', txt):
+            textos.add(m.group(1))
+
+    # literales que la app habla (Voz.hablar("…"))
+    for fich in glob.glob(os.path.join(RAIZ, "js", "*.js")):
+        if os.path.abspath(fich) == os.path.abspath(SALIDA):
+            continue
+        txt = open(fich, encoding="utf-8").read()
+        for m in re.finditer(r'Voz\.hablar\("([^"]{1,80})"\)', txt):
+            textos.add(m.group(1))
+        for m in re.finditer(r'Voz\.hablarSecuencia\(\[([^\]]{1,400})\]', txt):
+            for w in re.findall(r'"([^"]{1,80})"', m.group(1)):
+                textos.add(w)
+
+    return sorted(textos)
 
 
 def main():
@@ -116,8 +171,15 @@ def main():
                 print(f"    [{i}] {c!r} -> {tokens_de(c, vocab)}")
         return 0
 
-    textos = textos_de_sonidos()
-    print(f"Textos en sonidos.js: {len(textos)}")
+    textos = textos_de_vocabulario()
+    print(f"Textos a fonematizar: {len(textos)}")
+
+    # Guardián: lo que YA tenía fonemas no puede perderlos (regresión = error).
+    anteriores = set()
+    if os.path.exists(SALIDA):
+        anteriores = set(re.findall(
+            r'"((?:[^"\\]|\\.)+)"\s*:\s*\[\[',
+            open(SALIDA, encoding="utf-8").read()))
 
     fonemas = {}
     vacios = []
@@ -140,10 +202,19 @@ def main():
             print(f"  {i}/{len(textos)}… ({time.time()-t0:.0f}s)")
 
     if vacios:
-        print(f"\n⚠ {len(vacios)} textos sin fonemas:", file=sys.stderr)
+        perdidos = [(t, m) for t, m in vacios if t in anteriores]
+        if perdidos:
+            print(f"\n✗ {len(perdidos)} textos QUE ANTES SÍ tenían fonemas "
+                  "y ahora no (regresión):", file=sys.stderr)
+            for t, motivo in perdidos[:20]:
+                print(f"   · {t!r}: {motivo}", file=sys.stderr)
+            return 1
+        # Textos nuevos que espeak no puede fonematizar (símbolos sueltos…):
+        # no son pronunciables y nunca tuvieron fonemas → se omiten.
+        print(f"\n⚠ {len(vacios)} textos nuevos sin fonemas "
+              "(se omiten, no eran pronunciables):", file=sys.stderr)
         for t, motivo in vacios[:20]:
             print(f"   · {t!r}: {motivo}", file=sys.stderr)
-        return 1
 
     cuerpo = json.dumps(fonemas, ensure_ascii=False, separators=(",", ":"))
     cabecera = (

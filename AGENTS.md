@@ -85,7 +85,8 @@ js/audio.js           Voz: hablar(), hablarSecuencia() (palabra por palabra) y e
                       «kitten» (voz local con el modelo empaquetado, Fase E)
 js/mic.js             práctica de pronunciación
 js/data/*.js          niveles (+ CAMPOS FORMATIVOS de la SEP), frases,
-                      pictos (ids), predictivo, sonidos, agendas (Fase C)…
+                      pictos (ids), predictivo, sonidos (vacío desde E3),
+                      fonemas (tokens KittenTTS), agendas (Fase C)…
 css/styles.css        todo el CSS, con secciones A)…N) comentadas
 tools/*.py|.mjs|.sh   generadores (audios, pictos, escenas, dist, release)
 docs/DOCUMENTACION.md recetas paso a paso (añadir nivel, cambiar voz…)
@@ -164,6 +165,13 @@ gh run watch <id> --repo MusiCrazyJavier/pictoamigos --exit-status
 - **`pkill -f <patrón>`** mata el propio shell si el patrón aparece en la
   línea de comando.
 - **Heredocs `<<'EOF'`** a veces fallan al cerrar → preferible Python.
+- **`js/data/fonemas.js` NO se regenera desde `sonidos.js`** (E3: ese mapa está
+  vacío y la herramienta lo sabe — lee los vocabularios y tiene guardián de
+  regresiones). Regenerarlo con la fuente equivocada borraría los fonemas y la
+  app quedaría muda.
+- **No regeneres `dist/` con la app dev abierta**: `tauri dev` la sirve desde
+  ahí y cambiarle los ficheros debajo rompe su carga (la app deja de hablar).
+  Cierra la ventana, corre `preparar-dist` y vuelve a lanzarla.
 - **Listas huérfanas en `tools/*.txt`**: son COLAS de trabajo, no fuentes de
   verdad. `preparar-dist.mjs` filtraba los MP3 con `tools/audios-catalogo.txt`
   (ninguna herramienta la regeneraba): con los +4.247 sinónimos le faltaban

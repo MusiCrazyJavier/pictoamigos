@@ -224,7 +224,11 @@ window.Voz = (function () {
     kittenPendiente = true;
     const soltar = () => { if (orden === contadorReproduccion) kittenPendiente = false; };
     try {
-      let url = cacheKitten[t];
+      /* La caché va POR VELOCIDAD: sin eso, cambiar el ajuste no se notaría
+         en las palabras ya dichas (se reproduciría siempre la primera
+         versión, sintetizada con la velocidad antigua). */
+      const clave = t + "\u0000" + Number(cfg.velocidad || 1).toFixed(2);
+      let url = cacheKitten[clave];
       if (!url) {
         if (!(await cargarFonemas())) { soltar(); return false; }
         const chunks = window.FONEMAS[t];
@@ -233,7 +237,7 @@ window.Voz = (function () {
           { chunks, velocidad: cfg.velocidad });
         url = URL.createObjectURL(new Blob([new Uint8Array(wav)],
                                            { type: "audio/wav" }));
-        cacheKitten[t] = url;
+        cacheKitten[clave] = url;
       }
       soltar();
       if (orden !== contadorReproduccion) return true;   // ya se pidió otra
@@ -260,11 +264,18 @@ window.Voz = (function () {
     const t = String(texto || "").trim();
     if (!t || !cfg.activado) return;
 
-    // SECCIÓN: VOZ-LOCAL-KITTEN — origen local; si algo falla, se sigue con
-    // la cadena de siempre (hablarNormal: MP3 → voz del sistema).
-    if (cfg.modo === "kitten" && ES_TAURI) {
+    /* SECCIÓN: VOZ-LOCAL-KITTEN — E3 (sin MP3): en la app la voz ES el
+       modelo local, cualquier modo salvo «sistema» explícito. Si la
+       síntesis falla (texto sin fonemas): en escritorio NO se recurre a
+       la voz del sistema (WebKitGTK puede bloquear la ventana) y en
+       Android sí, como reserva. En el navegador sigue hablarNormal(). */
+    if (ES_TAURI && cfg.modo !== "sistema") {
       window.Diag && Diag("hablar(kitten): " + t);
-      hablarKitten(t).then(ok => { if (!ok) hablarNormal(t); });
+      hablarKitten(t).then(ok => {
+        if (ok) return;
+        if (EN_ESCRITORIO) avisarSinVoz();
+        else hablarNormal(t);
+      });
       return;
     }
     hablarNormal(t);
@@ -400,10 +411,14 @@ window.Voz = (function () {
       const g = JSON.parse(localStorage.getItem("pictoamigos.voz") || "null");
       if (g) cfg = Object.assign(cfg, g);
     } catch (e) {}
-    // App de escritorio: voz incluida por defecto (a menos que el usuario
-    // haya elegido expresamente otra cosa). Ver EN_ESCRITORIO.
-    if (EN_ESCRITORIO && cfg.modo === "auto" && cfg.modoElegido !== true) {
-      cfg.modo = "local";
+    /* E3 (sin MP3): en la app solo hay DOS orígenes — «kitten» (el modelo
+       local empaquetado, que es además el DEFECTO) y «sistema». En el
+       navegador: «auto» y «sistema». La vieja opción «local» (voz de la
+       app = MP3) se migra aquí para que nadie se quede en silencio. */
+    if (ES_TAURI) {
+      if (cfg.modo !== "sistema") cfg.modo = "kitten";
+    } else if (cfg.modo === "local") {
+      cfg.modo = "auto";
     }
   }
 

@@ -12,7 +12,9 @@
    doble clic) para que el modo offline active.
    ========================================================================== */
 
-const CACHE_VERSION = "pictoamigos-v29";   // v29: Fase C — Agendas «Primero – Después» + módulo
+const CACHE_VERSION = "pictoamigos-v30";   // v30: Fase E3 — sin MP3 (la voz es el modelo
+                                             //      local KittenTTS; la web, la del dispositivo)
+                                             // v29: Fase C — Agendas «Primero – Después» + módulo
                                            //      Emociones/calma (js/data/agendas.js)
 const CACHE = CACHE_VERSION;
 

@@ -890,25 +890,26 @@ window.Pantallas = (function () {
     filaOrigen.innerHTML = `<span>Origen de la voz</span>`;
     const selector = document.createElement("select");
     selector.className = "selector-voz";
-    const origenes = [
-      ["auto", "Automática (recomendada)"],
-      ["local", "Voz de la app (incluida)"]
-    ];
-    // SECCIÓN: VOZ-LOCAL-KITTEN (Fase E1b): el modelo empaquetado solo
-    // existe en la app (Tauri); en el navegador ni se ofrece.
-    if (Voz.tauri) {
-      origenes.push(["kitten", "Voz local (sintetizada en el dispositivo)"]);
-    }
-    origenes.push(["sistema", "Voz del dispositivo"]);
+    /* E3 (sin MP3): la vieja opción «Voz de la app (incluida)» ya no
+       existe. En la app: la VOZ LOCAL (el modelo empaquetado, defecto) o la
+       voz del dispositivo. En el navegador: Automática (hoy = voz del
+       dispositivo; KittenTTS llegará a la web con onnxruntime-web) o la
+       voz del dispositivo. SECCIÓN: VOZ-LOCAL-KITTEN. */
+    const origenes = Voz.tauri
+      ? [["kitten", "Voz local (recomendada)"],
+         ["sistema", "Voz del dispositivo"]]
+      : [["auto", "Automática (recomendada)"],
+         ["sistema", "Voz del dispositivo"]];
     origenes.forEach(([valor, texto]) => {
       const op = document.createElement("option");
       op.value = valor; op.textContent = texto;
       selector.appendChild(op);
     });
-    selector.value = Voz.config.modo || "auto";
+    const defecto = Voz.tauri ? "kitten" : "auto";
+    selector.value = Voz.config.modo || defecto;
     // modo guardado que no está disponible aquí (p. ej. kitten en el navegador)
     if (!Array.from(selector.options).some(o => o.value === selector.value)) {
-      selector.value = "auto";
+      selector.value = defecto;
     }
     selector.addEventListener("change", () => {
       Voz.configurar({ modo: selector.value });
@@ -924,15 +925,17 @@ window.Pantallas = (function () {
     if (Voz.config.modo === "kitten") {
       estadoFila.textContent =
         "Voz local: el modelo KittenTTS (incluido, unos 10 MB) sintetiza la voz " +
-        "en el dispositivo: sin MP3 ni internet, con reserva a la voz incluida.";
+        "en el dispositivo: sin MP3 ni internet.";
     } else if (estadoVoz.enEscritorio) {
       estadoFila.textContent =
-        "App de escritorio: se usa la voz incluida (MP3) porque consultar la voz " +
-        "del sistema puede bloquear la ventana. Puedes cambiarlo en «Origen de la voz».";
+        "App de escritorio: se recomienda la «Voz local»; consultar la voz " +
+        "del sistema puede bloquear la ventana.";
     } else {
       estadoFila.textContent = estadoVoz.vocesSistema > 0
-        ? `Este dispositivo tiene ${estadoVoz.vocesSistema} voz(es) en español. La app incluye ${estadoVoz.audiosLocales} audios de respaldo.`
-        : `Este dispositivo no tiene voces en español: se usarán los ${estadoVoz.audiosLocales} audios incluidos en la app.`;
+        ? `Este dispositivo tiene ${estadoVoz.vocesSistema} voz(es) en español: ` +
+          "la web usa la voz del dispositivo."
+        : "Este dispositivo no tiene voces en español instaladas: la web quedará " +
+          "sin voz (en la app instalada sí la hay, con la «Voz local»).";
     }
 
     /* ======================================================================
@@ -1286,24 +1289,26 @@ window.Pantallas = (function () {
       </div>
 
       <div class="ficha-credito">
-        <h3>Voz de la app</h3>
-        <p>Síntesis de voz con <strong>Piper TTS</strong> (GPL-3.0), que genera los
-        MP3 incluidos en <code>audio/</code>.</p>
-        <ul class="lista-credito">
-          <li><strong>es_MX-claude-high</strong> — voz de la app · dataset <em>apache-2.0</em></li>
-          <li>es_MX-ald-medium · dataset <em>Unlicense</em></li>
-          <li>es_AR-daniela-high · dataset <em>CC BY-SA 4.0</em></li>
-          <li>es_ES-sharvard-medium · dataset <em>CC BY 3.0</em></li>
-          <li>es_ES-davefx-medium · dataset <em>CC0</em></li>
-        </ul>
-        <p class="nota-ajustes">Respaldo si Piper no está instalado: espeak-ng (GPL-3.0).</p>
-      </div>
+          <h3>Voz de la app</h3>
+          <p>La voz se sintetiza <strong>en el dispositivo</strong> con
+          <strong>Kitten TTS 2 Nano · Sofia</strong> — pesos <em>Apache-2.0</em>
+          (© Kitten ML), incluidos en el instalador (~10 MB). Los fonemas
+          (español de México, es-419) se precalcularon con
+          <strong>espeak-ng</strong> (GPL-3.0) al compilar la app:
+          espeak-ng <strong>no se distribuye</strong> con ella.</p>
+          <p class="nota-ajustes">La versión web usa la voz del dispositivo.
+          Históricamente la voz venía en MP3 generados con <strong>Piper
+          TTS</strong> (es_MX-claude-high, dataset <em>apache-2.0</em>): se
+          retiraron en la Fase E3 y Piper sigue como herramienta en
+          <code>tools/generar-audios.py</code>.</p>
+        </div>
 
       <div class="ficha-credito">
         <h3>Modelos de inteligencia artificial</h3>
         <p class="subtitulo">Usados por la app:</p>
         <ul class="lista-credito">
-          <li><strong>Piper TTS · es_MX-claude-high</strong> — síntesis de voz neuronal (TTS).</li>
+          <li><strong>Kitten TTS 2 Nano int4 · Sofia</strong> (Kitten ML) —
+              síntesis de voz neuronal en el dispositivo (TTS) · <em>Apache-2.0</em>.</li>
           <li><strong>Vosk / Kaldi · vosk-model-small-es-0.3</strong> — reconocimiento de voz (ASR) · Apache 2.0.</li>
           <li><strong>Vosk-Browser</strong> — compilación WebAssembly de Vosk · Apache 2.0 (Ciaran O'Reilly; bindings WASM originales de Denis Treskunov).</li>
           <li><strong>Stable Diffusion XL base 1.0</strong> (Stability AI) — generó las12

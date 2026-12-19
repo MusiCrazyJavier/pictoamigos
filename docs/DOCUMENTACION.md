@@ -41,12 +41,12 @@ REGLAS A RESPETAR:
 | **DATOS-FRASES** | `js/data/frases.js` | Las 12 frases de 3–4 palabras de la sección «Formar Frases». |
 | **DATOS-CUERPO-Y-SEGURIDAD** | `js/data/cuerpo.js` | ⚠ **Sección restringida, desactivada por defecto**: Mi cuerpo · Higiene · Público y privado · Límites y seguridad · Pubertad. |
 | **DATOS-AGENDAS-Y-CALMA** | `js/data/agendas.js` | Fase C: `AGENDAS_PLANTILLA` (5 rutinas de ejemplo de «Primero – Después», todas con palabras de `PICTOS` para que tengan imagen y MP3 en **cualquier** paquete) y `EMOCIONES`: `palabras` (las9), `respira` (las6 que piden pausa de respiración), **`estrategias`** (tabla POR EMOCIÓN con4 estrategias cada una —o3 en «cansado»—) y `calma` (las5 de respaldo si a una emoción le falta la suya). **Origen de la tabla: marcos reconocidos adaptados al vocabulario Básico** — Zones of Regulation (zona azul/amarilla/verde), apoyos de calma del ámbito TEA (abrazo, contarle a un adulto, ayuda) y la ESE de preescolar—; **NO es una lista de la SEP** (verificado: la SEP no publica una por emoción; su «ABC de las emociones» es para14-18 años). Lo único SEP y verificado sigue siendo el FILTRO-SEP. Todas las palabras tienen picto y MP3 en el Básico. Solo datos, sin lógica. Las agendas del adulto NO viven aquí: van en `localStorage` (`pictoamigos.agendas`). |
-| **SONIDOS-LOCALES** | `js/data/sonidos.js` | Mapa `texto → MP3 incluido` (13 509 audios: Básico + Medio + todo el catálogo). Se genera solo; **no editar a mano**. |
+| **SONIDOS-LOCALES** | `js/data/sonidos.js` | Mapa `texto → MP3 incluido`. **VACÍO desde la Fase E3** (sin MP3: la voz es el modelo local); solo lo rellena la E2 con las excepciones de Pocket TTS. Se genera solo; **no editar a mano**. |
 | **GENERADOR-DE-AUDIOS** | `tools/generar-audios.py` | Regenera los MP3 de voz con **Piper (la voz de la app)**, Kokoro o espeak-ng; verifica con Vosk y corrige palabras raras. `--sin-borrar` añade sin tocar los existentes, `--desde-fichero` lee `tools/audios-nuevos.txt`. |
 | **CORRECCIONES-DE-VOZ** | `tools/pronunciacion.json` | Grafía/velocidad alternativa por palabra cuando el motor la pronuncia mal (la busca y la guarda `--probar`). |
 | **AUDIOS-NUEVOS** | `tools/audios-nuevos.txt` | Lista de palabras del nivel Medio que aún no tienen MP3. La escribe `tools/niveles-arasaac.py` y se la come `generar-audios.py --desde-fichero`. |
-| **VOZ-LOCAL-KITTEN** | `js/audio.js` + `src-tauri/src/voz.rs` | Fase **E1b**: tercer origen de voz. `Voz.hablar()` → si `cfg.modo === "kitten"` y es Tauri → `hablarKitten()`: trae `js/data/fonemas.js` bajo demanda, llama al comando Tauri **`sintetizar(chunks, velocidad)`** (sesión ONNX en Estado, modelo int4 embebido con `include_bytes!` + `commit_from_memory`) y reproduce el WAV en el MISMO `<audio>` que los MP3. Reserva: kitten → MP3 → voz del sistema. `kittenPendiente` evita que `hablarSecuencia` se salte palabras con la latencia de la invocación; `detener()` invalida lo que esté en vuelo. Ajustes → Origen de la voz: la opción **«Voz local» solo aparece en la app** (`Voz.tauri`). Tests: `cargo test --lib` (sintetiza de verdad, ~2 s). |
-| **GENERADOR-DE-FONEMAS** | `tools/fonemas.py` | Fase **E1a** (Voz sin MP3): escribe `js/data/fonemas.js` (**GENERADO**, no editar) con los tokens de fonemas de KittenTTS2 para los13.509 textos de `sonidos.js`. Fonematiza con espeak-ng **es-419** — el default de kittenml es `"es"` (España): **no cambiarlo**, así coinciden con los MP3 de la batería—. Reproduce el contrato exacto de `model.py::_tokens` (`[0] + ids + [10,0]`) y su cabecera documenta TODO el contrato para el puerto a Rust/WASM (ONNX int4 opset21/ORT≥1.20, estilo `sofia.npy` fila `min(L-1,509)`, recortes por `dur`, fades5 ms, `GAP_S`0,15 s,24 kHz). Regenerar: `uv run --with kittenml python tools/fonemas.py`. Va en todos los paquetes pero **NO en `index.html`**: se carga bajo demanda con la «Voz local» (E1b). |
+| **VOZ-LOCAL-KITTEN** | `js/audio.js` + `src-tauri/src/voz.rs` | Fase **E1b**; desde la **E3 es LA VOZ DE LA APP**: en Tauri cualquier modo salvo «sistema» explícito va por aquí (el defecto guardado es `kitten`). `Voz.hablar()` → si `ES_TAURI && cfg.modo !== "sistema"` → `hablarKitten()`: trae `js/data/fonemas.js` bajo demanda, llama al comando Tauri **`sintetizar(chunks, velocidad)`** (sesión ONNX en Estado, modelo int4 embebido con `include_bytes!` + `commit_from_memory`) y reproduce el WAV en el MISMO `<audio>` que los MP3. Reserva: kitten → MP3 → voz del sistema. `kittenPendiente` evita que `hablarSecuencia` se salte palabras con la latencia de la invocación; `detener()` invalida lo que esté en vuelo. Ajustes → Origen de la voz: la opción **«Voz local» solo aparece en la app** (`Voz.tauri`). Tests: `cargo test --lib` (sintetiza de verdad, ~2 s). |
+| **GENERADOR-DE-FONEMAS** | `tools/fonemas.py` | Fase **E1a**: escribe `js/data/fonemas.js` (**GENERADO**, no editar) con los tokens de fonemas de KittenTTS2 para los13.518 textos de los **vocabularios** (pictos, cuerpo, niveles, medio, catálogo + literales). **NO usa `sonidos.js`**: desde la E3 está vacío y usarlo como fuente borraría los fonemas (el script lo protege con un guardián de regresiones). Fonematiza con espeak-ng **es-419** — el default de kittenml es `"es"` (España): **no cambiarlo**, así coinciden con los MP3 de la batería—. Reproduce el contrato exacto de `model.py::_tokens` (`[0] + ids + [10,0]`) y su cabecera documenta TODO el contrato para el puerto a Rust/WASM (ONNX int4 opset21/ORT≥1.20, estilo `sofia.npy` fila `min(L-1,509)`, recortes por `dur`, fades5 ms, `GAP_S`0,15 s,24 kHz). Regenerar: `uv run --with kittenml python tools/fonemas.py`. Va en todos los paquetes pero **NO en `index.html`**: se carga bajo demanda con la «Voz local» (E1b). |
 | **GENERADOR-DE-PICTOGRAMAS** | `tools/preparar-pictos.py` | Convierte PNG de pictogramas a WebP sin pérdida (300 px; 500 px solo para FRASES). |
 | **DESCARGA-ARASAAC** | `tools/descargar-pictos-arasaac.py` | Descarga el catálogo completo de ARASAAC (recorre los IDs del CDN) y lo deja en WebP (14 079 imágenes, 107 MB en `pictos/`). |
 | **CATALOGO-ARASAAC** | `tools/catalogo-arasaac.py` | Baja los **metadatos** de cada pictograma descargado (palabra, sinónimos, categorías, marca CAA) a `pictos/nombres.jsonl`. Reanudable. |
@@ -54,7 +54,7 @@ REGLAS A RESPETAR:
 | **REVISIÓN-DE-IMÁGENES** | `tools/revision-cuerpo.py` | Genera la página para que un adulto revise los pictogramas de la sección restringida. |
 | **GENERADOR-DE-ESCENAS** | `tools/generar-escenas.py` | Genera la imagen GRANDE de cada frase de **Formar Frases** (`escenas/fXX.webp`) con **ComfyUI + SDXL** y les pone el fondo en blanco puro. El estilo está fijado en la constante `ESTILO` (plano, colores sólidos, trazo grueso, un solo personaje, sin fondo); `NEGETIVO` evita bocetos a lápiz, escenas recargadas y segundo personaje. Uso: `python3 tools/generar-escenas.py` (las que faltan), `--f03` (una), `--todo` (regenerar todas). Requiere ComfyUI con API en `:8188` y `sd_xl_base_1.0.safetensors` en `checkpoints/` (**no se versiona**,6,9 GB fuera del repo). La hoja de revisión es `escenas/todas.html` (los `.html` de `escenas/` **no van al paquete**, lo filtra `preparar-dist.mjs`). |
 | **GENERADOR-DE-PICTOS-IA** | `tools/generar-pictos-ia.py` | Genera con **ComfyUI + SDXL** (mismo flujo que las escenas, se reutiliza su cliente) los **pictogramas que ARASAAC no tiene**: frijoles, agua de sabor, Día de Muertos, colación, tianguis y peinarse. Salen en `pictos/99000X_300.webp` (300×300, fondo blanco con `a_blanco`). **Ids reservados 990000+**: los de ARASAAC van por debajo de40000, así que no pueden chocar; van en el bloque `PICTOS-GENERADOS-CON-IA` de `js/data/pictos.js`. Uso: `--lista` (qué falta), `--frijoles` (uno), por defecto (los que faltan), `--todo`. Después hay que añadirlos a un nivel y generar su MP3 (`generar-audios.py --solo`). Licencia: Open RAIL++-M, no reclama derechos sobre la salida. |
-| **EMPACADO-TAURI** | `src-tauri/` + `tools/preparar-dist.mjs` | Versión de escritorio/móvil (Tauri v2) que no depende de un navegador. `preparar-dist.mjs --nivel` elige qué contenido va dentro; `tauri.conf.json` fija **`--nivel completo`** (catálogo ARASAAC entero: 14.090 imágenes + 9.272 audios). |
+| **EMPACADO-TAURI** | `src-tauri/` + `tools/preparar-dist.mjs` | Versión de escritorio/móvil (Tauri v2) que no depende de un navegador. `preparar-dist.mjs --nivel` elige qué contenido va dentro; `tauri.conf.json` fija **`--nivel completo`** (catálogo ARASAAC entero: 14.096 imágenes, **sin MP3** desde E3). |
 | **MOTOR-DE-VOZ** | `js/audio.js` | Todo el sonido: voz incluida (MP3) y voz del dispositivo (Web Speech API), velocidad, campanita. **En la app de escritorio (Tauri) usa solo los MP3** por `EN_ESCRITORIO`, para evitar bloqueos de WebKitGTK. |
 | **COMPONENTES-UI** | `js/ui.js` | Tarjetas, botones, imágenes con respaldo, avisos y barajado. |
 | **PANTALLAS** | `js/screens.js` | Contenido y lógica de las10 pantallas: home, nivel, frases, catalogo, pizarra, imprimir, agendas, emociones, ajustes y créditos (ver subsecciones abajo). |
@@ -79,7 +79,7 @@ REGLAS A RESPETAR:
 | **PANTALLA-NIVEL** | Rejilla de pictogramas que suenan al tocarlos (para cambiar de nivel se vuelve al menú con la casita). |
 | **PRACTICA-DE-PRONUNCIACION** | Botón de micrófono de cada tarjeta: escucha, compara, felicita o pide repetir. |
 | **PANTALLA-FRASES** | Lógica de «arma la frase»: imagen, huecos, opciones, acierto/error, frase completa. |
-| **PANTALLA-AJUSTES** | Agrupado en **6 bloques con título** (**BLOQUES-DE-AJUSTES**): Modo de uso · Contenido · Secciones con supervisión de adulto · Voz y sonido · Micrófono · Acerca de. Dentro van el nivel (Básico/Medio/Avanzado), la densidad de tarjetas, la velocidad y el **origen de la voz** (Automática · Voz de la app · **Voz local KittenTTS**, solo en la app · Voz del dispositivo), el micrófono y el sonido. |
+| **PANTALLA-AJUSTES** | Agrupado en **6 bloques con título** (**BLOQUES-DE-AJUSTES**): Modo de uso · Contenido · Secciones con supervisión de adulto · Voz y sonido · Micrófono · Acerca de. Dentro van el nivel (Básico/Medio/Avanzado), la densidad de tarjetas, la velocidad y el **origen de la voz** (en la app: **Voz local KittenTTS, defecto** · Voz del dispositivo; en la web: Automática · Voz del dispositivo), el micrófono y el sonido. |
 | **AJUSTE-DE-CONTENIDO** | Pastilla dividida en tres (**Básico · Medio · Avanzado**) al principio de Ajustes: cuántas palabras enseña la app. Básico viene elegido por defecto y se guarda en el dispositivo. |
 | **BUSCADOR-DE-CATALOGO** | Pantalla «catalogo»: caja de texto + rejilla con las palabras del catálogo de ARASAAC que empiezan igual. Solo aparece en el nivel **Avanzado**. |
 | **PANTALLA-CREDITOS** | Autoría (Francisco Javier Fuentes Rodriguez), licencias de ARASAAC/piper/Vosk y **CREDITOS-DE-IA**. Botón «Créditos y licencias» al final de Ajustes. |
@@ -469,34 +469,33 @@ export PATH="$JAVA_HOME/bin:$HOME/.cargo/bin:$ANDROID_HOME/platform-tools:$PATH"
   ```bash
   node tools/preparar-dist.mjs --nivel completo   # el que compila Tauri: catálogo entero dentro
   node tools/preparar-dist.mjs --nivel avanzado   # sin las imágenes del catálogo (~93 MB menos)
-  node tools/preparar-dist.mjs --nivel medio      # además sin la voz del catálogo (~106 MB menos)
+  node tools/preparar-dist.mjs --nivel medio      # además sin el mapa del catálogo
   node tools/preparar-dist.mjs --nivel basico     # paquete ligero (solo el Básico)
   ```
 
   | Paquete | Pictogramas | Audios MP3 | Modelo Vosk | `dist/` | ficheros |
   |---|---|---|---|---|---|
-  | Completo (**el del instalador**) | 14.090 (107,0 MB) | 9.272 (106,0 MB) | 32,9 MB | **252,1 MB** | 23.388 |
-  | Avanzado | 1.979 (13,7 MB) | 9.272 (106,0 MB) | 32,9 MB | 158,8 MB | 11.276 |
-  | Medio | 1.979 (13,7 MB) | 2.075 (18,7 MB) | 32,9 MB | 71,3 MB | 4.078 |
-  | Básico | 219 (1,2 MB) | 311 (2,8 MB) | 32,9 MB | 42,8 MB | 553 |
+  | Completo (**el del instalador**) | 14.096 | **0** (E3: la voz es el modelo local) | 32,9 MB | **156,4 MB** | 14.140 |
+  | Avanzado | 1.985 | 0 | 32,9 MB | 63,1 MB | 2.029 |
+  | Medio | 1.985 | 0 | 32,9 MB | 62,8 MB | 2.028 |
+  | Básico | 225 | 0 | 32,9 MB | 50,3 MB | 267 |
 
   Se empaqueta el nivel **Completo** a propósito: la idea es que un niño pueda usar la app
-  **sin internet sin límites** — ver y oír cualquiera de las ~9.200 palabras que la app sabe
+  **sin internet sin límites** — ver y oír cualquiera de las ~11.400 palabras que la app sabe
   buscar. Dos motivos por los que el tamaño no es negociable aquí:
 
-  - En la app de escritorio la voz sale **solo de los MP3 incluidos** (`js/audio.js`: en
-    escritorio no se llama a `speechSynthesis` para no bloquear WebKitGTK). El modelo de
-    `modelos/` es de *reconocer* el habla, **no de sintetizarla**: no puede decir una palabra
-    que no tenga MP3.
+  - Tras la **E3 no hay MP3**: la voz la sintetiza el modelo **local KittenTTS2** dentro del
+    dispositivo (en escritorio no se llama a `speechSynthesis` para no bloquear WebKitGTK; el
+    modelo de `modelos/` es de *reconocer* el habla —Vosk—, no de sintetizarla). Lo que SÍ
+    tiene que venir dentro son las **imágenes**: sin red, sin CDN.
   - `js/ui.js` (imagenPicto) siempre intenta primero `pictos/{id}_300.webp` y solo salta al CDN
     si ese fichero no está. Con el paquete Completo **no queda ninguna palabra sin imagen
-    local**: comprobado sobre el `dist/`, los 9.176 IDs que mencionan los vocabularios tienen
-    su WebP, los 9.272 MP3 que promete `sonidos.js` existen y de las 9.162 palabras solo una
-    no tiene audio (el signo «:», que Piper no sintetiza y la app no pronuncia).
+    local**: comprobado sobre el `dist/`, los IDs que mencionan los vocabularios tienen su
+    WebP (14.096 imágenes) y `fonemas.js` cubre los 13.518 textos que la app puede hablar.
 
-  El precio es un instalador de unos **240 MB** (en la build v0.2.0 se vio `dist/` 71,3 MB
-  → `.msi` 67,7 MB, factor ~0,95). Si alguna vez hace falta repartir la app en una red lenta,
-  `--nivel avanzado` deja la misma voz y recorta solo las imágenes (158,8 MB).
+  El precio es un instalador de unos **150 MB** (el `dist/` completo mide 156,4 MB; en la
+  build v0.2.0 se vio un factor ~0,95 al `.msi`). Si hace falta repartir la app en una red
+  lenta, `--nivel avanzado` recorta solo las imágenes (63,1 MB).
 
 ---
 
@@ -641,7 +640,7 @@ App Autismo/
 ├── manifest.json            PWA-IDENTIDAD
 ├── sw.js                    PWA-OFFLINE
 ├── README.md
-├── audio/                   SONIDOS-LOCALES (9.272 MP3 de voz, generados)
+├── audio/                   SONIDOS-LOCALES (vacío desde E3; LEEME.md explica la E2)
 ├── pictos/                  pictogramas ARASAAC en WebP (14.079 + LEEME.txt + ids.txt
 │                            + nombres.jsonl: palabra y categoría de cada ID)
 ├── modelos/                 MODELO-DE-VOZ (Vosk español, 34 MB, sin conexión)

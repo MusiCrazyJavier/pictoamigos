@@ -212,6 +212,19 @@ for (const elemento of INCLUIR) {
   elementos++;
 }
 
+/* modelos/: solo archivos, sin caché de herramientas --------------
+   El modelo de Vosk DESCOMPRIMIDO (vosk-model-small-es-0.3/, 53 MB) es
+   caché local de las herramientas: la app usa el .tar.gz (js/mic.js →
+   RUTA_MODELO) y en la CI ni siquiera existe. Sin este filtro, una máquina
+   de desarrollo que haya descomprimido el modelo sube 53 MB de más a cada
+   paquete. */
+for (const hijo of readdirSync(join(DESTINO, "modelos"))) {
+  if (hijo === "vosk-model-small-es-0.3") {
+    rmSync(join(DESTINO, "modelos", hijo), { recursive: true, force: true });
+    console.log("  fuera del paquete: modelos/vosk-model-small-es-0.3/ (la app usa el .tar.gz)");
+  }
+}
+
 /* escenas/ solo lleva IMÁGENES .webp: las vistas de prueba (muestra.html,
    todas.html, candidatas.html), la carpeta candidatas/ y los PNG de edición
    (f05-para-editar.png) son material de desarrollo y no deben ir dentro de
@@ -284,6 +297,7 @@ const mp3Catalogo = (NIVEL === "avanzado" || NIVEL === "completo") ? new Set() :
 mkdirSync(join(DESTINO, AUDIO), { recursive: true });
 let audios = 0, audiosOmitidos = 0;
 for (const archivo of readdirSync(join(RAIZ, AUDIO))) {
+  if (!archivo.endsWith(".mp3")) continue;   // LEEME.md: no es audio (E3)
   if (mp3Medio.has(archivo) || mp3Catalogo.has(archivo)) { audiosOmitidos++; continue; }
   copyFileSync(join(RAIZ, AUDIO, archivo), join(DESTINO, AUDIO, archivo));
   audios++;

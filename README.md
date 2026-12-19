@@ -117,9 +117,10 @@ familias en esta situación, y por eso **me comprometo públicamente** a que est
   se prepara, se muestra un indicador (nunca más de 6 s; sin internet también sale).
 - **Pictogramas incluidos en el paquete** (`pictos/`): salen al instante y
   **funcionan sin internet**. El instalador lleva el **catálogo completo de ARASAAC**
-  (14.095 imágenes, 137 MB) y todos los audios (13.508 MP3, 189 MB), para que el niño pueda ver
-  y oír cualquier palabra sin conexión. La versión ligera
-  (`node tools/preparar-dist.mjs --nivel basico`) lleva 226 imágenes y 336 audios; en
+  (14.096 imágenes, 137 MB) y la **voz local** (modelo KittenTTS2 de ~10 MB): el niño
+  ve y oye cualquier palabra sin conexión y **sin MP3** — la voz se sintetiza en el
+  dispositivo. La versión ligera
+  (`node tools/preparar-dist.mjs --nivel basico`) lleva 226 imágenes; en
   ese caso lo que falte se pide al CDN de ARASAAC (y se queda guardado) y, si no hay
   red, queda el texto.
 - **HOME** con los niveles: Familia · Necesidades · Colores · Formas · Números · Animales · Comidas · Emociones · Ropa · Escuela · **Comunicación** (con los pronombres) + **Formar Frases**. **Una tarjeta por tema**: al activar Medio o Avanzado las palabras nuevas se **suman dentro** de su sección (p. ej. *Animales* pasa de12 a40) en vez de abrir una segunda tarjeta igual.
@@ -128,13 +129,11 @@ familias en esta situación, y por eso **me comprometo públicamente** a que est
   catálogo de ARASAAC (con su voz) y **Avanzado** añade un **buscador** con las ~11.400 restantes (incluidos sus sinónimos).
 - **Modo Alumno / Docente** (en **Ajustes**, con pregunta de adulto): en **Alumno** el menú es tal y como lo ve el niño; en **Docente** aparece un filtro con los **4 Campos Formativos de la Nueva Escuela Mexicana** (Lenguajes · Saberes y Pensamiento Científico · Ética, Naturaleza y Sociedades · De lo Humano y lo Comunitario) para agrupar los mismos temas y encuadrarlos en la planeación. La clasificación es **orientativa**: la SEP no publica un mapeo oficial de tema → campo.
 - **Tamaño de las tarjetas ajustable**: en **Ajustes → Contenido** se puede pedir **1, 2 o 3 pictogramas por fila** en los niveles (para baja visión o dificultad motriz).
-- **Tres orígenes de voz** en **Ajustes → Origen de la voz**: la voz de la app (MP3 incluidos),
-  **la voz local** —solo en el instalador—, que sintetiza con el modelo **KittenTTS2 (10 MB
-  incluidos)** en el dispositivo sin necesidad de MP3 ni de internet, y la voz del dispositivo.
-  Además, **cada pictograma se pronuncia** al tocarlo: la app incluye los audios en español de
-  **todas** las palabras que puede mostrar el nivel Avanzado (**13.508 MP3**, generados con
-  **Piper TTS**, voz neuronal), así que suenan aunque el dispositivo no tenga voces
-  instaladas ni internet. En el navegador también puede usar la voz del dispositivo.
+- **Voz sintetizada en el dispositivo**: en la **app instalada** habla el modelo
+  **KittenTTS2 (10 MB incluidos)**: genera la voz de **todas** las palabras al momento,
+  **sin MP3 ni internet** (*Ajustes → Origen de la voz*; también puede elegirse la voz
+  del dispositivo). En la **web** usa la voz del navegador. **Cada pictograma se
+  pronuncia** al tocarlo aunque el dispositivo no tenga voces instaladas ni red.
 - **Micrófono en cada tarjeta** para practicar la pronunciación: el niño dice la palabra, la app la compara y, si acierta, sale una **animación de felicitación** («¡Muy bien!» con estrellas). Si falla, una burbuja suave «¡Otra vez!» y vuelve a pronunciar la palabra. **Nunca hay castigos ni errores en rojo.**
   - Dos motores: el del navegador (0 MB) y, si no hay internet o el navegador no lo permite, un **modelo pequeño sin conexión de 34 MB** incluido en `modelos/`.
   - Exigencia ajustable (Fácil / Normal / Estricto) en **Ajustes**.
@@ -165,7 +164,7 @@ familias en esta situación, y por eso **me comprometo públicamente** a que est
 - **Botón de inicio (casita)** en la cabecera: vuelve al menú principal desde cualquier pantalla. (Los gestos de deslizar se eliminaron: cambiaban de pantalla sin querer.)
 - **Tarjetas amigables** de esquinas redondeadas, fondos claros, sin parpadeos ni estímulos que distraigan.
 - **PWA**: se instala como app en el móvil/tablet. Funciona **sin internet con lo
-  que ya hayas usado** (pictogramas abiertos y audios reproducidos se quedan en la
+  que ya hayas usado** (los pictogramas abiertos se quedan en la
   caché del navegador); el **catálogo completo** solo va dentro de los instaladores.
 
 ---
@@ -228,7 +227,7 @@ js/main.js            CONTROLADOR-PRINCIPAL
 js/data/pictos.js     DATOS-PICTOGRAMAS    js/data/niveles.js  DATOS-NIVELES
 js/data/frases.js     DATOS-FRASES        js/data/predictivo.js DATOS-PREDICTIVO
 js/data/version.js    VERSIÓN (la reescribe preparar-dist)
-audio/                MP3 de la voz         pictos/         PICTOS ARASAAC
+audio/                (vacío: excepciones E2) pictos/         PICTOS ARASAAC
 modelos/              Vosk sin conexión     tools/          scripts de build
 servidor-https.sh/.bat/.py   SERVIDOR-LOCAL-HTTPS (web por LAN con micrófono)
 ```
@@ -268,7 +267,8 @@ misma licencia. Ver `docs/INVESTIGACION.md` §5.
 |---|---|
 | Código de la app | **GPL-3.0-or-later** (`LICENSE`) |
 | Pictogramas ARASAAC | **CC BY-NC-SA** (no comercial + atribución + compartir igual) |
-| Audios MP3 generados | derivados de las voces Piper (ver licencia de cada voz) |
+| Voz local (Kitten TTS 2 Nano · Sofia) | **Apache-2.0** (© Kitten ML): los pesos van incluidos en el binario; los fonemas es-419 se generaron con **espeak-ng** (GPL-3.0) solo al compilar y **no se distribuye** |
+| Audios MP3 (solo excepciones E2, si las hay) | derivados de la voz con que se generen (ver `audio/LEEME.md`) |
 | Escenas de «Formar Frases» | generadas con **Stable Diffusion XL base 1.0** (Stability AI) bajo *CreativeML Open RAIL++-M*: esa licencia **no reclama derechos sobre las salidas**, así que las imágenes van con la app (GPL-3.0). El modelo (6,9 GB) **no se distribuye** |
 | Pictogramas generados con IA | mismas imágenes de **SDXL** (ver arriba), generadas con `tools/generar-pictos-ia.py` para6 palabras que ARASAAC no tiene (frijoles, agua de sabor, Día de Muertos, colación, tianguis, peinarse). **No son de ARASAAC**: usan ids **reservados 990000+**, no llevan su cita y el *Día de Muertos* se generó con una **referencia** de *La Catrina* de José Guadalupe Posada (**dominio público**, Wikimedia Commons, en `tools/referencias/`). se distinguen en `js/data/pictos.js` (bloque PICTOS-GENERADOS-CON-IA) |
 | Piper TTS · Vosk · Vosk-Browser · espeak-ng | GPL-3.0 · Apache-2.0 · Apache-2.0 · GPL-3.0 |
@@ -280,26 +280,23 @@ Al redistribuir la app, incluye este `README`, el `LICENSE` y no elimines la cit
 
 ## 🎙 Cambiar la voz de la app
 
-La voz incluida se genera con **Piper TTS** (voz neuronal, gratuita y offline):
+La voz de la **app instalada** la sintetiza el modelo **local KittenTTS2**
+(Apache-2.0, incluido en el binario): **no hay MP3 que regenerar**. Lo que sí se puede:
 
 ```bash
-# 1) Escuchar las voces disponibles y elegir una
-python3 tools/generar-audios.py --muestra
-#    -> abre http://localhost:8137/tools/voces-ejemplo/index.html
+# Regenerar los fonemas de todos los textos (es-419) tras cambiar sonidos.js
+uv run --with kittenml python tools/fonemas.py
 
-# 2) Regenerar los 195 audios con la voz elegida
-python3 tools/generar-audios.py --voz es_MX-claude-high
-
-# 3) Ver las voces instaladas
-python3 tools/generar-audios.py --listar-voces
+# Excepciones (Fase E2): palabras que KittenTTS no pronuncie bien → MP3;
+# la herramienta escribe el fichero Y su entrada en sonidos.js
+python3 tools/generar-audios.py --motor piper --desde-fichero lista.txt
 ```
 
-Voces instaladas (5): `es_MX-claude-high` (masculina, calidad alta · **la actual**),
-`es_MX-ald-medium`, `es_ES-davefx-medium`, `es_ES-sharvard-medium` (femenina España)
-y `es_AR-daniela-high` (femenina Argentina, calidad alta).
-La página de muestras incluye las palabras difíciles (rojo, cruz, gafas, pantalón…)
-para comparar la pronunciación voz por voz.
-Instalación de Piper y de más voces: cabecera de `tools/generar-audios.py`.
+La voz histórica era **Piper TTS** (`es_MX-claude-high`): sus MP3 se
+retiraron en la **Fase E3**; Piper sigue como herramienta en
+`tools/generar-audios.py` (`--muestra`, `--listar-voces`, `--voz …`).
+La web, al no poder ejecutar ONNX, usa la **voz del dispositivo**.
+
 
 ## 💥 Solucionar: «la app de escritorio se cierra sola (al pasar el ratón)»
 
@@ -346,7 +343,7 @@ con el paso exacto (`ERROR: …`), y los errores de JS también se imprimen en c
 **AppImage seteaba un `PYTHONHOME` roto** (Python sin stdlib) que hacía morir a
 `gst-plugin-scan` y obligaba a reescanear los plugins de GStreamer **en cada uso**.
 Se elimina esa variable al arrancar (`src-tauri/src/lib.rs`) y ahora la app
-**precarga los MP3 y calienta el reproductor al abrirse** (`Voz.precargar()`), de
+**precarga (cuando los hay) los MP3 y calienta el reproductor al abrirse** (`Voz.precargar()`), de
 modo que el escaneo de ~6 s ocurre mientras el niño mira la pantalla:
 **clic → sonido ≈ 65 ms** (antes, 9–10 s).
 
@@ -436,7 +433,8 @@ La app ya se compila para Android y la **CI publica el APK en cada release**.
    - Con el móvil por USB: `adb install -r PictoAmigos-<versión>-Android.apk`
 
 **Requisitos:** Android 7.0 o superior (minSdk24) · **arm64** (la inmensa
-mayoría de móviles actuales). Pesa ~250 MB porque lleva **todo el contenido
+  mayoría de móviles actuales). Lleva **todo el contenido dentro** (catálogo
+  completo y modelo de voz local, sin MP3) → funciona sin internet.
 dentro** (catálogo completo,9.272 audios y modelo de voz) → funciona sin internet.
 
 <a id="instalar-linux"></a>
@@ -465,11 +463,11 @@ La primera vez: clic derecho → *Abrir* (aviso de seguridad de macOS).
 | **iOS / macOS** | requiere un Mac con Xcode | `.ipa` / `.dmg` |
 
 - En desarrollo: `python3 -m http.server 8137` y `cargo tauri dev` (abre la app apuntando a ese servidor).
-- Antes de compilar, `tools/preparar-dist.mjs` crea `dist/` con **solo** lo necesario
-  (incluidos los MP3 y el modelo de voz de 34 MB → **funciona sin internet**).
+  - Antes de compilar, `tools/preparar-dist.mjs` crea `dist/` con **solo** lo necesario
+    (catálogo completo, fonemas y modelos: **funciona sin internet**).
 - **Sobre la voz en las apps de escritorio:** ninguna usa los modelos de voz de Chrome.
-  Aquí se usa la **voz incluida (MP3 de Piper)** + la **voz del sistema** + **Vosk**
-  para el micrófono, así que todo funciona **sin conexión** en Tauri.
+    Aquí se usa la **voz local (KittenTTS, empaquetada)** + la **voz del sistema** +
+    **Vosk** para el micrófono, así que todo funciona **sin conexión** en Tauri.
 
 **Para probar la versión web sin instalar nada:**
 
@@ -507,16 +505,17 @@ En **Ajustes → «Créditos y licencias»** (último botón) está la pantalla 
 
 ## 🔊 Solucionar: «no se escucha la voz»
 
-La app tiene **dos fuentes de voz** y elige sola la que funcione:
+La app elige sola la voz que funcione:
 
 1. Entra en **Ajustes** (icono de engranaje) y mira la línea *«Origen de la voz»*:
-   - *«Este dispositivo no tiene voces en español»* → se usarán los MP3 incluidos (correcto).
-   - *«Este dispositivo tiene N voces»* → puedes cambiar entre **Voz de la app** y **Voz del dispositivo**.
+   - En la **app instalada**: *«Voz local»* (recomendada: sin red ni voces del sistema) o *«Voz del dispositivo»*.
+   - En la **web**: *«Automática»* usa la voz del navegador; si avisa de que *«no tiene voces en español»*, la web quedará sin voz (la **app instalada** sí tiene la suya).
 2. Comprueba que no esté en silencio el navegador ni el equipo, y que **Ajustes → Pronunciar al tocar** esté activado.
-3. Si añadiste palabras nuevas sin regenerar los audios, ejecuta:
+3. Si añadiste palabras nuevas, regenera sus fonemas para que la voz local las hable:
    ```bash
-   python3 tools/generar-audios.py     # necesita espeak-ng y ffmpeg
+   uv run --with kittenml python tools/fonemas.py
    ```
+
 4. Tras cualquier cambio, recarga con **Ctrl+F5** (o vacía la caché del navegador).
 
 ## 🎙 Solucionar: «el micrófono no me oye» o «siempre dice ¡Otra vez!»
