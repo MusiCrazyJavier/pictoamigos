@@ -160,6 +160,12 @@ gh run watch <id> --repo MusiCrazyJavier/pictoamigos --exit-status
   documento y se escapan del recorte.
 - **`cs.text-align`** en JS se lee como resta (`cs.text - align`) →
   `cs["text-align"]`.
+- **`window.print()` en Android es un no-op** (wry: `fn print(&self) -> Result<()> { Ok(()) }`) →
+  «Imprimir ahora» no daba error y no imprimía (issue #3). En **escritorio sí imprime**: Tauri
+  reescribe `window.print()` con `plugin:webview|print` (nativo). No se arregla con `<a download>`:
+  en el WebView **tampoco descarga blobs** → usar `plugin:dialog|save` + `plugin:fs|write_file`.
+- **`const invoker = window.__TAURI_INTERNALS__.invoke` se captura al construir la pantalla**: en
+  una prueba, instala el mock de `invoke` **antes** de abrir la pantalla (si no, se queda el viejo).
 - **`git commit -m "…"`** se rompe con las comillas del mensaje →
   escribir el mensaje con Python en `/tmp/…` y `git commit -F fichero`.
 - **`pkill -f <patrón>`** mata el propio shell si el patrón aparece en la

@@ -51,6 +51,13 @@ pub fn run() {
         // Tauri los DESCARTA en silencio (el autor: «las versiones de Android,
         // Windows y AppImage no mandan al repositorio»).
         .plugin(tauri_plugin_opener::init())
+        // SECCIÓN: GUARDAR-PDF — «Guardar como…» (dialog) y escritura (fs) del
+        // botón «Exportar PDF». Sin estos dos, el WebView de la app NO hace
+        // nada con un `<a download>` de un blob (el autor: «PDF guardado:
+        // undefined» y el fichero no aparecía). En Android el selector entrega
+        // un content:// y el fs lo resuelve con el SAF.
+        .plugin(tauri_plugin_dialog::init())
+        .plugin(tauri_plugin_fs::init())
         // Concede el micrófono: necesario para "practicar la pronunciación".
         // (Sin este handler, wry/WebKitGTK deniega por defecto.)
         .on_permission_request(|_webview, kind| match kind {

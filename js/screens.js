@@ -2045,6 +2045,10 @@ window.Pantallas = (function () {
          · Entrega: navigator.share con archivo (Android → hoja del
            sistema: guardar, imprimir, Drive…) → descarga → aviso.
        ==================================================================== */
+    /* invoke() nativo de Tauri (null en la web). Se usa para el diálogo
+       «Guardar como…», para escribir el PDF y para abrirlo después. */
+    const invoker = (window.__TAURI_INTERNALS__ &&
+                     window.__TAURI_INTERNALS__.invoke) || null;
     let jspdfListo = false;
     function cargarJsPdf() {
       if (window.jspdf && window.jspdf.jsPDF) return Promise.resolve(true);
@@ -2167,6 +2171,39 @@ window.Pantallas = (function () {
                  nombre: nombre };
       }
 
+      /* ---- APP EMPAQUETADA (Tauri): «Guardar como…» del sistema ----
+         En el WebView de la app el `<a download>` de un blob NO hace nada:
+         no hay gestor de descargas (el autor: «PDF guardado: undefined» y el
+         fichero no aparecía). Se abre el diálogo NATIVO (plugin dialog) y se
+         escribe con fs:
+           · escritorio → ruta normal (y dialog mete la ruta en el scope de fs)
+           · Android    → content:// del selector; fs lo resuelve con el SAF
+         (Ambos casos verificados en el código fuente de los plugins.) */
+      if (Voz.tauri && invoker) {
+        try {
+          const elegida = await invoker("plugin:dialog|save", { options: {
+            title: "Guardar la hoja de pictogramas",
+            defaultPath: nombre,
+            filters: [{ name: "PDF", extensions: ["pdf"] }]
+          } });
+          if (!elegida) return { resultado: "cancelado", nombre: nombre };
+          const ruta = typeof elegida === "string" ? elegida
+            : (elegida && (elegida.file || elegida.path)) || "";
+          if (!ruta) return { resultado: "fallo", nombre: nombre };
+          // Uint8Array → el IPC lo manda como bytes crudos (o como lista JSON
+          // en Android); el comando write_file lo acepta de las dos formas.
+          await invoker("plugin:fs|write_file", new Uint8Array(bytes), {
+            headers: { path: encodeURIComponent(ruta), options: "{}" }
+          });
+          return { resultado: "guardado", ruta: ruta, nombre: nombre,
+                   local: ruta.indexOf("content://") !== 0 };
+        } catch (e) {
+          UI.mostrarAviso("No se pudo guardar el PDF (" +
+            (e && e.message ? e.message : e) + ")");
+          return { resultado: "fallo", nombre: nombre };
+        }
+      }
+
       // Entrega: compartir (Android) → descarga (escritorio/web)
       const archivo = new File([blob], nombre, { type: "application/pdf" });
       if (navigator.canShare && navigator.canShare({ files: [archivo] })) {
@@ -2186,7 +2223,7 @@ window.Pantallas = (function () {
         a.click();
         a.remove();
         setTimeout(() => URL.revokeObjectURL(url), 30000);
-        return { resultado: "descargado" };
+        return { resultado: "descargado", nombre: nombre };
       } catch (e) {
         UI.mostrarAviso("No se pudo guardar el PDF: usa la versión web.");
         return { resultado: "fallo" };
@@ -2285,13 +2322,36 @@ window.Pantallas = (function () {
         }
         window.print();
       });
-      const botonPdf = UI.boton("Exportar PDF", "boton-secundario", async () => {
-        const r = await exportarPdf();
-        if (r && r.resultado === "descargado") {
-          UI.mostrarAviso("PDF guardado: " + r.nombre);
+      let rutaGuardada = null;
+      const botonAbrir = UI.boton("Abrir PDF", "boton-secundario", async () => {
+        if (!rutaGuardada) return;
+        try {
+          await invoker("plugin:opener|open_path", { path: rutaGuardada });
+        } catch (e) {
+          UI.mostrarAviso("No se pudo abrir: " + rutaGuardada);
         }
       });
-      acciones.append(botonImprimir, botonPdf);
+      botonAbrir.hidden = true;
+
+      const botonPdf = UI.boton("Exportar PDF", "boton-secundario", async () => {
+        const r = await exportarPdf();
+        if (!r) return;
+        if (r.resultado === "guardado") {
+          UI.mostrarAviso(r.local
+            ? "PDF guardado: " + r.nombre
+            : "PDF guardado (Descargas): " + r.nombre);
+          // En escritorio se puede abrir ya para mandarlo a la impresora.
+          if (r.local && invoker) {
+            rutaGuardada = r.ruta;
+            botonAbrir.hidden = false;
+          }
+        } else if (r.resultado === "descargado") {
+          UI.mostrarAviso("PDF guardado: " + r.nombre);
+        } else if (r.resultado === "fallo") {
+          UI.mostrarAviso("No se pudo guardar el PDF");
+        }
+      });
+      acciones.append(botonImprimir, botonPdf, botonAbrir);
 
       function pintarTipos() {
         botones.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.tipo === tipo)));

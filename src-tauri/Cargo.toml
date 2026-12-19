@@ -1,6 +1,6 @@
 [package]
 name = "pictoamigos"
-version = "0.3.3"
+version = "0.3.4"
 edition = "2021"
 description = "PictoAmigos — app de pictogramas con voz para niños con TEA"
 license = "GPL-3.0-or-later"
@@ -16,6 +16,8 @@ tauri-build = { version = "2", features = [] }
 
 [dependencies]
 tauri-plugin-opener = "2"   # abrir enlaces externos (el gatito de GitHub, «Actualizar ahora»)
+tauri-plugin-dialog = "2"     # «Guardar como…» nativo (Exportar PDF en la app)
+tauri-plugin-fs = "2"         # escribir el PDF elegido (en Android, content://)
 tauri = { version = "2", features = [] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
