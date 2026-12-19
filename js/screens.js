@@ -2273,6 +2273,8 @@ window.Pantallas = (function () {
                  inicio: new TextDecoder().decode(new Uint8Array(bytes, 0, 5)),
                  nombre: nombre };
       }
+      // Impresión nativa en Android: solo se necesitan los bytes del PDF.
+      if (opciones.soloBytes) return { bytes: bytes, nombre: nombre };
 
       /* ---- APP EMPAQUETADA (Tauri): «Guardar como…» del sistema ----
          En el WebView de la app el `<a download>` de un blob NO hace nada:
@@ -2409,18 +2411,41 @@ window.Pantallas = (function () {
       /* ---- imprimir ---- */
       const acciones = document.createElement("div");
       acciones.className = "acciones-imprimir";
-      const botonImprimir = UI.boton("Imprimir ahora", "boton-primario", () => {
+      /* ---- impresión NATIVA en Android (SECCIÓN: IMPRESION-ANDROID) -------
+         Issue #3: en Android el WebView no implementa window.print() (wry lo
+         deja como no-op), pero SÍ existe impresión nativa: el plugin Kotlin
+         ImprimirPlugin entrega el PDF al PrintManager del teléfono y el
+         sistema abre SU diálogo (elegir impresora o «Guardar como PDF»). */
+      function aBase64(buf) {
+        const u8 = new Uint8Array(buf);
+        let s = "";
+        const TROZO = 0x8000;                 // por trozos: el PDF pesa MB
+        for (let i = 0; i < u8.length; i += TROZO) {
+          s += String.fromCharCode.apply(null, u8.subarray(i, i + TROZO));
+        }
+        return btoa(s);
+      }
+
+      async function imprimirEnAndroid() {
+        try {
+          const r = await exportarPdf({ soloBytes: true });
+          if (!r || !r.bytes) return;         // cancelado o aviso ya mostrado
+          UI.mostrarAviso("Abriendo el diálogo de impresión…");
+          await invoker("plugin:imprimir|pdf",
+            { bytes: aBase64(r.bytes), titulo: "PictoAmigos — pictogramas" });
+        } catch (e) {
+          UI.mostrarAviso("No se pudo imprimir: " + (e && e.message ? e.message : e));
+          window.Diag && Diag("imprimir android: " + (e && e.message));
+        }
+      }
+
+      const botonImprimir = UI.boton("Imprimir ahora", "boton-primario", async () => {
         if (!elegidos.length) {
           UI.mostrarAviso("Todavía no has elegido ningún pictograma");
           return;
         }
-        /* Issue #3: en la app de ANDROID el WebView no implementa
-           window.print() y el botón no hacía NADA (fallo silencioso). Se
-           explica en vez de ignorar al usuario; la versión web en un
-           navegador SÍ imprime (y en Windows/macOS también). */
         if (Voz.tauri && Voz.movil) {
-          UI.mostrarAviso("Android no puede imprimir desde la app: usa la " +
-            "versión web o una computadora.");
+          await imprimirEnAndroid();
           return;
         }
         window.print();

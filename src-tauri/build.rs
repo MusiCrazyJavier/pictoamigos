@@ -3,7 +3,18 @@
    ========================================================================== */
 
 fn main() {
-    tauri_build::build();
+    // SECCIÓN: IMPRESION-ANDROID — plugin «inline» (vive en la propia app,
+    // no en un crate aparte). Sin declararlo aquí, el ACL de Tauri no tendría
+    // permisos para `plugin:imprimir|pdf` y lo RECHAZARÍA en runtime.
+    // `commands` genera allow-pdf/deny-pdf y el default permite todos los
+    // comandos de la lista (→ imprimir:default, que va en capabilities).
+    let atributos = tauri_build::Attributes::new().plugin(
+        "imprimir",
+        tauri_build::InlinedPlugin::new()
+            .commands(&["pdf"])
+            .default_permission(tauri_build::DefaultPermissionRule::AllowAllCommands),
+    );
+    tauri_build::try_build(atributos).expect("failed to run tauri-build");
 
     /* SECCIÓN: BUILD-CLANG-RT (Fase E1b) — arreglo de pykeio/ort#681.
        ---------------------------------------------------------------------------

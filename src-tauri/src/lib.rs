@@ -70,6 +70,28 @@ pub fn run() {
         // un content:// y el fs lo resuelve con el SAF.
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_fs::init())
+        // SECCIÓN: IMPRESION-ANDROID — «Imprimir ahora» con el sistema de
+        // impresión del TELÉFONO (issue #3: en Android window.print() es un
+        // no-op). El código vive en Kotlin:
+        // gen/android/.../ImprimirPlugin.kt y solo se registra en Android;
+        // en escritorio y en la web se sigue usando window.print().
+        .plugin(
+            tauri::plugin::Builder::new("imprimir")
+                .setup(|_app, api: tauri::plugin::PluginApi<tauri::Wry, ()>| {
+                    #[cfg(target_os = "android")]
+                    api.register_android_plugin(
+                        "com.franciscojavier.pictoamigos",
+                        "ImprimirPlugin",
+                    )?;
+                    // En escritorio no se usa (el plugin es de Android):
+                    // se toma prestado para no dejar el aviso de variable
+                    // sin usar.
+                    #[cfg(not(target_os = "android"))]
+                    let _ = &api;
+                    Ok(())
+                })
+                .build(),
+        )
         // Concede el micrófono: necesario para "practicar la pronunciación".
         // (Sin este handler, wry/WebKitGTK deniega por defecto.)
         .on_permission_request(|_webview, kind| match kind {
