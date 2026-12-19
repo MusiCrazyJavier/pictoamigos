@@ -1191,6 +1191,64 @@ window.Pantallas = (function () {
       : "PictoAmigos · versión no disponible";
     if (window.__BUILD_STAMP__) cajaVersion.title = "Compilación: " + window.__BUILD_STAMP__;
 
+    /* ======================================================================
+       SECCIÓN: ACTUALIZACIONES (dentro de PANTALLA-AJUSTES)
+       Si GitHub tiene una versión PUBLICADA más nueva que la que corre, el
+       texto de la versión se acompaña de un botón «Actualizar ahora» que
+       apunta al repositorio.
+         · Consulta a api.github.com/releases/latest: solo devuelve
+           publicaciones (los borradores NO) → el botón aparece cuando se
+           publica una versión nueva, no antes.
+         · Un fallo (sin red, sin API, CORS, límite de peticiones) no
+           muestra NADA y no rompe nada.
+         · sessionStorage: como mucho una consulta por pestaña.
+       La versión NO se incrementa sola: la fuente es tauri.conf.json y se
+       sube a mano al publicar (ver AGENTS.md → versión y release).
+       ==================================================================== */
+    (async () => {
+      try {
+        if (!num) return;
+        const limpiar = (v) => String(v || "").replace(/^v[^\d]*/, "");
+        const masNueva = (actual, tag) => {
+          const a = limpiar(actual).split(".").map(n => parseInt(n, 10) || 0);
+          const b = limpiar(tag).split(".").map(n => parseInt(n, 10) || 0);
+          for (let i = 0; i < Math.max(a.length, b.length); i++) {
+            const x = a[i] || 0, y = b[i] || 0;
+            if (y > x) return true;
+            if (y < x) return false;
+          }
+          return false;
+        };
+
+        let tag = null;
+        try { tag = JSON.parse(sessionStorage.getItem("pictoamigos.tag-visto") || "null"); }
+        catch (e) { /* sin sessionStorage: se consulta otra vez */ }
+        if (!tag) {
+          const ctrl = new AbortController();
+          const reloj = setTimeout(() => ctrl.abort(), 6000);
+          const r = await fetch(
+            "https://api.github.com/repos/MusiCrazyJavier/pictoamigos/releases/latest",
+            { signal: ctrl.signal, headers: { Accept: "application/vnd.github+json" } });
+          clearTimeout(reloj);
+          if (!r.ok) return;                       //404 = solo borradores, o sin red
+          tag = (await r.json()).tag_name || null;
+          try { sessionStorage.setItem("pictoamigos.tag-visto", JSON.stringify(tag)); }
+          catch (e) { /* opcional */ }
+        }
+        if (!tag || !masNueva(num, tag)) return;
+
+        const boton = document.createElement("a");
+        boton.className = "boton boton-primario boton-actualizar";
+        boton.href = REPO;                         // el repositorio (pedido del autor)
+        boton.target = "_blank";
+        boton.rel = "noopener";
+        boton.textContent = "Hay versión nueva (" + limpiar(tag) + ") — Actualizar ahora";
+        cajaVersion.insertAdjacentElement("afterend", boton);
+      } catch (e) {
+        window.Diag && Diag("actualización: " + (e && e.message));
+      }
+    })();
+
     const filaVersion = document.createElement("div");
     filaVersion.className = "fila-version";
     filaVersion.append(cajaVersion, enlaceRepo);

@@ -210,6 +210,18 @@ button { font-family: inherit; }
   border-top: 1px dashed var(--linea);
 }
 .fila-version .version-app { margin: 0; text-align: left; }
+
+/* SECCIÓN: ACTUALIZACIONES — botón que sustituye al texto de versión cuando
+   GitHub tiene una versión publicada más nueva (js/screens.js). */
+.fila-version .boton-actualizar {
+  min-height: 44px;
+  padding: 0 16px;
+  font-size: 15px;
+  background: var(--primaria, #2F6FED);
+  border-color: var(--primaria, #2F6FED);
+  color: #fff;
+  text-decoration: none;
+}
 /* La leyenda final centrada (el autor: se veía descuadrada). */
 .nota-centrada { text-align: center; }
 .boton-repo {
