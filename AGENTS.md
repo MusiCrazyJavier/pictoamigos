@@ -175,6 +175,14 @@ gh run watch <id> --repo MusiCrazyJavier/pictoamigos --exit-status
   en el WebView **tampoco descarga blobs** → usar `plugin:dialog|save` + `plugin:fs|write_file`.
 - **`const invoker = window.__TAURI_INTERNALS__.invoke` se captura al construir la pantalla**: en
   una prueba, instala el mock de `invoke` **antes** de abrir la pantalla (si no, se queda el viejo).
+- **La cabecera `[target."cfg(…)".dependencies]` de `Cargo.toml` se traga TODO lo que
+  venga detrás**: al añadir el updater metí `tauri-plugin-fs`, `tauri`, `serde` y `ort`
+  dentro de la sección solo-escritorio → en Android el paquete ya no dependía de `tauri`,
+  faltaba `DEP_TAURI_DEV` y `tauri_build::build()` palmaba con *«missing `cargo:dev`
+  instruction»* (la build de Android de la 0.3.5). Las cabeceras de `target` van **AL
+  FINAL** de las dependencias. Verificar con
+  `cargo metadata --filter-platform aarch64-linux-android` (ojo: **sin `--no-deps`**, que
+  no filtra por plataforma y dice que todo está metido).
 - **`git commit -m "…"`** se rompe con las comillas del mensaje →
   escribir el mensaje con Python en `/tmp/…` y `git commit -F fichero`.
 - **`pkill -f <patrón>`** mata el propio shell si el patrón aparece en la
