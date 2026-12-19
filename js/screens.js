@@ -895,11 +895,18 @@ window.Pantallas = (function () {
        voz del dispositivo. En el navegador: Automática (hoy = voz del
        dispositivo; KittenTTS llegará a la web con onnxruntime-web) o la
        voz del dispositivo. SECCIÓN: VOZ-LOCAL-KITTEN. */
+    /* E3-web: la «Voz local» también existe en el NAVEGADOR (si hay Worker +
+       WebAssembly, Voz.soportaLocal). Es la salida para Firefox, Brave o Zen,
+       que no tienen voz en español o la tienen muy robótica. */
     const origenes = Voz.tauri
       ? [["kitten", "Voz local (recomendada)"],
          ["sistema", "Voz del dispositivo"]]
-      : [["auto", "Automática (recomendada)"],
-         ["sistema", "Voz del dispositivo"]];
+      : Voz.soportaLocal
+        ? [["auto", "Automática (recomendada)"],
+           ["kitten", "Voz local (la de la app)"],
+           ["sistema", "Voz del dispositivo"]]
+        : [["auto", "Automática (recomendada)"],
+           ["sistema", "Voz del dispositivo"]];
     origenes.forEach(([valor, texto]) => {
       const op = document.createElement("option");
       op.value = valor; op.textContent = texto;
@@ -913,6 +920,12 @@ window.Pantallas = (function () {
     }
     selector.addEventListener("change", () => {
       Voz.configurar({ modo: selector.value });
+      // E3-web: si se elige la voz local en la web, se empieza a cargar el
+      // modelo YA (la primera vez son ~23 MB) para que la primera palabra
+      // no espere.
+      if (selector.value === "kitten" && !Voz.tauri && Voz.calentarKitten) {
+        Voz.calentarKitten();
+      }
       Voz.hablar("Hola, soy tu voz");
       UI.mostrarAviso("Voz actualizada");
     });
@@ -923,9 +936,12 @@ window.Pantallas = (function () {
     const estadoFila = document.createElement("p");
     estadoFila.className = "nota-ajustes";
     if (Voz.config.modo === "kitten") {
-      estadoFila.textContent =
-        "Voz local: el modelo KittenTTS (incluido, unos 10 MB) sintetiza la voz " +
-        "en el dispositivo: sin MP3 ni internet.";
+      estadoFila.textContent = Voz.tauri
+        ? "Voz local: el modelo KittenTTS (incluido, unos 10 MB) sintetiza la voz " +
+          "en el dispositivo: sin MP3 ni internet."
+        : "Voz local en la web: el modelo KittenTTS sintetiza EN EL NAVEGADOR " +
+          "(la primera vez baja ~23 MB y queda en caché). Sirve para navegadores " +
+          "sin voz o muy robóticos: Firefox, Brave, Zen…";
     } else if (estadoVoz.enEscritorio) {
       estadoFila.textContent =
         "App de escritorio: se recomienda la «Voz local»; consultar la voz " +
@@ -934,8 +950,8 @@ window.Pantallas = (function () {
       estadoFila.textContent = estadoVoz.vocesSistema > 0
         ? `Este dispositivo tiene ${estadoVoz.vocesSistema} voz(es) en español: ` +
           "la web usa la voz del dispositivo."
-        : "Este dispositivo no tiene voces en español instaladas: la web quedará " +
-          "sin voz (en la app instalada sí la hay, con la «Voz local»).";
+        : "Este dispositivo no tiene voces en español instaladas: prueba la " +
+          "«Voz local» — funciona también en la web (E3-web).";
     }
 
     /* ======================================================================

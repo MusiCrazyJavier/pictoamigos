@@ -161,6 +161,7 @@ familias en esta situación, y por eso **me comprometo públicamente** a que est
     aburrido), un **ejercicio de respiración** — un círculo que crece y encoge con
     *«Inhala… / Suelta…»* —; con feliz, alegre o sorprendido se pasa directo a las
     estrategias. Sin puntuaciones, cronómetros ni prisa.
+- **Voz local también en la web (E3-web)**: si el navegador no tiene voz en español o la tiene muy robótica (Firefox, Brave, Zen…), en *Ajustes → Origen de la voz* aparece **«Voz local»**: el mismo modelo KittenTTS que la app, sintetizando en WASM dentro del navegador (la primera vez baja ~23 MB y queda en caché; funciona sin red después). En Edge/Chrome puedes seguir con la voz del dispositivo.
 - **Botón de inicio (casita)** en la cabecera: vuelve al menú principal desde cualquier pantalla. (Los gestos de deslizar se eliminaron: cambiaban de pantalla sin querer.)
 - **Tarjetas amigables** de esquinas redondeadas, fondos claros, sin parpadeos ni estímulos que distraigan.
 - **PWA**: se instala como app en el móvil/tablet. Funciona **sin internet con lo

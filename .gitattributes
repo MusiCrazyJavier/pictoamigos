@@ -13,6 +13,8 @@
 *.mp3    binary
 *.wav    binary
 *.onnx   binary
+# runtime de onnxruntime-web (E3-web, 14 MB)
+*.wasm   binary
 *.tar.gz binary
 *.zip    binary
 

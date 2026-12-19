@@ -230,6 +230,18 @@ for (const hijo of readdirSync(join(DESTINO, "modelos"))) {
   }
 }
 
+/* js/vendor/onnxruntime/ NO va a los paquetes (E3-web) ------------------
+   Son ~14,5 MB de runtime WASM para sintetizar la voz en el NAVEGADOR
+   (Firefox, Brave, Zen…). En la app el modelo va en Rust (comando
+   `sintetizar` de src-tauri/src/voz.rs), así que aquí no se usa: fuera.
+   La WEB sí los necesita y no se ve afectada: Pages sirve la raíz del repo,
+   no dist/. */
+const dirOrt = join(DESTINO, "js", "vendor", "onnxruntime");
+if (existsSync(dirOrt)) {
+  rmSync(dirOrt, { recursive: true, force: true });
+  console.log("  fuera del paquete: js/vendor/onnxruntime/ (E3-web: la app usa el ONNX de Rust)");
+}
+
 /* escenas/ solo lleva IMÁGENES .webp: las vistas de prueba (muestra.html,
    todas.html, candidatas.html), la carpeta candidatas/ y los PNG de edición
    (f05-para-editar.png) son material de desarrollo y no deben ir dentro de

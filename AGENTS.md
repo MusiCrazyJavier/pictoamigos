@@ -205,6 +205,8 @@ bash tools/medir-ci.sh
   «Imprimir ahora» no daba error y no imprimía (issue #3). En **escritorio sí imprime**: Tauri
   reescribe `window.print()` con `plugin:webview|print` (nativo). No se arregla con `<a download>`:
   en el WebView **tampoco descarga blobs** → usar `plugin:dialog|save` + `plugin:fs|write_file`.
+- **`js/data/fonemas.js` hace `window.FONEMAS = …` y en un worker no hay `window`**: `js/voz-worker.js` crea `self.window = self` y luego usa `import()` **dinámico** (los `import` estáticos se evalúan ANTES que cualquier línea y reventarían). Lo mismo aplica a cualquier script clásico metido en un worker.
+- **onnxruntime-web: NO usar `ort.min.js`** — carga la variante `jsep` (**28 MB**, es para WebGPU). La build **solo WASM en ESM** (`ort.wasm.min.mjs` + `ort-wasm-simd-threaded.{mjs,wasm}`) pesa **14 MB** y es la que usa la app. Además `js/vendor/onnxruntime/` **NO va en los paquetes** (lo quita `preparar-dist.mjs`: en la app el ONNX va en Rust); la web sí lo necesita porque Pages sirve la raíz.
 - **`const invoker = window.__TAURI_INTERNALS__.invoke` se captura al construir la pantalla**: en
   una prueba, instala el mock de `invoke` **antes** de abrir la pantalla (si no, se queda el viejo).
 - **La cabecera `[target."cfg(…)".dependencies]` de `Cargo.toml` se traga TODO lo que
