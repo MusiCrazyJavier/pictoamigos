@@ -2113,6 +2113,15 @@ window.Pantallas = (function () {
           UI.mostrarAviso("Todavía no has elegido ningún pictograma");
           return;
         }
+        /* Issue #3: en la app de ANDROID el WebView no implementa
+           window.print() y el botón no hacía NADA (fallo silencioso). Se
+           explica en vez de ignorar al usuario; la versión web en un
+           navegador SÍ imprime (y en Windows/macOS también). */
+        if (Voz.tauri && Voz.movil) {
+          UI.mostrarAviso("Android no puede imprimir desde la app: usa la " +
+            "versión web o una computadora.");
+          return;
+        }
         window.print();
       });
       acciones.appendChild(botonImprimir);
