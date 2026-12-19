@@ -1196,9 +1196,11 @@ window.Pantallas = (function () {
        Si GitHub tiene una versión PUBLICADA más nueva que la que corre, el
        texto de la versión se acompaña de un botón «Actualizar ahora» que
        apunta al repositorio.
-         · Consulta a api.github.com/releases/latest: solo devuelve
-           publicaciones (los borradores NO) → el botón aparece cuando se
-           publica una versión nueva, no antes.
+         · Consulta api.github.com/releases?per_page=5 y coge la primera
+           PUBLICADA. Ojo: NO sirve releases/latest — todos nuestros
+           releases son pre-release (alpha) y esa API solo devuelve los
+           estables (daba404 siempre). Los borradores tampoco se ven sin
+           autenticación → el botón aparece solo cuando algo se publica.
          · Un fallo (sin red, sin API, CORS, límite de peticiones) no
            muestra NADA y no rompe nada.
          · sessionStorage: como mucho una consulta por pestaña.
@@ -1227,11 +1229,14 @@ window.Pantallas = (function () {
           const ctrl = new AbortController();
           const reloj = setTimeout(() => ctrl.abort(), 6000);
           const r = await fetch(
-            "https://api.github.com/repos/MusiCrazyJavier/pictoamigos/releases/latest",
+            "https://api.github.com/repos/MusiCrazyJavier/pictoamigos/releases?per_page=5",
             { signal: ctrl.signal, headers: { Accept: "application/vnd.github+json" } });
           clearTimeout(reloj);
-          if (!r.ok) return;                       //404 = solo borradores, o sin red
-          tag = (await r.json()).tag_name || null;
+          if (!r.ok) return;                       // sin red o límite de la API
+          const lista = await r.json();
+          const pub = Array.isArray(lista)
+            ? lista.find(x => x && !x.draft && x.tag_name) : null;
+          tag = pub ? pub.tag_name : null;          // la más nueva publicada
           try { sessionStorage.setItem("pictoamigos.tag-visto", JSON.stringify(tag)); }
           catch (e) { /* opcional */ }
         }
