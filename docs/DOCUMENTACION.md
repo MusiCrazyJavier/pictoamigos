@@ -55,6 +55,7 @@ REGLAS A RESPETAR:
 | **GENERADOR-DE-ESCENAS** | `tools/generar-escenas.py` | Genera la imagen GRANDE de cada frase de **Formar Frases** (`escenas/fXX.webp`) con **ComfyUI + SDXL** y les pone el fondo en blanco puro. El estilo está fijado en la constante `ESTILO` (plano, colores sólidos, trazo grueso, un solo personaje, sin fondo); `NEGETIVO` evita bocetos a lápiz, escenas recargadas y segundo personaje. Uso: `python3 tools/generar-escenas.py` (las que faltan), `--f03` (una), `--todo` (regenerar todas). Requiere ComfyUI con API en `:8188` y `sd_xl_base_1.0.safetensors` en `checkpoints/` (**no se versiona**,6,9 GB fuera del repo). La hoja de revisión es `escenas/todas.html` (los `.html` de `escenas/` **no van al paquete**, lo filtra `preparar-dist.mjs`). |
 | **GENERADOR-DE-PICTOS-IA** | `tools/generar-pictos-ia.py` | Genera con **ComfyUI + SDXL** (mismo flujo que las escenas, se reutiliza su cliente) los **pictogramas que ARASAAC no tiene**: frijoles, agua de sabor, Día de Muertos, colación, tianguis y peinarse. Salen en `pictos/99000X_300.webp` (300×300, fondo blanco con `a_blanco`). **Ids reservados 990000+**: los de ARASAAC van por debajo de40000, así que no pueden chocar; van en el bloque `PICTOS-GENERADOS-CON-IA` de `js/data/pictos.js`. Uso: `--lista` (qué falta), `--frijoles` (uno), por defecto (los que faltan), `--todo`. Después hay que añadirlos a un nivel y generar su MP3 (`generar-audios.py --solo`). Licencia: Open RAIL++-M, no reclama derechos sobre la salida. |
 | **EMPACADO-TAURI** | `src-tauri/` + `tools/preparar-dist.mjs` | Versión de escritorio/móvil (Tauri v2) que no depende de un navegador. `preparar-dist.mjs --nivel` elige qué contenido va dentro; `tauri.conf.json` fija **`--nivel completo`** (catálogo ARASAAC entero: 14.096 imágenes, **sin MP3** desde E3). |
+| **ACTUALIZADOR** | `tools/generar-actualizador.mjs` + job `actualizador` de `build.yml` + `plugins.updater` de `tauri.conf.json` | SECCIÓN: **UPDATER**. El botón «Actualizar ahora» de Ajustes es **real en escritorio**: `plugin:updater|check` mira `https://raw.githubusercontent.com/…/actualizaciones/latest.json` (manifiesto firmado que publica la CI en esa rama; la rama no dispara CI porque el workflow solo escucha `main`), y si hay versión más nueva se llama a `download_and_install` (baja el instalador, verifica la **firma minisign** con el `.pub` de `tauri.conf`) y a `plugin:process|restart`. **Android no puede** (`tauri-plugin-updater` no soporta móvil) → ahí el botón abre el repositorio; en la web, igual. El manifiesto lleva una entrada **por `bundle_type`** (`linux-x86_64-appimage`/`-deb`/`-rpm`, `windows-x86_64-nsis`/`-msi`, `darwin-aarch64-app`) para que cada usuario reciba el instalador que le corresponde. Firma: `createUpdaterArtifacts: true` en `bundle` + secretos `TAURI_SIGNING_PRIVATE_KEY(+_PASSWORD)` (la clave vive en `~/.tauri/pictoamigos.key`, **jamás en git**); sin ellos `tauri build` no escribe los `.sig` y no hay actualización. |
 | **MOTOR-DE-VOZ** | `js/audio.js` | Todo el sonido: voz incluida (MP3) y voz del dispositivo (Web Speech API), velocidad, campanita. **En la app de escritorio (Tauri) usa solo los MP3** por `EN_ESCRITORIO`, para evitar bloqueos de WebKitGTK. |
 | **COMPONENTES-UI** | `js/ui.js` | Tarjetas, botones, imágenes con respaldo, avisos y barajado. |
 | **PANTALLAS** | `js/screens.js` | Contenido y lógica de las10 pantallas: home, nivel, frases, catalogo, pizarra, imprimir, agendas, emociones, ajustes y créditos (ver subsecciones abajo). |
@@ -498,6 +499,29 @@ export PATH="$JAVA_HOME/bin:$HOME/.cargo/bin:$ANDROID_HOME/platform-tools:$PATH"
   lenta, `--nivel avanzado` recorta solo las imágenes (63,1 MB).
 
 ---
+
+### 15. Cómo se actualiza la app (y cómo cambiar la clave)
+
+En **escritorio** el botón *Actualizar ahora* de Ajustes actualiza de verdad;
+en **Android y en la web** abre el repositorio (Tauri no soporta updater en
+móvil y el navegador se actualiza recargando). El flujo:
+
+1. `tauri build` firma cada instalador (`createUpdaterArtifacts: true` +
+   `TAURI_SIGNING_PRIVATE_KEY`) y deja un `<instalador>.sig` al lado.
+2. El job **`actualizador`** de la CI junta instaladores + firmas con
+   `tools/generar-actualizador.mjs` → `latest.json` (versión, fecha y una
+   entrada por plataforma con `signature` y `url`).
+3. Lo publica en la rama **`actualizaciones`** (raw.githubusercontent.com lo
+   sirve como fichero estático; esa rama **no** dispara CI).
+4. La app lo comprueba al abrir Ajustes → descarga, verifica la firma con el
+   `.pub` de `tauri.conf` → `plugins.updater.pubkey` y reinicia.
+
+**Cambiar la clave** (rotación): `cargo tauri signer generate -w ~/.tauri/…`,
+subir el `.key` como secreto `TAURI_SIGNING_PRIVATE_KEY` (y la contraseña),
+pegar el `.pub` en `tauri.conf → plugins.updater.pubkey` y regenerar el
+`latest.json` (basta un push). **Si se pierde la clave o la contraseña, las
+actualizaciones dejan de funcionar**: no se puede firmar nada nuevo.
+
 
 ## 📱 Android: por qué NO se usa el reconocimiento del navegador
 

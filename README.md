@@ -166,6 +166,11 @@ familias en esta situación, y por eso **me comprometo públicamente** a que est
 - **PWA**: se instala como app en el móvil/tablet. Funciona **sin internet con lo
   que ya hayas usado** (los pictogramas abiertos se quedan en la
   caché del navegador); el **catálogo completo** solo va dentro de los instaladores.
+- **Actualizaciones**: en la app de **escritorio** (Windows, macOS y Linux), *Ajustes →
+  Hay versión nueva → Actualizar ahora* **descarga e instala la nueva versión desde
+  dentro** (el manifiesto va firmado con criptografía minisign; la clave de firma solo
+  vive en los secretos de la CI). En **Android** y en la **web** el mismo botón abre el
+  repositorio para descargarla.
 
 ---
 

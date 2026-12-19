@@ -58,3 +58,5 @@ secrets.*
 
 # Modelo de Vosk descomprimido (el .tar.gz sí está trackeado; esto no)
 modelos/vosk-model-small-es-0.3/
+# salida de tools/generar-actualizador.mjs (la sube la CI)
+latest.json

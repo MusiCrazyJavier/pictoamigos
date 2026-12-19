@@ -17,6 +17,12 @@ tauri-build = { version = "2", features = [] }
 [dependencies]
 tauri-plugin-opener = "2"   # abrir enlaces externos (el gatito de GitHub, «Actualizar ahora»)
 tauri-plugin-dialog = "2"     # «Guardar como…» nativo (Exportar PDF en la app)
+
+# SECCIÓN: UPDATER — solo escritorio: en Android/iOS las apps se actualizan
+# desde la tienda (tauri-plugin-updater no soporta móvil).
+[target."cfg(not(any(target_os = \"android\", target_os = \"ios\")))".dependencies]
+tauri-plugin-updater = "2"    # «Actualizar ahora» de verdad: descarga e instala
+tauri-plugin-process = "2"    # reiniciar la app tras la actualización
 tauri-plugin-fs = "2"         # escribir el PDF elegido (en Android, content://)
 tauri = { version = "2", features = [] }
 serde = { version = "1", features = ["derive"] }

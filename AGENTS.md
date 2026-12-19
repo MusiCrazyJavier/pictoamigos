@@ -45,6 +45,15 @@ La app está **en español de México**. La voz es `es_MX-claude-high` (Piper).
 | `js/data/version.js` (`window.__VERSION__`) | lo reescribe `tools/preparar-dist.mjs` al compilar |
 | `src-tauri/src/lib.rs` (build-stamp) | lo escribe `preparar-dist` → **revertirlo antes de commitear** para no ensuciar el diff |
 
+**Actualizador («Actualizar ahora»)**: la clave de firma vive **fuera del repo**
+(`~/.tauri/pictoamigos.key` + `.pass`) y como secretos `TAURI_SIGNING_PRIVATE_KEY` +
+`TAURI_SIGNING_PRIVATE_KEY_PASSWORD`; el `.pub` está en `tauri.conf →
+plugins.updater.pubkey`. **`bundle.createUpdaterArtifacts` tiene que ser `true`**: si
+no, `tauri build` no escribe los `.sig` y no hay actualización (su default es `false`).
+El manifiesto `latest.json` lo genera la CI (job `actualizador` →
+`tools/generar-actualizador.mjs`) y sale en la rama **`actualizaciones`** — no se toca a
+mano. Si se pierde la clave o la contraseña, **dejan de funcionar las actualizaciones**.
+
 **Nunca** se escribe la etiqueta del release a mano en
 `.github/workflows/build.yml`: `tagName`/`releaseName` salen del paso
 «Leer versión» (lee `tauri.conf.json`). Estuvo hardcodeada a `v-app-v0.2.2`

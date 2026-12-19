@@ -8,6 +8,14 @@
     "devUrl": "http://localhost:8137",
     "beforeBuildCommand": "node tools/preparar-dist.mjs --nivel completo"
   },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEEzOEUyQ0U4OTNFQjUxNzgKUldSNFVldVQ2Q3lPb3dqVGtrNTI4eTVHRGRseURKL3RlN08vUVVuYU5QYkxsLzduUU12amFHQmoK",
+      "endpoints": [
+        "https://raw.githubusercontent.com/MusiCrazyJavier/pictoamigos/actualizaciones/latest.json"
+      ]
+    }
+  },
   "app": {
     "windows": [
       {
@@ -29,6 +37,7 @@
   },
   "bundle": {
     "active": true,
+    "createUpdaterArtifacts": true,
     "targets": "all",
     "category": "Education",
     "shortDescription": "Pictogramas con voz para niños con TEA",

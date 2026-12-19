@@ -92,6 +92,12 @@ jobs:
         uses: tauri-apps/tauri-action@v0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # SECCIÓN: UPDATER — firma de los instaladores (TAURI_SIGNING_*).
+          # Sin esto `tauri build` no escribe los `.sig` y no hay actualización
+          # posible. La clave vive SOLO en los secretos del repo (jamás en git);
+          # el .pub está en tauri.conf → plugins.updater.pubkey.
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
         with:
           tagName: ${{ steps.version.outputs.tag }}
           releaseName: ${{ steps.version.outputs.nombre }}
@@ -167,8 +173,64 @@ jobs:
             src-tauri/target/release/bundle/nsis/*.exe
             src-tauri/target/release/bundle/dmg/*.dmg
             src-tauri/target/release/bundle/macos/*.tar.gz
+            # firmas del updater (las lee el job `actualizador` para el latest.json)
+            src-tauri/target/release/bundle/**/*.sig
           if-no-files-found: warn
           retention-days: 14
+
+  # --------------------------------------------------------------------------
+  # SECCIÓN: ACTUALIZADOR — genera `latest.json` (manifiesto firmado que lee el
+  # plugin updater de la app) con los instaladores + sus `.sig`, y lo publica en
+  # la rama `actualizaciones`: raw.githubusercontent.com lo sirve como fichero
+  # estático y esa rama NO dispara CI (el workflow solo escucha `main`).
+  # De aquí sale el botón «Actualizar ahora» REAL de escritorio.
+  # --------------------------------------------------------------------------
+  actualizador:
+    needs: escritorio
+    if: ${{ !cancelled() && needs.escritorio.result == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout (tauri.conf y el generador)
+        uses: actions/checkout@v4
+
+      - name: Descargar instaladores y firmas
+        uses: actions/download-artifact@v4
+        with:
+          pattern: instaladores-*
+          path: artefactos
+          merge-multiple: false
+
+      - name: Configurar Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Generar latest.json
+        run: node tools/generar-actualizador.mjs artefactos
+
+      - name: Publicar en la rama «actualizaciones»
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          VER="$(node -p "require('./src-tauri/tauri.conf.json').version")"
+          rm -rf /tmp/actualizaciones
+          mkdir -p /tmp/actualizaciones
+          cd /tmp/actualizaciones
+          git init -q
+          git config user.name "pictoamigos-ci"
+          git config user.email "ci@pictoamigos.local"
+          git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          if git fetch -q --depth=1 origin actualizaciones; then
+            git checkout -q -B actualizaciones FETCH_HEAD
+          else
+            git checkout -q --orphan actualizaciones
+          fi
+          cp "$GITHUB_WORKSPACE/latest.json" .
+          git add -A latest.json
+          git commit -q -m "latest.json ${VER}" || echo "(el manifiesto ya estaba al día)"
+          git push -q -f origin actualizaciones
+          echo "latest.json ${VER} publicado en la rama «actualizaciones»"
 
   # --------------------------------------------------------------------------
   # ANDROID — APK instalable. Usa el proyecto generado en src-tauri/gen/android

@@ -1193,9 +1193,25 @@ window.Pantallas = (function () {
 
     /* ======================================================================
        SECCIÓN: ACTUALIZACIONES (dentro de PANTALLA-AJUSTES)
-       Si GitHub tiene una versión PUBLICADA más nueva que la que corre, el
-       texto de la versión se acompaña de un botón «Actualizar ahora» que
-       apunta al repositorio.
+       Si hay una versión más nueva que la que corre, el texto de la versión
+       se acompaña de un botón «Actualizar ahora»:
+         · APP DE ESCRITORIO → actualización REAL (SECCIÓN: UPDATER): el
+           plugin updater comprueba plugins.updater.endpoints (un latest.json
+           firmado que publica la CI en la rama «actualizaciones»), baja el
+           instalador, verifica la firma con la pubkey de tauri.conf, lo
+           ejecuta y reinicia. La clave está en los secretos del repo
+           (TAURI_SIGNING_PRIVATE_KEY + …_PASSWORD); JAMÁS en git.
+           No existe en Android (tauri-plugin-updater no soporta móvil): ahí
+           el botón sigue abriendo el repositorio para descargar el APK.
+         · WEB → enlace al repositorio (el navegador se actualiza recargando).
+         · Consulta de reserva: api.github.com/releases?per_page=5, la primera
+           PUBLICADA. Ojo: NO sirve releases/latest — todos nuestros releases
+           son pre-release (alpha) y esa API solo devuelve los estables
+           (daba 404 siempre). Los borradores no se ven sin autenticación.
+         · Un fallo (sin red, sin API, CORS, límite de peticiones) no muestra
+           NADA y no rompe nada. sessionStorage: una consulta por pestaña.
+       La versión NO se incrementa sola: la fuente es tauri.conf.json y se
+       sube a mano al publicar (ver AGENTS.md → versión y release).
          · Consulta api.github.com/releases?per_page=5 y coge la primera
            PUBLICADA. Ojo: NO sirve releases/latest — todos nuestros
            releases son pre-release (alpha) y esa API solo devuelve los
@@ -1207,21 +1223,99 @@ window.Pantallas = (function () {
        La versión NO se incrementa sola: la fuente es tauri.conf.json y se
        sube a mano al publicar (ver AGENTS.md → versión y release).
        ==================================================================== */
+    const limpiar = (v) => String(v || "").replace(/^v[^\d]*/, "");
+    const masNueva = (actual, tag) => {
+      const a = limpiar(actual).split(".").map(n => parseInt(n, 10) || 0);
+      const b = limpiar(tag).split(".").map(n => parseInt(n, 10) || 0);
+      for (let i = 0; i < Math.max(a.length, b.length); i++) {
+        const x = a[i] || 0, y = b[i] || 0;
+        if (y > x) return true;
+        if (y < x) return false;
+      }
+      return false;
+    };
+
+    /** Botón «Actualizar ahora». `alPulsar` = actualización real (app de
+        escritorio); sin él, es un enlace al repositorio (web/Android). */
+    function pintarActualizar(version, alPulsar) {
+      const etiqueta = "Hay versión nueva (" + version + ") — Actualizar ahora";
+      let boton;
+      if (alPulsar) {
+        boton = document.createElement("button");
+        boton.type = "button";
+        boton.className = "boton boton-primario boton-actualizar";
+        boton.textContent = etiqueta;
+        boton.addEventListener("click", alPulsar);
+      } else {
+        boton = document.createElement("a");
+        boton.className = "boton boton-primario boton-actualizar";
+        boton.href = REPO;                         // el repositorio (pedido del autor)
+        boton.target = "_blank";
+        boton.rel = "noopener";
+        boton.textContent = etiqueta;
+      }
+      cajaVersion.insertAdjacentElement("afterend", boton);
+      return boton;
+    }
+
+    /* Canal de progreso del updater. `download_and_install` exige un
+       Channel; en JS puro se construye como la clase Channel de
+       @tauri-apps/api: id de transformCallback + serialización
+       `__CHANNEL__:<id>` (eso es lo que espera el lado Rust). */
+    function canalProgreso() {
+      const int = window.__TAURI_INTERNALS__;
+      const id = int.transformCallback(function (crudo) {
+        if (crudo && "end" in crudo) { int.unregisterCallback(id); return; }
+        const msg = crudo && crudo.message;
+        if (msg && msg.event === "Finished") {
+          UI.mostrarAviso("Descargada. Instalando…");
+        }
+      });
+      return {
+        id: id,
+        __TAURI_TO_IPC_KEY__: function () { return "__CHANNEL__:" + this.id; },
+        toJSON: function () { return "__CHANNEL__:" + this.id; }
+      };
+    }
+
+    /** Descarga, verifica la firma, instala y reinicia. */
+    async function instalarActualizacion(meta, inv) {
+      try {
+        UI.mostrarAviso("Descargando la versión " + limpiar(meta.version) + "…");
+        await inv("plugin:updater|download_and_install",
+                  { rid: meta.rid, onEvent: canalProgreso() });
+        UI.mostrarAviso("Instalada. Reiniciando…");
+        await inv("plugin:process|restart");
+      } catch (e) {
+        UI.mostrarAviso("No se pudo actualizar: " +
+          (e && e.message ? e.message : e));
+        window.Diag && Diag("updater instalar: " + (e && e.message));
+      }
+    }
+
     (async () => {
       try {
         if (!num) return;
-        const limpiar = (v) => String(v || "").replace(/^v[^\d]*/, "");
-        const masNueva = (actual, tag) => {
-          const a = limpiar(actual).split(".").map(n => parseInt(n, 10) || 0);
-          const b = limpiar(tag).split(".").map(n => parseInt(n, 10) || 0);
-          for (let i = 0; i < Math.max(a.length, b.length); i++) {
-            const x = a[i] || 0, y = b[i] || 0;
-            if (y > x) return true;
-            if (y < x) return false;
-          }
-          return false;
-        };
+        const inv = window.__TAURI_INTERNALS__ &&
+                    window.__TAURI_INTERNALS__.invoke;
 
+        /* (A) APP DE ESCRITORIO: actualización REAL. Si el updater no está
+           disponible o falla, se sigue con el enlace de GitHub de abajo. */
+        if (Voz.tauri && !Voz.movil && inv) {
+          try {
+            const meta = await inv("plugin:updater|check", {});
+            if (meta && meta.version && masNueva(num, meta.version)) {
+              pintarActualizar(limpiar(meta.version),
+                              () => instalarActualizacion(meta, inv));
+              return;
+            }
+          } catch (e) {
+            window.Diag && Diag("updater: " + (e && e.message));
+            // reserva: el enlace de GitHub de más abajo
+          }
+        }
+
+        /* (B) WEB, ANDROID y reserva en escritorio: API de GitHub → enlace */
         let tag = null;
         try { tag = JSON.parse(sessionStorage.getItem("pictoamigos.tag-visto") || "null"); }
         catch (e) { /* sin sessionStorage: se consulta otra vez */ }
@@ -1241,14 +1335,7 @@ window.Pantallas = (function () {
           catch (e) { /* opcional */ }
         }
         if (!tag || !masNueva(num, tag)) return;
-
-        const boton = document.createElement("a");
-        boton.className = "boton boton-primario boton-actualizar";
-        boton.href = REPO;                         // el repositorio (pedido del autor)
-        boton.target = "_blank";
-        boton.rel = "noopener";
-        boton.textContent = "Hay versión nueva (" + limpiar(tag) + ") — Actualizar ahora";
-        cajaVersion.insertAdjacentElement("afterend", boton);
+        pintarActualizar(limpiar(tag), null);      // enlace al repositorio
       } catch (e) {
         window.Diag && Diag("actualización: " + (e && e.message));
       }

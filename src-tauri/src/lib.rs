@@ -46,6 +46,18 @@ pub fn run() {
     }
 
     tauri::Builder::default()
+        // SECCIÓN: UPDATER — «Actualizar ahora» de verdad (Windows/macOS/
+        // Linux): comprueba plugins.updater.endpoints, baja el instalador
+        // firmado, lo ejecuta y reinicia. Se registra en `setup` porque solo
+        // existe en escritorio (en Android/iOS la actualización es la tienda).
+        .setup(|app| {
+            #[cfg(desktop)]
+            {
+                app.handle().plugin(tauri_plugin_updater::Builder::new().build())?;
+                app.handle().plugin(tauri_plugin_process::init())?;
+            }
+            Ok(())
+        })
         // SECCIÓN: OPENER — enlaces externos (<a target="_blank">): el gatito
         // de GitHub de Ajustes y el botón «Actualizar ahora». Sin este plugin,
         // Tauri los DESCARTA en silencio (el autor: «las versiones de Android,
