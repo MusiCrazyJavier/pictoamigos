@@ -15,7 +15,25 @@ name: Compilar PictoAmigos
 on:
   push:
     branches: [main]
+    # SECCIÓN: CI-AHORRO — un commit que SOLO toque documentación no arranca
+    # build (ahorra una compilación de ~40 min por cambio de docs). Si el
+    # commit mezcla código + docs, SÍ se compila (paths-ignore solo descarta
+    # cuando NADA del push encaja). Para forzar el salto en un push de código:
+    # `[skip ci]` en el mensaje del commit.
+    paths-ignore:
+      - "**.md"
+      - "docs/**"
+      - "LICENSE"
   workflow_dispatch:
+
+# SECCIÓN: CI-SERIE — solo UNA build de este workflow a la vez. Sin esto, dos
+# pushes seguidos corrían en paralelo y se pisaban: las dos suben instaladores
+# al MISMO release (borran y re-suben assets a la vez) — ya pasó. Los runs se
+# encolan en lugar de cancelarse (cancel-in-progress: false): la segunda espera
+# a que termine la primera. CodeQL y Pages son otros workflows y no entran aquí.
+concurrency:
+  group: pictoamigos-build
+  cancel-in-progress: false
 
 # Necesario para que tauri-action pueda crear el release (draft) y subir los
 # instaladores. Sin esto, GitHub da "Resource not accessible by integration".
@@ -176,7 +194,11 @@ jobs:
             # firmas del updater (las lee el job `actualizador` para el latest.json)
             src-tauri/target/release/bundle/**/*.sig
           if-no-files-found: warn
-          retention-days: 14
+          # SECCIÓN: CI-AHORRO —1 día (era14): son una RED DE SEGURIDAD por si
+          # falla la subida al release, no un archivo. El job `actualizador` los
+          # consume DENTRO del mismo run, así que un día basta. A14 días
+          # acumulábamos140 GB de artefactos vivos (límite nominal:500 MB).
+          retention-days: 1
 
   # --------------------------------------------------------------------------
   # SECCIÓN: ACTUALIZADOR — genera `latest.json` (manifiesto firmado que lee el
@@ -370,7 +392,7 @@ jobs:
           name: pictoamigos-android
           path: src-tauri/gen/android/app/build/outputs/apk/**/*.apk
           if-no-files-found: warn
-          retention-days: 30
+          retention-days: 7
 
       # El APK también va AL RELEASE (si no, solo queda como artefacto y hay
       # que bajarse a mano desde Actions). El script le pone el nombre

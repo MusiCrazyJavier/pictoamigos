@@ -186,16 +186,21 @@ const rutaVersion = join(RAIZ, "js", "data", "version.js");
 // entero fallaba con "Cannot access 'version' before initialization".
 const versionApp = JSON.parse(
   readFileSync(join(RAIZ, "src-tauri", "tauri.conf.json"), "utf8")).version;
-if (existsSync(rutaVersion)) {
-  const actual = readFileSync(rutaVersion, "utf8");
+/* CodeQL (js/file-system-race): NO se comprueba con existsSync y se lee
+   después — entre una cosa y otra el fichero puede cambiar. Se lee UNA vez
+   y si falla (no existe, sin permisos) se avisa y se sigue. */
+let actualVersion = null;
+try { actualVersion = readFileSync(rutaVersion, "utf8"); }
+catch (e) {
+  console.log("  ! falta js/data/version.js (no se podrá enseñar la versión)");
+}
+if (actualVersion !== null) {
   const marcada = `window.__VERSION__ = ${JSON.stringify(versionApp)};`;
-  if (!actual.includes(marcada)) {
-    writeFileSync(rutaVersion, actual.replace(
-      /window\.__VERSION__ = "[^"]*";/, marcada) + (actual.endsWith("\n") ? "" : "\n"));
+  if (!actualVersion.includes(marcada)) {
+    writeFileSync(rutaVersion, actualVersion.replace(
+      /window\.__VERSION__ = "[^"]*";/, marcada) + (actualVersion.endsWith("\n") ? "" : "\n"));
     console.log(`  versión sincronizada: ${versionApp}`);
   }
-} else {
-  console.log("  ! falta js/data/version.js (no se podrá enseñar la versión)");
 }
 
 if (existsSync(DESTINO)) rmSync(DESTINO, { recursive: true, force: true });
@@ -255,10 +260,15 @@ for (const ruta of datosQuitar) {
 if (datosQuitar.length) {
   const idx = join(DESTINO, "index.html");
   let html = readFileSync(idx, "utf8");
+  /* CodeQL (js/incomplete-sanitization): al montar la RegExp solo se escapaba
+     «/», no la barra invertida ni los metacaracteres. Aquí `ruta` viene de una
+     constante propia (no de entrada externa), pero se escapa bien igualmente:
+     cualquier carácter de RegExp se convierte en literal. */
+  const escaparRegExp = (t) => String(t).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   for (const ruta of datosQuitar) {
     const basico = ruta.split("/").pop();
-    html = html.replace(new RegExp(`\\s*<script src="${ruta.replace(/\//g, "\\/")}"><\\/script>`), "");
-    html = html.replace(new RegExp(`\\s*<script src="${basico}"><\\/script>`), "");
+    html = html.replace(new RegExp(`\\s*<script src="${escaparRegExp(ruta)}"><\\/script>`), "");
+    html = html.replace(new RegExp(`\\s*<script src="${escaparRegExp(basico)}"><\\/script>`), "");
   }
   writeFileSync(idx, html);
 }

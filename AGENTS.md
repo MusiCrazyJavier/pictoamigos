@@ -147,6 +147,38 @@ python3 tools/generar-escenas.py --lista    # qué escenas hay
 gh run watch <id> --repo MusiCrazyJavier/pictoamigos --exit-status
 ```
 
+### Límites de GitHub y reglas para no pasarnos
+
+El repo es **público** → Actions es **gratis e ilimitado** (no hay minutos que
+agotar). Sí hay límites duros que nos podrían romper la CI. Consumo real:
+
+```bash
+bash tools/medir-ci.sh
+```
+
+| Límite | Valor | Cómo lo respetamos |
+|---|---|---|
+| Minutos de Actions | **gratis e ilimitado** (repo público) | nada que vigilar |
+| Trabajos concurrentes | 20 (5 macOS) | matriz con `max-parallel: 1` y `concurrency: pictoamigos-build` en el workflow → **una build a la vez**, la otra espera |
+| Duración | 6 h por job · 35 días por run | builds de ~40 min |
+| **Artefactos** | **500 MB** (plan Free) | retención de **1 día** (instaladores) y 7 (APK). A14 días acumulábamos **140 GB** vivos → limpiado con `gh api -X DELETE repos/…/actions/artifacts/<id>` (175 borrados el19/12); medir con `tools/medir-ci.sh` |
+| Assets de release | **sin límite total** (2 GiB por fichero, 1000 por release) | ~15 GB en 11 releases: sin problema |
+| API con el token | 1.000 peticiones/hora | `publicar-instaladores.sh` hace ~30 llamadas por build |
+| CodeQL · Dependabot · Secret scanning | activados | avisos: `gh api repos/…/code-scanning/alerts?state=open` (o la pestaña Security) |
+
+**Reglas nuestras:**
+
+1. **Un push por sesión de trabajo**: agrupar los cambios; **no** empujar para
+   «reintentar» la CI — se vigila con `gh run watch`.
+2. **Los docs solos no compilan**: el workflow ignora `**.md`, `docs/**` y
+   `LICENSE` (`paths-ignore`). Si hay que saltárselo en un push de código,
+   `[skip ci]` en el mensaje del commit.
+3. **Nunca dos builds a la vez**: las dos suben instaladores al MISMO release
+   y se pisan (ya pasó). El `concurrency` las serializa; aun así, mirar
+   `gh run list` antes de empujar.
+4. **CodeQL en verde**: si sale un alerta, se arregla (o se descarta con
+   motivo justificado), no se ignora.
+
 ---
 
 ## 6. Cómo verificar (no dar nada por bueno sin medirlo)
