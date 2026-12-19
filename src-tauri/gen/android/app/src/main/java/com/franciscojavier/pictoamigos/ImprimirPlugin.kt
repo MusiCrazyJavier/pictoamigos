@@ -27,6 +27,7 @@ package com.franciscojavier.pictoamigos
 
 import android.app.Activity
 import android.content.Context
+import android.os.Bundle
 import android.os.CancellationSignal
 import android.os.ParcelFileDescriptor
 import android.print.PageRange
@@ -61,17 +62,23 @@ class ImprimirPlugin(private val activity: Activity) : Plugin(activity) {
 
             val adaptador = object : PrintDocumentAdapter() {
 
+                /* Ojo con la firma: la que es ABSTRACTA es la de CINCO
+                   argumentos (lleva `extras: Bundle`); la de cuatro no existe
+                   y el compilador la rechaza. PrintDocumentInfo.Builder solo
+                   toma el TÍTULO: la página se pone con setPageCount(1). */
                 override fun onLayout(
                     viejos: PrintAttributes?,
-                    nuevos: PrintAttributes,
+                    nuevos: PrintAttributes?,
                     cancelacion: CancellationSignal?,
-                    callback: LayoutResultCallback
+                    callback: LayoutResultCallback?,
+                    extras: Bundle?
                 ) {
                     // Una sola página: la hoja Carta con la cita de ARASAAC.
-                    val info = PrintDocumentInfo.Builder(args.titulo, 1)
+                    val info = PrintDocumentInfo.Builder(args.titulo)
+                        .setPageCount(1)
                         .setContentType(PrintDocumentInfo.CONTENT_TYPE_DOCUMENT)
                         .build()
-                    callback.onLayoutFinished(info, true)
+                    callback?.onLayoutFinished(info, true)
                 }
 
                 override fun onWrite(
@@ -82,8 +89,12 @@ class ImprimirPlugin(private val activity: Activity) : Plugin(activity) {
                 ) {
                     try {
                         // El PDF ya viene cerrado y paginado desde jsPDF: solo
-                        // se vuelca tal cual al destino que pide el sistema.
-                        FileOutputStream(destino.fileDescriptor).use { it.write(datos) }
+                        // se vuelca tal cual. Se hace FLUSH pero NO se cierra
+                        // el descriptor: es del sistema y él lo cierra tras el
+                        // callback (cerrarlo dos veces da EBADF).
+                        val salida = FileOutputStream(destino.fileDescriptor)
+                        salida.write(datos)
+                        salida.flush()
                         callback.onWriteFinished(arrayOf(PageRange.ALL_PAGES))
                     } catch (e: Exception) {
                         callback.onWriteFailed(e.message ?: "No se pudo escribir el PDF")
