@@ -1529,7 +1529,7 @@ button { font-family: inherit; }
   color: #7A8794;
   text-align: center;
 }
-.acciones-imprimir { display: flex; justify-content: center; }
+.acciones-imprimir { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
 
 /* --- VENTANA FLOTANTE DE BÚSQUEDA --- */
 .capa-buscar {

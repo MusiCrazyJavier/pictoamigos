@@ -2032,6 +2032,167 @@ window.Pantallas = (function () {
       ? buscarAgenda(ctx.estado.agendaId) : null;
     ctx.estado.agendaId = null;
 
+    /* ======================================================================
+       SECCIÓN: EXPORTAR-PDF  (Fase F, dentro de PANTALLA-IMPRIMIR)
+       Genera la MISMA hoja (Carta215,9×279,4 mm, cuadrícula2×3/3×4/4×6,
+       etiquetas y cita de ARASAAC al pie) pero como PDF, para ANDROID —
+       donde window.print() no existe en el WebView (issue #3) — y para
+       guardar o compartir desde cualquier sitio.
+         · jsPDF (MIT,357 KB) se carga BAJO DEMANDA desde js/vendor/.
+         · Las imágenes WebP se pasan a JPEG en un <canvas> con fondo
+           blanco (jsPDF no entiende WebP); si falta la local, se intenta
+           el CDN de ARASAAC y, si tampoco, solo queda la palabra.
+         · Entrega: navigator.share con archivo (Android → hoja del
+           sistema: guardar, imprimir, Drive…) → descarga → aviso.
+       ==================================================================== */
+    let jspdfListo = false;
+    function cargarJsPdf() {
+      if (window.jspdf && window.jspdf.jsPDF) return Promise.resolve(true);
+      if (jspdfListo) return Promise.resolve(false);
+      return new Promise((resolver) => {
+        const sc = document.createElement("script");
+        sc.src = "js/vendor/jspdf.min.js";
+        sc.onload = () => { jspdfListo = true; resolver(!!(window.jspdf && window.jspdf.jsPDF)); };
+        sc.onerror = () => { jspdfListo = true; resolver(false); };
+        document.head.appendChild(sc);
+      });
+    }
+
+    async function pictoJpeg(id) {
+      if (!id) return null;
+      const rutas = [
+        "pictos/" + id + "_300.webp",
+        "https://static.arasaac.org/pictograms/" + id + "/" + id + "_300.png"
+      ];
+      for (const ruta of rutas) {
+        try {
+          const resp = await fetch(ruta);
+          if (!resp.ok) continue;
+          const bmp = await createImageBitmap(await resp.blob());
+          const lado = Math.max(bmp.width, bmp.height);
+          const lienzo = document.createElement("canvas");
+          lienzo.width = lado;
+          lienzo.height = lado;
+          const g = lienzo.getContext("2d");
+          g.fillStyle = "#FFFFFF";                    // fondo blanco (como al imprimir)
+          g.fillRect(0, 0, lado, lado);
+          g.drawImage(bmp, (lado - bmp.width) / 2, (lado - bmp.height) / 2);
+          return lienzo.toDataURL("image/jpeg", 0.92);
+        } catch (e) { /* siguiente ruta */ }
+      }
+      return null;
+    }
+
+    /** Construye el PDF. `guardar:false` solo devuelve métricas (para tests). */
+    async function exportarPdf(opc) {
+      const opciones = opc || {};
+      if (!tipo) {
+        UI.mostrarAviso("Elige arriba el tipo de impresión");
+        return null;
+      }
+      if (!elegidos.length) {
+        UI.mostrarAviso("Todavía no has elegido ningún pictograma");
+        return null;
+      }
+      if (!(await cargarJsPdf())) {
+        UI.mostrarAviso("No se pudo cargar el generador de PDF");
+        return null;
+      }
+
+      const def = TIPOS.find(t => t.id === tipo);
+      const { jsPDF } = window.jspdf;
+      const MARGEN = 10, ALTURA_CITA = 8;
+      const W = 215.9, H = 279.4;                   // Carta en mm
+      const anchoUtil = W - MARGEN * 2;
+      const altoUtil = H - MARGEN * 2 - ALTURA_CITA;
+      const celdaW = anchoUtil / def.cols;
+      const celdaH = altoUtil / def.filas;
+      const etiquetaH = 7;                           // mm reservados a la palabra
+
+      const doc = new jsPDF({ unit: "mm", format: "letter", orientation: "portrait" });
+      doc.setProperties({ title: "PictoAmigos — pictogramas" });
+
+      const jpegs = await Promise.all(elegidos.map(e => pictoJpeg(e.id)));
+
+      elegidos.forEach((e, i) => {
+        const col = i % def.cols;
+        const fila = Math.floor(i / def.cols);
+        const x = MARGEN + col * celdaW;
+        const y = MARGEN + fila * celdaH;
+
+        doc.setDrawColor(170);
+        doc.setLineWidth(0.3);
+        doc.rect(x, y, celdaW, celdaH);             // recuadro de la celda
+
+        const jpeg = jpegs[i];
+        const dispH = celdaH - etiquetaH - 4;
+        const lado = Math.min(celdaW - 4, dispH);
+        if (jpeg) {
+          const ix = x + (celdaW - lado) / 2;
+          const iy = y + 2 + (dispH - lado) / 2;
+          try { doc.addImage(jpeg, "JPEG", ix, iy, lado, lado, undefined, "FAST"); }
+          catch (e) { /* imagen corrupta: solo la palabra */ }
+        }
+
+        // palabra debajo, máx2 líneas, centrada
+        doc.setTextColor(30);
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(8);
+        let lineas = doc.splitTextToSize(e.palabra, celdaW - 6);
+        if (lineas.length > 2) {
+          lineas = lineas.slice(0, 2);
+          lineas[1] = lineas[1].replace(/\s+$/, "") + "…";
+        }
+        const baseY = y + celdaH - etiquetaH + 3.5;
+        lineas.forEach((l, k) => {
+          doc.text(l, x + celdaW / 2, baseY + k * 4, { align: "center" });
+        });
+      });
+
+      // cita de ARASAAC (obligatoria: CC BY-NC-SA)
+      doc.setTextColor(110);
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(6.5);
+      doc.text("Autor pictogramas: Sergio Palao. Origen: ARASAAC (arasaac.org). " +
+               "Licencia: CC (BY-NC-SA). Propiedad: Gobierno de Aragón (España).",
+               W / 2, H - 7, { align: "center", maxWidth: anchoUtil });
+
+      const bytes = doc.output("arraybuffer");
+      const nombre = "PictoAmigos-" + tipo + ".pdf";
+      const blob = new Blob([bytes], { type: "application/pdf" });
+
+      if (opciones.guardar === false) {
+        return { paginas: doc.getNumberOfPages(), bytes: bytes.byteLength,
+                 inicio: new TextDecoder().decode(new Uint8Array(bytes, 0, 5)),
+                 nombre: nombre };
+      }
+
+      // Entrega: compartir (Android) → descarga (escritorio/web)
+      const archivo = new File([blob], nombre, { type: "application/pdf" });
+      if (navigator.canShare && navigator.canShare({ files: [archivo] })) {
+        try {
+          await navigator.share({ files: [archivo], title: "PictoAmigos — pictogramas" });
+          return { resultado: "compartido" };
+        } catch (e) {
+          if (e && e.name === "AbortError") return { resultado: "cancelado" };  // cambió de idea
+        }
+      }
+      try {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = nombre;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 30000);
+        return { resultado: "descargado" };
+      } catch (e) {
+        UI.mostrarAviso("No se pudo guardar el PDF: usa la versión web.");
+        return { resultado: "fallo" };
+      }
+    }
+
     /* ---------------- PUERTA DE ADULTO ---------------- */
     function puerta() {
       /* Igual que en Ajustes, pero con sus textos: el componente es único
@@ -2124,7 +2285,13 @@ window.Pantallas = (function () {
         }
         window.print();
       });
-      acciones.appendChild(botonImprimir);
+      const botonPdf = UI.boton("Exportar PDF", "boton-secundario", async () => {
+        const r = await exportarPdf();
+        if (r && r.resultado === "descargado") {
+          UI.mostrarAviso("PDF guardado: " + r.nombre);
+        }
+      });
+      acciones.append(botonImprimir, botonPdf);
 
       function pintarTipos() {
         botones.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.tipo === tipo)));
@@ -2299,6 +2466,7 @@ window.Pantallas = (function () {
       pintarHoja();
     }
 
+    raiz.exportarPdf = exportarPdf;   // para pruebas desde la consola
     puerta();
     return raiz;
   }
