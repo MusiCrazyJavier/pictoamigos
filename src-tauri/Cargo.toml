@@ -1,6 +1,6 @@
 [package]
 name = "pictoamigos"
-version = "0.2.3"
+version = "0.3.0"
 edition = "2021"
 description = "PictoAmigos — app de pictogramas con voz para niños con TEA"
 license = "GPL-3.0-or-later"
