@@ -36,7 +36,7 @@ window.PICTOS = {
   "ayuda": 12252,
   "azul": 4869,
   "bailar": 35747,
-  "baño": 6929,
+  "baño": 2430,
   "bebé": 6060,
   "bebe": 2276,
   "beber": 2276,

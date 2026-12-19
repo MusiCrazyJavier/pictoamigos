@@ -71,7 +71,7 @@ window.PICTOS_CUERPO = {
   "cerrar": 24976,
   "ventana": 2611,
   "habitación": 5988,
-  "baño": 6929,
+  "baño": 2430,
   "espejo": 8573,
   "casa": 6964,
   "cubrir": 26024,

@@ -230,7 +230,7 @@ window.Pantallas = (function () {
       /* SECCIÓN: IMPRIMIR-PICTOS — en TODOS los niveles. Detrás de PUERTA DE
          ADULTO: es una herramienta para el adulto, no un juego del niño. */
       const tarjetaImprimir = UI.tarjetaNivel(
-        { nombre: "Imprimir Pictos", icono: "cuaderno", color: "#F3EEFF" },
+        { nombre: "Imprimir Pictos", icono: "impresora", color: "#F3EEFF" },
         () => ctx.irA("imprimir", { agendaId: null }));
       tarjetaImprimir.classList.add("tarjeta-buscador");
       rejilla.appendChild(tarjetaImprimir);
