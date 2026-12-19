@@ -46,6 +46,11 @@ pub fn run() {
     }
 
     tauri::Builder::default()
+        // SECCIÓN: OPENER — enlaces externos (<a target="_blank">): el gatito
+        // de GitHub de Ajustes y el botón «Actualizar ahora». Sin este plugin,
+        // Tauri los DESCARTA en silencio (el autor: «las versiones de Android,
+        // Windows y AppImage no mandan al repositorio»).
+        .plugin(tauri_plugin_opener::init())
         // Concede el micrófono: necesario para "practicar la pronunciación".
         // (Sin este handler, wry/WebKitGTK deniega por defecto.)
         .on_permission_request(|_webview, kind| match kind {
@@ -56,8 +61,9 @@ pub fn run() {
         // (se crea perezosamente en la primera síntesis) y su comando.
         .manage(voz::VozLocal::nueva())
         .invoke_handler(tauri::generate_handler![voz::sintetizar])
+        // APIs nativas: el micrófono (arriba) y opener (enlaces externos).
         // El resto de la lógica sigue en js/ (ver js/audio.js → SECCIÓN:
-        // VOZ-LOCAL-KITTEN, que llama a `sintetizar` y reserva a MP3).
+        // VOZ-LOCAL-KITTEN, que llama a `sintetizar`).
         .run(tauri::generate_context!())
         .expect("error al iniciar PictoAmigos");
 }

@@ -1,8 +1,9 @@
 {
   "identifier": "default",
-  "description": "Permisos de la ventana principal. La app es 100% web y no usa APIs nativas de Tauri (el micrófono lo gestiona el WebView del sistema).",
+  "description": "Permisos de la ventana principal. APIs nativas: el micrófono (lo gestiona el WebView) y opener (enlaces externos: el gatito de GitHub y «Actualizar ahora»).",
   "windows": ["main"],
   "permissions": [
-    "core:default"
+    "core:default",
+    "opener:default"
   ]
 }
