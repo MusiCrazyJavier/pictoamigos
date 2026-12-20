@@ -425,8 +425,26 @@ jobs:
           # Se compara contra el COMMIT del build (GITHUB_SHA), no contra $TAG:
           # mientras el release esté en borrador GitHub aún NO ha creado el tag
           # en git y el compare daba404 (las notas salían con el JSON del error).
-          CAMBIOS="$(gh api "repos/$GITHUB_REPOSITORY/compare/$PREV...$GITHUB_SHA" --jq '.commits[] | "- " + (.commit.message | split("\n")[0])' 2>/dev/null || true)"
+          # SECCIÓN: NOTAS-DEL-LANZAMIENTO — solo las diferencias, con el
+          # detalle técnico de cada commit (sin los [skip ci]) y una sección
+          # de CRÉDITOS automática: quien reportó un issue en este rango se
+          # nombra y se agradece. OJO: el lenguaje de los ISSUES es otro
+          # (sin tecnicismos, para docentes, profesionales de la salud y
+          # padres) — ver AGENTS.md sección9; lo técnico va AQUÍ.
+          CAMBIOS="$(gh api "repos/$GITHUB_REPOSITORY/compare/$PREV...$GITHUB_SHA" --jq '.commits[] | "- " + (.commit.message | split("\n")[0])' 2>/dev/null | sed 's/ \[skip ci\]$//' || true)"
           [ -z "$CAMBIOS" ] && CAMBIOS="- Sin cambios registrados frente a $PREV."
-          printf '## Qué hay de nuevo respecto a %s\n\n%s\n' "$PREV" "$CAMBIOS" > /tmp/notas.md
+          FECHA_PREV="$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/$PREV" --jq '.published_at' 2>/dev/null || true)"
+          CREDITOS=""
+          if [ -n "$FECHA_PREV" ]; then
+            # Ojo: el --jq de gh NO admite --arg (eso es de jq): la fecha se
+            # interpola dentro de la expresión.
+            CREDITOS="$(gh api "repos/$GITHUB_REPOSITORY/issues?state=closed&per_page=30" --jq ".[] | select(.pull_request == null and .closed_at > \"$FECHA_PREV\") | \"- Gracias a @\" + .user.login + \" por reportar «\" + .title + \"» (#\" + (.number|tostring) + \").\"" 2>/dev/null || true)"
+          fi
+          [ -z "$CREDITOS" ] && CREDITOS="- Gracias a quienes probaron esta versión y enviaron sus comentarios."
+          {
+            printf '## Qué hay de nuevo respecto a %s\n\n%s\n' "$PREV" "$CAMBIOS"
+            printf '\n## Créditos y agradecimientos\n\n%s\n' "$CREDITOS"
+            printf '%s\n' "- Gracias a todos los que reportan, prueban y sugieren: PictoAmigos es gratis y sin anuncios para siempre, y crece con sus comentarios."
+          } > /tmp/notas.md
           echo "--- notas ---"; cat /tmp/notas.md
           gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --notes-file /tmp/notas.md

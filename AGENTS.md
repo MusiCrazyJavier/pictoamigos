@@ -260,5 +260,34 @@ git add -A && git commit -F /tmp/mensaje.txt && git push
 gh run list --limit 1       # y vigilar hasta verde
 ```
 
-Release notes = **solo diferencias** con la versión anterior. Nada estático
-largo.
+Release notes = **solo diferencias** con la versión anterior + los **detalles
+técnicos** de esas diferencias (qué y por qué) + **crédito y agradecimiento** a
+quien contribuyó (quien reportó, probó o aportó). Nada estático largo (lo demás
+vive en los commits y en `docs/DOCUMENTACION.md`). OJO: el lenguaje de los
+**comentarios en los issues** es distinto — sin tecnicismos: ver sección9.
+
+
+## 9. Con quién hablamos y cómo (issues y notas del lanzamiento)
+
+**Quién escribe en los issues**: **docentes, profesionales de la salud y padres
+de niños con TEA** — no personal técnico. Por la forma de reportar se identifica
+el perfil (un docente cuenta cómo se usa en clase, un profesional de la salud
+lo que observa, un padre lo que le pasa en casa a su hijo). **No hace falta
+diagnosticarlo**: con el dato que trae basta.
+
+**Comentarios en los issues**: lenguaje **sencillo y cercano, en «usted»**,
+frases cortas. **Sin tecnicismos** (nada de nombres de APIs, librerías,
+ficheros ni lenguajes de programación). Se cuenta **qué pasaba, qué se hizo y
+qué tiene que hacer él ahora**, con pasos numerados cuando haya que probar
+algo. Los **números de versión sí van** (para saber qué instalar) y **se
+agradece siempre**.
+
+- Lo que **NO**: «la app usa `window.print()` y el WebView no lo implementa».
+- Lo que **SÍ**: «en Android el botón no hacía nada; ya está corregido y ahora
+  abre la ventana de impresión del teléfono».
+
+**Lo técnico va en las notas del lanzamiento** (el cuerpo del release): ahí sí
+se cuentan los detalles (qué se cambió, por qué y con qué herramientas) y se da
+**crédito y agradecimiento a quien contribuyó** (quien reportó, quien probó,
+quien aportó código). Los mensajes de commit y `docs/DOCUMENTACION.md` siguen
+siendo el registro técnico completo.
