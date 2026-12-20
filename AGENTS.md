@@ -218,6 +218,12 @@ bash tools/medir-ci.sh
   FINAL** de las dependencias. Verificar con
   `cargo metadata --filter-platform aarch64-linux-android` (ojo: **sin `--no-deps`**, que
   no filtra por plataforma y dice que todo está metido).
+- **La marca de salto de CI en el mensaje de commit salta TODOS los workflows**
+  (GitHub la detecta en cualquier parte del mensaje, aunque sea para *hablar*
+  de ella: me comió una build entera el20/12 porque mi mensaje la mencionaba).
+  Los docs ya se saltan solos con `paths-ignore`; si hay que saltárselo a
+  propósito, pon la marca al FINAL del mensaje y comprueba `gh run list` justo
+  después. Si se olvida: `gh workflow run build.yml` lo dispara a mano.
 - **`git commit -m "…"`** se rompe con las comillas del mensaje →
   escribir el mensaje con Python en `/tmp/…` y `git commit -F fichero`.
 - **`pkill -f <patrón>`** mata el propio shell si el patrón aparece en la
