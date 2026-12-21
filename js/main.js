@@ -304,6 +304,10 @@
       }
     }
 
+    /* SECCIÓN: WASM — se espera ANTES de programar nada que hable o pinte
+       (el calentamiento de audio va con setTimeout y podría llegar antes). */
+    await Contenido.iniciar();
+
     window.Diag("[" + (window.__BUILD_STAMP__ || "sin marca") + "] esc=" + (window.Voz && Voz.escritorio) +
                 " · esc=" + (window.Voz ? String(Voz.escritorio) : "s/Voz") +
                 " · proto=" + location.protocol +
@@ -350,7 +354,6 @@
        forma síncrona. La pantalla de carga sigue visible mientras se descarga
        y compila (~493 KB; en local casi instantáneo).
        ==================================================================== */
-    await Contenido.iniciar();
 
     render();
 

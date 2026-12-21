@@ -35,15 +35,29 @@ pub struct Datos {
     /// El nivel extra de Avanzado («Comunicación»).
     #[serde(rename = "NIVELES_AVANZADO", default)]
     pub niveles_avanzado: Vec<serde_json::Value>,
+    /// MP3 incluidos (palabra → fichero). VACÍO desde la E3 (sin MP3); lo
+    /// rellena la Fase E2 con las excepciones de voz. Ver `voz.rs`.
+    #[serde(rename = "SONIDOS", default)]
+    pub sonidos: IndexMap<String, String>,
+    /// El mismo mapa en minúsculas, para tolerar mayúsculas (lo construye
+    /// `cargar`; en el JS se reconstruía si cambiaba el tamaño del mapa).
+    #[serde(skip)]
+    pub sonidos_minus: IndexMap<String, String>,
 }
 
 impl Datos {
     /// Parsea el JSON incluido en el binario. Si el fichero está mal, esto
     /// falla fuerte y pronto (mejor que arrancar con el contenido vacío).
     pub fn cargar() -> Self {
-        serde_json::from_str(JSON).expect(
+        let mut datos: Self = serde_json::from_str(JSON).expect(
             "logica/src/datos/datos.json inválido: regenera con `node tools/datos-json.mjs`",
-        )
+        );
+        datos.sonidos_minus = datos
+            .sonidos
+            .iter()
+            .map(|(k, v)| (k.to_lowercase(), v.clone()))
+            .collect();
+        datos
     }
 
     /// ¿Hay catálogo completo? Equivale a `!!window.CATALOGO` en el navegador.

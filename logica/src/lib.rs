@@ -25,6 +25,7 @@
 pub mod comparador;
 pub mod contenido;
 pub mod datos;
+pub mod voz;
 
 pub use comparador::{comparar, CompararResultado, UMBRALES};
 pub use datos::Datos;

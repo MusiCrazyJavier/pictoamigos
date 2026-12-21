@@ -68,10 +68,47 @@ export function con_buscador(nivel) {
 }
 
 /**
+ * Ruta del MP3 de una palabra (`SONIDOS`), con tolerancia a mayúsculas.
+ * Si no tiene MP3 → `undefined` (falsy), igual que el null del JS.
+ * @param {string} texto
+ * @returns {string | undefined}
+ */
+export function fichero_de(texto) {
+    try {
+        const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
+        const ptr0 = passStringToWasm0(texto, wasm.__wbindgen_export, wasm.__wbindgen_export2);
+        const len0 = WASM_VECTOR_LEN;
+        wasm.fichero_de(retptr, ptr0, len0);
+        var r0 = getDataViewMemory0().getInt32(retptr + 4 * 0, true);
+        var r1 = getDataViewMemory0().getInt32(retptr + 4 * 1, true);
+        let v2;
+        if (r0 !== 0) {
+            v2 = getStringFromWasm0(r0, r1);
+            wasm.__wbindgen_export3(r0, r1 * 1, 1);
+        }
+        return v2;
+    } finally {
+        wasm.__wbindgen_add_to_stack_pointer(16);
+    }
+}
+
+/**
  * @returns {boolean}
  */
 export function hay_catalogo() {
     const ret = wasm.hay_catalogo();
+    return ret !== 0;
+}
+
+/**
+ * ¿Tiene la palabra su MP3 incluido? (cadena de reserva de la voz).
+ * @param {string} texto
+ * @returns {boolean}
+ */
+export function hay_local(texto) {
+    const ptr0 = passStringToWasm0(texto, wasm.__wbindgen_export, wasm.__wbindgen_export2);
+    const len0 = WASM_VECTOR_LEN;
+    const ret = wasm.hay_local(ptr0, len0);
     return ret !== 0;
 }
 
@@ -166,6 +203,32 @@ export function opciones() {
     } finally {
         wasm.__wbindgen_add_to_stack_pointer(16);
         wasm.__wbindgen_export3(deferred1_0, deferred1_1, 1);
+    }
+}
+
+/**
+ * Prepara una frase para hablarla palabra por palabra: recorta, quita las
+ * vacías y omite cada palabra si la siguiente empieza por ella. Recibe un
+ * JSON array de strings y devuelve otro (mismo formato que el JS).
+ * @param {string} palabras_json
+ * @returns {string}
+ */
+export function preparar_secuencia(palabras_json) {
+    let deferred2_0;
+    let deferred2_1;
+    try {
+        const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
+        const ptr0 = passStringToWasm0(palabras_json, wasm.__wbindgen_export, wasm.__wbindgen_export2);
+        const len0 = WASM_VECTOR_LEN;
+        wasm.preparar_secuencia(retptr, ptr0, len0);
+        var r0 = getDataViewMemory0().getInt32(retptr + 4 * 0, true);
+        var r1 = getDataViewMemory0().getInt32(retptr + 4 * 1, true);
+        deferred2_0 = r0;
+        deferred2_1 = r1;
+        return getStringFromWasm0(r0, r1);
+    } finally {
+        wasm.__wbindgen_add_to_stack_pointer(16);
+        wasm.__wbindgen_export3(deferred2_0, deferred2_1, 1);
     }
 }
 

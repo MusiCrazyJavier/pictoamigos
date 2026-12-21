@@ -108,6 +108,31 @@ pub fn umbral_de(nombre: &str) -> f64 {
     picto_logica::comparador::umbral_de(nombre)
 }
 
+/* ---------- Cadena de voz: MP3 y secuencia (puerto de js/audio.js, R4) ---------- */
+
+/// Ruta del MP3 de una palabra (`SONIDOS`), con tolerancia a mayúsculas.
+/// Si no tiene MP3 → `undefined` (falsy), igual que el null del JS.
+#[wasm_bindgen]
+pub fn fichero_de(texto: &str) -> Option<String> {
+    picto_logica::voz::fichero_de(datos(), texto)
+}
+
+/// ¿Tiene la palabra su MP3 incluido? (cadena de reserva de la voz).
+#[wasm_bindgen]
+pub fn hay_local(texto: &str) -> bool {
+    picto_logica::voz::hay_local(datos(), texto)
+}
+
+/// Prepara una frase para hablarla palabra por palabra: recorta, quita las
+/// vacías y omite cada palabra si la siguiente empieza por ella. Recibe un
+/// JSON array de strings y devuelve otro (mismo formato que el JS).
+#[wasm_bindgen]
+pub fn preparar_secuencia(palabras_json: &str) -> String {
+    let lista: Vec<String> = serde_json::from_str(palabras_json).unwrap_or_default();
+    let salida = picto_logica::voz::preparar_secuencia(&lista);
+    serde_json::to_string(&salida).unwrap_or_else(|_| "[]".into())
+}
+
 /// Número de palabras del nivel — para comprobar en el navegador que el
 /// wasm cargó los datos (trampas de caché al actualizar).
 #[wasm_bindgen]

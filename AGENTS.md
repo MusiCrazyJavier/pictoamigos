@@ -100,7 +100,9 @@ css/styles.css        todo el CSS, con secciones A)…N) comentadas
 logica/                puerto a Rust de la lógica PURA (Fase R1): niveles,
                        buscador y comparador de voz. Se testea contra un oro
                        generado por tools/paridad.mjs con el JS real; la web
-                       lo consumirá como WASM (pendiente).
+                       lo consumirá como WASM (pendiente). Además, Fase R4:
+                       `voz.rs` decide qué MP3 toca y trocea las frases.
+wasm/ + js/wasm/       puente wasm-bindgen y su build commiteado (R1 y R4).
 tools/picto-tools/     herramientas en RUST (Fase R3): preparar-dist y
                        generar-actualizador (cargo run; ver comandos abajo)
 tools/*.py|.mjs|.sh   el resto de generadores (audios, pictos, escenas, release)
@@ -162,7 +164,7 @@ y commitea el oro (si no, el job `logica` de la CI falla):
 ```bash
 node tools/datos-json.mjs     # js/data/*.js → logica/src/datos/datos.json
 node tools/paridad.mjs        # ejecuta el JS real → logica/tests/golden.json
-cargo test --manifest-path logica/Cargo.toml    #5 pruebas de paridad
+cargo test --manifest-path logica/Cargo.toml    #5 paridad +4 voz =9
 bash tools/build-wasm.sh      # Rust → js/wasm/ (lo consumen la app y la web)
 ```
 
@@ -263,6 +265,11 @@ bash tools/medir-ci.sh
   «datos/datos.json» se ordenan distinto según la colación del sistema → el
   mismo contenido daba un sha256 DISTINTO en la CI (costó4 builds). Cualquier
   hash/firma que se compare entre máquinas lleva `LC_ALL=C sort`.
+- **La decisión de la voz ya está en Rust**: `ficheroDe`/`hayLocal` y el
+  troceado de `hablarSecuencia` viven en `logica/src/voz.rs` (pruebas en
+  `logica/tests/voz.rs`, con datos sintéticos porque `SONIDOS` está vacío
+  desde E3). Si tocas esa lógica en `js/audio.js`, cámbiala ALLÍ y regenera
+  el wasm; la reproducción (`<audio>`, speechSynthesis, timers) se queda en JS.
 - **El `.wasm` no es byte-idéntico entre máquinas** (medido:28 bytes con el
   mismo rustc y las mismas dependencias) → NO comparar binarios en la CI:
   se compara la HUELLA de las fuentes (`js/wasm/origen.sha256`, que genera

@@ -83,23 +83,19 @@ window.Voz = (function () {
   }
 
   /* ---------------- MP3 incluidos ---------------- */
-  /* Índice en minúsculas, construido una vez: con el catálogo completo
-     (~9.300 entradas) recorrer y pasar a minúsculas todas las claves en cada
-     toque resultaba caro. Se reconstruye si llegan audios nuevos. */
-  let indiceMinus = null;
-  let indiceTam = -1;
-
+  /* R4: la ruta del MP3 la decide RUST (logica/src/voz.rs → wasm) — es
+     exactamente el código que tocará la Fase E2 con las excepciones de voz.
+     El índice de minúsculas también vive allí (se construye al cargar los
+     datos). Si el wasm aún no está listo → no hay MP3 y la cadena reserva a
+     la voz del dispositivo (main.js espera a Contenido.iniciar() antes de
+     hablar, así que esto no debería pasar). */
   function ficheroDe(texto) {
-    const mapa = window.SONIDOS || {};
-    const t = String(texto || "").trim();
-    if (mapa[t]) return mapa[t];
-    // tolerancia a mayúsculas/minúsculas (índice caché)
-    if (!indiceMinus || indiceTam !== Object.keys(mapa).length) {
-      indiceMinus = {};
-      for (const k in mapa) indiceMinus[k.toLowerCase()] = mapa[k];
-      indiceTam = Object.keys(mapa).length;
+    const L = window.Logica;
+    if (!L || !L.fichero_de) {
+      window.Diag && Diag("ficheroDe sin wasm (¿no se esperó iniciar()?)");
+      return null;
     }
-    return indiceMinus[t.toLowerCase()] || null;
+    return L.fichero_de(String(texto || "")) || null;
   }
 
   /** Reproduce un MP3 incluido.
@@ -396,16 +392,15 @@ window.Voz = (function () {
       no tener NINGUNA voz, ver SECCIÓN: MOTOR-NAVEGADOR) → silencio.
       Cada palabra sí tiene su MP3, así que se encadena por ellas. */
   function hablarSecuencia(palabras, entrePausa) {
-    const lista = (palabras || []).map(p => String(p || "").trim())
-      .filter(Boolean)
-      // Si la SIGUIENTE palabra empieza por esta, se omite esta: si no se
-      // reproduciría "dolor dolor de pecho" (la frase ya lleva "dolor"
-      // dentro). El mínimo de4 letras evita errores con "el"/"un".
-      .filter((p, i, arr) => {
-        const sig = arr[i + 1];
-        return !(p.length >= 4 && sig &&
-                 sig.toLowerCase().startsWith(p.toLowerCase()));
-      });
+    /* R4: el troceado lo decide RUST (logica/src/voz.rs): recorta, quita las
+       vacías y omite cada palabra si la SIGUIENTE empieza por ella (evita
+       «dolor dolor de pecho»; el mínimo de4 letras no parte «el»/«un»). */
+    const L = window.Logica;
+    if (!L || !L.preparar_secuencia) {
+      window.Diag && Diag("hablarSecuencia sin wasm");
+      return false;
+    }
+    const lista = JSON.parse(L.preparar_secuencia(JSON.stringify(palabras || [])));
     if (!lista.length) return false;
     detener();
     const pausa = entrePausa || 240;
