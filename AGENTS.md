@@ -248,6 +248,12 @@ bash tools/medir-ci.sh
   Los docs ya se saltan solos con `paths-ignore`; si hay que saltárselo a
   propósito, pon la marca al FINAL del mensaje y comprueba `gh run list` justo
   después. Si se olvida: `gh workflow run build.yml` lo dispara a mano.
+- **macOS `cancelled` con `pasos=0` = no hubo runner** (GitHub no le asignó
+  ninguno: el trabajo espera y lo cancelan; NO es el código — el mismo commit
+  en Windows y Linux sale verde). Relanzar SOLO ese trabajo:
+  `gh run rerun <run-id> --job <id-del-job>` (el id cambia en cada intento;
+  sacarlo con `gh run view <run-id> --json jobs`). Ha pasado2 veces seguidas:
+  si insiste, esperar unos minutos antes de reintentar.
 - **Un patrón tipo `algo/*.ext` dentro de un comentario CIERRA el comentario**:
   «*/» está en `js/data/*.js`, en `window.*` y en `js/… .js` — le ha pasado a
   JS y a Rust (tres veces: `datos-json.mjs`, `logica/src/lib.rs` y
