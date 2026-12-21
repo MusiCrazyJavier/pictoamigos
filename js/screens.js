@@ -2631,15 +2631,27 @@ window.Pantallas = (function () {
 
             tarjeta.addEventListener("click", () => {
               const i = elegidos.findIndex(e => e.palabra === item.palabra);
+              let dentro;
               if (i >= 0) {
                 elegidos.splice(i, 1);                     //2ª vez: se quita
+                dentro = false;
               } else if (elegidos.length >= cap) {
                 vibrar(tarjeta);                           // hoja llena: rebote
                 return;
               } else {
                 elegidos.push({ palabra: item.palabra, id: item.id });
+                dentro = true;
               }
-              pintarResultados();
+              /* SECCIÓN: SIN-PARPADEO — ANTES se llamaba a pintarResultados(),
+                 que vaciaba la rejilla entera y recreaba TODOS los <img>: cada
+                 toque hacía parpadear todos los pictogramas. Ahora se actualiza
+                 SOLO la tarjeta tocada (clase, aria y contador); la rejilla no
+                 se toca y las imágenes no se vuelven a cargar. */
+              tarjeta.classList.toggle("seleccionada", dentro);
+              tarjeta.setAttribute("aria-pressed", String(dentro));
+              tarjeta.setAttribute("aria-label",
+                (dentro ? "Quitar " : "Elegir ") + item.palabra + " para imprimir");
+              contador.textContent = elegidos.length + " de " + cap;
             });
             rejilla.appendChild(tarjeta);
           });
