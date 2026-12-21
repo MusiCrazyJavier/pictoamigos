@@ -294,6 +294,14 @@ bash tools/medir-ci.sh
   `RODILLA`, `TECHO`); si cambia una, cambian las dos — **y haz `node --check`**.
   ⚠ El worker se cachea en el navegador: para probarlo en local, carga la URL con
   sello (`js/voz-worker.js?u=…`), o parecerá que el cambio no se aplicó.
+- **Android NO se autoactualiza — a propósito** (decisión del autor,21/12/2026):
+  `tauri-plugin-updater` **no soporta móvil** (oficial: Android ✗, iOS ✗), así que
+  el botón «Actualizar ahora» abre el **repositorio** para descargar el APK (y la
+  web hace lo mismo por la API de releases). Se valoraron y descartaron: apuntar el
+  enlace **directo al APK** (~10 líneas de JS) y un **plugin Kotlin** que descarga
+  e instala sin salir de la app (permiso `REQUEST_INSTALL_PACKAGES` + FileProvider,
+  que ya existe en `file_paths.xml`, + regla `-keep` para R8). Si alguien lo retoma,
+  ahí está el mapa; probar SIEMPRE en el móvil del autor.
 - **La decisión de la voz ya está en Rust**: `ficheroDe`/`hayLocal` y el
   troceado de `hablarSecuencia` viven en `logica/src/voz.rs` (pruebas en
   `logica/tests/voz.rs`, con datos sintéticos porque `SONIDOS` está vacío
