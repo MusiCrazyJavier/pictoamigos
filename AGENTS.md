@@ -73,6 +73,26 @@ largo) y compara contra **`$GITHUB_SHA`**, nunca contra `$TAG`: un release en
 **borrador todavía no tiene tag en git**, el `compare` daba 404 y las notas
 salían con el JSON del error. Publicar (`--draft=false`) crea el tag.
 
+**Publicar el release ES PARTE del flujo** (comprobado el21/12/2026 con la0.3.7):
+la CI crea el release **en borrador**, y sin publicarlo el botón **«Actualizar
+ahora» NO funciona**, aunque `latest.json` ya diga la versión nueva:
+
+1. subir la versión en **los4 sitios**: `src-tauri/tauri.conf.json` (la fuente
+   de verdad), `src-tauri/Cargo.toml`, `js/data/version.js` (Pages sirve la
+   raíz del repo: sin esto la web se queda en la vieja) y la URL con sello
+   `index.html?v=…`;
+2. esperar la build (crea el borrador con los8 assets y publica
+   `latest.json` en la rama `actualizaciones`);
+3. **`gh release edit v-app-vX.Y.Z --draft=false`** — sin esto, las URLs de
+   descarga de `latest.json` dan **404** y la **API de releases** (que es la
+   que consulta la web y Android) **no ve los borradores**;
+4. comprobar: `latest.json` responde200, **las6 URLs de plataformas200** y
+   **la firma verifica** — la clave pública está en
+   `tauri.conf → plugins.updater.pubkey` (¿coincide con `~/.tauri/*.pub`?):
+   `base64 -d` la firma de `latest.json` → `.minisig` y
+   `minisign -Vm <instalador> -x … -P <token>` → *«Signature … verified»*.
+   Eso es EXACTAMENTE lo que hará la app al pulsar el botón.
+
 **Dos CI del mismo workflow corriendo a la vez se pisan** (no hay
 `concurrency:`): antes de empujar un cambio, mira `gh run list` y espera a
 que termine la anterior si va a tocar el release.
