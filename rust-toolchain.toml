@@ -1,0 +1,11 @@
+# ============================================================================
+# TOOLCHAIN FIJADA — para que el wasm que se commitea sea REPRODUCIBLE.
+# Sin esto, la CI usa el `stable` de GitHub (que se actualiza solo) y mi
+# máquina el suyo: mismas funciones, distinto código → el .wasm difiere en
+# unos bytes y el job `logica` falla con «js/wasm/ está desfasado».
+# Si se cambia esta versión, hay que regenerar y commitear el wasm:
+#   bash tools/build-wasm.sh
+# ============================================================================
+[toolchain]
+channel = "1.100.1"
+targets = ["wasm32-unknown-unknown"]

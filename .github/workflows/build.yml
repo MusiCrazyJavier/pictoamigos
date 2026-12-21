@@ -66,8 +66,9 @@ jobs:
         uses: actions/checkout@v5
 
       - name: Rust estable
-        uses: dtolnay/rust-toolchain@stable
+        uses: dtolnay/rust-toolchain@master
         with:
+          toolchain: "1.100.1"   # igual que rust-toolchain.toml (wasm reproducible)
           targets: ${{ matrix.platform == 'macos-latest' && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}
 
       - name: Dependencias de Linux (webkit2gtk + plugins de audio)
@@ -214,7 +215,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
       - name: Rust estable
-        uses: dtolnay/rust-toolchain@stable
+        uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: "1.100.1"   # igual que rust-toolchain.toml (wasm reproducible)
       - name: Regenerar datos y oro (¿están al día?)
         shell: bash
         run: |
@@ -319,8 +322,9 @@ jobs:
         uses: actions/checkout@v5
 
       - name: Rust estable con targets de Android
-        uses: dtolnay/rust-toolchain@stable
+        uses: dtolnay/rust-toolchain@master
         with:
+          toolchain: "1.100.1"   # igual que rust-toolchain.toml (wasm reproducible)
           targets: aarch64-linux-android,armv7-linux-androideabi,i686-linux-android,x86_64-linux-android
 
       # AGP/Gradle no toleran la JDK más nueva del runner: se fija la 21.
