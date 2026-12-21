@@ -6,7 +6,7 @@
   "build": {
     "frontendDist": "../dist",
     "devUrl": "http://localhost:8137",
-    "beforeBuildCommand": "node tools/preparar-dist.mjs --nivel completo"
+    "beforeBuildCommand": "cargo run --release --manifest-path tools/picto-tools/Cargo.toml --bin preparar-dist -- --nivel completo"
   },
   "plugins": {
     "updater": {

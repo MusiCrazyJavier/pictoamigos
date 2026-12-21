@@ -120,7 +120,7 @@ familias en esta situación, y por eso **me comprometo públicamente** a que est
   (14.096 imágenes, 137 MB) y la **voz local** (modelo KittenTTS2 de ~10 MB): el niño
   ve y oye cualquier palabra sin conexión y **sin MP3** — la voz se sintetiza en el
   dispositivo. La versión ligera
-  (`node tools/preparar-dist.mjs --nivel basico`) lleva 226 imágenes; en
+  (`cargo run --release --manifest-path tools/picto-tools/Cargo.toml --bin preparar-dist -- --nivel basico`) lleva 226 imágenes; en
   ese caso lo que falte se pide al CDN de ARASAAC (y se queda guardado) y, si no hay
   red, queda el texto.
 - **HOME** con los niveles: Familia · Necesidades · Colores · Formas · Números · Animales · Comidas · Emociones · Ropa · Escuela · **Comunicación** (con los pronombres) + **Formar Frases**. **Una tarjeta por tema**: al activar Medio o Avanzado las palabras nuevas se **suman dentro** de su sección (p. ej. *Animales* pasa de12 a40) en vez de abrir una segunda tarjeta igual.
@@ -469,7 +469,7 @@ La primera vez: clic derecho → *Abrir* (aviso de seguridad de macOS).
 | **iOS / macOS** | requiere un Mac con Xcode | `.ipa` / `.dmg` |
 
 - En desarrollo: `python3 -m http.server 8137` y `cargo tauri dev` (abre la app apuntando a ese servidor).
-  - Antes de compilar, `tools/preparar-dist.mjs` crea `dist/` con **solo** lo necesario
+  - Antes de compilar, `tools/picto-tools/src/bin/preparar-dist.rs` crea `dist/` con **solo** lo necesario
     (catálogo completo, fonemas y modelos: **funciona sin internet**).
 - **Sobre la voz en las apps de escritorio:** ninguna usa los modelos de voz de Chrome.
     Aquí se usa la **voz local (KittenTTS, empaquetada)** + la **voz del sistema** +

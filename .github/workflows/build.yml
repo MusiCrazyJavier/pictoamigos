@@ -85,7 +85,7 @@ jobs:
             gstreamer1.0-plugins-good gstreamer1.0-plugins-ugly \
             gstreamer1.0-plugins-bad gstreamer1.0-libav
 
-      - name: Configurar Node (para preparar-dist.mjs)
+      - name: Configurar Node (para publicar-instaladores.sh)
         uses: actions/setup-node@v5
         with:
           node-version: 20
@@ -284,7 +284,10 @@ jobs:
           node-version: 20
 
       - name: Generar latest.json
-        run: node tools/generar-actualizador.mjs artefactos
+        run: >
+          cargo run --quiet --release
+          --manifest-path tools/picto-tools/Cargo.toml
+          --bin generar-actualizador -- artefactos
 
       - name: Publicar en la rama «actualizaciones»
         env:
@@ -355,7 +358,7 @@ jobs:
           yes | "$SDKM" --licenses > /dev/null || true
           "$SDKM" "ndk;27.0.12077973" "platforms;android-37.0" "build-tools;35.0.0"
 
-      - name: Configurar Node (para preparar-dist.mjs)
+      - name: Configurar Node (para publicar-instaladores.sh)
         uses: actions/setup-node@v5
         with:
           node-version: 20

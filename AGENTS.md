@@ -42,7 +42,7 @@ La app está **en español de México**. La voz es `es_MX-claude-high` (Piper).
 | Fichero | Quién lo escribe |
 |---|---|
 | `src-tauri/tauri.conf.json` | a mano, al subir versión |
-| `js/data/version.js` (`window.__VERSION__`) | lo reescribe `tools/preparar-dist.mjs` al compilar |
+| `js/data/version.js` (`window.__VERSION__`) | lo reescribe `tools/picto-tools/src/bin/preparar-dist.rs` al compilar |
 | `src-tauri/src/lib.rs` (build-stamp) | lo escribe `preparar-dist` → **revertirlo antes de commitear** para no ensuciar el diff |
 
 **Actualizador («Actualizar ahora»)**: la clave de firma vive **fuera del repo**
@@ -51,7 +51,7 @@ La app está **en español de México**. La voz es `es_MX-claude-high` (Piper).
 plugins.updater.pubkey`. **`bundle.createUpdaterArtifacts` tiene que ser `true`**: si
 no, `tauri build` no escribe los `.sig` y no hay actualización (su default es `false`).
 El manifiesto `latest.json` lo genera la CI (job `actualizador` →
-`tools/generar-actualizador.mjs`) y sale en la rama **`actualizaciones`** — no se toca a
+`tools/picto-tools/src/bin/generar-actualizador.rs`) y sale en la rama **`actualizaciones`** — no se toca a
 mano. Si se pierde la clave o la contraseña, **dejan de funcionar las actualizaciones**.
 
 **Nunca** se escribe la etiqueta del release a mano en
@@ -101,7 +101,11 @@ logica/                puerto a Rust de la lógica PURA (Fase R1): niveles,
                        buscador y comparador de voz. Se testea contra un oro
                        generado por tools/paridad.mjs con el JS real; la web
                        lo consumirá como WASM (pendiente).
-tools/*.py|.mjs|.sh   generadores (audios, pictos, escenas, dist, release)
+tools/picto-tools/     herramientas en RUST (Fase R3): preparar-dist y
+                       generar-actualizador (cargo run; ver comandos abajo)
+tools/*.py|.mjs|.sh   el resto de generadores (audios, pictos, escenas, release)
+                       y los que EJECUTAN JavaScript (datos-json, paridad):
+                       esos no se pueden portar, necesitan el motor de JS
 docs/DOCUMENTACION.md recetas paso a paso (añadir nivel, cambiar voz…)
 ```
 
@@ -130,7 +134,7 @@ node --check js/screens.js
 python3 -c "s=open('css/styles.css',encoding='utf-8').read(); print(s.count('{')==s.count('}'))"
 
 # Empaqueta para la web / escribe version.js y el build-stamp
-node tools/preparar-dist.mjs --nivel basico
+cargo run --release --manifest-path tools/picto-tools/Cargo.toml --bin preparar-dist -- --nivel basico
 
 # Audios (Piper es_MX-claude-high; --solo NO reescribe sonidos.js)
 python3 tools/generar-audios.py --listar-voces
@@ -227,7 +231,7 @@ bash tools/medir-ci.sh
   en el WebView **tampoco descarga blobs** → usar `plugin:dialog|save` + `plugin:fs|write_file`.
 - **Plugin de Android en la propia app (no en un crate)**: hacen falta TRES piezas o el comando falla en runtime (no al compilar): (1) declararlo en `build.rs` con `tauri_build::Attributes::new().plugin("imprimir", InlinedPlugin::new().commands(&["pdf"]))` — sin eso el ACL rechaza `plugin:imprimir|pdf`; (2) registrarlo en `lib.rs` con `register_android_plugin("<package>", "<Clase>")`; (3) su permiso en capabilities. Y como el release usa **R8** (`optimization.enable = true`), la clase necesita regla `-keep` en `gen/android/app/*.pro` o R8 la borra por reflexión (el fallo solo saldría en el teléfono).
 - **`js/data/fonemas.js` hace `window.FONEMAS = …` y en un worker no hay `window`**: `js/voz-worker.js` crea `self.window = self` y luego usa `import()` **dinámico** (los `import` estáticos se evalúan ANTES que cualquier línea y reventarían). Lo mismo aplica a cualquier script clásico metido en un worker.
-- **onnxruntime-web: NO usar `ort.min.js`** — carga la variante `jsep` (**28 MB**, es para WebGPU). La build **solo WASM en ESM** (`ort.wasm.min.mjs` + `ort-wasm-simd-threaded.{mjs,wasm}`) pesa **14 MB** y es la que usa la app. Además `js/vendor/onnxruntime/` **NO va en los paquetes** (lo quita `preparar-dist.mjs`: en la app el ONNX va en Rust); la web sí lo necesita porque Pages sirve la raíz.
+- **onnxruntime-web: NO usar `ort.min.js`** — carga la variante `jsep` (**28 MB**, es para WebGPU). La build **solo WASM en ESM** (`ort.wasm.min.mjs` + `ort-wasm-simd-threaded.{mjs,wasm}`) pesa **14 MB** y es la que usa la app. Además `js/vendor/onnxruntime/` **NO va en los paquetes** (lo quita `preparar-dist`: en la app el ONNX va en Rust); la web sí lo necesita porque Pages sirve la raíz.
 - **`const invoker = window.__TAURI_INTERNALS__.invoke` se captura al construir la pantalla**: en
   una prueba, instala el mock de `invoke` **antes** de abrir la pantalla (si no, se queda el viejo).
 - **La cabecera `[target."cfg(…)".dependencies]` de `Cargo.toml` se traga TODO lo que
@@ -244,6 +248,11 @@ bash tools/medir-ci.sh
   Los docs ya se saltan solos con `paths-ignore`; si hay que saltárselo a
   propósito, pon la marca al FINAL del mensaje y comprueba `gh run list` justo
   después. Si se olvida: `gh workflow run build.yml` lo dispara a mano.
+- **Un patrón tipo `algo/*.ext` dentro de un comentario CIERRA el comentario**:
+  «*/» está en `js/data/*.js`, en `window.*` y en `js/… .js` — le ha pasado a
+  JS y a Rust (tres veces: `datos-json.mjs`, `logica/src/lib.rs` y
+  `preparar-dist.rs`, donde el error es `unterminated block comment`). Escribe
+  `js/… .js` o pon el `*` en otra parte.
 - **`sort` sin `LC_ALL=C` cambia de orden entre máquinas**: «datos.rs» vs
   «datos/datos.json» se ordenan distinto según la colación del sistema → el
   mismo contenido daba un sha256 DISTINTO en la CI (costó4 builds). Cualquier
@@ -265,7 +274,7 @@ bash tools/medir-ci.sh
   ahí y cambiarle los ficheros debajo rompe su carga (la app deja de hablar).
   Cierra la ventana, corre `preparar-dist` y vuelve a lanzarla.
 - **Listas huérfanas en `tools/*.txt`**: son COLAS de trabajo, no fuentes de
-  verdad. `preparar-dist.mjs` filtraba los MP3 con `tools/audios-catalogo.txt`
+  verdad. `preparar-dist` filtraba los MP3 con `tools/audios-catalogo.txt`
   (ninguna herramienta la regeneraba): con los +4.247 sinónimos le faltaban
   4.253 palabras y se colaban 4.267 MP3 en los paquetes Básico/Medio
   (+80 MB). Ahora lee `catalogo.js` directo. Si añades palabras a un mapa,
@@ -278,7 +287,7 @@ bash tools/medir-ci.sh
   `scroll-snap` interrumpía la animación).
 - **Etiquetas largas** en un carrusel `display:flex` estiran TODAS las
   tarjetas (se alinean a la más alta) → limitar a 2 líneas.
-- **Los `.html` de `escenas/`** no se empaquetan (`preparar-dist.mjs` los
+- **Los `.html` de `escenas/`** no se empaquetan (`preparar-dist` los
   excluye), pero no deben quedarse en el repo: se generan, se revisan y se
   borran.
 - **Modelos grandes** (SDXL 6,9 GB, BiRefNet) **fuera del repo**.

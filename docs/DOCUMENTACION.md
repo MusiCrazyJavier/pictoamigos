@@ -48,17 +48,17 @@ REGLAS A RESPETAR:
 | **VOZ-LOCAL-KITTEN** | `js/audio.js` + `src-tauri/src/voz.rs` | Fase **E1b**; desde la **E3 es LA VOZ DE LA APP**: en Tauri cualquier modo salvo «sistema» explícito va por aquí (el defecto guardado es `kitten`). `Voz.hablar()` → si `ES_TAURI && cfg.modo !== "sistema"` → `hablarKitten()`: trae `js/data/fonemas.js` bajo demanda, llama al comando Tauri **`sintetizar(chunks, velocidad)`** (sesión ONNX en Estado, modelo int4 embebido con `include_bytes!` + `commit_from_memory`) y reproduce el WAV en el MISMO `<audio>` que los MP3. Reserva: kitten → MP3 → voz del sistema. `kittenPendiente` evita que `hablarSecuencia` se salte palabras con la latencia de la invocación; `detener()` invalida lo que esté en vuelo. Ajustes → Origen de la voz: la opción **«Voz local» solo aparece en la app** (`Voz.tauri`). Tests: `cargo test --lib` (sintetiza de verdad, ~2 s). |
 | **LOGICA-WASM** | `logica/` + `wasm/` + `js/wasm/` + `js/contenido.js` | **Fase R1 del port a Rust** (el objetivo: una sola implementación para la app y la web, que no tiene Rust). `logica/` es un crate puro (sin Tauri) con la lógica de `contenido.js` (niveles, `idDe`, buscador, resumen) y del comparador de `mic.js` (normalizar, Levenshtein, muletillas, variantes, umbrales); **las pruebas de paridad** `logica/tests/paridad.rs` lo comparan contra `golden.json`, que genera `tools/paridad.mjs` ejecutando el JS REAL. `wasm/` es el puente wasm-bindgen (493 KB, con los datos dentro) y `js/contenido.js` quedó como adaptador delgado: conserva SOLO el estado de localStorage y delega el resto; `main.js` espera `Contenido.iniciar()` antes del primer render. `tools/build-wasm.sh` lo regenera; la CI lo comprueba. Ojo: `u64` en wasm-bindgen es **BigInt** → `id_de` devuelve `u32`. |
 | **IMPRESION-ANDROID** | `ImprimirPlugin.kt` + `build.rs` + `lib.rs` | Issue #3 resuelto con impresión **NATIVA**: en Android `window.print()` es un no-op (wry lo deja vacío), así que el botón **«Imprimir ahora»** genera el PDF (jsPDF, `soloBytes`) y se lo pasa al plugin Kotlin `ImprimirPlugin` → `PrintManager.print(...)` con un `PrintDocumentAdapter` que vuelca los bytes tal cual → el **sistema** abre SU diálogo (impresora o «Guardar como PDF»). El plugin es **inline**: se declara en `build.rs` con `InlinedPlugin::commands(&["pdf"])` (si no, el ACL de Tauri rechaza `plugin:imprimir|pdf`), se registra en `lib.rs` con `register_android_plugin("com.franciscojavier.pictoamigos", "ImprimirPlugin")` y su permiso `imprimir:default` va en `capabilities/default.json`. Ojo: el build de release usa R8 (`optimization.enable`), así que `gen/android/app/pictoamigos.pro` tiene la regla `-keep` (si no, R8 borra la clase por reflexión y el fallo solo saldría en el teléfono). |
-| **VOZ-LOCAL-WEB-WORKER** | `js/voz-worker.js` + `js/vendor/onnxruntime/` | **E3-web**: el MISMO KittenTTS2 int4 sintetizando **en WASM dentro del navegador**, para los navegadores sin voz o muy robóticos (Firefox, Brave, Zen…). Es un **module worker** (`new Worker(..., {type:"module"})`) que hace `import()` de `ort.wasm.min.mjs` (**build solo WASM,14 MB** — ojo: `ort.min.js` usa la variante **jsep** de28 MB, que es para WebGPU y aquí no se usa), trae `modelos/kitten-tts/*.onnx` + `sofia-style.bin` y los fonemas, y devuelve un **WAV mono16/24 kHz** (réplica de `voz.rs::wav16`) por `postMessage` con el buffer transferido. Protocolo: `{tipo:"calentar"|"sintetizar", …}` → `{tipo:"listo"|"audio"|"error"}`. `js/audio.js` lo usa solo si `cfg.modo === "kitten"` y `!ES_TAURI` (en la app manda Rust); si falla, reserva a la cadena de siempre. **NO va en los paquetes** (lo quita `preparar-dist.mjs`): la web sirve la raíz del repo, no `dist/`. |
+| **VOZ-LOCAL-WEB-WORKER** | `js/voz-worker.js` + `js/vendor/onnxruntime/` | **E3-web**: el MISMO KittenTTS2 int4 sintetizando **en WASM dentro del navegador**, para los navegadores sin voz o muy robóticos (Firefox, Brave, Zen…). Es un **module worker** (`new Worker(..., {type:"module"})`) que hace `import()` de `ort.wasm.min.mjs` (**build solo WASM,14 MB** — ojo: `ort.min.js` usa la variante **jsep** de28 MB, que es para WebGPU y aquí no se usa), trae `modelos/kitten-tts/*.onnx` + `sofia-style.bin` y los fonemas, y devuelve un **WAV mono16/24 kHz** (réplica de `voz.rs::wav16`) por `postMessage` con el buffer transferido. Protocolo: `{tipo:"calentar"|"sintetizar", …}` → `{tipo:"listo"|"audio"|"error"}`. `js/audio.js` lo usa solo si `cfg.modo === "kitten"` y `!ES_TAURI` (en la app manda Rust); si falla, reserva a la cadena de siempre. **NO va en los paquetes** (lo quita `preparar-dist`): la web sirve la raíz del repo, no `dist/`. |
 | **GENERADOR-DE-FONEMAS** | `tools/fonemas.py` | Fase **E1a**: escribe `js/data/fonemas.js` (**GENERADO**, no editar) con los tokens de fonemas de KittenTTS2 para los13.518 textos de los **vocabularios** (pictos, cuerpo, niveles, medio, catálogo + literales). **NO usa `sonidos.js`**: desde la E3 está vacío y usarlo como fuente borraría los fonemas (el script lo protege con un guardián de regresiones). Fonematiza con espeak-ng **es-419** — el default de kittenml es `"es"` (España): **no cambiarlo**, así coinciden con los MP3 de la batería—. Reproduce el contrato exacto de `model.py::_tokens` (`[0] + ids + [10,0]`) y su cabecera documenta TODO el contrato para el puerto a Rust/WASM (ONNX int4 opset21/ORT≥1.20, estilo `sofia.npy` fila `min(L-1,509)`, recortes por `dur`, fades5 ms, `GAP_S`0,15 s,24 kHz). Regenerar: `uv run --with kittenml python tools/fonemas.py`. Va en todos los paquetes pero **NO en `index.html`**: se carga bajo demanda con la «Voz local» (E1b) **y también en la web** (E3-web, desde el worker). ⚠ El fichero hace `window.FONEMAS = …`: en un worker no hay `window`, por eso `js/voz-worker.js` hace `self.window = self` **antes** de sus `import()` dinámicos (un `import` estático se evaluaría antes que cualquier línea). |
 | **GENERADOR-DE-PICTOGRAMAS** | `tools/preparar-pictos.py` | Convierte PNG de pictogramas a WebP sin pérdida (300 px; 500 px solo para FRASES). |
 | **DESCARGA-ARASAAC** | `tools/descargar-pictos-arasaac.py` | Descarga el catálogo completo de ARASAAC (recorre los IDs del CDN) y lo deja en WebP (14 079 imágenes, 107 MB en `pictos/`). |
 | **CATALOGO-ARASAAC** | `tools/catalogo-arasaac.py` | Baja los **metadatos** de cada pictograma descargado (palabra, sinónimos, categorías, marca CAA) a `pictos/nombres.jsonl`. Reanudable. |
 | **NIVELES-ARASAAC** | `tools/niveles-arasaac.py` | Reparte el catálogo en **Básico / Medio / Avanzado** por relevancia y escribe `niveles-medio.js`, `catalogo.js`, `audios-nuevos.txt` y la auditoría `tools/relevancia.json`. Arregla además las erratas que ARASAAC tiene en el nombre (`CORREGIDOS`, por ID) y tira los nombres que no dicen nada. |
 | **REVISIÓN-DE-IMÁGENES** | `tools/revision-cuerpo.py` | Genera la página para que un adulto revise los pictogramas de la sección restringida. |
-| **GENERADOR-DE-ESCENAS** | `tools/generar-escenas.py` | Genera la imagen GRANDE de cada frase de **Formar Frases** (`escenas/fXX.webp`) con **ComfyUI + SDXL** y les pone el fondo en blanco puro. El estilo está fijado en la constante `ESTILO` (plano, colores sólidos, trazo grueso, un solo personaje, sin fondo); `NEGETIVO` evita bocetos a lápiz, escenas recargadas y segundo personaje. Uso: `python3 tools/generar-escenas.py` (las que faltan), `--f03` (una), `--todo` (regenerar todas). Requiere ComfyUI con API en `:8188` y `sd_xl_base_1.0.safetensors` en `checkpoints/` (**no se versiona**,6,9 GB fuera del repo). La hoja de revisión es `escenas/todas.html` (los `.html` de `escenas/` **no van al paquete**, lo filtra `preparar-dist.mjs`). |
+| **GENERADOR-DE-ESCENAS** | `tools/generar-escenas.py` | Genera la imagen GRANDE de cada frase de **Formar Frases** (`escenas/fXX.webp`) con **ComfyUI + SDXL** y les pone el fondo en blanco puro. El estilo está fijado en la constante `ESTILO` (plano, colores sólidos, trazo grueso, un solo personaje, sin fondo); `NEGETIVO` evita bocetos a lápiz, escenas recargadas y segundo personaje. Uso: `python3 tools/generar-escenas.py` (las que faltan), `--f03` (una), `--todo` (regenerar todas). Requiere ComfyUI con API en `:8188` y `sd_xl_base_1.0.safetensors` en `checkpoints/` (**no se versiona**,6,9 GB fuera del repo). La hoja de revisión es `escenas/todas.html` (los `.html` de `escenas/` **no van al paquete**, lo filtra `preparar-dist`). |
 | **GENERADOR-DE-PICTOS-IA** | `tools/generar-pictos-ia.py` | Genera con **ComfyUI + SDXL** (mismo flujo que las escenas, se reutiliza su cliente) los **pictogramas que ARASAAC no tiene**: frijoles, agua de sabor, Día de Muertos, colación, tianguis y peinarse. Salen en `pictos/99000X_300.webp` (300×300, fondo blanco con `a_blanco`). **Ids reservados 990000+**: los de ARASAAC van por debajo de40000, así que no pueden chocar; van en el bloque `PICTOS-GENERADOS-CON-IA` de `js/data/pictos.js`. Uso: `--lista` (qué falta), `--frijoles` (uno), por defecto (los que faltan), `--todo`. Después hay que añadirlos a un nivel y generar su MP3 (`generar-audios.py --solo`). Licencia: Open RAIL++-M, no reclama derechos sobre la salida. |
-| **EMPACADO-TAURI** | `src-tauri/` + `tools/preparar-dist.mjs` | Versión de escritorio/móvil (Tauri v2) que no depende de un navegador. `preparar-dist.mjs --nivel` elige qué contenido va dentro; `tauri.conf.json` fija **`--nivel completo`** (catálogo ARASAAC entero: 14.096 imágenes, **sin MP3** desde E3). |
-| **ACTUALIZADOR** | `tools/generar-actualizador.mjs` + job `actualizador` de `build.yml` + `plugins.updater` de `tauri.conf.json` | SECCIÓN: **UPDATER**. El botón «Actualizar ahora» de Ajustes es **real en escritorio**: `plugin:updater|check` mira `https://raw.githubusercontent.com/…/actualizaciones/latest.json` (manifiesto firmado que publica la CI en esa rama; la rama no dispara CI porque el workflow solo escucha `main`), y si hay versión más nueva se llama a `download_and_install` (baja el instalador, verifica la **firma minisign** con el `.pub` de `tauri.conf`) y a `plugin:process|restart`. **Android no puede** (`tauri-plugin-updater` no soporta móvil) → ahí el botón abre el repositorio; en la web, igual. El manifiesto lleva una entrada **por `bundle_type`** (`linux-x86_64-appimage`/`-deb`/`-rpm`, `windows-x86_64-nsis`/`-msi`, `darwin-aarch64-app`) para que cada usuario reciba el instalador que le corresponde. Firma: `createUpdaterArtifacts: true` en `bundle` + secretos `TAURI_SIGNING_PRIVATE_KEY(+_PASSWORD)` (la clave vive en `~/.tauri/pictoamigos.key`, **jamás en git**); sin ellos `tauri build` no escribe los `.sig` y no hay actualización. |
+| **EMPACADO-TAURI** | `src-tauri/` + `tools/picto-tools/src/bin/preparar-dist.rs` | Versión de escritorio/móvil (Tauri v2) que no depende de un navegador. `preparar-dist --nivel` elige qué contenido va dentro; `tauri.conf.json` fija **`--nivel completo`** (catálogo ARASAAC entero: 14.096 imágenes, **sin MP3** desde E3). |
+| **ACTUALIZADOR** | `tools/picto-tools/src/bin/generar-actualizador.rs` + job `actualizador` de `build.yml` + `plugins.updater` de `tauri.conf.json` | SECCIÓN: **UPDATER**. El botón «Actualizar ahora» de Ajustes es **real en escritorio**: `plugin:updater|check` mira `https://raw.githubusercontent.com/…/actualizaciones/latest.json` (manifiesto firmado que publica la CI en esa rama; la rama no dispara CI porque el workflow solo escucha `main`), y si hay versión más nueva se llama a `download_and_install` (baja el instalador, verifica la **firma minisign** con el `.pub` de `tauri.conf`) y a `plugin:process|restart`. **Android no puede** (`tauri-plugin-updater` no soporta móvil) → ahí el botón abre el repositorio; en la web, igual. El manifiesto lleva una entrada **por `bundle_type`** (`linux-x86_64-appimage`/`-deb`/`-rpm`, `windows-x86_64-nsis`/`-msi`, `darwin-aarch64-app`) para que cada usuario reciba el instalador que le corresponde. Firma: `createUpdaterArtifacts: true` en `bundle` + secretos `TAURI_SIGNING_PRIVATE_KEY(+_PASSWORD)` (la clave vive en `~/.tauri/pictoamigos.key`, **jamás en git**); sin ellos `tauri build` no escribe los `.sig` y no hay actualización. |
 | **MOTOR-DE-VOZ** | `js/audio.js` | Todo el sonido: voz incluida (MP3) y voz del dispositivo (Web Speech API), velocidad, campanita. **En la app de escritorio (Tauri) usa solo los MP3** por `EN_ESCRITORIO`, para evitar bloqueos de WebKitGTK. |
 | **COMPONENTES-UI** | `js/ui.js` | Tarjetas, botones, imágenes con respaldo, avisos y barajado. |
 | **PANTALLAS** | `js/screens.js` | Contenido y lógica de las10 pantallas: home, nivel, frases, catalogo, pizarra, imprimir, agendas, emociones, ajustes y créditos (ver subsecciones abajo). |
@@ -388,7 +388,7 @@ Archivo: **PANTALLA-CREDITOS** (`js/screens.js`).
   y los usados para crearla (MiMo, OpenCode): si se añade otro modelo, añadirlo ahí.
 
 ### 14. Compilar la versión de escritorio / móvil (Tauri)
-Archivo: **EMPACADO-TAURI** (`src-tauri/`) + `tools/preparar-dist.mjs`.
+Archivo: **EMPACADO-TAURI** (`src-tauri/`) + `tools/picto-tools/src/bin/preparar-dist.rs`.
 
 ```bash
 # 1) Binario de Linux (funciona ya mismo)
@@ -446,11 +446,11 @@ export PATH="$JAVA_HOME/bin:$HOME/.cargo/bin:$ANDROID_HOME/platform-tools:$PATH"
 - ⚠ **Assets del binario**: `tauri::generate_context!()` lee `dist/` al expandir la
   macro en `src-tauri/src/lib.rs`. Si `lib.rs` no cambia, la compilación incremental
   **reutiliza la expansión anterior y empaqueta JS/CSS viejos** (síntoma: la app
-  ignora tus cambios). `tools/preparar-dist.mjs` toca `lib.rs` en cada build para
+  ignora tus cambios). `tools/picto-tools/src/bin/preparar-dist.rs` toca `lib.rs` en cada build para
   evitarlo; si compilaras a mano sin él, ejecuta `touch src-tauri/src/lib.rs`.
 - **Caché del WebView**: WebKit guarda `index.html` y los JS/CSS en disco. Por eso
   la ventana abre `index.html?v=VERSION` y los recursos se piden con `?v=VERSION`
-  (lo inyecta `preparar-dist.mjs`); al subir de versión, los usuarios reciben el
+  (lo inyecta `preparar-dist`); al subir de versión, los usuarios reciben el
   código nuevo sin borrar nada.
 - **En escritorio no se registra el Service Worker** (todo es local; un SW viejo
   podría servir contenido obsoleto). Se desregistra el que hubiera.
@@ -465,16 +465,16 @@ export PATH="$JAVA_HOME/bin:$HOME/.cargo/bin:$ANDROID_HOME/platform-tools:$PATH"
   `export GSTREAMER_HELPERS_DIR=/usr/lib/gstreamer-1.0`.
 - El modelo de voz (34 MB) **se incluye en `dist/`** para que el reconocimiento
   funcione sin internet. Si quieres un instalador más ligero, quita `"modelos"` de
-  `INCLUIR` en `tools/preparar-dist.mjs` (la práctica de pronunciación pedirá
+  `INCLUIR` en `tools/picto-tools/src/bin/preparar-dist.rs` (la práctica de pronunciación pedirá
   descargarlo, pero sin servidor no podrá: mejor mantenerlo).
-- **Qué contenido va dentro del instalador** (`--nivel` de `tools/preparar-dist.mjs`).
+- **Qué contenido va dentro del instalador** (`--nivel` de `tools/picto-tools/src/bin/preparar-dist.rs`).
   Estas cifras están medidas ejecutando el script, no estimadas:
 
   ```bash
-  node tools/preparar-dist.mjs --nivel completo   # el que compila Tauri: catálogo entero dentro
-  node tools/preparar-dist.mjs --nivel avanzado   # sin las imágenes del catálogo (~93 MB menos)
-  node tools/preparar-dist.mjs --nivel medio      # además sin el mapa del catálogo
-  node tools/preparar-dist.mjs --nivel basico     # paquete ligero (solo el Básico)
+  cargo run --release --manifest-path tools/picto-tools/Cargo.toml --bin preparar-dist -- --nivel completo   # el que compila Tauri: catálogo entero dentro
+  cargo run --release --manifest-path tools/picto-tools/Cargo.toml --bin preparar-dist -- --nivel avanzado   # sin las imágenes del catálogo (~93 MB menos)
+  cargo run --release --manifest-path tools/picto-tools/Cargo.toml --bin preparar-dist -- --nivel medio      # además sin el mapa del catálogo
+  cargo run --release --manifest-path tools/picto-tools/Cargo.toml --bin preparar-dist -- --nivel basico     # paquete ligero (solo el Básico)
   ```
 
   | Paquete | Pictogramas | Audios MP3 | Modelo Vosk | `dist/` | ficheros |
@@ -512,7 +512,7 @@ móvil y el navegador se actualiza recargando). El flujo:
 1. `tauri build` firma cada instalador (`createUpdaterArtifacts: true` +
    `TAURI_SIGNING_PRIVATE_KEY`) y deja un `<instalador>.sig` al lado.
 2. El job **`actualizador`** de la CI junta instaladores + firmas con
-   `tools/generar-actualizador.mjs` → `latest.json` (versión, fecha y una
+   `tools/picto-tools/src/bin/generar-actualizador.rs` → `latest.json` (versión, fecha y una
    entrada por plataforma con `signature` y `url`).
 3. Lo publica en la rama **`actualizaciones`** (raw.githubusercontent.com lo
    sirve como fichero estático; esa rama **no** dispara CI).
@@ -680,7 +680,7 @@ App Autismo/
 │   ├── descargar-pictos-arasaac.py  DESCARGA-ARASAAC (baja el catálogo a WebP)
 │   ├── preparar-pictos.py   GENERADOR-DE-PICTOGRAMAS (PNG → WebP)
 │   ├── revision-cuerpo.py   REVISIÓN-DE-IMÁGENES
-│   ├── preparar-dist.mjs    EMPACADO-TAURI (prepara dist/, con --nivel)
+│   ├── picto-tools/      EMPACADO-TAURI en RUST (bins: preparar-dist, generar-actualizador)
 │   ├── relevancia.json      auditoría del ranking de palabras (generado)
 │   ├── revision-cuerpo/     (salida: página de revisión)
 │   └── voces-ejemplo/       (muestras para comparar voces)
@@ -689,7 +689,7 @@ App Autismo/
 │   ├── capabilities/        permisos
 │   ├── src/                 main.rs + lib.rs
 │   └── icons/               PNG + ICO
-├── dist/                    (generado por preparar-dist.mjs; no se sube a git)
+├── dist/                    (generado por preparar-dist; no se sube a git)
 ├── css/
 │   └── styles.css           SISTEMA-DISEÑO
 ├── icons/                   ICONOS (icon-192, icon-512, favicon)

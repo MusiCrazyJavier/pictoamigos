@@ -1,0 +1,20 @@
+[package]
+name = "picto-tools"
+version = "0.1.0"
+edition = "2021"
+description = "Herramientas de construcción de PictoAmigos portadas a Rust (Fase R3): preparar-dist y generar-actualizador. Sustituyen a los .mjs homónimos."
+license = "GPL-3.0-or-later"
+
+# Los binarios se descubren solos en src/bin/*.rs (sin [[bin]]: así no
+# falla la compilación mientras preparar-dist.rs sigue portándose).
+
+[dependencies]
+serde_json = "1"
+# Para los patrones de js/data/*.js en preparar-dist (el mismo estilo de
+# expresiones que usaba el .mjs: ids, palabras, mp3…).
+regex = "1"
+
+[profile.release]
+# Es una herramienta de build: que compile rápido y pese poco importa menos
+# que no tardar en cada build (lo invoca beforeBuildCommand).
+opt-level = 1
