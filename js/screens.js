@@ -2124,6 +2124,31 @@ window.Pantallas = (function () {
       return x ? x.cols * x.filas : 0;
     };
 
+    /* ======================================================================
+       SECCIÓN: PAPEL — Carta (México) o A4. El tamaño cambia TRES cosas:
+         1) la regla @page del CSS (se inyecta desde JS: @page no admite
+            variables, así que no se puede hacer con una clase);
+         2) la proporción de la hoja en pantalla (--papel-ratio);
+         3) el formato del PDF (jsPDF) y su altura de cuadrícula.
+       Se guarda en el dispositivo como el resto de los ajustes.
+       ==================================================================== */
+    const PAPELES = {
+      carta: { id: "carta", etiqueta: "Carta", css: "letter", w: 215.9, h: 279.4, alto: 250 },
+      a4:    { id: "a4",    etiqueta: "A4",    css: "A4",     w: 210,   h: 297,   alto: 271 }
+    };
+    const CLAVE_PAPEL = "pictoamigos.papel";
+    let papel = "carta";
+    try {
+      const g = localStorage.getItem(CLAVE_PAPEL);
+      if (g && PAPELES[g]) papel = g;
+    } catch (e) { /* sin almacenamiento: Carta */ }
+
+    function papelActual() { return PAPELES[papel] || PAPELES.carta; }
+    function guardarPapel(id) {
+      papel = id;
+      try { localStorage.setItem(CLAVE_PAPEL, id); } catch (e) {}
+    }
+
     let tipo = null;
     let elegidos = [];                 // [{ palabra, id }]
 
@@ -2209,14 +2234,16 @@ window.Pantallas = (function () {
       const def = TIPOS.find(t => t.id === tipo);
       const { jsPDF } = window.jspdf;
       const MARGEN = 10, ALTURA_CITA = 8;
-      const W = 215.9, H = 279.4;                   // Carta en mm
+      const papelPDF = papelActual();
+      const W = papelPDF.w, H = papelPDF.h;         // Carta o A4, en mm
       const anchoUtil = W - MARGEN * 2;
       const altoUtil = H - MARGEN * 2 - ALTURA_CITA;
       const celdaW = anchoUtil / def.cols;
       const celdaH = altoUtil / def.filas;
       const etiquetaH = 7;                           // mm reservados a la palabra
 
-      const doc = new jsPDF({ unit: "mm", format: "letter", orientation: "portrait" });
+      // format: "letter" (Carta) o "A4" — el mismo que pinta el @page.
+      const doc = new jsPDF({ unit: "mm", format: papelPDF.css, orientation: "portrait" });
       doc.setProperties({ title: "PictoAmigos — pictogramas" });
 
       const jpegs = await Promise.all(elegidos.map(e => pictoJpeg(e.id)));
@@ -2479,10 +2506,49 @@ window.Pantallas = (function () {
           UI.mostrarAviso("No se pudo guardar el PDF");
         }
       });
-      acciones.append(botonImprimir, botonPdf, botonAbrir);
+      /* SECCIÓN: PAPEL (selector) — Carta/A4 junto a los botones que lo
+         usan. Se guarda en el dispositivo. */
+      const selectorPapel = document.createElement("select");
+      selectorPapel.className = "selector-papel";
+      selectorPapel.setAttribute("aria-label", "Tamaño de papel");
+      for (const id of ["carta", "a4"]) {
+        const op = document.createElement("option");
+        op.value = id;
+        op.textContent = PAPELES[id].etiqueta;
+        selectorPapel.appendChild(op);
+      }
+      selectorPapel.value = papel;
+      selectorPapel.addEventListener("change", () => {
+        if (!PAPELES[selectorPapel.value]) return;
+        guardarPapel(selectorPapel.value);
+        aplicarPapel();
+        pintarHoja();
+        UI.anunciar("Papel " + papelActual().etiqueta);
+        UI.mostrarAviso("Papel " + papelActual().etiqueta);
+      });
+      acciones.append(botonImprimir, botonPdf, botonAbrir, selectorPapel);
 
       function pintarTipos() {
         botones.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.tipo === tipo)));
+      }
+
+      /** Inyecta la regla @page del tamaño elegido. No se puede usar una
+       *  variable CSS en @page, así que se escribe la regla desde JS: se
+       *  añade AL FINAL de <head>, después de styles.css, y por la cascada
+       *  gana la última (la de styles.css se queda como Carta por defecto
+       *  por si el JS no llega a cargar). */
+      function aplicarPapel() {
+        let st = document.getElementById("estilo-papel");
+        if (!st) {
+          st = document.createElement("style");
+          st.id = "estilo-papel";
+          document.head.appendChild(st);
+        }
+        const p = papelActual();
+        st.textContent =
+          "@media print { @page { size: " + p.css + " portrait; margin: 10mm; } }";
+        // proporción de la hoja en pantalla (Carta215,9/279,4 · A4210/297)
+        hoja.style.setProperty("--papel-ratio", p.w + " / " + p.h);
       }
 
       function pintarHoja() {
@@ -2501,7 +2567,9 @@ window.Pantallas = (function () {
            ~4 mm POR FILA para que todo quepa en UNA sola hoja. */
         const def = TIPOS.find(t => t.id === tipo);
         hoja.style.setProperty("--filas", String(def ? def.filas : 4));
-        hoja.style.setProperty("--alto-hoja", (def ? def.alto : 226) + "mm");
+        // La altura útil depende del PAPEL: Carta259,4 mm útiles (250 de
+        // hoja + la cita al pie) y A4277 mm →271. Antes iba fija por tipo.
+        hoja.style.setProperty("--alto-hoja", papelActual().alto + "mm");
         for (let i = 0; i < cap; i++) {
           const celda = document.createElement("div");
           celda.className = "celda-hoja";
@@ -2663,6 +2731,7 @@ window.Pantallas = (function () {
 
       raiz.append(barra, hoja, acciones);
       pintarTipos();
+      aplicarPapel();
       pintarHoja();
     }
 

@@ -1024,7 +1024,7 @@ button { font-family: inherit; }
   height: 36px;
   accent-color: var(--primaria);
 }
-.selector-voz {
+.selector-voz, .selector-papel {
   width: 100%;
   min-height: 52px;
   padding: 0 14px;
@@ -1037,7 +1037,14 @@ button { font-family: inherit; }
   border-radius: 14px;
   cursor: pointer;
 }
-.selector-voz:focus-visible { outline: 3px solid var(--primaria-osc); outline-offset: 2px; }
+/* En la fila de acciones de Imprimir Pictos el selector va JUNTO a los
+   botones (no a todo el ancho, que es como se comporta en Ajustes). */
+.acciones-imprimir .selector-papel {
+  width: auto;
+  min-height: 44px;
+  align-self: center;
+}
+.selector-voz:focus-visible, .selector-papel:focus-visible { outline: 3px solid var(--primaria-osc); outline-offset: 2px; }
 .fila-interruptor {
   display: flex;                /* imprescindible: sin esto la píldora queda en línea */
   flex-direction: row;
@@ -1411,7 +1418,9 @@ button { font-family: inherit; }
 /* --- la hoja: proporción Carta (215,9 × 279,4 mm) --- */
 .hoja-imprimir {
   width: min(100%, 460px);
-  aspect-ratio: 215.9 / 279.4;
+  /* Proporción del PAPEL elegido (Carta215,9/279,4 · A4210/297): la fija
+     aplicarPapel() de js/screens.js con la variable --papel-ratio. */
+  aspect-ratio: var(--papel-ratio, 215.9 / 279.4);
   /* OBLIGATORIO: es un ítem flex y min-height:auto = tamaño mínimo del
      contenido. Sin esto, AL AÑADIR pictos la caja crecía (medido:288x373
      vacía ->288x527 con3 pictos, celdas de49 a74 px) y se rompía la
