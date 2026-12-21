@@ -19,7 +19,9 @@
    Contrato de inferencia (idéntico a src-tauri/src/voz.rs → `sintetizar`):
      input_ids int64 [1,L] · style float32 [1,256] (fila min(L-1,509) de
      sofia-style.bin) · speed float32 [1] → salidas `waveform` + `durations`
-     → recorte por durations + fades5 ms → WAV mono16 bits a24 kHz.
+     → recorte del silencio por ENERGÍA (no por `durations`: se comía la
+       primera letra, ver `postproceso`) + fades5 ms + normalización al
+       nivel de Piper → WAV mono16 bits a24 kHz.
 
    Mensajes (protocolo):
      → { tipo: "calentar" }                     pide cargar modelo y fonemas
@@ -39,6 +41,14 @@ self.window = self;
 
 const HZ = 24000;                 // frecuencia del modelo (config.json)
 const GAP_MUESTRAS = 3600;        //0,15 s entre chunks (GAP_S en voz.rs)
+/* Postproceso: constantes IDÉNTICAS a src-tauri/src/voz.rs (si cambia una,
+   cambian las dos: el mismo audio en la app y en la web). */
+const VENTANA = 60;               //2,5 ms de ventana de energía
+const UMBRAL = 0.05;              //5 % del pico de RMS = «aquí hay habla»
+const MARGEN = 720;               //30 ms de respiro antes/después
+const NIVEL_DB = -15.5;           // media objetivo (Piper medido: −15,1 dB)
+const RODILLA = 0.6;              // limitador suave: por debajo no se toca
+const TECHO = 0.891;              // −1 dBFS
 const RUTA_MODELO = "../modelos/kitten-tts/";   // relativa a js/
 
 let ort = null;
@@ -81,24 +91,65 @@ function cargar() {
   );
 }
 
-/** Recorte por `durations` + fades de5 ms — réplica de voz.rs::postproceso. */
-function postproceso(wavCrudo, durCrudo) {
-  let w = Array.from(wavCrudo, x => Math.max(-1, Math.min(1, x)));
-  const dur = Array.from(durCrudo, x => Number(x));
-  if (dur.length) {
-    const total = dur.reduce((a, b) => a + b, 0);
-    const spf = Math.max(1, Math.round(w.length / Math.max(total, 1)));
-    const lead = Math.max(0, (dur[0] - 1)) * spf;
-    const trail = Math.max(0, (dur[dur.length - 1] - 1)) * spf;
-    if (lead + trail + spf < w.length) w = w.slice(lead, w.length - trail);
+/** `[inicio, fin)` de donde HAY HABLA — réplica de voz.rs::limite_habla.
+ *  Se mide la energía porque `durations` MIENTE en la pausa inicial: en «azul»
+ *  dice475 ms de silencio y la «a» empieza a310 ms → el recorte viejo se
+ *  comía310 ms de sonido («azul» sonaba «zul», «su» → «u»). */
+function limiteHabla(w) {
+  const n = Math.floor(w.length / VENTANA);
+  if (n === 0) return [0, w.length];
+  const rms = new Float64Array(n);
+  let pico = 0;
+  for (let i = 0; i < n; i++) {
+    let s = 0;
+    const b = i * VENTANA;
+    for (let j = 0; j < VENTANA; j++) { const x = w[b + j]; s += x * x; }
+    rms[i] = Math.sqrt(s / VENTANA);
+    if (rms[i] > pico) pico = rms[i];
   }
+  if (!isFinite(pico) || pico <= 0) return [0, w.length];
+  const umbral = pico * UMBRAL;
+  let ini = -1;
+  for (let i = 0; i < n; i++) {                    // DOS ventanas seguidas:
+    if (rms[i] > umbral && (i + 1 === n || rms[i + 1] > umbral)) { ini = i; break; }
+  }
+  if (ini < 0) return [0, w.length];               // silencio puro: se queda
+  let fin = ini;
+  for (let i = ini; i < n; i++) if (rms[i] > umbral) fin = i + 1;
+  return [ini * VENTANA, Math.min(fin * VENTANA, w.length)];
+}
+
+/** Clip + recorte del silencio + fades de5 ms — réplica de voz.rs::postproceso. */
+function postproceso(wavCrudo) {
+  let w = Float32Array.from(wavCrudo, x => Math.max(-1, Math.min(1, x)));
+  const [i0, f0] = limiteHabla(w);
+  const ini = Math.max(0, i0 - MARGEN);
+  const fin = Math.min(w.length, f0 + MARGEN);
+  if (ini < fin && fin - ini > VENTANA * 4) w = w.slice(ini, fin);
   const f = Math.min(120, Math.floor(w.length / 8));
   for (let i = 0; i < f; i++) {
     const g = i / f;
     w[i] *= g;
     w[w.length - 1 - i] *= g;
   }
-  return Float32Array.from(w);
+  return w;
+}
+
+/** Nivel de Piper con limitador suave — réplica de voz.rs::normalizar.
+ *  Los MP3 viejos medían media −15,1 dB y el modelo salía a ≈ −22 dB. */
+function normalizar(w) {
+  if (w.length < VENTANA) return;
+  let s2 = 0;
+  for (let i = 0; i < w.length; i++) s2 += w[i] * w[i];
+  const rms = Math.sqrt(s2 / w.length);
+  if (!isFinite(rms) || rms <= 1e-6) return;       // silencio: no se toca
+  const g = Math.min(40, Math.max(0.1, Math.pow(10, NIVEL_DB / 20) / rms));
+  for (let i = 0; i < w.length; i++) {
+    let a = Math.min(Math.abs(w[i]) * g, 1e6);
+    a = a <= RODILLA ? a
+                     : RODILLA + (TECHO - RODILLA) * Math.tanh((a - RODILLA) / (TECHO - RODILLA));
+    w[i] = w[i] < 0 ? -a : a;
+  }
 }
 
 /** WAV mono16 bits a24 kHz — réplica exacta de voz.rs::wav16 (mismo formato
@@ -139,7 +190,7 @@ async function sintetizar(chunks, velocidad) {
     const st = new ort.Tensor("float32", estilo.subarray(fila * 256, fila * 256 + 256), [1, 256]);
     const sp = new ort.Tensor("float32", Float32Array.from([vel]), [1]);
     const res = await sesion.run({ input_ids: input, style: st, speed: sp });
-    partes.push(postproceso(res.waveform.data, res.durations.data));
+    partes.push(postproceso(res.waveform.data));
   }
   if (!partes.length) throw new Error("sin fonemas para sintetizar");
 
@@ -151,6 +202,7 @@ async function sintetizar(chunks, velocidad) {
     o += partes[i].length;
     if (i < partes.length - 1) o += GAP_MUESTRAS;   // pausa entre chunks
   }
+  normalizar(salida);                        // nivel de Piper (ver NIVEL_DB)
   return wav16(salida);
 }
 

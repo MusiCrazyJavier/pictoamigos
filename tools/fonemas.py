@@ -33,6 +33,12 @@ kittenml/kittentts2_tiny/model.py, hay que reproducirlo AL PIE DE LA LETRA):
   5. Post: clip a [-1,1]; recortar lead/trail usando dur
      (muestras-por-frame = len(wav)/sum(dur)); fades de ~5 ms (min(120,
      len//8)); GAP_S = 0.15 s entre chunks.
+     ⚠ DESVIACIÓN NUESTRA (a propósito y medida): la app NO recorta por `dur`.
+     En «azul» `dur[0]` =475 ms de silencio pero la «a» empieza a338 ms → ese
+     recorte se comía la primera letra (el94 % de138 palabras salía recortado).
+     El postproceso real mide la ENERGÍA (`limite_habla` en src-tauri/src/voz.rs
+     y en js/voz-worker.js, espejo exacto), corta solo silencio con30 ms de margen
+     y además normaliza el nivel al de Piper (−15,5 dB). Ver DOCUMENTACION.
   6. Sample rate: 24000 Hz.
 
 Uso:

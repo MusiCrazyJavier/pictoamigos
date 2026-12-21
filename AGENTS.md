@@ -265,6 +265,15 @@ bash tools/medir-ci.sh
   «datos/datos.json» se ordenan distinto según la colación del sistema → el
   mismo contenido daba un sha256 DISTINTO en la CI (costó4 builds). Cualquier
   hash/firma que se compare entre máquinas lleva `LC_ALL=C sort`.
+- **`durations` del modelo MIENTE en la pausa inicial** (medido: «azul» dice475 ms
+  de silencio y la «a» empieza a338 ms) → recortar por `(dur[0]−1)·spf` se comía la
+  **primera letra** (el94 % de138 palabras salía recortado). El recorte mide ahora la
+  **energía** (`limite_habla`) y deja30 ms de respiro; el nivel lo pone `normalizar()`
+  (−15,5 dB, el de Piper medido). **`js/voz-worker.js` es el espejo EXACTO** de
+  `src-tauri/src/voz.rs`: mismas constantes (`VENTANA`, `UMBRAL`, `MARGEN`, `NIVEL_DB`,
+  `RODILLA`, `TECHO`); si cambia una, cambian las dos — **y haz `node --check`**.
+  ⚠ El worker se cachea en el navegador: para probarlo en local, carga la URL con
+  sello (`js/voz-worker.js?u=…`), o parecerá que el cambio no se aplicó.
 - **La decisión de la voz ya está en Rust**: `ficheroDe`/`hayLocal` y el
   troceado de `hablarSecuencia` viven en `logica/src/voz.rs` (pruebas en
   `logica/tests/voz.rs`, con datos sintéticos porque `SONIDOS` está vacío

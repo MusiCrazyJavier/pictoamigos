@@ -38,6 +38,22 @@ const GAP_MUESTRAS: usize = HZ * 15 / 100;
 const FILAS_ESTILO: usize = 510;
 /// Dimensión del estilo por fila.
 const ESTILO_DIM: usize = 256;
+/// Ventana de medición de energía:2,5 ms (60 muestras a24 kHz).
+const VENTANA: usize = HZ * 25 / 1000;
+/// Umbral de «aquí empieza el habla»:5 % del pico de RMS de la ventana.
+const UMBRAL: f32 = 0.05;
+/// Respiro que se conserva antes y después del habla:30 ms.
+const MARGEN: usize = HZ * 3 / 100;
+/// Nivel de voz: media objetivo en dBFS. Medido con ffmpeg sobre los MP3 de
+/// Piper (`tools/voces-ejemplo/…`): **media −15,1 dB · pico −0,4 dB**; el
+/// modelo local salía a media ≈ −22 dB → **7 dB más bajo**, que es el
+/// «está muy bajo» que se oye. (Ver `normalizar`.)
+const NIVEL_DB: f32 = -15.5;
+/// Rodilla del limitador suave y su techo (−1 dBFS): por debajo de la rodilla
+/// la señal no se toca (sin distorsión); por encima se comprime con `tanh` para
+/// poder subir el nivel SIN saturar al pasar a16 bits.
+const RODILLA: f32 = 0.6;
+const TECHO: f32 = 0.891;
 
 /// Pesos int4 embebidos (8,4 MB) — opset 21, necesita ORT ≥ 1.20.
 const ONNX: &[u8] = include_bytes!("../../modelos/kitten-tts/kitten_tts_2_nano_es_int4.onnx");
@@ -93,7 +109,7 @@ fn estilo_fila(i: usize) -> Result<Vec<f32>, String> {
 }
 
 /// Inferencia de UN chunk + el post-procesado de model.py::_chunk
-/// (clip, recorte lead/trail según durations, fades de ~5 ms).
+/// (clip, recorte del silencio, fades de ~5 ms). Ver `postproceso`.
 fn chunk(sesion: &mut Session, tok: &[i64], velocidad: f32) -> Result<Vec<f32>, String> {
     let fila = tok.len().saturating_sub(1).min(FILAS_ESTILO - 1);
     let estilo = estilo_fila(fila)?;
@@ -109,30 +125,82 @@ fn chunk(sesion: &mut Session, tok: &[i64], velocidad: f32) -> Result<Vec<f32>, 
         .run(inputs!["input_ids" => ids, "style" => st, "speed" => sp])
         .map_err(|e| format!("inferencia: {e}"))?;
 
+    // `durations` ya NO se usa: el recorte mide la energía real (ver
+    // `postproceso`). Se sigue pidiendo al modelo porque es su salida natural.
     let (_fw, wav) = salidas["waveform"]
         .try_extract_tensor::<f32>()
         .map_err(|e| format!("waveform: {e}"))?;
-    let (_fd, dur) = salidas["durations"]
+    let _dur = salidas["durations"]
         .try_extract_tensor::<i64>()
         .map_err(|e| format!("durations: {e}"))?;
 
-    Ok(postproceso(wav, dur))
+    Ok(postproceso(wav))
 }
 
-fn postproceso(wav: &[f32], dur: &[i64]) -> Vec<f32> {
-    if dur.is_empty() {
-        return wav.to_vec();
+/// `[inicio, fin)` de la franja donde HAY HABLA, medida por energía.
+///
+/// Se buscan las primeras y últimas ventanas de2,5 ms cuyo RMS supera el5 %
+/// del pico (exigiendo DOS ventanas seguidas al empezar, para no confundir un
+/// clic suelto con el arranque de la palabra). Si no hay nada por encima del
+/// umbral (silencio puro) se devuelve el audio entero.
+fn limite_habla(w: &[f32]) -> (usize, usize) {
+    let n = w.len() / VENTANA;
+    if n == 0 {
+        return (0, w.len());
     }
-    let mut w: Vec<f32> = wav.iter().map(|x| x.clamp(-1.0, 1.0)).collect();
+    let rms: Vec<f32> = (0..n)
+        .map(|i| {
+            let t = &w[i * VENTANA..(i + 1) * VENTANA];
+            (t.iter().map(|x| x * x).sum::<f32>() / VENTANA as f32).sqrt()
+        })
+        .collect();
+    let pico = rms.iter().copied().fold(0.0f32, f32::max);
+    if !pico.is_finite() || pico <= 0.0 {
+        return (0, w.len());
+    }
+    let umbral = pico * UMBRAL;
 
-    // Recorte de los silencios que el modelo pone al principio y al final.
-    let total: i64 = dur.iter().sum();
-    let spf = ((w.len() as i64) / total.max(1)).max(1) as usize;
-    let lead = ((dur[0] - 1).max(0) as usize).saturating_mul(spf);
-    let trail = ((dur[dur.len() - 1] - 1).max(0) as usize).saturating_mul(spf);
-    if lead + trail + spf < w.len() {
-        let fin = w.len() - trail;
-        w = w[lead..fin].to_vec();
+    let mut ini = None;
+    for i in 0..n {
+        if rms[i] > umbral && (i + 1 == n || rms[i + 1] > umbral) {
+            ini = Some(i);
+            break;
+        }
+    }
+    let Some(ini) = ini else { return (0, w.len()) };
+    let mut fin = ini;
+    for i in ini..n {
+        if rms[i] > umbral {
+            fin = i + 1;
+        }
+    }
+    (ini * VENTANA, (fin * VENTANA).min(w.len()))
+}
+
+/// Clip + recorte del silencio + fades de ~5 ms.
+///
+/// POR QUÉ NO SE USA `durations` (como hace `kittenml/model.py::_chunk`): el
+/// modelo se equivoca en la pausa inicial y el recorte `(dur[0]−1)·spf` se
+/// comía la PRIMERA LETRA. Medido en «azul» (24 kHz): `dur[0]` =19 frames =
+/// **475 ms** de silencio, pero la «a» **empieza a310 ms** y pica a370-390 ms →
+/// nosotros cortábamos a450 ms y se perdían310 ms de sonido: «azul» sonaba
+/// «zul», «negro» → «egro», «su» → «u» (peor cuanto más corta la palabra).
+///
+/// La referencia lo esquiva con `keep_start` en el primer chunk, pero eso
+/// deja ~300 ms de silencio delante de CADA palabra, que en una app AAC se
+/// nota como retraso al tocar el pictograma. Aquí se mide el silencio real
+/// (`limite_habla`) y se corta SOLO eso, dejando `MARGEN` ms de respiro: ni se
+/// pierde la primera letra ni se esperan los300 ms.
+///
+/// La cola se mide igual (antes iba por `dur[-1]`): comprobado que ahí sí hay
+/// silencio puro, pero así no depende de que el modelo acierte.
+fn postproceso(wav: &[f32]) -> Vec<f32> {
+    let mut w: Vec<f32> = wav.iter().map(|x| x.clamp(-1.0, 1.0)).collect();
+    let (ini, fin) = limite_habla(&w);
+    let ini = ini.saturating_sub(MARGEN);
+    let fin = (fin + MARGEN).min(w.len());
+    if ini < fin && fin - ini > VENTANA * 4 {
+        w = w[ini..fin].to_vec();
     }
 
     // Fades de ~5 ms (model.py: f = min(120, len // 8)).
@@ -144,6 +212,33 @@ fn postproceso(wav: &[f32], dur: &[i64]) -> Vec<f32> {
         w[n - 1 - i] *= g;
     }
     w
+}
+
+/// Sube la voz hasta `NIVEL_DB` de media, con limitador suave a `TECHO`.
+///
+/// Se aplica a la frase COMPLETA (ya unidos los chunks): así todas las
+/// palabras salen al mismo nivel y no hay «bombeo» entre una y otra.
+fn normalizar(w: &mut [f32]) {
+    if w.len() < VENTANA {
+        return;
+    }
+    let rms = (w.iter().map(|x| x * x).sum::<f32>() / w.len() as f32).sqrt();
+    if !rms.is_finite() || rms <= 1e-6 {
+        return;                               // silencio: no se toca
+    }
+    let objetivo = 10f32.powf(NIVEL_DB / 20.0);
+    let g = (objetivo / rms).clamp(0.1, 40.0);
+    for s in w.iter_mut() {
+        let a = (s.abs() * g).min(1e6);
+        // Por debajo de la rodilla: ganancia lineal (sin distorsión).
+        // Por encima: tanh → nunca pasa de TECHO.
+        let a = if a <= RODILLA {
+            a
+        } else {
+            RODILLA + (TECHO - RODILLA) * ((a - RODILLA) / (TECHO - RODILLA)).tanh()
+        };
+        *s = if *s < 0.0 { -a } else { a };
+    }
 }
 
 /// WAV mono16 bits a 24 kHz (lo reproduce el mismo <audio> que los MP3).
@@ -197,6 +292,7 @@ pub fn sintetizar(
     if todo.is_empty() {
         return Err("sin fonemas para sintetizar".into());
     }
+    normalizar(&mut todo);                  // nivel de Piper (ver NIVEL_DB)
     Ok(wav16(&todo))
 }
 
@@ -234,16 +330,93 @@ mod pruebas {
         assert_eq!(i16::from_le_bytes([w[50], w[51]]), 32767);
     }
 
+    /// RMS de un tramo (para las aserciones de nivel).
+    fn rms(w: &[f32]) -> f32 {
+        if w.is_empty() {
+            return 0.0;
+        }
+        (w.iter().map(|x| x * x).sum::<f32>() / w.len() as f32).sqrt()
+    }
+
     #[test]
-    fn postproceso_recorta_y_no_revienta() {
-        // duraciones de7 frames como las que devolvió el spike de Rust
+    fn postproceso_clip_y_silencio_puro() {
         let mut wav = vec![0.0f32; 32400];
-        wav[0] = 2.0;                       // fuera de rango: se recorta
-        let dur = vec![4i64, 1, 1, 1, 1, 1, 1];
-        let w = postproceso(&wav, &dur);
+        wav[0] = 2.0;                       // fuera de rango: se recorta a1,0
+        let w = postproceso(&wav);
         assert!(!w.is_empty());
         assert!(w.iter().all(|x| x.is_finite() && x.abs() <= 1.0));
-        // el primer sample (2,0) se habría recortado en el lead
-        assert!(w[0].abs() <= 1.0);
+        assert!(w[0].abs() <= 1.0, "el2,0 tenía que haberse recortado");
+    }
+
+    /// LA PRUEBA DEL BUG: silencio de310 ms, luego la «a» (como en «azul»,
+    /// medido con el modelo de verdad), y un `dur[0]` que miente diciendo que
+    /// el silencio dura475 ms. El recorte viejo cortaba a450 ms y se comía la
+    /// letra; el nuevo tiene que conservarla entera.
+    #[test]
+    fn postproceso_conserva_la_primera_letra() {
+        let (sil, tono) = (310 * HZ / 1000, 250 * HZ / 1000);
+        let mut wav = vec![0.0f32; sil + tono + 400 * HZ / 1000];
+        for (i, s) in wav[sil..sil + tono].iter_mut().enumerate() {
+            *s = 0.3 * (i as f32 * 0.15).sin();
+        }
+        let w = postproceso(&wav);
+
+        // el corte cae MARGEN ms antes del habla → los20 ms iniciales son
+        // silencio (con el recorte viejo aquí habría sonido a tope)
+        assert!(rms(&w[..HZ / 50]) < 0.01, "no quedó respiro al empezar");
+        // y el tono está: hay habla en el primer centésimo de segundo
+        assert!(rms(&w[HZ / 50..HZ / 5]) > 0.01, "SE COMIÓ LA PRIMERA LETRA");
+        // la cola de silencio también se fue (400 ms → ~30 ms de margen)
+        assert!(w.len() < wav.len() - 300 * HZ / 1000, "no cortó la cola");
+    }
+
+    #[test]
+    fn normaliza_al_nivel_objetivo_sin_saturar() {
+        // tono tranquilo: la ganancia no toca la rodilla → nivel exacto
+        let mut w: Vec<f32> = (0..HZ)
+            .map(|i| 0.05 * (i as f32 * 0.05).sin())
+            .collect();
+        let antes = rms(&w);
+        normalizar(&mut w);
+        let db = 20.0 * rms(&w).log10();
+        assert!((db - NIVEL_DB).abs() < 0.5, "nivel {db:.1} dB, esperado {NIVEL_DB}");
+        assert!(20.0 * antes.log10() < db, "tenía que subir");
+        let pico = w.iter().fold(0f32, |a, b| a.max(b.abs()));
+        assert!(pico <= TECHO + 1e-4, "pico {pico} se pasa del techo");
+
+        // pico enorme (cresta altísima): el limitador tiene que sujetarlo
+        let mut v = vec![0.0f32; HZ];
+        for s in v.iter_mut().take(60) {
+            *s = 1.0;
+        }
+        normalizar(&mut v);
+        let pico = v.iter().fold(0f32, |a, b| a.max(b.abs()));
+        assert!(pico <= TECHO + 1e-4, "el limitador no sujetó: {pico}");
+
+        // silencio puro: no se toca (no hay nada que subir)
+        let mut z = vec![0.0f32; HZ];
+        normalizar(&mut z);
+        assert!(z.iter().all(|x| *x == 0.0));
+    }
+
+    /// Con el modelo de verdad: «azul» (los tokens de fonemas.js).
+    #[test]
+    fn la_primera_letra_de_azul_sobrevive() {
+        // [0] + a,z,u,l + [10,0]  (js/data/fonemas.js)
+        let azul: [i64; 8] = [0, 43, 61, 156, 63, 54, 10, 0];
+        let voz = VozLocal::nueva();
+        let w = voz
+            .con_sesion(|s| chunk(s, &azul, 0.95))
+            .expect("el ONNX debe sintetizar «azul»");
+        // Medido: en crudo la «a» empieza a310 ms; con MARGEN de30 ms el
+        // arranque del audio queda en silencio y la letra aparece en <100 ms.
+        assert!(rms(&w[..HZ / 50]) < 0.01, "sin respiro: podría haber comido la «a»");
+        assert!(
+            rms(&w[HZ / 50..HZ / 5]) > 0.01,
+            "la «a» de azul no aparece en el primer centésimo ({} mues.)",
+            w.len()
+        );
+        let pico = w.iter().fold(0f32, |a, b| a.max(b.abs()));
+        assert!(pico <= TECHO + 1e-3, "pico {pico}: el nivel no se limitó");
     }
 }
