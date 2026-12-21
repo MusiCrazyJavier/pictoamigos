@@ -10,6 +10,10 @@
    siguen usando). Rust tiene que comportarse IGUAL, y la única forma de
    demostrarlo es ejecutar los dos sobre los mismos casos.
 
+   OJO (desde la Fase R1b): el JS de producción ya NO contiene esta lógica
+   (es un adaptador del wasm), así que el oro se genera desde las copias
+   CONGELADAS de tools/referencia/ — el JS original que Rust reemplazó.
+
    Uso:
      node tools/paridad.mjs        # regenera golden.json (hacerlo al cambiar
                                    # la lógica de contenido.js o de mic.js)
@@ -42,8 +46,8 @@ function cargarContenido() {
     vm.runInContext(readFileSync(join(RAIZ, "js", "data", f + ".js"), "utf8"), sandbox,
                     { filename: f + ".js" });
   }
-  vm.runInContext(readFileSync(join(RAIZ, "js", "contenido.js"), "utf8"), sandbox,
-                  { filename: "contenido.js" });
+  vm.runInContext(readFileSync(join(RAIZ, "tools", "referencia", "contenido-original.js"), "utf8"),
+                  sandbox, { filename: "contenido-original.js" });
   return sandbox.Contenido;
 }
 
@@ -71,7 +75,8 @@ function oroContenido() {
 
 /* ---------- B) comparador (sección A de mic.js), extractada por marcadores ---------- */
 function cargarComparador() {
-  const mic = readFileSync(join(RAIZ, "js", "mic.js"), "utf8");
+  // OJO: la referencia CONGELADA, no js/mic.js (ese ya delega en el wasm).
+  const mic = readFileSync(join(RAIZ, "tools", "referencia", "mic-original.js"), "utf8");
   const ini = mic.indexOf("function normalizar(t)");
   const fin = mic.indexOf("function umbralActual");
   if (ini < 0 || fin < 0 || fin <= ini) {
