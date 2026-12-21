@@ -305,7 +305,9 @@ bash tools/medir-ci.sh
 - **La decisión de la voz ya está en Rust**: `ficheroDe`/`hayLocal` y el
   troceado de `hablarSecuencia` viven en `logica/src/voz.rs` (pruebas en
   `logica/tests/voz.rs`, con datos sintéticos porque `SONIDOS` está vacío
-  desde E3). Si tocas esa lógica en `js/audio.js`, cámbiala ALLÍ y regenera
+  desde E3). **La Fase E2 (excepciones de voz) está APLAZADA**: el21/12/2026,
+  tras el arreglo del postproceso (primera letra +7 dB), el autor probó la
+  batería de voces y ya no hace falta — retomar SOLO si sale algo nuevo. Si tocas esa lógica en `js/audio.js`, cámbiala ALLÍ y regenera
   el wasm; la reproducción (`<audio>`, speechSynthesis, timers) se queda en JS.
 - **El `.wasm` no es byte-idéntico entre máquinas** (medido:28 bytes con el
   mismo rustc y las mismas dependencias) → NO comparar binarios en la CI:
