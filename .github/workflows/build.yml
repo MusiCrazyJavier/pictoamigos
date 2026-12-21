@@ -244,12 +244,17 @@ jobs:
             | tar xz --strip-components=1 -C "$HOME/.cargo/bin"
           wasm-bindgen --version
           bash tools/build-wasm.sh
-          if ! git diff --quiet -- js/wasm; then
-            echo "::error::js/wasm/ está desfasado respecto de Rust:"
-            echo "  bash tools/build-wasm.sh  (y commitea el resultado)"
-            git --no-pager diff --stat -- js/wasm
+          # Se compara la HUELLA DE LAS FUENTES, no los bytes del .wasm: el
+          # binario NO es byte-idéntico entre máquinas (medido:28 bytes de
+          # diferencia con el MISMO rustc y las mismas dependencias). La huella
+          # sí garantiza que el wasm commiteado salió de estos mismos ficheros.
+          if ! git diff --quiet -- js/wasm/origen.sha256; then
+            echo "::error::js/wasm/ no corresponde a las fuentes actuales:"
+            echo "  bash tools/build-wasm.sh  (y commitea js/wasm/)"
+            git --no-pager diff -- js/wasm/origen.sha256
             exit 1
           fi
+          echo "  ✓ wasm al día (huella $HUELLA)"
 
   # --------------------------------------------------------------------------
   # SECCIÓN: ACTUALIZADOR — genera `latest.json` (manifiesto firmado que lee el

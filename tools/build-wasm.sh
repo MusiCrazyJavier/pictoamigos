@@ -20,3 +20,20 @@ wasm-bindgen --target web --no-typescript --out-dir js/wasm --out-name picto_log
   wasm/target/wasm32-unknown-unknown/release/picto_wasm.wasm
 
 ls -la js/wasm/ | awk 'NR>1 {printf "  %s: %.0f KB\n", $9, $5/1024}'
+
+# ============================================================================
+# HUELLA DE LAS FUENTES (js/wasm/origen.sha256)
+# ----------------------------------------------------------------------------
+# El .wasm NO es byte-idéntico entre máquinas: la CI de GitHub y esta máquina
+# dan 28 bytes de diferencia con el MISMO rustc (1.100.1) y las mismas
+# dependencias. Así que la CI NO compara bytes, compara ESTA huella, que se
+# calcula sobre todo lo que entra en el build. Si alguien cambia Rust y no
+# regenera el wasm, la huella no cuadra y el job `logica` falla.
+# (Los tests de logica/ no entran: no se compilan dentro de la librería.)
+# ============================================================================
+HUELLA="$( {
+    find logica/src wasm/src -type f | sort | xargs cat
+    cat wasm/Cargo.toml wasm/Cargo.lock rust-toolchain.toml
+  } | sha256sum | cut -d' ' -f1 )"
+echo "$HUELLA" > js/wasm/origen.sha256
+echo "  huella de fuentes: ${HUELLA:0:16}…"
