@@ -31,8 +31,12 @@ ls -la js/wasm/ | awk 'NR>1 {printf "  %s: %.0f KB\n", $9, $5/1024}'
 # regenera el wasm, la huella no cuadra y el job `logica` falla.
 # (Los tests de logica/ no entran: no se compilan dentro de la librería.)
 # ============================================================================
+# LC_ALL=C es OBLIGATORIO: sin él, `sort` usa la colación del sistema y
+# «datos.rs» vs «datos/datos.json» cambian de orden entre mi máquina y el
+# runner de GitHub → el mismo contenido daba un hash DISTINTO (la CI
+# calculaba dfef270f… y aquí c71c0ea4…). Con C se compara byte a byte.
 HUELLA="$( {
-    find logica/src wasm/src -type f | sort | xargs cat
+    find logica/src wasm/src -type f | LC_ALL=C sort | xargs cat
     cat wasm/Cargo.toml wasm/Cargo.lock rust-toolchain.toml
   } | sha256sum | cut -d' ' -f1 )"
 echo "$HUELLA" > js/wasm/origen.sha256
