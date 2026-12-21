@@ -1,0 +1,26 @@
+[package]
+name = "picto-wasm"
+version = "0.1.0"
+edition = "2021"
+description = "Puente wasm-bindgen de picto-logica: la MISMA lógica que usa la app, compilada para el navegador (la web no tiene Rust)."
+license = "GPL-3.0-or-later"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+picto-logica = { path = "../logica" }
+serde_json = "1"
+# Versión FIJA: la CLI wasm-bindgen instalada (0.2.129) exige coincidencia
+# exacta con la del crate; si se actualiza una, hay que actualizar la otra
+# (wasm-bindgen --version).
+wasm-bindgen = "=0.2.129"
+
+[profile.release]
+# Tamaño por encima de todo: esto se descarga en la web (junto con los datos,
+# que van dentro). Con esto el .wasm baja de600 KB a ~la mitad.
+lto = true
+opt-level = "z"
+codegen-units = 1
+panic = "abort"
+strip = true

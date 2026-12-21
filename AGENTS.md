@@ -159,7 +159,13 @@ y commitea el oro (si no, el job `logica` de la CI falla):
 node tools/datos-json.mjs     # js/data/*.js → logica/src/datos/datos.json
 node tools/paridad.mjs        # ejecuta el JS real → logica/tests/golden.json
 cargo test --manifest-path logica/Cargo.toml    #5 pruebas de paridad
+bash tools/build-wasm.sh      # Rust → js/wasm/ (lo consumen la app y la web)
 ```
+
+**El WASM se commitea** (Pages sirve la raíz del repo y la app lo empaqueta):
+si cambias Rust, hay que regenerarlo y commitear `js/wasm/`, o el job `logica`
+de la CI falla con «js/wasm/ está desfasado». La CLI `wasm-bindgen` debe
+tener la MISMA versión que `wasm/Cargo.toml` (está fijada a0.2.129).
 
 ### Límites de GitHub y reglas para no pasarnos
 

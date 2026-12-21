@@ -73,122 +73,50 @@ window.Mic = (function () {
   /* ======================================================================
      A) SECCIÓN: COMPARADOR-DE-VOZ
      ==================================================================== */
+  /* ======================================================================
+     A) SECCIÓN: COMPARADOR-DE-VOZ — ahora en RUST (logica/ → js/wasm/)
+     ----------------------------------------------------------------------
+     Normalizar, Levenshtein, similitud, muletillas, variantes y umbrales
+     viven en `picto-logica` (con sus pruebas de paridad en
+     logica/tests/paridad.rs). Aquí solo se delega en el módulo wasm que ya
+     cargó js/contenido.js (window.Logica): UNA sola implementación para la
+     app y para la web.
+     ==================================================================== */
+
+  /** El módulo wasm; null mientras no haya cargado (Contenido.iniciar()). */
+  function logica() { return window.Logica || null; }
+
   function normalizar(t) {
-    return String(t || "")
-      .toLowerCase()
-      .normalize("NFD").replace(/[\u0300-\u036f]/g, "")   // quita acentos
-      .replace(/ñ/g, "n")
-      .replace(/[^a-z0-9\s]/g, " ")                       // quita puntuación
-      .replace(/\s+/g, " ")
-      .trim();
+    const L = logica();
+    return L ? L.normalizar(String(t || "")) : String(t || "").toLowerCase();
   }
 
-  function levenshtein(a, b) {
-    if (a === b) return 0;
-    const m = a.length, n = b.length;
-    if (!m) return n;
-    if (!n) return m;
-    let prev = Array.from({ length: n + 1 }, (_, i) => i);
-    for (let i = 1; i <= m; i++) {
-      const fila = [i];
-      for (let j = 1; j <= n; j++) {
-        fila[j] = Math.min(
-          prev[j] + 1,
-          fila[j - 1] + 1,
-          prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)
-        );
-      }
-      prev = fila;
-    }
-    return prev[n];
-  }
-
-  /** Similitud 0..1 entre dos textos (1 = igual). */
   function similitud(a, b) {
-    const x = normalizar(a), y = normalizar(b);
-    if (!x && !y) return 1;
-    if (!x || !y) return 0;
-    if (x === y) return 1;
-    const largo = Math.max(x.length, y.length);
-    return 1 - levenshtein(x, y) / largo;
+    const L = logica();
+    if (!L) return a === b ? 1 : 0;
+    return L.similitud(a, b);
   }
 
-  /* Palabras de relleno (muletillas) que el niño puede añadir sin que deban
-     impedir el acierto: "el ocho", "número uno", "es un león", "dame diez". */
-  const MULETILLAS = new Set([
-    "el", "la", "los", "las", "un", "una", "unos", "unas", "es", "son", "yo",
-    "tu", "me", "dame", "por", "favor", "numero", "num", "muy", "bien",
-    "a", "de", "en", "con", "para", "que"
-  ]);
-
-  function sinRelleno(t) {
-    return String(t || "").split(" ").filter(p => p && !MULETILLAS.has(p)).join(" ").trim();
+  function umbralActual() {
+    const L = logica();
+    // UMBRALES se queda aquí porque es lo que enseña Ajustes (get UMBRALES).
+    const valor = L ? L.umbral_de(cfg.umbral) : UMBRALES[cfg.umbral];
+    return valor != null ? valor : UMBRALES.normal;
   }
-
-  /* Variantes aceptadas para una palabra:
-     - cifras: el reconocimiento suele devolver "8" en vez de "ocho"
-     - sinónimos: "pescado" cuenta como "pez"
-     Para añadir más: agrega aquí la palabra y sus variantes
-     (SECCIÓN: COMPARADOR-DE-VOZ). */
-  const VARIANTES = {
-    "uno": ["1"], "dos": ["2"], "tres": ["3"], "cuatro": ["4"], "cinco": ["5"],
-    "seis": ["6"], "siete": ["7"], "ocho": ["8"], "nueve": ["9"], "diez": ["10"],
-    "pez": ["pescado"],
-    "perro": ["perrito", "cachorro"],
-    "gato": ["gatito", "michi"],
-    "plátano": ["banana"],
-    "león": ["leoncito"],
-    "niño": ["nenito"], "niña": ["nenita"]
-  };
 
   /**
    * Compara la palabra objetivo con lo que el navegador/modelo entendió.
    * candidatos: array de textos (hipótesis) o un solo texto.
-   * Devuelve { ok, similitud, texto }.
+   * Devuelve { ok, similitud, texto } — el cálculo es de Rust.
    */
   function comparar(objetivo, candidatos, umbralNumero) {
+    const L = logica();
+    if (!L) return { ok: false, similitud: 0, texto: "" };
     const umbral = umbralNumero != null ? umbralNumero : umbralActual();
-    const lista = Array.isArray(candidatos) ? candidatos : [candidatos];
-    const obj = normalizar(objetivo);
-    const objLimpio = sinRelleno(obj) || obj;
-    const vars = (VARIANTES[objetivo] || VARIANTES[obj] || []).map(normalizar);
-
-    let mejor = 0, mejorTexto = "";
-    for (const crudo of lista) {
-      if (!crudo) continue;
-      const t = normalizar(crudo);
-      if (!t) continue;
-      const tLimpio = sinRelleno(t);
-      let s = 0;
-
-      //1) igualdad exacta, con o sin muletillas
-      if (t === obj || t === objLimpio || tLimpio === obj || tLimpio === objLimpio) {
-        s = 1;
-      }
-      //2) la palabra está dentro de la frase ("es un león", "come dulces")
-      else if (objLimpio.length >= 3 && (t.includes(objLimpio) || tLimpio.includes(objLimpio))) {
-        s = 0.95;
-      }
-      //3) variantes: cifras ("8" para "ocho") y sinónimos ("pescado" para "pez")
-      for (const v of vars) {
-        if (!v) continue;
-        const coincide = (t === v || tLimpio === v) ||
-                         (v.length > 2 && (t.includes(v) || tLimpio.includes(v)));
-        if (coincide) { s = Math.max(s, 0.95); break; }
-      }
-      //4) similitud letra por letra (errores del reconocimiento)
-      s = Math.max(s, similitud(obj, t), similitud(objLimpio, tLimpio));
-      for (const palabra of tLimpio.split(" ")) {
-        if (palabra.length >= 3) {
-          s = Math.max(s, similitud(obj, palabra), similitud(objLimpio, palabra));
-        }
-      }
-      if (s > mejor) { mejor = s; mejorTexto = crudo; }
-    }
-    return { ok: mejor >= umbral, similitud: Math.round(mejor * 100) / 100, texto: mejorTexto };
+    const lista = (Array.isArray(candidatos) ? candidatos : [candidatos])
+      .filter(x => typeof x === "string" && x);      // el JS ignoraba los falsy
+    return JSON.parse(L.comparar_voz(String(objetivo || ""), JSON.stringify(lista), umbral));
   }
-
-  function umbralActual() { return UMBRALES[cfg.umbral] != null ? UMBRALES[cfg.umbral] : UMBRALES.normal; }
 
   /* ======================================================================
      B) SECCIÓN: MOTOR-NAVEGADOR  (Web Speech API)

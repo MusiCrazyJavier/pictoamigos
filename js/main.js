@@ -262,7 +262,7 @@
   }
 
   /* ---------- ARRANQUE ---------- */
-  function iniciar() {
+  async function iniciar() {
     const vista = document.getElementById("vista");
 
     /* ======================================================================
@@ -342,6 +342,15 @@
     document.getElementById("boton-ajustes").addEventListener("click", () => {
       if (estado.pantalla !== "ajustes") irA("ajustes");
     });
+
+    /* ======================================================================
+       SECCIÓN: WASM — la lógica de Contenido vive en Rust y llega como WASM
+       (js/wasm/, compilado con tools/build-wasm.sh). Hay que ESPERARLA antes
+       del primer render: todas las pantallas llaman a Contenido.idDe/buscar de
+       forma síncrona. La pantalla de carga sigue visible mientras se descarga
+       y compila (~493 KB; en local casi instantáneo).
+       ==================================================================== */
+    await Contenido.iniciar();
 
     render();
 

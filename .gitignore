@@ -20,6 +20,7 @@ Thumbs.db
 # ---- Compilación de Tauri/Electron (si se añaden) ----
 src-tauri/target/
 logica/target/
+wasm/target/
 out/
 
 # ---- Empaquetado Tauri ----

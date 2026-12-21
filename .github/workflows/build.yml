@@ -229,6 +229,24 @@ jobs:
           fi
       - name: cargo test (paridad con el JavaScript)
         run: cargo test --manifest-path logica/Cargo.toml
+      - name: Rebuild del wasm (¿está al día con Rust?)
+        shell: bash
+        run: |
+          rustup target add wasm32-unknown-unknown
+          # La CLI wasm-bindgen debe COINCIDIR exactamente con la del crate
+          # (0.2.129, fijada en wasm/Cargo.toml); binario precompilado, rápido.
+          V="$(grep -A1 'wasm-bindgen =' wasm/Cargo.toml | grep -o '[0-9][0-9.]*' | head -1)"
+          echo "wasm-bindgen-cli $V"
+          curl -sL "https://github.com/rustwasm/wasm-bindgen/releases/download/$V/wasm-bindgen-$V-x86_64-unknown-linux-musl.tar.gz" \
+            | tar xz --strip-components=1 -C "$HOME/.cargo/bin"
+          wasm-bindgen --version
+          bash tools/build-wasm.sh
+          if ! git diff --quiet -- js/wasm; then
+            echo "::error::js/wasm/ está desfasado respecto de Rust:"
+            echo "  bash tools/build-wasm.sh  (y commitea el resultado)"
+            git --no-pager diff --stat -- js/wasm
+            exit 1
+          fi
 
   # --------------------------------------------------------------------------
   # SECCIÓN: ACTUALIZADOR — genera `latest.json` (manifiesto firmado que lee el
