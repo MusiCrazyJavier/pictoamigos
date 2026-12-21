@@ -244,6 +244,14 @@ bash tools/medir-ci.sh
   Los docs ya se saltan solos con `paths-ignore`; si hay que saltárselo a
   propósito, pon la marca al FINAL del mensaje y comprueba `gh run list` justo
   después. Si se olvida: `gh workflow run build.yml` lo dispara a mano.
+- **`sort` sin `LC_ALL=C` cambia de orden entre máquinas**: «datos.rs» vs
+  «datos/datos.json» se ordenan distinto según la colación del sistema → el
+  mismo contenido daba un sha256 DISTINTO en la CI (costó4 builds). Cualquier
+  hash/firma que se compare entre máquinas lleva `LC_ALL=C sort`.
+- **El `.wasm` no es byte-idéntico entre máquinas** (medido:28 bytes con el
+  mismo rustc y las mismas dependencias) → NO comparar binarios en la CI:
+  se compara la HUELLA de las fuentes (`js/wasm/origen.sha256`, que genera
+  `tools/build-wasm.sh`) y la paridad la dan los tests de `logica/`.
 - **`git commit -m "…"`** se rompe con las comillas del mensaje →
   escribir el mensaje con Python en `/tmp/…` y `git commit -F fichero`.
 - **`pkill -f <patrón>`** mata el propio shell si el patrón aparece en la
