@@ -1,0 +1,22 @@
+[package]
+name = "picto-logica"
+version = "0.1.0"
+edition = "2021"
+description = "Lógica pura de PictoAmigos (niveles, vocabulario, comparador de voz). Sin DOM, sin Tauri: se testea con `cargo test` y se compila a WASM para la web."
+license = "GPL-3.0-or-later"
+
+[lib]
+# rlib a secas: el cdylib lo publica el crate `wasm/` (que añade wasm-bindgen).
+crate-type = ["rlib"]
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+# Mismo comportamiento que String.normalize("NFD") + quitar U+0300..U+036F de
+# js/contenido.js y js/mic.js (sin esto, «ñ» y las vocales acentuadas no se
+# compararían igual que en la app).
+unicode-normalization = "0.1"
+# Orden de inserción + búsqueda en O(1): los mapas de palabras tienen que
+# iterarse COMO los object de JavaScript (Object.keys conserva el orden) para
+# que el buscador devuelva los mismos resultados en el mismo orden.
+indexmap = { version = "2", features = ["serde"] }

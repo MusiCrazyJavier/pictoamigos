@@ -201,6 +201,36 @@ jobs:
           retention-days: 1
 
   # --------------------------------------------------------------------------
+  # SECCIÓN: LOGICA — puerta de la paridad del port a Rust (Fase R1).
+  # Compila y testea el crate `logica/` (niveles, buscador, comparador de voz)
+  # contra `logica/tests/golden.json`, que genera tools/paridad.mjs con el
+  # JAVASCRIPT REAL. Si alguien cambia la lógica de js/ o de mic.js sin
+  # regenerar el oro, aquí falla en ~1 minuto en vez de descubrirlo en el
+  # teléfono del usuario.
+  # --------------------------------------------------------------------------
+  logica:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Rust estable
+        uses: dtolnay/rust-toolchain@stable
+      - name: Regenerar datos y oro (¿están al día?)
+        shell: bash
+        run: |
+          node tools/datos-json.mjs
+          node tools/paridad.mjs
+          if ! git diff --quiet -- logica; then
+            echo "::error::logica/ está desfasado: regenera y commitea"
+            echo "  node tools/datos-json.mjs && node tools/paridad.mjs"
+            git --no-pager diff --stat -- logica
+            git --no-pager diff -- logica | head -60
+            exit 1
+          fi
+      - name: cargo test (paridad con el JavaScript)
+        run: cargo test --manifest-path logica/Cargo.toml
+
+  # --------------------------------------------------------------------------
   # SECCIÓN: ACTUALIZADOR — genera `latest.json` (manifiesto firmado que lee el
   # plugin updater de la app) con los instaladores + sus `.sig`, y lo publica en
   # la rama `actualizaciones`: raw.githubusercontent.com lo sirve como fichero

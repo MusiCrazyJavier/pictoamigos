@@ -97,6 +97,10 @@ js/data/*.js          niveles (+ CAMPOS FORMATIVOS de la SEP), frases,
                       pictos (ids), predictivo, sonidos (vacío desde E3),
                       fonemas (tokens KittenTTS), agendas (Fase C)…
 css/styles.css        todo el CSS, con secciones A)…N) comentadas
+logica/                puerto a Rust de la lógica PURA (Fase R1): niveles,
+                       buscador y comparador de voz. Se testea contra un oro
+                       generado por tools/paridad.mjs con el JS real; la web
+                       lo consumirá como WASM (pendiente).
 tools/*.py|.mjs|.sh   generadores (audios, pictos, escenas, dist, release)
 docs/DOCUMENTACION.md recetas paso a paso (añadir nivel, cambiar voz…)
 ```
@@ -145,6 +149,16 @@ python3 tools/generar-escenas.py --lista    # qué escenas hay
 
 ```bash
 gh run watch <id> --repo MusiCrazyJavier/pictoamigos --exit-status
+```
+
+**Paridad del port a Rust (Fase R1)** — si cambias la lógica de `js/contenido.js`
+o de la sección COMPARADOR de `js/mic.js`, o los datos de `js/data/`, regenera
+y commitea el oro (si no, el job `logica` de la CI falla):
+
+```bash
+node tools/datos-json.mjs     # js/data/*.js → logica/src/datos/datos.json
+node tools/paridad.mjs        # ejecuta el JS real → logica/tests/golden.json
+cargo test --manifest-path logica/Cargo.toml    #5 pruebas de paridad
 ```
 
 ### Límites de GitHub y reglas para no pasarnos

@@ -1,0 +1,1040 @@
+{
+ "contenido": {
+  "idDe": [
+   [
+    "agua",
+    32464
+   ],
+   [
+    "cabeza",
+    2673
+   ],
+   [
+    "los",
+    null
+   ],
+   [
+    "sol",
+    null
+   ],
+   [
+    "luna",
+    2933
+   ],
+   [
+    "perro",
+    7202
+   ],
+   [
+    "¿qué tal estás?",
+    10273
+   ],
+   [
+    "escuela",
+    32446
+   ],
+   [
+    "niño",
+    7176
+   ],
+   [
+    "ñandú",
+    29702
+   ],
+   [
+    "",
+    null
+   ],
+   [
+    "inexistente-xyz",
+    null
+   ]
+  ],
+  "buscar": [
+   [
+    "basico",
+    "so",
+    [
+     {
+      "palabra": "sombrero",
+      "id": 2572
+     },
+     {
+      "palabra": "sorprendido",
+      "id": 35529
+     }
+    ]
+   ],
+   [
+    "basico",
+    "sol",
+    []
+   ],
+   [
+    "basico",
+    "agua",
+    [
+     {
+      "palabra": "agua",
+      "id": 32464
+     },
+     {
+      "palabra": "agua de sabor",
+      "id": 990002
+     }
+    ]
+   ],
+   [
+    "basico",
+    "cep",
+    [
+     {
+      "palabra": "cepillarse los dientes",
+      "id": 27489
+     },
+     {
+      "palabra": "cepillo de dientes",
+      "id": 2694
+     }
+    ]
+   ],
+   [
+    "basico",
+    "zo",
+    []
+   ],
+   [
+    "basico",
+    "niñ",
+    [
+     {
+      "palabra": "niña",
+      "id": 2484
+     },
+     {
+      "palabra": "niño",
+      "id": 7176
+     }
+    ]
+   ],
+   [
+    "basico",
+    "8",
+    []
+   ],
+   [
+    "basico",
+    "casa",
+    [
+     {
+      "palabra": "casa",
+      "id": 6964
+     }
+    ]
+   ],
+   [
+    "basico",
+    "a",
+    []
+   ],
+   [
+    "medio",
+    "so",
+    [
+     {
+      "palabra": "sombrero",
+      "id": 2572
+     },
+     {
+      "palabra": "sorprendido",
+      "id": 35529
+     },
+     {
+      "palabra": "sobre",
+      "id": 7814
+     },
+     {
+      "palabra": "sociedad",
+      "id": 8693
+     },
+     {
+      "palabra": "sofá",
+      "id": 25479
+     },
+     {
+      "palabra": "soga",
+      "id": 26026
+     },
+     {
+      "palabra": "Sol",
+      "id": 7252
+     },
+     {
+      "palabra": "soleado",
+      "id": 2796
+     },
+     {
+      "palabra": "solicitud",
+      "id": 19555
+     },
+     {
+      "palabra": "solo",
+      "id": 7253
+     }
+    ]
+   ],
+   [
+    "medio",
+    "sol",
+    [
+     {
+      "palabra": "Sol",
+      "id": 7252
+     },
+     {
+      "palabra": "soleado",
+      "id": 2796
+     },
+     {
+      "palabra": "solicitud",
+      "id": 19555
+     },
+     {
+      "palabra": "solo",
+      "id": 7253
+     },
+     {
+      "palabra": "solución",
+      "id": 37711
+     }
+    ]
+   ],
+   [
+    "medio",
+    "agua",
+    [
+     {
+      "palabra": "agua",
+      "id": 32464
+     },
+     {
+      "palabra": "agua de sabor",
+      "id": 990002
+     }
+    ]
+   ],
+   [
+    "medio",
+    "cep",
+    [
+     {
+      "palabra": "cepillarse los dientes",
+      "id": 27489
+     },
+     {
+      "palabra": "cepillo de dientes",
+      "id": 2694
+     },
+     {
+      "palabra": "cepillar",
+      "id": 5425
+     },
+     {
+      "palabra": "cepillo",
+      "id": 2694
+     }
+    ]
+   ],
+   [
+    "medio",
+    "zo",
+    []
+   ],
+   [
+    "medio",
+    "niñ",
+    [
+     {
+      "palabra": "niña",
+      "id": 2484
+     },
+     {
+      "palabra": "niño",
+      "id": 7176
+     },
+     {
+      "palabra": "ningún",
+      "id": 5800
+     }
+    ]
+   ],
+   [
+    "medio",
+    "8",
+    []
+   ],
+   [
+    "medio",
+    "casa",
+    [
+     {
+      "palabra": "casa",
+      "id": 6964
+     }
+    ]
+   ],
+   [
+    "medio",
+    "a",
+    []
+   ],
+   [
+    "avanzado",
+    "so",
+    [
+     {
+      "palabra": "sombrero",
+      "id": 2572
+     },
+     {
+      "palabra": "sorprendido",
+      "id": 35529
+     },
+     {
+      "palabra": "sobre",
+      "id": 7814
+     },
+     {
+      "palabra": "sociedad",
+      "id": 8693
+     },
+     {
+      "palabra": "sofá",
+      "id": 25479
+     },
+     {
+      "palabra": "soga",
+      "id": 26026
+     },
+     {
+      "palabra": "Sol",
+      "id": 7252
+     },
+     {
+      "palabra": "soleado",
+      "id": 2796
+     },
+     {
+      "palabra": "solicitud",
+      "id": 19555
+     },
+     {
+      "palabra": "solo",
+      "id": 7253
+     }
+    ]
+   ],
+   [
+    "avanzado",
+    "sol",
+    [
+     {
+      "palabra": "Sol",
+      "id": 7252
+     },
+     {
+      "palabra": "soleado",
+      "id": 2796
+     },
+     {
+      "palabra": "solicitud",
+      "id": 19555
+     },
+     {
+      "palabra": "solo",
+      "id": 7253
+     },
+     {
+      "palabra": "solución",
+      "id": 37711
+     },
+     {
+      "palabra": "sola",
+      "id": 10213
+     },
+     {
+      "palabra": "soldado",
+      "id": 36726
+     },
+     {
+      "palabra": "soldado francés",
+      "id": 36967
+     },
+     {
+      "palabra": "soldado íbero",
+      "id": 37121
+     },
+     {
+      "palabra": "soldado romano",
+      "id": 37126
+     }
+    ]
+   ],
+   [
+    "avanzado",
+    "agua",
+    [
+     {
+      "palabra": "agua",
+      "id": 32464
+     },
+     {
+      "palabra": "agua de sabor",
+      "id": 990002
+     },
+     {
+      "palabra": "agua bendita",
+      "id": 30859
+     },
+     {
+      "palabra": "agua con gas",
+      "id": 38420
+     },
+     {
+      "palabra": "agua de mar",
+      "id": 24501
+     },
+     {
+      "palabra": "agua dulce",
+      "id": 24495
+     },
+     {
+      "palabra": "agua no potable",
+      "id": 8485
+     },
+     {
+      "palabra": "agua oxigenada",
+      "id": 8255
+     },
+     {
+      "palabra": "agua potable",
+      "id": 24499
+     },
+     {
+      "palabra": "agua salada",
+      "id": 24501
+     }
+    ]
+   ],
+   [
+    "avanzado",
+    "cep",
+    [
+     {
+      "palabra": "cepillarse los dientes",
+      "id": 27489
+     },
+     {
+      "palabra": "cepillo de dientes",
+      "id": 2694
+     },
+     {
+      "palabra": "cepillar",
+      "id": 5425
+     },
+     {
+      "palabra": "cepillo",
+      "id": 2694
+     },
+     {
+      "palabra": "cepillar al perro",
+      "id": 10145
+     },
+     {
+      "palabra": "cepillar el pelo",
+      "id": 21529
+     },
+     {
+      "palabra": "cepillar las uñas",
+      "id": 17212
+     },
+     {
+      "palabra": "cepillar los dientes",
+      "id": 2326
+     },
+     {
+      "palabra": "cepillo de dientes eléctrico",
+      "id": 9143
+     },
+     {
+      "palabra": "cepillo de mano",
+      "id": 5609
+     }
+    ]
+   ],
+   [
+    "avanzado",
+    "zo",
+    [
+     {
+      "palabra": "zombi",
+      "id": 37898
+     },
+     {
+      "palabra": "zona de picnic",
+      "id": 38414
+     },
+     {
+      "palabra": "zoo",
+      "id": 4773
+     },
+     {
+      "palabra": "zoológico",
+      "id": 4773
+     },
+     {
+      "palabra": "zorra",
+      "id": 8712
+     },
+     {
+      "palabra": "zorro",
+      "id": 2623
+     }
+    ]
+   ],
+   [
+    "avanzado",
+    "niñ",
+    [
+     {
+      "palabra": "niña",
+      "id": 2484
+     },
+     {
+      "palabra": "niño",
+      "id": 7176
+     },
+     {
+      "palabra": "ningún",
+      "id": 5800
+     },
+     {
+      "palabra": "niña con autismo",
+      "id": 26595
+     },
+     {
+      "palabra": "niña con estrabismo",
+      "id": 37815
+     },
+     {
+      "palabra": "niña con gafas nasales",
+      "id": 30186
+     },
+     {
+      "palabra": "niña con mascarilla",
+      "id": 36806
+     },
+     {
+      "palabra": "niña con pañal",
+      "id": 36715
+     },
+     {
+      "palabra": "niña con pantalla",
+      "id": 36865
+     },
+     {
+      "palabra": "niña con parálisis cerebral",
+      "id": 36939
+     }
+    ]
+   ],
+   [
+    "avanzado",
+    "8",
+    []
+   ],
+   [
+    "avanzado",
+    "casa",
+    [
+     {
+      "palabra": "casa",
+      "id": 6964
+     },
+     {
+      "palabra": "casa cueva",
+      "id": 39203
+     },
+     {
+      "palabra": "casa de cultura",
+      "id": 29845
+     },
+     {
+      "palabra": "casa de juventud",
+      "id": 29847
+     },
+     {
+      "palabra": "casa de la cultura",
+      "id": 29845
+     },
+     {
+      "palabra": "casa de la mujer",
+      "id": 32352
+     },
+     {
+      "palabra": "casa de labranza",
+      "id": 24947
+     },
+     {
+      "palabra": "casa de muñecas",
+      "id": 32798
+     },
+     {
+      "palabra": "casa de pájaros",
+      "id": 39265
+     },
+     {
+      "palabra": "casa del partido",
+      "id": 39981
+     }
+    ]
+   ],
+   [
+    "avanzado",
+    "a",
+    []
+   ]
+  ],
+  "resumen": [
+   [
+    "basico",
+    "Nivel Básico: 225 palabras con su voz incluida."
+   ],
+   [
+    "medio",
+    "Nivel Medio: 2009 palabras con su voz incluida (225 de siempre + 1784 nuevas) y 10 niveles nuevos."
+   ],
+   [
+    "avanzado",
+    "Nivel Avanzado: 13482 palabras, todas con su voz incluida. Solo se descargan las imágenes del catálogo que no vengan en el paquete."
+   ]
+  ],
+  "nivelesExtra": [
+   [
+    "basico",
+    0
+   ],
+   [
+    "medio",
+    10
+   ],
+   [
+    "avanzado",
+    11
+   ]
+  ],
+  "conBuscador": [
+   [
+    "basico",
+    false
+   ],
+   [
+    "medio",
+    false
+   ],
+   [
+    "avanzado",
+    true
+   ]
+  ],
+  "vocabulario": [
+   [
+    "basico",
+    225
+   ],
+   [
+    "medio",
+    2009
+   ],
+   [
+    "avanzado",
+    13482
+   ]
+  ]
+ },
+ "comparador": {
+  "normalizar": [
+   [
+    "Água",
+    "agua"
+   ],
+   [
+    "NIÑO",
+    "nino"
+   ],
+   [
+    "¿Qué tal?",
+    "que tal"
+   ],
+   [
+    "  hola   mundo ",
+    "hola mundo"
+   ],
+   [
+    "Él niño!",
+    "el nino"
+   ],
+   [
+    "8",
+    "8"
+   ],
+   [
+    "número",
+    "numero"
+   ],
+   [
+    "¡buen provecho!",
+    "buen provecho"
+   ]
+  ],
+  "similitud": [
+   [
+    "casa",
+    "caza",
+    0.75
+   ],
+   [
+    "agua",
+    "awkwa",
+    0.4
+   ],
+   [
+    "sol",
+    "sol",
+    1
+   ],
+   [
+    "",
+    "",
+    1
+   ],
+   [
+    "mamá",
+    "mama",
+    1
+   ],
+   [
+    "perro",
+    "gato",
+    0.19999999999999996
+   ],
+   [
+    "escuela",
+    "escuela",
+    1
+   ]
+  ],
+  "comparar": [
+   [
+    "ocho",
+    [
+     "8"
+    ],
+    0.6,
+    {
+     "ok": true,
+     "similitud": 0.95,
+     "texto": "8"
+    }
+   ],
+   [
+    "ocho",
+    [
+     "ocho"
+    ],
+    0.6,
+    {
+     "ok": true,
+     "similitud": 1,
+     "texto": "ocho"
+    }
+   ],
+   [
+    "pez",
+    [
+     "pescado"
+    ],
+    0.6,
+    {
+     "ok": true,
+     "similitud": 0.95,
+     "texto": "pescado"
+    }
+   ],
+   [
+    "pez",
+    [
+     "el pez"
+    ],
+    0.6,
+    {
+     "ok": true,
+     "similitud": 1,
+     "texto": "el pez"
+    }
+   ],
+   [
+    "perro",
+    [
+     "perrito"
+    ],
+    0.6,
+    {
+     "ok": true,
+     "similitud": 0.95,
+     "texto": "perrito"
+    }
+   ],
+   [
+    "gato",
+    [
+     "gatito"
+    ],
+    0.6,
+    {
+     "ok": true,
+     "similitud": 0.95,
+     "texto": "gatito"
+    }
+   ],
+   [
+    "león",
+    [
+     "es un león"
+    ],
+    0.6,
+    {
+     "ok": true,
+     "similitud": 1,
+     "texto": "es un león"
+    }
+   ],
+   [
+    "león",
+    [
+     "leoncito"
+    ],
+    0.6,
+    {
+     "ok": true,
+     "similitud": 0.95,
+     "texto": "leoncito"
+    }
+   ],
+   [
+    "agua",
+    [
+     "a gua"
+    ],
+    0.6,
+    {
+     "ok": true,
+     "similitud": 0.8,
+     "texto": "a gua"
+    }
+   ],
+   [
+    "agua",
+    [
+     "awkwa"
+    ],
+    0.6,
+    {
+     "ok": false,
+     "similitud": 0.4,
+     "texto": "awkwa"
+    }
+   ],
+   [
+    "casa",
+    [
+     "caza"
+    ],
+    0.6,
+    {
+     "ok": true,
+     "similitud": 0.75,
+     "texto": "caza"
+    }
+   ],
+   [
+    "niño",
+    [
+     "nenito"
+    ],
+    0.6,
+    {
+     "ok": true,
+     "similitud": 0.95,
+     "texto": "nenito"
+    }
+   ],
+   [
+    "uno",
+    [
+     "1"
+    ],
+    0.6,
+    {
+     "ok": true,
+     "similitud": 0.95,
+     "texto": "1"
+    }
+   ],
+   [
+    "sol",
+    [
+     "no sol"
+    ],
+    0.6,
+    {
+     "ok": true,
+     "similitud": 1,
+     "texto": "no sol"
+    }
+   ],
+   [
+    "mamá",
+    [
+     "mama"
+    ],
+    0.6,
+    {
+     "ok": true,
+     "similitud": 1,
+     "texto": "mama"
+    }
+   ],
+   [
+    "escuela",
+    [
+     "escuela"
+    ],
+    0.6,
+    {
+     "ok": true,
+     "similitud": 1,
+     "texto": "escuela"
+    }
+   ],
+   [
+    "perro",
+    [
+     "gato"
+    ],
+    0.6,
+    {
+     "ok": false,
+     "similitud": 0.2,
+     "texto": "gato"
+    }
+   ],
+   [
+    "casa",
+    [
+     ""
+    ],
+    0.6,
+    {
+     "ok": false,
+     "similitud": 0,
+     "texto": ""
+    }
+   ],
+   [
+    "plátano",
+    [
+     "banana"
+    ],
+    0.6,
+    {
+     "ok": true,
+     "similitud": 0.95,
+     "texto": "banana"
+    }
+   ],
+   [
+    "diez",
+    [
+     "10"
+    ],
+    0.6,
+    {
+     "ok": true,
+     "similitud": 0.95,
+     "texto": "10"
+    }
+   ],
+   [
+    "ocho",
+    [
+     "8"
+    ],
+    0.8,
+    {
+     "ok": true,
+     "similitud": 0.95,
+     "texto": "8"
+    }
+   ],
+   [
+    "casa",
+    [
+     "caza"
+    ],
+    0.5,
+    {
+     "ok": true,
+     "similitud": 0.75,
+     "texto": "caza"
+    }
+   ],
+   [
+    "perro",
+    [
+     "gato"
+    ],
+    0.5,
+    {
+     "ok": false,
+     "similitud": 0.2,
+     "texto": "gato"
+    }
+   ],
+   [
+    "yoyo",
+    [
+     "yo yo"
+    ],
+    0.6,
+    {
+     "ok": true,
+     "similitud": 0.8,
+     "texto": "yo yo"
+    }
+   ],
+   [
+    "uno dos",
+    [
+     "1 2"
+    ],
+    0.6,
+    {
+     "ok": false,
+     "similitud": 0.14,
+     "texto": "1 2"
+    }
+   ]
+  ]
+ }
+}
