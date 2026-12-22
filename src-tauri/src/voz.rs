@@ -40,8 +40,15 @@ const FILAS_ESTILO: usize = 510;
 const ESTILO_DIM: usize = 256;
 /// Ventana de medición de energía:2,5 ms (60 muestras a24 kHz).
 const VENTANA: usize = HZ * 25 / 1000;
-/// Umbral de «aquí empieza el habla»:5 % del pico de RMS de la ventana.
-const UMBRAL: f32 = 0.05;
+/// Umbral de «aquí empieza el habla». Medido con `tools/auditar-recorte.py`
+/// sobre las473 palabras del vocabulario:
+///   ·5 % (lo viejo): se perdía el arranque en143 palabras (30 %), hasta
+///    170 ms — y los peores eran las «f» (fuerte170, fuego165, fruta165),
+///     porque la «f» es fricativa y arranca despacio. «perro» perdía55 ms de
+///     la explosión de la «p» → se oía «fero».
+///   ·0,5 %: **0 palabras** con pérdida, y el recorte sigue funcionando
+///     (onset mediano327 ms; el silencio inicial del modelo es ~330 ms).
+const UMBRAL: f32 = 0.005;
 /// Respiro que se conserva antes y después del habla:30 ms.
 const MARGEN: usize = HZ * 3 / 100;
 /// Nivel de voz: media objetivo en dBFS. Medido con ffmpeg sobre los MP3 de

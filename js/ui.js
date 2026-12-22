@@ -72,6 +72,59 @@ window.UI = (function () {
     return caja;
   }
 
+  /* ======================================================================
+     SECCIÓN: ETIQUETA-AJUSTADA — si el texto no cabe en UNA línea, se baja la
+     fuente (mínimo12 px) en vez de hacer dos. Motivo medido: «Formar Frases»
+     (2 líneas) alzaba SU fila y las demás tarjetas del HOME quedaban más
+     bajas — «Familia» y «Necesidades» se veían más pequeños que «Comunicación».
+     El ancho lo da el CSS (`max-width:100%` + `white-space:nowrap`), así que
+     aquí solo hay que ir bajando el tamaño hasta que quepa. Se vuelve a medir
+     al cambiar el tamaño de la ventana (ResizeObserver).
+     ==================================================================== */
+  const MINIMO_ETIQUETA = 12;             // px; por debajo no se lee
+
+  function ajustarEtiqueta(el) {
+    if (!el || el.__ajustada) return;      // una sola observadora por etiqueta
+    el.__ajustada = true;
+    let base = null;
+    let pendiente = false;
+
+    /* La medición va DIFERIDA (requestAnimationFrame): hecha en el momento,
+       el ancho puede no ser aún el definitivo (la rejilla aún calculando) y se
+       bajaba la fuente hasta el mínimo en TODAS las tarjetas. Además, al ir
+       diferida no se dispara el aviso «ResizeObserver loop completed…». */
+    const aplicar = () => {
+      if (pendiente) return;
+      pendiente = true;
+      requestAnimationFrame(() => {
+        pendiente = false;
+        const max = el.clientWidth;
+        if (!max) return;                 // aún no está en pantalla
+        if (base === null) base = parseFloat(getComputedStyle(el).fontSize) || 18;
+        let size = base;
+        const r = document.createRange();
+        while (size > MINIMO_ETIQUETA) {
+          r.selectNodeContents(el);
+          if (r.getBoundingClientRect().width <= max - 1) break;
+          size -= 1;
+        }
+        const px = size + "px";
+        if (el.style.fontSize !== px) el.style.fontSize = px;   // solo si cambia
+      });
+    };
+
+    aplicar();
+    if (window.ResizeObserver) {
+      try { new ResizeObserver(aplicar).observe(el); } catch (e) {}
+    } else {
+      window.addEventListener("resize", aplicar);
+    }
+    // si las fuentes del sistema llegan tarde, se vuelve a medir
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(aplicar).catch(() => {});
+    }
+  }
+
   function construir({ clase, etiqueta, picto, texto, tam, color, onClic, aria }) {
     const b = document.createElement("button");
     b.type = "button";
@@ -85,6 +138,7 @@ window.UI = (function () {
     t.className = "etiqueta";
     t.textContent = texto || "";
     b.appendChild(t);
+    ajustarEtiqueta(t);
 
     b.addEventListener("click", (ev) => { ev.preventDefault(); onClic && onClic(ev); });
     return b;

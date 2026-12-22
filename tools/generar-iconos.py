@@ -1,24 +1,39 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-SECCIÓN: EMPACADO-TAURI — regenera los iconos de escritorio.
+SECCIÓN: EMPACADO-TAURI — regenera los iconos de la app (escritorio Y web).
 
-Genera desde cero el logo de PictoAmigos (cuadrado azul redondeado, cara
-sonriente y estrella) en todos los tamaños que Tauri necesita:
-    src-tauri/icons/32x32.png, 128x128.png, 128x128@2x.png, icon.png, icon.ico
+Dos modos:
+  1. Con IMAGEN (el oficial): redimensiona el PNG cuadrado a todos los
+     tamaños que necesitan Tauri y la PWA.
+  2. Sin imagen: dibuja desde cero el logo antiguo (cuadrado azul redondeado,
+     cara sonriente y estrella) — se queda por si hay que regenerarlo sin
+     fuente.
+
+Genera:
+    src-tauri/icons/32x32.png · 128x128.png · 128x128@2x.png · icon.png · icon.ico
+    icons/favicon.png · icons/icon-192.png · icons/icon-512.png   (PWA + pestaña)
 
 Uso:
-    python3 tools/generar-iconos.py
-    # alternativa con tu propia imagen: cargo tauri icon mi-logo.png
+    python3 tools/generar-iconos.py ~/Descargas/icono.png
+    python3 tools/generar-iconos.py            # logo antiguo dibujado
+
+OJO: la fuente debe ser CUADRADA (1024x1024 vale). Se respeta la transparencia
+(la fuente actual del autor tiene fondo transparente).
 """
 
 import math
 import os
+import sys
 
 from PIL import Image, ImageDraw
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DESTINO = os.path.join(RAIZ, "src-tauri", "icons")
+WEB = os.path.join(RAIZ, "icons")
+
+# Imagen de origen (None = modo dibujo)
+FUENTE = None
 
 AZUL = (47, 111, 237, 255)
 BLANCO = (255, 255, 255, 255)
@@ -27,6 +42,8 @@ AMARILLO = (255, 196, 0, 255)
 
 
 def crear(size):
+    if FUENTE is not None:
+        return FUENTE.resize((size, size), Image.LANCZOS)
     img = Image.new("RGBA", (size, size), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
 
@@ -63,14 +80,33 @@ def crear(size):
 
 
 def main():
+    global FUENTE
+    if len(sys.argv) > 1:
+        ruta = os.path.expanduser(sys.argv[1])
+        img = Image.open(ruta).convert("RGBA")
+        if img.size[0] != img.size[1]:
+            lado = min(img.size)
+            img = img.crop(((img.size[0] - lado) // 2, (img.size[1] - lado) // 2,
+                            (img.size[0] + lado) // 2, (img.size[1] + lado) // 2))
+        FUENTE = img
+        print("Fuente:", ruta, img.size)
+
     os.makedirs(DESTINO, exist_ok=True)
     crear(512).save(os.path.join(DESTINO, "icon.png"))
     crear(32).save(os.path.join(DESTINO, "32x32.png"))
-    crear(128).save(os.path.join(DESTINO, "128x128.png"))
+    createdor = crear(128)
+    createdor.save(os.path.join(DESTINO, "128x128.png"))
     crear(256).save(os.path.join(DESTINO, "128x128@2x.png"))
     crear(256).save(os.path.join(DESTINO, "icon.ico"),
                     sizes=[(16, 16), (32, 32), (48, 48), (64, 64), (128, 128), (256, 256)])
-    print("Iconos generados en", DESTINO)
+    print("Iconos de escritorio en", DESTINO)
+
+    # PWA / pestaña (manifest.json + <link rel="icon">): mismas rutas de siempre
+    os.makedirs(WEB, exist_ok=True)
+    crear(192).save(os.path.join(WEB, "icon-192.png"))
+    crear(512).save(os.path.join(WEB, "icon-512.png"))
+    crear(64).save(os.path.join(WEB, "favicon.png"))
+    print("Iconos web en", WEB)
 
 
 if __name__ == "__main__":

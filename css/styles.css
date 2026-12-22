@@ -257,13 +257,33 @@ button { font-family: inherit; }
 }
 .tarjeta:hover  { box-shadow: var(--sombra-alta); border-color: #CFE0FF; }
 .tarjeta:active { transform: scale(.96); }
-.tarjeta .etiqueta { display: block; line-height: 1.2; }
+.tarjeta .etiqueta {
+  display: block;
+  line-height: 1.2;
+  /* width:100% (no solo max-width): al ser un ítem flex con align-items:center
+     su ancho es el del TEXTO, y entonces ajustarEtiqueta() medía contra su
+     propio ancho y bajaba la fuente hasta el mínimo en TODAS las tarjetas. */
+  width: 100%;
+  /* Nunca a dos líneas: si no cabe, js/ui.js → ajustarEtiqueta() baja la
+     fuente (mínimo12 px). Aquí se pone la red de seguridad. */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 /* SECCIÓN: PROPORCIÓN-DE-TARJETAS — se reservan SIEMPRE dos líneas de
    etiqueta: si no, «Formar Frases» (2 líneas) alzaba su fila y el resto de
    tarjetas del HOME quedaban más bajas (medido:206 px vs183 px en la misma
    pantalla → proporción0,76 vs0,85). */
 .tarjeta-nivel .etiqueta,
-.tarjeta-pictograma .etiqueta { min-height: 2.4em; }
+.tarjeta-pictograma .etiqueta {
+  /* Reserva FIJA de dos líneas (46 px a19 px). Ojo: NO en em, porque
+     ajustarEtiqueta() reduce la fuente y entonces cada tarjeta reservaría
+     una altura distinta → volvería el problema de «Familia más pequeña». */
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
 
 .contenedor-imagen {
   display: flex;
@@ -1176,8 +1196,11 @@ button { font-family: inherit; }
   text-align: center;
 }
 .carga-logo {
-  font-size: 64px;
-  line-height: 1;
+  /* Ahora es la IMAGEN del icono (no el emoji🧩): tamaño fijo + la misma
+     rotación de carga de antes. */
+  width: 76px;
+  height: 76px;
+  object-fit: contain;
   animation: carga-giro 2.4s ease-in-out infinite;
   transform-origin: center;
 }
@@ -1397,6 +1420,47 @@ button { font-family: inherit; }
     -webkit-box-orient: vertical;
     overflow: hidden;
   }
+
+    /* ===== FORMAR FRASES EN AP AISADO (pedido del autor) =====
+       La escena ROBA toda la pantalla: pasa a la IZQUIERDA y a la derecha
+       quedan el contador, los huecos, las opciones y LOS BOTONES ABAJO. */
+    .pantalla-frases {
+      display: grid;
+      grid-template-columns: minmax(0, 46%) minmax(0, 1fr);
+      grid-template-rows: auto auto minmax(0, 1fr) auto;
+      gap: 8px;
+      /* altura DEFINIDA: `.vista` la tiene (flex de .app con height:100vh),
+         y sin ella las filas se quedan con el tamaño del contenido y la
+         escena seguía midiendo414 px en una pantalla de390. */
+      height: 100%;
+      overflow: hidden;
+      align-content: stretch;
+    }
+    .pantalla-frases > .contador { grid-column: 2; grid-row: 1; }
+    .pantalla-frases > .zona-imagen {
+      grid-column: 1; grid-row: 1 / span 4;
+      min-height: 0; overflow: hidden; padding: 6px;
+    }
+    .pantalla-frases > .huecos { grid-column: 2; grid-row: 2; padding: 4px; }
+    .pantalla-frases > .opciones { grid-column: 2; grid-row: 3; min-height: 0; overflow-y: auto; }
+    .pantalla-frases > .acciones { grid-column: 2; grid-row: 4; }
+    .zona-imagen .pictograma.escena { max-height: 100%; max-width: 100%; }
+
+    /* ===== REJILLAS EN AP AISADO =====
+       Antes se cortaba la fila por abajo (tarjetas de250 px en390 px de
+       alto): se encogen para que entre UNA fila COMPLETA y un poco de la
+       siguiente. Medido en844×390. */
+    .rejilla-pictogramas .tarjeta-pictograma,
+    .rejilla-niveles .tarjeta-nivel { min-height: 0; padding: 8px 6px; gap: 4px; }
+    .rejilla-pictogramas .tarjeta-pictograma .pictograma { max-height: 72px; max-width: 92px; }
+    .rejilla-pictogramas .tarjeta-pictograma .etiqueta { font-size: 14px; min-height: 34px; }
+    .rejilla-niveles .tarjeta-nivel .pictograma { max-height: 78px; max-width: 96px; }
+    .rejilla-niveles .tarjeta-nivel .etiqueta { font-size: 15px; min-height: 34px; }
+    .envoltura-tarjeta .tarjeta-pictograma { padding-bottom: 34px; }
+    .rejilla-pictogramas .boton-mic { width: 32px; height: 32px; }
+    .rejilla-pictogramas .boton-mic svg { width: 16px; height: 16px; }
+    .rejilla-pictogramas { gap: 7px; }
+    .pantalla-nivel .pista-ayuda { font-size: 13px; margin-top: 6px; }
 
   .pista-ayuda { margin: 4px 0 0; font-size: 12px; }
 }

@@ -294,6 +294,16 @@ bash tools/medir-ci.sh
   `RODILLA`, `TECHO`); si cambia una, cambian las dos — **y haz `node --check`**.
   ⚠ El worker se cachea en el navegador: para probarlo en local, carga la URL con
   sello (`js/voz-worker.js?u=…`), o parecerá que el cambio no se aplicó.
+- **El recorte de la voz se mide, no se intuye**: `UMBRAL` de `voz.rs` (y su
+  espejo `voz-worker.js`) decide dónde empieza el habla. Con el5 % se perdía el
+  arranque en **143 de473 palabras** (hasta170 ms) y los peores eran las «f»
+  (fricativas, arrancan despacio): «perro» perdía55 ms de la explosión de la
+  «p» y se oía «fero». Vigila con **`tools/auditar-recorte.py`** (sintetiza el
+  vocabulario y compara umbrales; con0,5 % la pérdida es **0/473**). Si cambias
+  `UMBRAL`, vuelve a pasarla.
+- **Iconos**: `python3 tools/generar-iconos.py <png cuadrado>` genera los de
+  Tauri **y** los web (favicon/192/512). Sin argumento dibuja el logo antiguo.
+  El oficial ahora es el arcoíris de neurodiversidad.
 - **`auto-fill` con `minmax(148px, 180px)` cuenta las columnas con el MÁXIMO**:
   en el móvil343 px solo cabía UNA columna (parecía que el CSS no se aplicaba).
   El tope de ancho de las tarjetas va en la **REJILLA** (`max-width: 900px;
