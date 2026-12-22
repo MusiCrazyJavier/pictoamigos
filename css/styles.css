@@ -1383,68 +1383,62 @@ button { font-family: inherit; }
 }
 
 /* ============ FORMAR FRASES EN HORIZONTAL ============
-   Pedido del autor: la escena ROBABA el ancho a los pictos (iban en una
-   columna estrecha de la derecha y se veían incómodos) → la escena baja ABAJO
-   (izquierda) con los botones a su derecha, y CONTADOR + HUECOS + PICTOS
-   ocupan TODO el ancho arriba. Aplica en CUALQUIER pantalla apaisada: con el
-   corte de520 px de alto, en las pantallas con más píxeles no se aplicaba y
-   los pictos se caían por debajo del borde.
-   Medido en844×390 (vista≈318 px): contador24 + huecos56 + pictos1fr +
-   abajo98 + huecos32 → los pictos se llevan≈108 px a TODO el ancho. */
+   Pedido del autor (v3): la escena a la IZQUIERDA como estaba, pero MÁS
+   PEQUEÑA y ajustada a la pantalla; los PICTOS Y LOS RECUADROS a la derecha;
+   y BORRAR · REPETIR · ANTERIOR · SIGUIENTE A PIE DE PÁGINA (a todo el
+   ancho). Antes los botones iban dentro de la columna derecha y le robaban
+   altura a los pictos.
+   Aplica en CUALQUIER apaisado (con el corte de520 px de alto, en las
+   pantallas con más píxeles no se aplicaba y los pictos se caían fuera).
+   Medido en844×390: columna derecha≈440 px → huecos y pictos cómodos, y la
+   escena ajusta su alto con object-fit. */
 @media (orientation: landscape) {
   .pantalla-frases {
     display: grid;
-    grid-template-columns: minmax(0, 46%) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 44%) minmax(0, 1fr);
     grid-template-rows: auto auto minmax(0, 1fr) auto;
     gap: 8px;
     height: 100%;
     overflow: hidden;
   }
-  .pantalla-frases > .contador { grid-column: 1 / -1; grid-row: 1; }
-  .pantalla-frases > .huecos { grid-column: 1 / -1; grid-row: 2; padding: 2px; }
+  .pantalla-frases > .contador { grid-column: 2; grid-row: 1; }
+  .pantalla-frases > .zona-imagen {
+    grid-column: 1;
+    grid-row: 1 / span 3;
+    min-height: 0;
+    overflow: hidden;
+    padding: 4px;
+  }
+  .pantalla-frases > .huecos { grid-column: 2; grid-row: 2; padding: 2px; }
   .pantalla-frases > .opciones {
-    grid-column: 1 / -1;
+    grid-column: 2;
     grid-row: 3;
     min-height: 0;
     overflow-y: auto;
     align-content: flex-start;
   }
-  .pantalla-frases > .zona-imagen {
-    grid-column: 1;
-    grid-row: 4;
-    min-height: 0;
-    padding: 4px 6px;
-  }
-  .pantalla-frases > .acciones {
-    grid-column: 2;
-    grid-row: 4;
-    align-self: center;
-    justify-content: flex-end;
-  }
-  /* Medido en844×390 (vista312 px): la pista ocupaba una QUINTA fila (21 px
-     + hueco) y el contenedor de la imagen tenía min-height:120px fijos → a
-     los pictos solo les quedaban40 px. Se quita la pista (la instrucción
-     sigue en vertical) y se limita la escena. */
+  /* A PIE DE PÁGINA: a todo el ancho, debajo de la escena y de los pictos */
+  .pantalla-frases > .acciones { grid-column: 1 / -1; grid-row: 4; }
   .pantalla-frases > .pista-ayuda { display: none; }
-  .zona-imagen .contenedor-imagen { min-height: 0; }
-  .zona-imagen .pictograma.escena { max-height: min(20vh, 190px); max-width: 100%; }
-  .zona-imagen { padding: 4px; }
 
-  /* huecos y pictos más compactos para que TODO quepa de golpe */
+  /* la escena se AJUSTA a su columna (antes medía414 px en390 de alto) */
+  .zona-imagen .contenedor-imagen { min-height: 0; }
+  .zona-imagen .pictograma.escena {
+    max-height: min(100%, 210px);
+    max-width: 100%;
+    object-fit: contain;
+  }
+
+  /* recuadros y pictos más compactos para que quepan en la columna derecha */
   .hueco { min-width: 70px; min-height: 52px; padding: 3px; }
   .hueco .pictograma { max-height: 32px; max-width: 52px; }
   .hueco .etiqueta { font-size: 12px; }
-  .pantalla-frases .opciones .tarjeta-palabra {
-    min-width: 84px;
-    min-height: 96px;
-    font-size: 15px;
-  }
+  .pantalla-frases .opciones .tarjeta-palabra { min-width: 84px; min-height: 96px; font-size: 15px; }
   .pantalla-frases .opciones .tarjeta-palabra .pictograma { max-height: 54px; max-width: 74px; }
   .pantalla-frases .opciones .tarjeta-palabra .etiqueta { font-size: 14px; }
-  .pantalla-frases .acciones .boton { min-height: 44px; font-size: 14px; padding: 0 14px; }
+  .pantalla-frases .acciones .boton { min-height: 46px; font-size: 14px; padding: 0 16px; }
   .pantalla-frases .contador { font-size: 14px; }
 }
-
 /* ============ N) PANTALLA CORTA (móvil apaisado) ============
    En horizontal solo hay320 px de alto: antes no se veían ni el botón de
    Escuchar ni el carrusel. Se comprime TODO para que entre de golpe y no
