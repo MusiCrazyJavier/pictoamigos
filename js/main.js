@@ -41,6 +41,7 @@
     imprimir: "Imprimir Pictos",
     agendas: () => (estado.editorAgendas ? "Crear agendas" : "Primero – Después"),
     emociones: "¿Cómo me siento?",
+    herramientas: "Herramientas",
     ajustes: "Ajustes",
     creditos: "Créditos"
   };
@@ -54,6 +55,7 @@
     imprimir: () => Pantallas.imprimir(ctx),
     agendas: () => Pantallas.agendas(ctx),
     emociones: () => Pantallas.emociones(ctx),
+    herramientas: () => Pantallas.herramientas(ctx),
     ajustes: () => Pantallas.ajustes(ctx),
     creditos: () => Pantallas.creditos(ctx)
   };
@@ -92,6 +94,11 @@
     UI.anunciar(titulo.textContent);
   }
 
+  /* SECCIÓN: PRECARGA-VOZ — promesa del motor de voz, que se dispara en
+     `iniciar()`. La pantalla de carga no se esconde hasta que el motor esté
+     listo (o pasen3 s): así el PRIMER toque del niño no espera. */
+  let motorVozListo = Promise.resolve(true);
+
   /* ---------- PANTALLA DE CARGA ----------
      Mientras llegan los pictogramas (y GStreamer termina de prepararse en la
      app de escritorio) se muestra una pantalla amable. Se oculta cuando las
@@ -111,24 +118,36 @@
       const espera = Math.max(0, 1500 - (Date.now() - t0));
       setTimeout(() => {
         pantalla.classList.add("oculta");
+        // SECCIÓN: BIENVENIDA — una frase al azar al terminar de cargar
+        // (en la app suena sin tocar nada: wry lleva el autoplay activado).
+        if (window.Voz && Voz.bienvenida) { try { Voz.bienvenida(); } catch (e) {} }
         // se retira del DOM al terminar la transición (no estorba al foco)
         setTimeout(() => { try { pantalla.remove(); } catch (e) {} }, 500);
       }, espera);
     };
 
-    // 1) esperar a que carguen las <img> ya pintadas en la primera pantalla
-    const imagenes = Array.from(document.querySelectorAll("#vista img"));
-    if (imagenes.length) {
-      let pendientes = imagenes.length;
-      const unaMenos = () => { if (--pendientes <= 0) esconder(); };
-      imagenes.forEach(img => {
-        if (img.complete) { unaMenos(); return; }
-        img.addEventListener("load", unaMenos, { once: true });
-        img.addEventListener("error", unaMenos, { once: true });
-      });
-    } else {
-      esconder();
-    }
+      let imagenesOk = false;
+      let motorOk = false;
+      const mirar = () => { if (imagenesOk && motorOk) esconder(); };
+
+      // 1) esperar a que carguen las <img> ya pintadas en la primera pantalla
+      const imagenes = Array.from(document.querySelectorAll("#vista img"));
+      if (imagenes.length) {
+        let pendientes = imagenes.length;
+        const unaMenos = () => { if (--pendientes <= 0) { imagenesOk = true; mirar(); } };
+        imagenes.forEach(img => {
+          if (img.complete) { unaMenos(); return; }
+          img.addEventListener("load", unaMenos, { once: true });
+          img.addEventListener("error", unaMenos, { once: true });
+        });
+      } else {
+        imagenesOk = true;
+        mirar();
+      }
+
+      // 2) el motor de voz (SECCIÓN: PRECARGA-VOZ): como máximo3 s
+      Promise.race([motorVozListo, new Promise(r => setTimeout(r, 3000))])
+        .then(() => { motorOk = true; mirar(); });
 
     // 2) red de seguridad: nunca más de 6 s (por si una imagen no responde)
     setTimeout(esconder, 6000);   // tope máximo
@@ -308,6 +327,13 @@
        (el calentamiento de audio va con setTimeout y podría llegar antes). */
     await Contenido.iniciar();
 
+    /* SECCIÓN: PRECARGA-VOZ — se dispara YA, con la pantalla de carga
+       todavía visible, y `iniciarCarga()` espera su promesa antes de
+       esconderse. El motor se prepara en Rust (app) o en el worker (web). */
+    motorVozListo = (window.Voz && Voz.calentarMotor)
+      ? Promise.resolve().then(() => Voz.calentarMotor()).catch(() => false)
+      : Promise.resolve(true);
+
     window.Diag("[" + (window.__BUILD_STAMP__ || "sin marca") + "] esc=" + (window.Voz && Voz.escritorio) +
                 " · esc=" + (window.Voz ? String(Voz.escritorio) : "s/Voz") +
                 " · proto=" + location.protocol +
@@ -346,6 +372,14 @@
     document.getElementById("boton-ajustes").addEventListener("click", () => {
       if (estado.pantalla !== "ajustes") irA("ajustes");
     });
+    /* SECCIÓN: HERRAMIENTAS — el botón de al lado abre las herramientas del
+       adulto (Pizarra, Primero – Después, Imprimir Pictos). */
+    const botonHerr = document.getElementById("boton-herramientas");
+    if (botonHerr) {
+      botonHerr.addEventListener("click", () => {
+        if (estado.pantalla !== "herramientas") irA("herramientas");
+      });
+    }
 
     /* ======================================================================
        SECCIÓN: WASM — la lógica de Contenido vive en Rust y llega como WASM

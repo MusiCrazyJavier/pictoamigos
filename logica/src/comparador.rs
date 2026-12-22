@@ -123,7 +123,10 @@ const VARIANTES: &[(&str, &[&str])] = &[
     ("siete", &["7"]),
     ("ocho", &["8"]),
     ("nueve", &["9"]),
-    ("diez", &["10"]),
+    // «diez»: Vosk lo transcribe como «y es» (medido con la batería de voces
+    // del autor). Sin estas variantes, el niño decía la palabra bien y el
+    // motor la reprobaba.
+    ("diez", &["10", "y es", "yes", "dies"]),
     ("pez", &["pescado"]),
     ("perro", &["perrito", "cachorro"]),
     ("gato", &["gatito", "michi"]),

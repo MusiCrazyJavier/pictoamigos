@@ -976,6 +976,30 @@
     }
    ],
    [
+    "diez",
+    [
+     "y es"
+    ],
+    0.6,
+    {
+     "ok": true,
+     "similitud": 0.95,
+     "texto": "y es"
+    }
+   ],
+   [
+    "diez",
+    [
+     "diez"
+    ],
+    0.6,
+    {
+     "ok": true,
+     "similitud": 1,
+     "texto": "diez"
+    }
+   ],
+   [
     "ocho",
     [
      "8"

@@ -213,7 +213,8 @@ window.Voz = (function () {
     if (fonemasListo) return Promise.resolve(false);
     return new Promise((resolver) => {
       const s = document.createElement("script");
-      s.src = "js/data/fonemas.js";
+      // con la versión: si se regeneran los fonemas, el WebView no sirva los viejos
+      s.src = "js/data/fonemas.js?v=" + encodeURIComponent(window.__VERSION__ || "0");
       s.onload = () => { fonemasListo = true; resolver(!!window.FONEMAS); };
       s.onerror = () => { fonemasListo = true; resolver(false); };
       document.head.appendChild(s);
@@ -225,6 +226,10 @@ window.Voz = (function () {
      js/vendor/onnxruntime/, sin CDN) + el modelo + los fonemas y devuelve el
      WAV. Todo lo demás de hablarKitten (caché por velocidad, el <audio>,
      el orden de hablarSecuencia) es IGUAL que en la app. */
+  /* Estado del ANTI-TAP (SECCIÓN: ANTI-TAP más abajo, en hablarKitten). */
+  let ultimaPalabra = "";
+  let ultimoToque = 0;
+
   let workerVoz = null;
   const esperasVoz = {};
   let contadorVoz = 0;
@@ -241,6 +246,7 @@ window.Voz = (function () {
       if (!espera) return;
       delete esperasVoz[m.id];
       if (m.tipo === "audio") espera.resolver(m.wav);
+      else if (m.tipo === "listo") espera.resolver(null);   // calentamiento
       else espera.rechazar(new Error(m.mensaje || "sin audio"));
     };
     workerVoz.onerror = (e) => {
@@ -266,12 +272,99 @@ window.Voz = (function () {
 
   /** E3-web: empieza a cargar modelo + fonemas en el worker para que la
    *  PRIMERA palabra no espere (~23 MB la primera vez; después, caché).
-   *  Se llama al elegir «Voz local» en Ajustes. En la app no hace nada
-   *  (ahí el modelo lo gestiona Rust). */
+   *  Se llama al elegir «Voz local» en Ajustes y al arrancar. En la app no
+   *  hace nada (ahí el modelo lo gestiona Rust → ver `calentarMotor`).
+   *  Devuelve una PROMESA que se resuelve cuando el worker dice «listo». */
   function calentarKitten() {
-    if (ES_TAURI || !SOPORTA_KITTEN_WEB) return false;
-    try { workerDeVoz().postMessage({ tipo: "calentar" }); return true; }
-    catch (e) { return false; }
+    if (ES_TAURI || !SOPORTA_KITTEN_WEB) return Promise.resolve(false);
+    return new Promise((resolver) => {
+      try {
+        const id = ++contadorVoz;
+        const reloj = setTimeout(() => {
+          if (esperasVoz[id]) { delete esperasVoz[id]; resolver(false); }
+        }, 10000);
+        esperasVoz[id] = {
+          resolver: () => { clearTimeout(reloj); resolver(true); },
+          rechazar: () => { clearTimeout(reloj); resolver(false); }
+        };
+        workerDeVoz().postMessage({ tipo: "calentar", id });
+      } catch (e) { resolver(false); }
+    });
+  }
+
+  /* ======================================================================
+     SECCIÓN: PRECARGA-VOZ  (dentro de MOTOR-DE-VOZ)
+     ---------------------------------------------------------------------
+     Prepara el motor de síntesis ANTES del primer toque del niño:
+       · APP (escritorio Y Android): invoca el comando Rust `calentar`, que
+         crea la sesión ONNX (~2 s) mientras se ve la pantalla de carga. Sin
+         esto, la PRIMERA palabra del niño esperaba esos2 s (la sesión se
+         creaba de forma perezosa en el primer `sintetizar`).
+       · WEB: pide al worker que cargue modelo + fonemas (misma idea).
+     `main.js` espera esta promesa para esconder la pantalla de carga.
+     ==================================================================== */
+  function calentarMotor() {
+    try {
+      /* Mismo criterio que `hablar()`: si la voz elegida NO es la local, no
+         hay nada que calentar (en la web calentar el worker costaría ~23 MB
+         de descarga para nada; en la app, cargar el ONNX para no usarlo). */
+      const usaKitten = ES_TAURI ? cfg.modo !== "sistema" : cfg.modo === "kitten";
+      if (!usaKitten) return Promise.resolve(false);
+      if (ES_TAURI) {
+        const inv = window.__TAURI_INTERNALS__ && window.__TAURI_INTERNALS__.invoke;
+        if (!inv) return Promise.resolve(false);
+        const t0 = Date.now();
+        return Promise.resolve(inv("calentar")).then(
+          () => {
+            window.Diag && Diag("voz: motor lista en " + (Date.now() - t0) + " ms");
+            return true;
+          },
+          (e) => {
+            window.Diag && Diag("voz: calentar falló: " + (e && (e.message || e)));
+            return false;
+          });
+      }
+      return calentarKitten();
+    } catch (e) { return Promise.resolve(false); }
+  }
+
+  /* ======================================================================
+     SECCIÓN: BIENVENIDA — una frase al azar cuando arranca la app.
+     ---------------------------------------------------------------------
+     Dos en uno: el niño sabe que la app está viva y, de paso, comprueba de
+     punta a punta que el audio funciona (motor + altavoz). wry trae el
+     autoplay ACTIVADO por defecto (`setMediaPlaybackRequiresUserGesture(false)`),
+     así que en Android suena sin que nadie toque nada.
+     OJO: cada frase TIENE que estar en js/data/fonemas.js o la voz local no
+     sabrá decirla; se regenera con tools/fonemas.py (fuente «FRASES_BIENVENIDA»).
+     ==================================================================== */
+  const FRASES_BIENVENIDA = [
+    "Hola, ¿qué haremos hoy?",
+    "Listo para aprender",
+    "Aprendamos juntos",
+    "Hola, soy tu voz",
+    "Elige una opción para empezar",
+    "Vamos a jugar",
+    "Ya casi empezamos",
+    "Aquí vamos",
+    "Hoy vamos a aprender",
+    "Toca una palabra para escucharla",
+    "Estoy lista para ayudarte"
+  ];
+
+  function bienvenida() {
+    if (!cfg.activado || !FRASES_BIENVENIDA.length) return false;
+    /* Si no hay NINGUNA voz capaz de decir la frase, mejor CALLAR que
+       enseñar un aviso de error en el primer arranque (hablarNormal avisa
+       con «esta palabra aún no tiene voz incluida»). */
+    const hayVoz = ES_TAURI
+      ? (cfg.modo !== "sistema" || !!vozEspanola())
+      : (cfg.modo === "kitten" || (cfg.modo !== "local" && !!vozEspanola()));
+    if (!hayVoz) return false;
+    const frase = FRASES_BIENVENIDA[Math.floor(Math.random() * FRASES_BIENVENIDA.length)];
+    window.Diag && Diag("bienvenida: " + frase);
+    hablar(frase);
+    return true;
   }
 
   /** Sintetiza `t` con el modelo empaquetado y lo reproduce en el MISMO
@@ -279,6 +372,17 @@ window.Voz = (function () {
    *  Devuelve true si la palabra quedó atendida (aunque sea para abandonarla
    *  por una más reciente); false → quien llama reserva. */
   async function hablarKitten(t) {
+    /* SECCIÓN: ANTI-TAP — los niños suelen pulsar muchas veces si no oyen
+       nada ya. Si la MISMA palabra acaba de pedirse y la síntesis sigue en
+       vuelo, el toque se IGNORA (la anterior sigue su curso) en vez de
+       apilar otra encima y saturar el motor. Palabras distintas sí cambian:
+       ahí manda siempre la última. */
+    if (kittenPendiente && t === ultimaPalabra && Date.now() - ultimoToque < 700) {
+      window.Diag && Diag("anti-tap: toque repetido de «" + t + "» ignorado");
+      return true;
+    }
+    ultimaPalabra = t;
+    ultimoToque = Date.now();
     const orden = ++contadorReproduccion;
     kittenPendiente = true;
     const soltar = () => { if (orden === contadorReproduccion) kittenPendiente = false; };
@@ -646,7 +750,7 @@ window.Voz = (function () {
            // ¿Puede haber «Voz local» aquí? En la app siempre; en la web,
            // si hay Worker + WebAssembly (E3-web).
            soportaLocal: ES_TAURI || SOPORTA_KITTEN_WEB,
-           calentarKitten,
+           calentarKitten, calentarMotor, bienvenida,
            get config() { return Object.assign({}, cfg); },
          get escritorio() { return EN_ESCRITORIO; },
          estadoReproduccion() {

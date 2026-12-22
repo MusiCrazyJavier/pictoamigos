@@ -101,7 +101,7 @@ pub fn run() {
         // SECCIÓN: VOZ-LOCAL — Estado con la sesión ONNX de KittenTTS2
         // (se crea perezosamente en la primera síntesis) y su comando.
         .manage(voz::VozLocal::nueva())
-        .invoke_handler(tauri::generate_handler![voz::sintetizar])
+        .invoke_handler(tauri::generate_handler![voz::sintetizar, voz::calentar])
         // APIs nativas: el micrófono (arriba) y opener (enlaces externos).
         // El resto de la lógica sigue en js/ (ver js/audio.js → SECCIÓN:
         // VOZ-LOCAL-KITTEN, que llama a `sintetizar`).

@@ -296,6 +296,18 @@ pub fn sintetizar(
     Ok(wav16(&todo))
 }
 
+/// Comando Tauri: `calentar` — crea la sesión ONNX SIN sintetizar nada.
+///
+/// Lo llama la pantalla de carga (SECCIÓN: PRECARGA-VOZ en js/main.js). La
+/// sesión se creaba de forma perezosa en el PRIMER `sintetizar`, así que la
+/// primera palabra del niño esperaba ~2 s cargando el modelo de9,4 MB; ahora
+/// ese tiempo se paga mientras el niño todavía está mirando la pantalla de
+/// carga. Idéntico en la web con `js/voz-worker.js` (mensaje "calentar").
+#[tauri::command]
+pub fn calentar(voz: State<VozLocal>) -> Result<(), String> {
+    voz.con_sesion(|_| Ok(()))
+}
+
 /* ---- Pruebas (headless: cargan el modelo de verdad, ~3 s) ---------------- */
 #[cfg(test)]
 mod pruebas {

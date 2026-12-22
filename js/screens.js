@@ -203,25 +203,13 @@ window.Pantallas = (function () {
           () => ctx.irA("catalogo", { q: "" }));
         tarjetaBuscador.classList.add("tarjeta-buscador");
         rejilla.appendChild(tarjetaBuscador);
-
-        /* SECCIÓN: PANTALLA-PIZARRA — también solo en el nivel Avanzado. */
-        const tarjetaPizarra = UI.tarjetaNivel(
-          { nombre: "Pizarra", icono: "lápiz", color: "#EAF7EF" },
-          () => ctx.irA("pizarra", {}));
-        tarjetaPizarra.classList.add("tarjeta-buscador");
-        rejilla.appendChild(tarjetaPizarra);
       }
 
-      /* SECCIÓN: FASE-C — Agendas «Primero – Después» y Emociones/calma:
-         en TODOS los niveles, como Imprimir Pictos. Son actividades, no
-         vocabulario, así que el filtro por Campos Formativos no las toca.
-         La CREACIÓN de agendas va tras la puerta de adulto (dentro de la
-         pantalla); usarlas es libre. */
-      const tarjetaAgendas = UI.tarjetaNivel(
-        { nombre: "Primero – Después", icono: "cuaderno", color: "#FFF1DC" },
-        () => ctx.irA("agendas", { agendaId: null, editorAgendas: false }));
-      rejilla.appendChild(tarjetaAgendas);
-
+        /* SECCIÓN: FASE-C — «¿Cómo me siento?» sigue en el HOME: es una
+           actividad del niño. Primero – Después e Imprimir Pictos se han
+           mudado a la pantalla Herramientas (SECCIÓN: PANTALLA-HERRAMIENTAS).
+           La CREACIÓN de agendas va tras la puerta de adulto (dentro de la
+           pantalla); usarlas es libre. */
       const tarjetaEmociones = UI.tarjetaNivel(
         { nombre: "¿Cómo me siento?", icono: "cara", color: "#FFE9F2" },
         () => ctx.irA("emociones", {}));
@@ -229,12 +217,6 @@ window.Pantallas = (function () {
 
       /* SECCIÓN: IMPRIMIR-PICTOS — en TODOS los niveles. Detrás de PUERTA DE
          ADULTO: es una herramienta para el adulto, no un juego del niño. */
-      const tarjetaImprimir = UI.tarjetaNivel(
-        { nombre: "Imprimir Pictos", icono: "impresora", color: "#F3EEFF" },
-        () => ctx.irA("imprimir", { agendaId: null }));
-      tarjetaImprimir.classList.add("tarjeta-buscador");
-      rejilla.appendChild(tarjetaImprimir);
-
       // SECCIÓN: DATOS-CUERPO-Y-SEGURIDAD — solo lo que un adulto activó
       const restringidos = nivelesRestringidos();
       if (restringidos.length) {
@@ -269,10 +251,47 @@ window.Pantallas = (function () {
      Cómo modificar: textos, duración y animaciones.
      ======================================================================== */
   let practicando = false;
+  /* Número de sesión y botón en curso: si se cancela una práctica y empieza
+     otra, la promesa VIEJA llega tarde y no debe tocar el estado nuevo. */
+  let sesionPractica = 0;
+  let botonEscuchando = null;
+
+  /* ======================================================================
+     SECCIÓN: BLOQUEO-EN-PRÁCTICA — mientras el micrófono escucha, los toques
+     en los pictogramas NO hacen nada: si no, el niño oye la palabra mientras
+     espera la respuesta y se confunde (lo pidió el autor). Se puede apagar
+     en Ajustes → «Bloquear los pictogramas mientras practicas».
+     El botón del MICRÓFONO sigue respondiendo: es el que corta la escucha.
+     ==================================================================== */
+  function bloquearPractica(on) {
+    const v = document.getElementById("vista");
+    if (v) v.classList.toggle("bloqueando-practica", !!on);
+  }
 
   function practicar(palabra, boton) {
-    if (practicando || !window.Mic) return;
+    if (!window.Mic) return;
+    if (practicando) {
+      /* SEGUNDO TOQUE EN EL MICRÓFONO: corta la escucha y se sigue con
+         normalidad, SIN pasar por «¡Muy bien!» ni «¡Otra vez!». Si el toque
+         fue en el micrófono de OTRO picto, se corta el anterior y se pasa a
+         practicar el nuevo. */
+      const otro = boton !== botonEscuchando;
+      const anterior = botonEscuchando;
+      if (Mic.cancelar) Mic.cancelar();
+      UI.mostrarAviso("Escucha cortada");
+      UI.anunciar("Escucha cortada");
+      if (otro && anterior) {           // su promesa llegará tarde y se ignora
+        anterior.classList.remove("escuchando", "descargando");
+        practicando = false;
+        bloquearPractica(false);
+      } else {
+        return;                          // mismo botón: seguimos como si nada
+      }
+    }
+    const miSesion = ++sesionPractica;
     practicando = true;
+    botonEscuchando = boton;
+    if (Mic.config.bloquear !== false) bloquearPractica(true);
 
     const envoltura = boton.closest(".envoltura-tarjeta") || boton.parentElement;
     const etiquetaOriginal = boton.getAttribute("aria-label");
@@ -282,6 +301,8 @@ window.Pantallas = (function () {
     UI.anunciar("Escuchando… di: " + palabra);
 
     const reposicionar = () => {
+      practicando = false;
+      bloquearPractica(false);
       boton.classList.remove("escuchando", "descargando");
       if (etiquetaOriginal) boton.setAttribute("aria-label", etiquetaOriginal);
     };
@@ -290,8 +311,10 @@ window.Pantallas = (function () {
       onProgreso: (p) => boton.classList.toggle("descargando", p > 0 && p < 1)
     })
       .then((res) => {
-        practicando = false;
+        if (miSesion !== sesionPractica) return;   // sesión vieja: se ignora
         reposicionar();
+        botonEscuchando = null;
+        if (res.cancelado) return;        // segundo toque: nada que juzgar
         if (res.ok) {
           boton.classList.add("exito");
           UI.felicitar(envoltura, "¡Muy bien!");
@@ -310,9 +333,11 @@ window.Pantallas = (function () {
         }
       })
       .catch((err) => {
-        practicando = false;
+        if (miSesion !== sesionPractica) return;   // sesión vieja
         reposicionar();
+        botonEscuchando = null;
         const codigo = (err && err.codigo) || "sin-voz";
+        if (codigo === "cancelado") return;   // segundo toque
         const texto = (window.Mic && Mic.mensajes[codigo]) || "¡Otra vez!";
 
         if (codigo === "sin-permiso") {
@@ -961,6 +986,17 @@ window.Pantallas = (function () {
        ==================================================================== */
     const filasMic = [];
     if (window.Mic && Mic.hayMicrofono()) {
+      // SECCIÓN: BLOQUEO-EN-PRÁCTICA — apagable por si estorba
+      filasMic.push(crearInterruptor(
+        "Bloquear los pictogramas mientras practicas",
+        Mic.config.bloquear !== false,
+        (on) => {
+          Mic.configurar({ bloquear: on });
+          UI.mostrarAviso(on
+            ? "Los pictogramas no responderán mientras el micrófono escucha"
+            : "Los pictogramas responden también mientras practicas");
+        }));
+
       filasMic.push(crearInterruptor("Botón de micrófono (practicar la pronunciación)",
         Mic.config.activado, (on) => {
           Mic.configurar({ activado: on });
@@ -1139,9 +1175,42 @@ window.Pantallas = (function () {
               textoCancelar: "Cancelar",
               alEntrar: () => {
                 Contenido.establecerModo("docente");
+                /* ==========================================================
+                   SECCIÓN: MODO-DOCENTE — al activarlo, se enciende SOLO lo
+                   que un docente necesita, sin tener que ir a por cada
+                   interruptor (lo pidió el autor):
+                     · nivel de contenido «Avanzado» (buscador + más palabras)
+                     · Autocuidado (Mi cuerpo + Higiene)
+                     · Temas sensibles (privacidad, límites, pubertad)
+                   NADA de esto se APAGA solo: si hace falta, el adulto lo
+                   desactiva a mano en los mismos interruptores de abajo.
+                   ========================================================== */
+                const encendidos = [];
+                if (Contenido.nivel() !== "avanzado" && Contenido.establecer("avanzado")) {
+                  encendidos.push("nivel Avanzado");
+                }
+                if (window.Cuerpo) {
+                  [["autocuidado", "Autocuidado"], ["sensibles", "Temas sensibles"]]
+                    .forEach(([grupo, nombre]) => {
+                      if (!Cuerpo.grupoActivo(grupo)) {
+                        Cuerpo.activar(grupo);
+                        encendidos.push(nombre);
+                      }
+                    });
+                }
                 pintarModo();
-                UI.mostrarAviso("Modo Docente activado");
+                const aviso = encendidos.length
+                  ? "Modo Docente · se activó: " + encendidos.join(", ")
+                  : "Modo Docente activado";
+                UI.mostrarAviso(aviso);
                 UI.anunciar("Modo Docente activado");
+                /* Se REPINTA Ajustes en el siguiente frame: los interruptores
+                   de Autocuidado/Temas sensibles y el selector de nivel
+                   seguirían enseñando el estado viejo si no. (Va con setTimeout
+                   para no destruir la fila mientras la puerta se cierra.) */
+                setTimeout(() => {
+                  if (ctx.estado.pantalla === "ajustes") ctx.irA("ajustes", {});
+                }, 0);
               },
               alCancelar: pintarModo          // deshace la pastilla
             });
@@ -3448,6 +3517,56 @@ window.Pantallas = (function () {
     return raiz;
   }
 
+  /* ==========================================================================
+     SECCIÓN: PANTALLA-HERRAMIENTAS  (botón «Herramientas» de la cabecera)
+     --------------------------------------------------------------------------
+     Junta las tres herramientas que antes estaban repartidas por el menú
+     principal (Pizarra solo salía en el nivel Avanzado):
+       · Pizarra           — ya NO depende del control Avanzado/Básico
+       · Primero – Después — agendas visuales
+       · Imprimir Pictos   — SIGUE detrás de la puerta de adulto (A × B)
+     Se sacan del HOME a propósito: ahí solo queda lo del niño (Formar Frases,
+     los temas y ¿Cómo me siento?).
+     ======================================================================== */
+  function herramientas(ctx) {
+    const raiz = document.createElement("section");
+    raiz.className = "pantalla pantalla-herramientas";
+
+    const cabecera = document.createElement("div");
+    cabecera.className = "cabecera-nivel";
+    const h2 = document.createElement("h2");
+    h2.textContent = "Herramientas";
+    cabecera.appendChild(h2);
+    raiz.appendChild(cabecera);
+
+    const rejilla = document.createElement("div");
+    rejilla.className = "rejilla-niveles";
+
+    rejilla.appendChild(UI.tarjetaNivel(
+      { nombre: "Pizarra", icono: "lápiz", color: "#EAF7EF" },
+      () => ctx.irA("pizarra", {})));
+
+    rejilla.appendChild(UI.tarjetaNivel(
+      { nombre: "Primero – Después", icono: "cuaderno", color: "#FFF1DC" },
+      () => ctx.irA("agendas", { agendaId: null, editorAgendas: false })));
+
+    const tarjetaImprimir = UI.tarjetaNivel(
+      { nombre: "Imprimir Pictos", icono: "impresora", color: "#F3EEFF" },
+      () => ctx.irA("imprimir", { agendaId: null }));
+    tarjetaImprimir.classList.add("tarjeta-buscador");
+    rejilla.appendChild(tarjetaImprimir);
+
+    raiz.appendChild(rejilla);
+
+    const pista = document.createElement("p");
+    pista.className = "pista-ayuda";
+    pista.textContent = "Imprimir Pictos pide confirmación de adulto antes de abrir";
+    raiz.appendChild(pista);
+
+    return raiz;
+  }
+
+
   return { home, nivel, frases, catalogo, pizarra, imprimir, ajustes, creditos,
-           agendas, emociones };
+           herramientas, agendas, emociones };
 })();

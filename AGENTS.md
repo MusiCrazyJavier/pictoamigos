@@ -294,6 +294,21 @@ bash tools/medir-ci.sh
   `RODILLA`, `TECHO`); si cambia una, cambian las dos — **y haz `node --check`**.
   ⚠ El worker se cachea en el navegador: para probarlo en local, carga la URL con
   sello (`js/voz-worker.js?u=…`), o parecerá que el cambio no se aplicó.
+- **`auto-fill` con `minmax(148px, 180px)` cuenta las columnas con el MÁXIMO**:
+  en el móvil343 px solo cabía UNA columna (parecía que el CSS no se aplicaba).
+  El tope de ancho de las tarjetas va en la **REJILLA** (`max-width: 900px;
+  margin-inline: auto`), dejando las celdas en `1fr`. Ver SECCIÓN:
+  PROPORCIÓN-DE-TARJETAS; medido con **iframes** (no hay `emulate` en este
+  entorno y el navegador acoplado de `browse` está sin conectar).
+- **El `.wasm` salía de la CACHÉ tras regenerarlo** (medido: `transferSize:0`
+  y32 bytes de diferencia): el binario viejo seguía corriendo y los cambios
+  «no se veían». Por eso `js/contenido.js` importa el glue y el `.wasm` **con
+  `?v=<versión>`** (y `fonemas.js` igual). No quitar ese sello.
+- **Al cambiar `VARIANTES` (comparador) hay que actualizar DOS sitios**: el
+  Rust (`logica/src/comparador.rs`) **y** la referencia congelada
+  (`tools/referencia/mic-original.js`); después `node tools/paridad.mjs`
+  (regenera el oro) + `bash tools/build-wasm.sh` + commitear `js/wasm/`. Si
+  solo cambias el Rust, el oro sigue diciendo lo viejo y la paridad miente.
 - **Android NO se autoactualiza — a propósito** (decisión del autor,21/12/2026):
   `tauri-plugin-updater` **no soporta móvil** (oficial: Android ✗, iOS ✗), así que
   el botón «Actualizar ahora» abre el **repositorio** para descargar el APK (y la

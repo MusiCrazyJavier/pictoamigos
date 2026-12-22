@@ -60,7 +60,10 @@ window.Mic = (function () {
   };
 
   /* ============================ CONFIGURACIÓN ============================ */
-  const cfg = { activado: true, umbral: "normal", modo: "auto" };
+  /* `bloquear`: mientras el micrófono escucha, los toques en los pictogramas
+     no hacen nada (SECCIÓN: BLOQUEO-EN-PRÁCTICA en js/screens.js). Por
+     defecto SÍ: sin eso el niño oye la palabra mientras espera la respuesta. */
+  const cfg = { activado: true, umbral: "normal", modo: "auto", bloquear: true };
   try {
     const g = JSON.parse(localStorage.getItem("pictoamigos.mic") || "null");
     if (g) Object.assign(cfg, g);
@@ -166,7 +169,10 @@ window.Mic = (function () {
       try { r = new Clase(); } catch (e) { return reject({ codigo: "sin-motor" }); }
 
       r.lang = "es-ES";
-      r.interimResults = false;
+      /* CORTE TEMPRANO: se escuchan también los parciales para poder cortar
+         en cuanto se entienda la palabra (si no, el niño tenía que repetirla
+         hasta agotar los5,2 s: medido, hasta3 veces). */
+      r.interimResults = true;
       r.maxAlternatives = 5;
       r.continuous = false;
       if (modoLocal === true && "processLocally" in r) {
@@ -177,18 +183,26 @@ window.Mic = (function () {
       const cerrar = (fn, valor) => {
         if (cerrado) return;
         cerrado = true;
+        olvidarSesion();
         clearTimeout(temporizador);
         try { r.abort(); } catch (e) {}
         fn(valor);
       };
       const temporizador = setTimeout(() => cerrar(reject, { codigo: "tiempo" }), TIEMPO_ESPERA);
+      // Segundo toque en el micrófono → cortar sin resultados (ver cancelar())
+      registrarSesion(() => cerrar(resolve, { ok: false, texto: "", cancelado: true }));
 
       r.onresult = (ev) => {
         const textos = [];
+        let hayFinal = false;
         for (const res of ev.results) {
           for (const alt of res) textos.push(alt.transcript);
+          if (res.isFinal) hayFinal = true;
         }
-        cerrar(resolve, comparar(palabra, textos));
+        const cmp = comparar(palabra, textos);
+        // En cuanto ALCANCE el umbral se para (aunque no haya terminado la
+        // frase); si no llega, se sigue escuchando hasta el final o el tiempo.
+        if (cmp.ok || hayFinal) cerrar(resolve, cmp);
       };
       r.onerror = (ev) => {
         const err = ev && ev.error;
@@ -331,6 +345,48 @@ window.Mic = (function () {
     return false;
   }
 
+  /* ======================================================================
+     E) SECCIÓN: PRECARGA-MIC — el motor de calificación listo ANTES del
+     primer uso (complementa la SECCIÓN: MOTOR-OFFLINE-VOSK).
+     ---------------------------------------------------------------------
+     El primer uso pagaba TODO junto: cargar `vosk.js`, crear el modelo
+     (34 MB) y abrir el AudioContext → el niño esperaba con el botón en la
+     mano. Aquí se prepara en segundo plano, SOLO si el modelo ya está
+     disponible (si no, la descarga sigue ofreciéndose en Ajustes, como
+     hasta ahora) y si hay RAM de sobra: el modelo ocupa ~40 MB vivos.
+     ==================================================================== */
+  let contextoVosk = null;
+
+  /** UN solo AudioContext para todas las prácticas: crearlo en cada una
+   *  añadía ~100-300 ms (y al «cambiar de plantilla» se notaba). */
+  function audioVosk() {
+    if (contextoVosk && contextoVosk.state !== "closed") return contextoVosk;
+    const Clase = window.AudioContext || window.webkitAudioContext;
+    try { contextoVosk = Clase ? new Clase() : null; } catch (e) { contextoVosk = null; }
+    return contextoVosk;
+  }
+
+  /** Precarga librería + modelo + AudioContext. Devuelve true si al final
+   *  el motor quedó listo (la app lo llama en segundo plano). */
+  async function precargar() {
+    if (!cfg.activado || !hayMicrofono()) return false;
+    if (modeloVosk) return true;
+    const ram = navigator.deviceMemory;          // Chrome/WebView lo traen
+    if (typeof ram === "number" && ram < 4) {
+      window.Diag && Diag("mic: sin precarga (RAM " + ram + " GB)");
+      return false;                              // se carga al primer uso
+    }
+    try {
+      if (!(await modeloListo())) return false;  // sin modelo: nada que hacer
+      const t0 = Date.now();
+      await descargarModelo(() => {});
+      const c = audioVosk();
+      if (c && c.state === "suspended") { try { await c.resume(); } catch (e) {} }
+      window.Diag && Diag("mic: motor listo en " + (Date.now() - t0) + " ms");
+      return true;
+    } catch (e) { return false; }
+  }
+
   /** Escucha con Vosk y devuelve la comparación con la palabra. */
   async function comprobarOffline(palabra, onProgreso) {
     if (!hayMicrofono()) throw { codigo: "sin-permiso" };
@@ -351,7 +407,10 @@ window.Mic = (function () {
       ]);
     } catch (e) { throw { codigo: "sin-permiso" }; }
 
-    const contexto = new (window.AudioContext || window.webkitAudioContext)();
+    // UN contexto para todas las prácticas (SECCIÓN: PRECARGA-MIC): crearlo
+    // en cada una era parte de lo que tardaba «al cambiar de plantilla».
+    const contexto = audioVosk();
+    if (!contexto) throw { codigo: "modelo-fallo" };
     try { if (contexto.state === "suspended") await contexto.resume(); } catch (e) {}
 
     let reconocedor;
@@ -370,15 +429,19 @@ window.Mic = (function () {
       const limpiar = () => {
         clearTimeout(temporizador);
         try { reconocedor.remove(); } catch (e) {}
+        // El AudioContext NO se cierra: es el mismo para todas las prácticas
+        // (SECCIÓN: PRECARGA-MIC). Solo se suelta el MICRO.
         try { stream.getTracks().forEach(t => t.stop()); } catch (e) {}
-        try { contexto.close(); } catch (e) {}
       };
       const cerrar = (fn, valor) => {
         if (cerrado) return;
         cerrado = true;
+        olvidarSesion();
         limpiar();
         fn(valor);
       };
+      // Segundo toque en el micrófono → cortar sin resultados (ver cancelar())
+      registrarSesion(() => cerrar(resolve, { ok: false, texto: "", cancelado: true }));
 
       reconocedor.on("result", (msg) => {
         final = (msg && msg.result && msg.result.text) || "";
@@ -392,6 +455,13 @@ window.Mic = (function () {
       });
       reconocedor.on("partialresult", (msg) => {
         parcial = (msg && msg.result && msg.result.partial) || parcial;
+        /* CORTE TEMPRANO: en cuanto un parcial alcance el umbral se para
+           (mismo criterio que en el navegador). Si no llega, se sigue
+           escuchando hasta el final de la frase o el tiempo. */
+        if (!cerrado && parcial && parcial.trim()) {
+          const cmp = comparar(palabra, [parcial]);
+          if (cmp.ok) cerrar(resolve, cmp);
+        }
       });
 
       temporizador = setTimeout(() => {
@@ -421,6 +491,27 @@ window.Mic = (function () {
      D) SECCIÓN: SELECCION-DE-MOTOR
      ==================================================================== */
   function activo() { return !!cfg.activado && hayMicrofono(); }
+
+  /* ======================================================================
+     F) SECCIÓN: CANCELACION  (dentro de la práctica)
+     ---------------------------------------------------------------------
+     Si el niño pulsa el micrófono una SEGUNDA vez, se corta la escucha y
+     todo sigue como si nada: sin «¡Muy bien!» ni «¡Otra vez!» (lo pidió el
+     autor: si no, para salir había que pasar por uno de los dos).
+     ==================================================================== */
+  let sesionActiva = null;
+
+  function registrarSesion(cancelar) { sesionActiva = { cancelar }; }
+  function olvidarSesion() { sesionActiva = null; }
+
+  /** Corta la escucha en curso. Devuelve true si había algo que cortar. */
+  function cancelar() {
+    const s = sesionActiva;
+    sesionActiva = null;
+    if (!s) return false;
+    try { s.cancelar(); } catch (e) {}
+    return true;
+  }
 
   /** Reintenta UNA vez si el intento falla muy rápido (<2,5 s): eso casi
    *  siempre es el pipeline de GStreamer aún calentándose (primer uso del
@@ -495,7 +586,8 @@ window.Mic = (function () {
   }
 
   return {
-    activo, comprobar, comparar, similitud, normalizar, umbralActual,
+    activo, comprobar, comparar, similitud, normalizar, umbralActual, precargar,
+    cancelar,
     estadoModelo, descargarModelo, configurar, mensajes,
     hayNavegador, hayMicrofono,
     get config() { return Object.assign({}, cfg); },

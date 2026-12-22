@@ -105,7 +105,7 @@ function oroComparador() {
     ["agua", ["a gua"], 0.6], ["agua", ["awkwa"], 0.6], ["casa", ["caza"], 0.6],
     ["niño", ["nenito"], 0.6], ["uno", ["1"], 0.6], ["sol", ["no sol"], 0.6],
     ["mamá", ["mama"], 0.6], ["escuela", ["escuela"], 0.6], ["perro", ["gato"], 0.6],
-    ["casa", [""], 0.6], ["plátano", ["banana"], 0.6], ["diez", ["10"], 0.6],
+    ["casa", [""], 0.6], ["plátano", ["banana"], 0.6], ["diez", ["10"], 0.6], ["diez", ["y es"], 0.6], ["diez", ["diez"], 0.6],
     ["ocho", ["8"], 0.8], ["casa", ["caza"], 0.5], ["perro", ["gato"], 0.5],
     ["yoyo", ["yo yo"], 0.6], ["uno dos", ["1 2"], 0.6]
   ];

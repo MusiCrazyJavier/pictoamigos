@@ -151,8 +151,17 @@ def textos_de_vocabulario():
         for m in re.finditer(r'Voz\.hablarSecuencia\(\[([^\]]{1,400})\]', txt):
             for w in re.findall(r'"([^"]{1,80})"', m.group(1)):
                 textos.add(w)
+        # SECCIÓN: BIENVENIDA — el listado COMPLETO de frases de arranque, que
+        # en el código se eligen con un índice aleatorio (así que no aparecen
+        # como literal de hablar()). Fuente: js/audio.js → FRASES_BIENVENIDA.
+        for m in re.finditer(r'FRASES_BIENVENIDA\s*=\s*\[([^\]]*)\]', txt, re.S):
+            for w in re.findall(r'"([^"]{1,80})"', m.group(1)):
+                textos.add(w)
 
-    return sorted(textos)
+    # Basura de los regex de escapado (p. ej. una clave "\"" que se cuela
+    # desde el catálogo): una palabra NUNCA lleva barra invertida y nadie va
+    # a hablarla. Sin este filtro, cada regeneración añade una entrada-ruido.
+    return sorted(t for t in textos if "\\" not in t)
 
 
 def main():

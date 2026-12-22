@@ -132,7 +132,9 @@ window.Mic = (function () {
      (SECCIÓN: COMPARADOR-DE-VOZ). */
   const VARIANTES = {
     "uno": ["1"], "dos": ["2"], "tres": ["3"], "cuatro": ["4"], "cinco": ["5"],
-    "seis": ["6"], "siete": ["7"], "ocho": ["8"], "nueve": ["9"], "diez": ["10"],
+    "seis": ["6"], "siete": ["7"], "ocho": ["8"], "nueve": ["9"],
+    // «diez»: el reconocimiento lo devuelve como «y es» (medido con Vosk)
+    "diez": ["10", "y es", "yes", "dies"],
     "pez": ["pescado"],
     "perro": ["perrito", "cachorro"],
     "gato": ["gatito", "michi"],

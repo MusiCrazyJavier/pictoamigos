@@ -68,9 +68,16 @@ window.Contenido = (function () {
 
   function iniciar() {
     if (promesaWasm) return promesaWasm;
-    promesaWasm = import("./wasm/picto_logica.js")
+    /* SECCIÓN: WASM-CACHE — la URL lleva la VERSIÓN para que ni el navegador
+       ni el WebView de la app sirvan un `.wasm` GUARDADO de una versión
+       anterior. Medido (21/12/2026): tras regenerar el binario, el navegador
+       lo seguía sacando de la caché (transferSize 0) y los cambios nuevos no
+       se veían — en la app actualizada sería el mismo susto. */
+    const ver = encodeURIComponent(window.__VERSION__ || "0");
+    promesaWasm = import("./wasm/picto_logica.js?v=" + ver)
       .then(async (mod) => {
-        await mod.default();          // descarga y compila picto_logica_bg.wasm
+        // descarga y complica picto_logica_bg.wasm (también con la versión)
+        await mod.default("js/wasm/picto_logica_bg.wasm?v=" + ver);
         W = mod;
         // El MISMO módulo lo usa el comparador de voz (js/mic.js): así no hay
         // que cargarlo dos veces ni duplicar la lógica. Ver SECCIÓN: MIC.

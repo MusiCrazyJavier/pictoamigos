@@ -212,7 +212,9 @@ self.onmessage = async (ev) => {
   try {
     if (m.tipo === "calentar") {
       await cargar();
-      self.postMessage({ tipo: "listo" });
+      // se devuelve el id si lo trae: así quien calienta puede ESPERAR a que
+      // el motor esté listo (SECCIÓN: PRECARGA-VOZ en js/audio.js).
+      self.postMessage({ tipo: "listo", id: m.id });
       return;
     }
     if (m.tipo === "sintetizar") {

@@ -258,6 +258,12 @@ button { font-family: inherit; }
 .tarjeta:hover  { box-shadow: var(--sombra-alta); border-color: #CFE0FF; }
 .tarjeta:active { transform: scale(.96); }
 .tarjeta .etiqueta { display: block; line-height: 1.2; }
+/* SECCIÓN: PROPORCIÓN-DE-TARJETAS — se reservan SIEMPRE dos líneas de
+   etiqueta: si no, «Formar Frases» (2 líneas) alzaba su fila y el resto de
+   tarjetas del HOME quedaban más bajas (medido:206 px vs183 px en la misma
+   pantalla → proporción0,76 vs0,85). */
+.tarjeta-nivel .etiqueta,
+.tarjeta-pictograma .etiqueta { min-height: 2.4em; }
 
 .contenedor-imagen {
   display: flex;
@@ -627,11 +633,20 @@ button { font-family: inherit; }
 }
 
 /* ============================= E) REJILLAS ============================= */
+/* SECCIÓN: PROPORCIÓN-DE-TARJETAS — el TOPE va en la REJILLA, no en la celda
+   (medido con iframes a390/800/1280 px). Antes las celdas eran `1fr` sin
+   tope: la tarjeta medía165 px en móvil y235 px en tablet → proporción0,73
+   frente a0,95 (unos «estirados», otros «aplastados»).
+   OJO: `minmax(148px, 180px)` NO sirve: auto-fill cuenta las columnas con el
+   MÁXIMO y en móvil solo cabía UNA. Con el tope en la rejilla las celdas
+   quedan en168-178 px en TODAS las pantallas y siguen cabiendo2 en el móvil. */
 .rejilla-niveles,
 .rejilla-pictogramas {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
   gap: var(--gap);
+  max-width: 900px;
+  margin-inline: auto;
 }
 
 /* SECCIÓN: DENSIDAD-DE-TARJETAS (Ajustes → Contenido). Especificidad
@@ -649,6 +664,13 @@ button { font-family: inherit; }
   margin-bottom: 12px;
 }
 .cabecera-nivel h2 { margin: 0; font-size: 26px; line-height: 1.15; }
+
+/* SECCIÓN: BLOQUEO-EN-PRÁCTICA — mientras el micrófono escucha, las tarjetas
+   no responden (el botón del micrófono es HERMANO de .tarjeta dentro de
+   .envoltura-tarjeta, así que sigue tocándose: es el que corta la escucha).
+   Se apaga en Ajustes → «Bloquear los pictogramas mientras practicas». */
+.vista.bloqueando-practica .tarjeta { pointer-events: none; }
+.vista.bloqueando-practica .tarjeta-palabra { pointer-events: none; }
 
 /* ========================= F) PANTALLA-FRASES ========================= */
 .pantalla-frases { display: flex; flex-direction: column; gap: 14px; }
@@ -1270,8 +1292,10 @@ button { font-family: inherit; }
 /* Tableta */
 @media (min-width: 768px) {
   :root { --pad-pantalla: 24px; --gap: 16px; }
+  /* min160 (no168): con la rejilla en900 px y gap16, así entran5 columnas
+     de≈167 px; con168 solo entraban4 de213 y volvía a estirarse. */
   .rejilla-niveles,
-  .rejilla-pictogramas { grid-template-columns: repeat(auto-fill, minmax(176px, 1fr)); }
+  .rejilla-pictogramas { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
   .pictograma { max-height: 140px; }
   .tarjeta-nivel { min-height: 172px; font-size: 21px; }
   .titulo-app { font-size: 24px; }
@@ -1280,12 +1304,10 @@ button { font-family: inherit; }
 }
 
 /* PC / escritorio: se centra la columna y se agrandan las tarjetas */
-@media (min-width: 1100px) {
-  .rejilla-niveles,
-  .rejilla-pictogramas { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
-  .tarjeta { font-size: 20px; }
-  .pictograma { max-width: 180px; max-height: 150px; }
-}
+/* SECCIÓN: PROPORCIÓN-DE-TARJETAS — aquí había un tercer salto
+   (minmax(200px, 1fr) + imagen a150 px) que hacía que la tablet y el
+   escritorio no tuvieran la MISMA forma que el móvil. Se elimina: a partir de
+   768 px todo va igual, con el tope de180 px de arriba. */
 
 /* Móvil pequeño */
 @media (max-width: 380px) {
