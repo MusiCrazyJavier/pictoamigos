@@ -1391,8 +1391,12 @@ button { font-family: inherit; }
    Aplica en CUALQUIER apaisado (con el corte de520 px de alto, en las
    pantallas con más píxeles no se aplicaba y los pictos se caían fuera).
    Medido en844×390: columna derecha≈440 px → huecos y pictos cómodos, y la
-   escena ajusta su alto con object-fit. */
-@media (orientation: landscape) {
+   escena ajusta su alto con object-fit.
+   OJO: NO vale cualquier apaisado — una ventana de escritorio (1400×900) TAMBIÉN
+   es «landscape» y ahí los recuadros salían minúsculos en una columna enorme
+   (reportado por el autor). Se acota a pantallas CORTAS (móvil/tablet en
+   horizontal): el escritorio sigue con la maqueta vertical de siempre. */
+@media (orientation: landscape) and (max-height: 640px) {
   .pantalla-frases {
     display: grid;
     grid-template-columns: minmax(0, 44%) minmax(0, 1fr);
@@ -1429,7 +1433,11 @@ button { font-family: inherit; }
     object-fit: contain;
   }
 
-  /* recuadros y pictos más compactos para que quepan en la columna derecha */
+  /* recuadros y pictos más compactos para que quepan en la columna derecha,
+     pero RELLENANDO el ancho disponible (si no, en una columna ancha se
+     quedaban en70 px y se veían minúsculos) */
+  .pantalla-frases > .huecos { justify-content: stretch; }
+  .pantalla-frases > .huecos .hueco { flex: 1 1 auto; }
   .hueco { min-width: 70px; min-height: 52px; padding: 3px; }
   .hueco .pictograma { max-height: 32px; max-width: 52px; }
   .hueco .etiqueta { font-size: 12px; }
