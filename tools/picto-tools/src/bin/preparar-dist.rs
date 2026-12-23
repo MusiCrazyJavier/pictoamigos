@@ -82,6 +82,25 @@ fn main() {
         elementos += 1;
     }
 
+    /* SECCIÓN: ICONO-DE-ESCRITORIO — el PAQUETE de la app lleva el icono del
+       ARCOÍRIS (el oficial del escritorio); la web se queda con el AZUL, que
+       es lo que Pages sirve desde el repo. Aquí solo se sobrescriben los tres
+       ficheros web con sus copias en colores (mismos tamaños). */
+    let dir_iconos = destino.join("icons");
+    for (azul, color) in [
+        ("icon-512.png", "icon-512-arcoiris.png"),
+        ("icon-192.png", "icon-192-arcoiris.png"),
+        ("favicon.png", "favicon-arcoiris.png"),
+    ] {
+        let desde = dir_iconos.join(color);
+        if desde.exists() {
+            match fs::copy(&desde, dir_iconos.join(azul)) {
+                Ok(_) => println!("  icono de escritorio (arcoíris) → icons/{azul}"),
+                Err(e) => eprintln!("  ! icono de colores: {e}"),
+            }
+        }
+    }
+
     /* modelos/: fuera el modelo de Vosk DESCOMPRIMIDO (caché de herramientas;
        la app usa el .tar.gz). */
     let dir_modelos = destino.join("modelos");

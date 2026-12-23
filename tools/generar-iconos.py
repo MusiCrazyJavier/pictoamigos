@@ -140,7 +140,11 @@ def main():
     for tam, nombre in ((192, "icon-192.png"), (512, "icon-512.png"),
                         (64, "favicon.png")):
         azulizar(crear(tam)).save(os.path.join(WEB, nombre))
-    print("Iconos web (azules) en", WEB)
+        # y la copia EN COLORES: es la que usa el PAQUETO de escritorio
+        # (preparar-dist la pone encima de la azul al empaquetar; la web se
+        # queda con la azul porque Pages sirve el repo tal cual).
+        crear(tam).save(os.path.join(WEB, nombre.replace(".png", "-arcoiris.png")))
+    print("Iconos web (azules) + copia en colores en", WEB)
 
 
 if __name__ == "__main__":
