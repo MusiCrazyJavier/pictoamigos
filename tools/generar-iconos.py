@@ -110,6 +110,48 @@ def crear(size):
     return img
 
 
+ANDROID = os.path.join(RAIZ, "src-tauri", "gen", "android", "app",
+                       "src", "main", "res")
+
+
+def generar_android(img):
+    """Regenera los mipmaps de Android con la imagen dada.
+
+    Tauri los crea UNA VEZ al generar el proyecto (`tauri android init`) y NO
+    los vuelve a tocar: se quedaban con el icono VIEJO (el del medio círculo
+    azul y naranja), que es lo que el autor veía en el móvil. Se respetan los
+    tamaños EXACTOS que ya hay en el proyecto.
+
+      ic_launcher.png          → a sangre (icono clásico)
+      ic_launcher_round.png    → con aire (el sistema lo recorta en círculo)
+      ic_launcher_foreground.png → dentro de la zona segura (66 %)
+    """
+    if not os.path.isdir(ANDROID):
+        return 0
+    escalas = {"ic_launcher.png": 1.0,
+               "ic_launcher_round.png": 0.86,
+               "ic_launcher_foreground.png": 0.66}
+    hechos = 0
+    for carpeta in sorted(os.listdir(ANDROID)):
+        if not carpeta.startswith("mipmap-"):
+            continue
+        destino = os.path.join(ANDROID, carpeta)
+        if not os.path.isdir(destino):
+            continue
+        for nombre, escala in escalas.items():
+            ruta = os.path.join(destino, nombre)
+            if not os.path.exists(ruta):
+                continue
+            tam = Image.open(ruta).size
+            lienzo = Image.new("RGBA", tam, (0, 0, 0, 0))
+            lado = max(1, int(min(tam) * escala))
+            lienzo.paste(img.resize((lado, lado), Image.LANCZOS),
+                         ((tam[0] - lado) // 2, (tam[1] - lado) // 2))
+            lienzo.save(ruta)
+            hechos += 1
+    return hechos
+
+
 def main():
     global FUENTE
     if len(sys.argv) > 1:
@@ -145,6 +187,10 @@ def main():
         # queda con la azul porque Pages sirve el repo tal cual).
         crear(tam).save(os.path.join(WEB, nombre.replace(".png", "-arcoiris.png")))
     print("Iconos web (azules) + copia en colores en", WEB)
+
+    n = generar_android(crear(192))
+    if n:
+        print(f"Iconos de Android regenerados: {n} PNG (src-tauri/gen/android)")
 
 
 if __name__ == "__main__":
