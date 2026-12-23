@@ -104,6 +104,96 @@
      app de escritorio) se muestra una pantalla amable. Se oculta cuando las
      imágenes de la PRIMERA pantalla están cargadas, o a los 6 s como máximo
      (así, sin internet, no se queda bloqueada nunca). */
+  /* ======================================================================
+     SECCIÓN: VUELO-DEL-LOGO — el picto que "baila" en la pantalla de carga
+     vuela hasta su sitio DEFINITIVO: el icono de la cabecera
+     (.icono-cabecera, SECCIÓN: ICONO-CABECERA en css/styles.css).
+     Se CLONA (el original se queda en la pantalla, que se oculta sola) y se
+     anima solo con `transform` (GPU, sin reflows). Se respeta
+     prefers-reduced-motion.
+     ==================================================================== */
+  function volarLogo(pantalla) {
+    try {
+      const destino = document.querySelector(".icono-cabecera");
+      /* TODOS los caminos terminan mostrando el de la cabecera: si el vuelo no
+         puede hacerse, al menos que el icono no se quede invisible. */
+      const aterrizar = () => { if (destino) destino.classList.remove("oculta"); };
+
+      const logo = pantalla && pantalla.querySelector(".carga-logo");
+      if (!logo || !destino) {
+        window.Diag && Diag("vuelo: sin " + (logo ? "destino" : "logo"));
+        aterrizar();
+        return false;
+      }
+      if (window.matchMedia &&
+          window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        window.Diag && Diag("vuelo: movimiento reducido, se omite");
+        aterrizar();
+        return false;
+      }
+
+      const a = logo.getBoundingClientRect();
+      const b = destino.getBoundingClientRect();
+      if (!a.width || !b.width) {
+        window.Diag && Diag("vuelo: rect vacío (" + a.width + "/" + b.width + ")");
+        aterrizar();
+        return false;
+      }
+      window.Diag && Diag("vuelo: " + Math.round(a.width) + "→" +
+                          Math.round(b.width) + " px");
+      destino.classList.add("oculta");   // sigue oculto mientras vuela
+
+      /* ENVOLTORIO: el que viaja es un <div>, no el <img>. Si se animara el
+         propio picto, la animación CSS `carga-giro` (keyframes) PISARÍA el
+         transform en línea — las animaciones tienen más prioridad que el
+         estilo en línea— y el picto se quedaría bailando en el sitio (medido:
+         no se movió en60 ms). Así el envoltura traslada y el picto de DENTRO
+         sigue con su baile. */
+      const volador = document.createElement("div");
+      volador.className = "icono-volador";
+      Object.assign(volador.style, {
+        position: "fixed",
+        left: a.left + "px",
+        top: a.top + "px",
+        width: a.width + "px",
+        height: a.height + "px",
+        zIndex: "9999",
+        transformOrigin: "top left",
+        transition: "transform .55s cubic-bezier(.4, 0, .2, 1)",
+        pointerEvents: "none"
+      });
+      const interno = logo.cloneNode(true);   // conserva .carga-logo (su baile)
+      Object.assign(interno.style, {
+        width: "100%", height: "100%", margin: "0"
+      });
+      volador.appendChild(interno);
+      document.body.appendChild(volador);
+      /* FLIP: hay que FORZAR el cálculo del estilo INICIAL del envoltura antes
+         de ponerle el transform. Si no, el navegador lo resuelve ya con el
+         transform final, no hay transición que animar y el picto se queda
+         quieto en el destino (medido:28 muestras sin moverse). */
+      volador.getBoundingClientRect();
+      logo.style.visibility = "hidden";      // el original no debe verse dos veces
+
+      const dx = b.left - a.left;
+      const dy = b.top - a.top;
+      const k = b.width / a.width;
+      volador.style.transform =
+        "translate(" + dx + "px, " + dy + "px) scale(" + k + ")";
+      /* PERMUTA: al terminar el vuelo (550 ms) el viajero desaparece Y el de
+         la cabecera aparece en el MISMO instante — así nunca se ven dos. */
+      setTimeout(() => {
+        try { volador.remove(); } catch (e) {}
+        aterrizar();
+      }, 560);
+      return true;
+    } catch (e) {
+      try { document.querySelector(".icono-cabecera").classList.remove("oculta"); }
+      catch (e2) {}
+      return false;
+    }
+  }
+
   function iniciarCarga() {
     const pantalla = document.getElementById("pantalla-carga");
     if (!pantalla) return;
@@ -117,6 +207,7 @@
       // aparecer cuando la pantalla ya se fue y el usuario ni la ve.
       const espera = Math.max(0, 1500 - (Date.now() - t0));
       setTimeout(() => {
+        volarLogo(pantalla);   // el picto bailarín vuela a la cabecera
         pantalla.classList.add("oculta");
         // SECCIÓN: BIENVENIDA — una frase al azar al terminar de cargar
         // (en la app suena sin tocar nada: wry lleva el autoplay activado).
@@ -323,6 +414,13 @@
       }
     }
 
+    /* SECCIÓN: ICONO-CABECERA (permuta) — se oculta EN CUANTO arranca para
+       que el de la pantalla de carga pueda volar hasta su sitio y permutarse
+       con él al aterrizar. Si el vuelo no llega a hacerse, volarLogo() lo
+       vuelve a mostrar (todos los caminos lo muestran). */
+    const iconoCabecera = document.querySelector(".icono-cabecera");
+    if (iconoCabecera) iconoCabecera.classList.add("oculta");
+
     /* SECCIÓN: WASM — se espera ANTES de programar nada que hable o pinte
        (el calentamiento de audio va con setTimeout y podría llegar antes). */
     await Contenido.iniciar();
@@ -344,7 +442,8 @@
     window.addEventListener("error", (e) => {
       console.error("[PictoAmigos] error:", e.message, "|", e.filename, ":", e.lineno);
       cajaDiag.hidden = false;   // se muestra SOLO si hay un error
-      window.Diag && window.Diag("ERROR: " + e.message + " (" + e.lineno + ")");
+      window.Diag && window.Diag("ERROR: " + e.message + " (" + e.lineno + ")" +
+        (e.error && e.error.stack ? " · " + String(e.error.stack).split("\n").slice(0, 3).join(" / ") : ""));
     });
     window.addEventListener("unhandledrejection", (e) => {
       console.error("[PictoAmigos] promesa rechazada:", e.reason);

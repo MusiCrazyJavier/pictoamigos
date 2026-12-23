@@ -131,6 +131,22 @@ button { font-family: inherit; }
 }
 
 /* ============================ C) CABECERA ============================ */
+/* SECCIÓN: ICONO-CABECERA — el icono de la app, SIEMPRE visible junto al
+   título. La pantalla de carga vuela hasta aquí al terminar de cargar
+   (SECCIÓN: VUELO-DEL-LOGO en js/main.js). */
+.icono-cabecera {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  flex: 0 0 auto;
+  border-radius: 8px;
+  /* TRUCO DE LA PERMUTA (petición del autor): el de la cabecera está OCULTO
+     mientras el de la pantalla de carga vuela; al aterrizar se permutan en el
+     mismo instante (uno desaparece, el otro aparece). Si el vuelo no puede
+     hacerse (movimiento reducido, sin logo…), js/main.js lo muestra igual. */
+  transition: opacity .1s linear;
+}
+.icono-cabecera.oculta { opacity: 0; }
 /* Número de versión junto al título (siempre visible: detecta cachés viejas) */
 .version-cabecera {
   flex: 0 0 auto;
@@ -1339,6 +1355,7 @@ button { font-family: inherit; }
      encoge para que el título no quede cortado ("Imprim…"). */
   .titulo-app { font-size: 17px; }
   .version-cabecera { font-size: 11px; padding: 2px 5px; }
+  .icono-cabecera { width: 27px; height: 27px; }
   /* Menos hueco y botones algo más pequeños (44 px = mínimo táctil) para
      que «Imprimir Pictos» entre ENTERO junto al badge en pantallas de
      320-360 px. Solo los de la cabecera: el resto no se toca. */

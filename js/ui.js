@@ -83,47 +83,79 @@ window.UI = (function () {
      ==================================================================== */
   const MINIMO_ETIQUETA = 12;             // px; por debajo no se lee
 
-  function ajustarEtiqueta(el) {
-    if (!el || el.__ajustada) return;      // una sola observadora por etiqueta
-    el.__ajustada = true;
-    let base = null;
-    let pendiente = false;
+  /* ======================================================================
+     SECCIÓN: ETIQUETA-AJUSTADA — si el texto no cabe en UNA línea, se baja la
+     fuente (mínimo12 px) en vez de hacer dos (con dos, esa tarjeta alzaba SU
+     fila y las demás quedaban más bajas: «Familia» más pequeña que
+     «Comunicación»).
 
-    /* La medición va DIFERIDA (requestAnimationFrame): hecha en el momento,
-       el ancho puede no ser aún el definitivo (la rejilla aún calculando) y se
-       bajaba la fuente hasta el mínimo en TODAS las tarjetas. Además, al ir
-       diferida no se dispara el aviso «ResizeObserver loop completed…». */
+     LA MEDICIÓN ES CON CANVAS, NO CON EL DOM. Antes se usaba un Range sobre
+     el propio elemento: al ser `display:flex` (la reserva de dos líneas)
+     devolvía el ANCHO DE LA CAJA y no el del texto → «creía» que cabía y no
+     bajaba la fuente; y según el momento en que midiera, a veces sí y a veces
+     no → TEXTO CORTADO (web) y TAMAÑO QUE PARPADEA (app). Con `measureText`
+     la medida es determinista: mismo texto + misma fuente = mismo ancho, sin
+     depender del layout ni del tamaño en ese instante.
+     ==================================================================== */
+  const MEDIDOR = document.createElement("canvas").getContext("2d");
+
+  function anchoDelTexto(texto, peso, familia, px) {
+    MEDIDOR.font = `${peso} ${px}px ${familia}`;
+    return MEDIDOR.measureText(texto).width;
+  }
+
+  function ajustarEtiqueta(el) {
+    if (!el || el.__ajustada) return;      // una sola pasada por etiqueta
+    el.__ajustada = true;
+    el.setAttribute("data-ajustada", "1");
+    let base = null;
+
     const aplicar = () => {
-      if (pendiente) return;
-      pendiente = true;
-      requestAnimationFrame(() => {
-        pendiente = false;
-        const max = el.clientWidth;
-        if (!max) return;                 // aún no está en pantalla
-        if (base === null) base = parseFloat(getComputedStyle(el).fontSize) || 18;
-        let size = base;
-        const r = document.createRange();
-        while (size > MINIMO_ETIQUETA) {
-          r.selectNodeContents(el);
-          if (r.getBoundingClientRect().width <= max - 1) break;
-          size -= 1;
-        }
-        const px = size + "px";
-        if (el.style.fontSize !== px) el.style.fontSize = px;   // solo si cambia
-      });
+      const max = el.clientWidth;          // width:100% → el ancho de la tarjeta
+      if (!max) return;                    // aún no está en pantalla
+      if (base === null) {
+        const cs = getComputedStyle(el);
+        base = { peso: cs.fontWeight, familia: cs.fontFamily,
+                 tam: parseFloat(cs.fontSize) || 18 };
+      }
+      const texto = el.textContent || "";
+      let size = base.tam;
+      while (size > MINIMO_ETIQUETA &&
+             anchoDelTexto(texto, base.peso, base.familia, size) > max - 2) {
+        size -= 1;
+      }
+      const px = size + "px";
+      if (el.style.fontSize !== px) el.style.fontSize = px;   // solo si cambia
     };
 
-    aplicar();
-    if (window.ResizeObserver) {
-      try { new ResizeObserver(aplicar).observe(el); } catch (e) {}
-    } else {
-      window.addEventListener("resize", aplicar);
-    }
-    // si las fuentes del sistema llegan tarde, se vuelve a medir
+    /* NO se usa ResizeObserver: al cambiar la fuente cambia la ALTURA de la
+       etiqueta, eso vuelve a disparar el observador y Chrome registra
+       «ResizeObserver loop completed with undelivered notifications» (medido
+       en pestaña limpia:7 avisos). En su lugar: una medición tras el primer
+       layout (rAF), otra si cambian las fuentes del sistema, y UNA sola
+       escucha de resize para TODAS las etiquetas (sin guardar referencias:
+       se buscan por `data-ajustada`, así no hay fuga de memoria). */
+    requestAnimationFrame(aplicar);
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(aplicar).catch(() => {});
     }
   }
+
+  /* Un SOLO oyente de resize para todas las etiquetas (se re-miden con
+     retardador; se buscan por `data-ajustada` para no acumular referencias). */
+  let reajustePendiente = false;
+  window.addEventListener("resize", () => {
+    if (reajustePendiente) return;
+    reajustePendiente = true;
+    requestAnimationFrame(() => {
+      reajustePendiente = false;
+      document.querySelectorAll(".etiqueta[data-ajustada]").forEach(el => {
+        el.style.fontSize = "";            // volver al tamaño del CSS y re-medir
+        el.__ajustada = false;
+        ajustarEtiqueta(el);
+      });
+    });
+  });
 
   function construir({ clase, etiqueta, picto, texto, tam, color, onClic, aria }) {
     const b = document.createElement("button");

@@ -26,7 +26,7 @@ import math
 import os
 import sys
 
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageOps
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DESTINO = os.path.join(RAIZ, "src-tauri", "icons")
@@ -34,6 +34,37 @@ WEB = os.path.join(RAIZ, "icons")
 
 # Imagen de origen (None = modo dibujo)
 FUENTE = None
+
+
+def recortar(img, margen=0.04):
+    """Recorta los bordes TRANSPARENTES para que el icono ocupe lo máximo
+    posible (petición del autor). `margen` deja un4 % de aire alrededor."""
+    alfa = img.getchannel("A")
+    caja = alfa.getbbox()
+    if not caja:
+        return img
+    ancho, alto = caja[2] - caja[0], caja[3] - caja[1]
+    pad = int(max(ancho, alto) * margen)
+    caja = (max(0, caja[0] - pad), max(0, caja[1] - pad),
+            min(img.size[0], caja[2] + pad), min(img.size[1], caja[3] + pad))
+    rec = img.crop(caja)
+    # se vuelve a cuadrar sobre lienzo transparente (los iconos son cuadrados)
+    lado = max(rec.size)
+    lienzo = Image.new("RGBA", (lado, lado), (0, 0, 0, 0))
+    lienzo.paste(rec, ((lado - rec.size[0]) // 2, (lado - rec.size[1]) // 2))
+    return lienzo
+
+
+def azulizar(img):
+    """Versión AZUL de la misma imagen (para la PWA/pestaña, petición del
+    autor): se pasa a escala de grises y se tiñe con una rampa azul. La
+    transparencia se conserva tal cual."""
+    gris = ImageOps.grayscale(img)
+    tiñido = ImageOps.colorize(gris, black=(8, 26, 74),
+                               mid=(47, 111, 237), white=(226, 238, 255))
+    tiñido = tiñido.convert("RGBA")
+    tiñido.putalpha(img.getchannel("A"))
+    return tiñido
 
 AZUL = (47, 111, 237, 255)
 BLANCO = (255, 255, 255, 255)
@@ -88,8 +119,9 @@ def main():
             lado = min(img.size)
             img = img.crop(((img.size[0] - lado) // 2, (img.size[1] - lado) // 2,
                             (img.size[0] + lado) // 2, (img.size[1] + lado) // 2))
+        img = recortar(img)
         FUENTE = img
-        print("Fuente:", ruta, img.size)
+        print("Fuente (recortada):", ruta, img.size)
 
     os.makedirs(DESTINO, exist_ok=True)
     crear(512).save(os.path.join(DESTINO, "icon.png"))
@@ -101,12 +133,14 @@ def main():
                     sizes=[(16, 16), (32, 32), (48, 48), (64, 64), (128, 128), (256, 256)])
     print("Iconos de escritorio en", DESTINO)
 
-    # PWA / pestaña (manifest.json + <link rel="icon">): mismas rutas de siempre
+    # PWA / pestaña (manifest.json + <link rel="icon">): mismas rutas de
+    # siempre pero en AZUL (petición del autor: el de escritorio conserva el
+    # arcoíris; el de la web, azulado)
     os.makedirs(WEB, exist_ok=True)
-    crear(192).save(os.path.join(WEB, "icon-192.png"))
-    crear(512).save(os.path.join(WEB, "icon-512.png"))
-    crear(64).save(os.path.join(WEB, "favicon.png"))
-    print("Iconos web en", WEB)
+    for tam, nombre in ((192, "icon-192.png"), (512, "icon-512.png"),
+                        (64, "favicon.png")):
+        azulizar(crear(tam)).save(os.path.join(WEB, nombre))
+    print("Iconos web (azules) en", WEB)
 
 
 if __name__ == "__main__":
