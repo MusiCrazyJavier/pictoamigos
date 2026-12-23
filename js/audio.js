@@ -436,8 +436,18 @@ window.Voz = (function () {
        Android sí, como reserva. En el navegador sigue hablarNormal(). */
     /* En la app: cualquier modo salvo «sistema». En la web: SOLO si el usuario
        eligió «Voz local» (E3-web); si la síntesis falla, se reserva a la
-       cadena de siempre (MP3 → voz del dispositivo). */
-    const usaKitten = ES_TAURI ? cfg.modo !== "sistema" : cfg.modo === "kitten";
+       cadena de siempre (MP3 → voz del dispositivo).
+
+       SECCIÓN: AUTO-RESERVA (web) — si el navegador NO tiene ninguna voz en
+       español (Firefox, Brave, Zen o Linux sin TTS: `getVoices()` viene
+       vacío), el modo «Automática» pasa a la voz LOCAL en vez de quedarse en
+       silencio. Medido con el autor: con «Voz del dispositivo» elegida no
+       sonaba NADA y no se avisaba de por qué. En la app (ES_TAURI) no cambia
+       nada: ahí la voz es el modelo salvo «sistema» explícito. */
+    const sinVozDispositivo = !ES_TAURI && !vozEspanola();
+    const usaKitten = ES_TAURI
+      ? cfg.modo !== "sistema"
+      : (cfg.modo === "kitten" || (cfg.modo === "auto" && sinVozDispositivo));
     if (usaKitten) {
       window.Diag && Diag("hablar(kitten" + (ES_TAURI ? "" : "-web") + "): " + t);
       hablarKitten(t).then(ok => {
@@ -475,7 +485,18 @@ window.Voz = (function () {
       return;
     }
     if (cfg.modo === "sistema") {
-      if (haySistema && hablarSistema(t)) return;
+      if (!haySistema) {
+        // Elegiste «Voz del dispositivo» y este navegador no tiene ninguna en
+        // español: antes se llamaba a speak() (que no hace nada sin voces) y
+        // el resultado era SILENCIO sin explicación.
+        window.Diag && Diag("sin voz del dispositivo (getVoices vacío)");
+        if (window.UI && UI.mostrarAviso) {
+          UI.mostrarAviso("Este navegador no tiene voz en español: " +
+                          "elige «Voz local» en Ajustes");
+        }
+        return;
+      }
+      if (hablarSistema(t)) return;
       if (local) localConRespaldo(t, avisarSinVoz); else avisarSinVoz();
       return;
     }
