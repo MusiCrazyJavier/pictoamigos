@@ -89,19 +89,41 @@ window.UI = (function () {
      fila y las demás quedaban más bajas: «Familia» más pequeña que
      «Comunicación»).
 
-     LA MEDICIÓN ES CON CANVAS, NO CON EL DOM. Antes se usaba un Range sobre
-     el propio elemento: al ser `display:flex` (la reserva de dos líneas)
-     devolvía el ANCHO DE LA CAJA y no el del texto → «creía» que cabía y no
-     bajaba la fuente; y según el momento en que midiera, a veces sí y a veces
-     no → TEXTO CORTADO (web) y TAMAÑO QUE PARPADEA (app). Con `measureText`
-     la medida es determinista: mismo texto + misma fuente = mismo ancho, sin
-     depender del layout ni del tamaño en ese instante.
+     CÓMO SE MIDE: con un ELEMENTO OCULTO del propio DOM, no con canvas.
+     · Un Range sobre la etiqueta mentía: al ser `display:flex` devolvía el
+       ancho de la CAJA y no el del texto → «creía» que cabía (texto cortado).
+     · `canvas.measureText` tampoco es fiable en todos los dispositivos: en
+       el móvil del autor la mayoría de palabras largas seguían cortándose
+       (otras métricas de fuente).
+     El medidor oculto hereda el MISMO `font` (peso, familia, tamaño) y
+     `letter-spacing` que la etiqueta real, así que lo que mide es exactamente
+     lo que se va a pintar.
      ==================================================================== */
-  const MEDIDOR = document.createElement("canvas").getContext("2d");
+  const MEDIDOR = document.createElement("span");
+  MEDIDOR.setAttribute("aria-hidden", "true");
+  Object.assign(MEDIDOR.style, {
+    position: "fixed",
+    left: "-99999px",
+    top: "0",
+    whiteSpace: "nowrap",
+    visibility: "hidden",
+    pointerEvents: "none"
+  });
+  document.body.appendChild(MEDIDOR);
 
-  function anchoDelTexto(texto, peso, familia, px) {
-    MEDIDOR.font = `${peso} ${px}px ${familia}`;
-    return MEDIDOR.measureText(texto).width;
+  /** Ancho que tendría `texto` con el MISMO estilo que la etiqueta `el`,
+   *  medido SIEMPRE a tamaño base: si se midiera con la etiqueta ya reducida,
+   *  saldría más estrecho de lo real y el cálculo devolvería un tamaño
+   *  demasiado grande (texto cortado otra vez). */
+  function anchoConEstilo(el, texto, base) {
+    const cs = getComputedStyle(el);
+    MEDIDOR.style.fontFamily = cs.fontFamily;
+    MEDIDOR.style.fontSize = base + "px";      // tamaño BASE (el del CSS)
+    MEDIDOR.style.fontWeight = cs.fontWeight;
+    MEDIDOR.style.fontStyle = cs.fontStyle;
+    MEDIDOR.style.letterSpacing = cs.letterSpacing;
+    MEDIDOR.textContent = texto;
+    return MEDIDOR.getBoundingClientRect().width;
   }
 
   function ajustarEtiqueta(el) {
@@ -115,34 +137,29 @@ window.UI = (function () {
       if (!max) return;                    // aún no está en pantalla
       if (base === null) {
         const cs = getComputedStyle(el);
-        base = { peso: cs.fontWeight, familia: cs.fontFamily,
-                 tam: parseFloat(cs.fontSize) || 18 };
+        base = parseFloat(cs.fontSize) || 18;
       }
       const texto = el.textContent || "";
-      let size = base.tam;
-      while (size > MINIMO_ETIQUETA &&
-             anchoDelTexto(texto, base.peso, base.familia, size) > max - 2) {
-        size -= 1;
-      }
+      if (!texto) return;
+      // ancho a tamaño base → escala lineal: si a `base` ocupa W, a `size`
+      // ocupa W*size/base → el mayor size que cabe es base*max/W
+      const anchoBase = anchoConEstilo(el, texto, base);
+      if (anchoBase <= 0) return;
+      let size = Math.floor(base * (max - 2) / anchoBase);
+      if (size > base) size = base;        // nunca por encima del CSS
+      if (size < MINIMO_ETIQUETA) size = MINIMO_ETIQUETA;
       const px = size + "px";
       if (el.style.fontSize !== px) el.style.fontSize = px;   // solo si cambia
     };
 
-    /* NO se usa ResizeObserver: al cambiar la fuente cambia la ALTURA de la
-       etiqueta, eso vuelve a disparar el observador y Chrome registra
-       «ResizeObserver loop completed with undelivered notifications» (medido
-       en pestaña limpia:7 avisos). En su lugar: una medición tras el primer
-       layout (rAF), otra si cambian las fuentes del sistema, y UNA sola
-       escucha de resize para TODAS las etiquetas (sin guardar referencias:
-       se buscan por `data-ajustada`, así no hay fuga de memoria). */
     requestAnimationFrame(aplicar);
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(aplicar).catch(() => {});
     }
   }
 
-  /* Un SOLO oyente de resize para todas las etiquetas (se re-miden con
-     retardador; se buscan por `data-ajustada` para no acumular referencias). */
+  /* Un SOLO oyente de resize para todas las etiquetas: se re-miden con
+     retardador; se buscan por `data-ajustada` para no acumular referencias. */
   let reajustePendiente = false;
   window.addEventListener("resize", () => {
     if (reajustePendiente) return;
