@@ -320,6 +320,19 @@ bash tools/medir-ci.sh
   «p» y se oía «fero». Vigila con **`tools/auditar-recorte.py`** (sintetiza el
   vocabulario y compara umbrales; con0,5 % la pérdida es **0/473**). Si cambias
   `UMBRAL`, vuelve a pasarla.
+- **`values-night/themes.xml` NO fusiona el tema: lo SUSTITUYE**. Los
+  qualifiers de Android (`-night`, `-land`, `-v21`…) **no heredan** los `<item>`
+  de la variante base: si `values-night/themes.xml` define el mismo `<style>`,
+  Android usa **solo ese** y lo que esté en `values/themes.xml` desaparece.
+  Le pasó a la 0.3.13: el night de plantilla de Tauri (con `<!-- Customize your
+  theme here -->` y **cero** items) sobrescribía el `windowFullscreen` y, con
+  el móvil en **tema oscuro**, la barra de estado no se ocultaba («el notch no
+  se implementó, sigue igual»). Arreglo: **borrar** el `values-night/` si no
+  aporta nada (lo que quedó en la0.3.14) y, si algún día hace falta, repetir
+  TODOS los items. Detección: `diff values/themes.xml values-night/themes.xml`.
+  Segunda red de seguridad: `PantallaPlugin.completa()` **oculta la barra por
+  código** (`insetsController.hide(statusBars())`), así el resultado no depende
+  de que el tema acierte.
 - **Iconos**: `python3 tools/generar-iconos.py <png cuadrado>` genera los de
   Tauri **y** los web (favicon/192/512). Sin argumento dibuja el logo antiguo.
   El oficial ahora es el arcoíris de neurodiversidad.

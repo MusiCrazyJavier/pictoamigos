@@ -1,6 +1,11 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Base application theme. -->
     <style name="Theme.pictoamigos" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- OJO: NO existe values-night/themes.xml a propósito. Si algún día
+             se crea, Android la usará EN MODO OSCURADO y DEBE repetir el
+             <item> de fullscreen: la primera vez que se añadió, el night de
+             plantilla lo sobrescribía y con tema oscuro en el móvil la barra
+             de estado no se ocultaba (reportado en la 0.3.13). -->
         <!-- SECCIÓN: PANTALLA-COMPLETA — se OCULTA la barra de estado para que
              la app gane ese espacio (~30 px) y llegue al borde (petición del
              autor: «que se oculte el notch»). Dibujar BAJO el recorte en las

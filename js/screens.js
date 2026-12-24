@@ -544,14 +544,21 @@ window.Pantallas = (function () {
     raiz.className = "pantalla pantalla-frases";
     if (!frase) { raiz.textContent = "No hay frases. Añade en DATOS-FRASES."; return raiz; }
 
+    /* --- Imagen grande (pista visual de la frase) ---
+       SECCIÓN: LEYENDA-DENTRO-DE-LA-ESCENA (petición del autor, v0.3.14):
+       la leyenda «Frase X de Y» vive DENTRO del cuadro de la escena (arriba a
+       la izquierda, posicionada), no en una fila propia. Al dejar de ocupar
+       fila, los recuadros y los pictos SUBEN: medido en 844×390 los botones
+       se salían 19 px por debajo del borde, y en 390×844 se cortaba la línea
+       de ayuda (23 px). En las dos orientaciones ahora cabe TODO sin scroll. */
+    const zonaImagen = document.createElement("div");
+    zonaImagen.className = "zona-imagen";
+
     const contador = document.createElement("div");
     contador.className = "contador";
     contador.textContent = `Frase ${indice + 1} de ${frases.length}`;
-    raiz.appendChild(contador);
+    zonaImagen.appendChild(contador);
 
-    // --- Imagen grande (pista visual de la frase) ---
-    const zonaImagen = document.createElement("div");
-    zonaImagen.className = "zona-imagen";
     zonaImagen.appendChild(imagenEscena(frase));
     raiz.appendChild(zonaImagen);
 
