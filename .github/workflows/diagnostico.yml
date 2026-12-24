@@ -17,6 +17,8 @@ on:
 # no demuestra nada (medido: salía push=false por esto).
 permissions:
   contents: write
+  id-token: write
+  attestations: write
 
 jobs:
   permisos:
