@@ -19,11 +19,38 @@ niños con TEA. Español, gratuita, sin anuncios **para siempre**.
 | **No borrar pictogramas** | Si una palabra sobra de una lista, se quita de la lista; el picto **sigue en el catálogo** (búsqueda y `idDe`). |
 | Versión beta | Mientras dure, la versión es `0.x` (pasó de alpha a beta el24/12/2026). La `1.0.0` será el primer release maduro. |
 
+### Preferencia de arquitectura: RUST PRIMERO
+
+El autor prefiere que **se trabaje mayormente en Rust**. Al añadir algo, en
+este orden:
+
+1. **Lógica pura** (reglas de un juego, selección, recuento, validación,
+   datos, comparación) → en el crate **`logica/`**, con sus tests. En JS se
+   queda **solo** el pintado y los eventos (DOM).
+2. **Web**: `logica/` se compila a **WASM** (`js/wasm/`, commiteado y con su
+   sello `?v=`); es el MISMO código que corre en la app.
+3. **App**: lo que toca el sistema (voz, impresión, pantalla, ficheros) →
+   **comando Tauri** en `src-tauri/` (o plugin Kotlin para Android). Nada de
+   lógica de negocio escondida en el JS de una pantalla.
+4. **Al cambiar Rust**: regenera oro y wasm
+   (`node tools/datos-json.mjs && node tools/paridad.mjs && cargo test
+   --manifest-path logica/Cargo.toml && bash tools/build-wasm.sh`) y commitea
+   `js/wasm/`, o el job `logica` de la CI falla.
+
+**Excepción razonable**: lo que va pegado al DOM (transiciones, animación de
+un giro, pintar una rejilla) puede quedarse en JS — pero las REGLAS (¿ha
+ganado?, ¿es pareja?, ¿está completo?) en Rust. **Estado actual**: los juegos
+nuevos (Memorama, Puzzle, Letras) tienen sus reglas todavía en JS por
+rapidez; moverlas a `logica/` es un **pendiente**.
+
 ---
 
 ## 2. Idioma: español de México
 
-La app está **en español de México**. La voz es `es_MX-claude-high` (Piper).
+La app está **en español de México**. **La voz es el modelo LOCAL KittenTTS**
+(empaquetado en la app, Fase E3). Piper (`es_MX-claude-high`) solo se usaba
+ANTES para generar los MP3: `js/data/sonidos.js` está **vacío desde la E3** y
+`tools/generar-audios.py` queda **dormido** (ver sección 5).
 
 - **NO** se usan `os`, `vosotros`, `vuestro` → el plural de tú es **`ustedes`**.
 - Tercera persona del plural → **`ellos`**.
@@ -41,7 +68,8 @@ La app está **en español de México**. La voz es `es_MX-claude-high` (Piper).
 
 | Fichero | Quién lo escribe |
 |---|---|
-| `src-tauri/tauri.conf.json` | a mano, al subir versión |
+| `src-tauri/tauri.conf.json` (versión + sello `index.html?v=`) | a mano, al subir versión |
+| `src-tauri/Cargo.toml` | a mano, al subir versión (es uno de los «4 sitios») |
 | `js/data/version.js` (`window.__VERSION__`) | lo reescribe `tools/picto-tools/src/bin/preparar-dist.rs` al compilar |
 | `src-tauri/src/lib.rs` (build-stamp) | lo escribe `preparar-dist` → **revertirlo antes de commitear** para no ensuciar el diff |
 
@@ -93,9 +121,10 @@ ahora» NO funciona**, aunque `latest.json` ya diga la versión nueva:
    `minisign -Vm <instalador> -x … -P <token>` → *«Signature … verified»*.
    Eso es EXACTAMENTE lo que hará la app al pulsar el botón.
 
-**Dos CI del mismo workflow corriendo a la vez se pisan** (no hay
-`concurrency:`): antes de empujar un cambio, mira `gh run list` y espera a
-que termine la anterior si va a tocar el release.
+**Dos CI del mismo workflow corriendo a la vez se pisan**: las serializa el
+`concurrency: pictoamigos-build` del workflow (sin `cancel-in-progress`), pero
+**antes de empujar un cambio mira `gh run list`** y espera a que termine la
+anterior si va a tocar el release.
 
 ---
 
@@ -105,7 +134,8 @@ que termine la anterior si va a tocar el release.
 index.html            carga de scripts en orden
 js/main.js            arranque, navegación, ctx.irA(pantalla, datos)
 js/screens.js         TODAS las pantallas (home, nivel, frases, catalogo,
-                      pizarra, imprimir, agendas, emociones, ajustes, creditos)
+                      pizarra, imprimir, agendas, emociones, ajustes, creditos,
+                      herramientas, memorama, puzzle, letras)
 js/contenido.js       niveles, vocabulario(), idDe(), buscar(), SIN_PICTO,
                       y además MODO (alumno/docente) y DENSIDAD de tarjetas
                       (las3 preferencias que viven en localStorage)
@@ -120,7 +150,7 @@ css/styles.css        todo el CSS, con secciones A)…N) comentadas
 logica/                puerto a Rust de la lógica PURA (Fase R1): niveles,
                        buscador y comparador de voz. Se testea contra un oro
                        generado por tools/paridad.mjs con el JS real; la web
-                       lo consumirá como WASM (pendiente). Además, Fase R4:
+                       LO CONSUME ya como WASM (`js/wasm/`, commiteado). Además, Fase R4:
                        `voz.rs` decide qué MP3 toca y trocea las frases.
 wasm/ + js/wasm/       puente wasm-bindgen y su build commiteado (R1 y R4).
 tools/picto-tools/     herramientas en RUST (Fase R3): preparar-dist y
@@ -158,9 +188,10 @@ python3 -c "s=open('css/styles.css',encoding='utf-8').read(); print(s.count('{')
 # Empaqueta para la web / escribe version.js y el build-stamp
 cargo run --release --manifest-path tools/picto-tools/Cargo.toml --bin preparar-dist -- --nivel basico
 
-# Audios (Piper es_MX-claude-high; --solo NO reescribe sonidos.js)
-python3 tools/generar-audios.py --listar-voces
-python3 tools/generar-audios.py --solo "ustedes"      # y añadir la entrada a mano
+# Audios — DORMIDO desde la E3: la app habla con KittenTTS (modelo local) y
+# sonidos.js está vacío. Solo si se decide volver a MP3 pregrabados.
+#   python3 tools/generar-audios.py --listar-voces
+#   python3 tools/generar-audios.py --solo "ustedes"   # y la entrada a mano
 
 # Assets del release (renombrar/subir; --probar solo pinta)
 bash tools/publicar-instaladores.sh --probar
@@ -207,7 +238,7 @@ bash tools/medir-ci.sh
 | Minutos de Actions | **gratis e ilimitado** (repo público) | nada que vigilar |
 | Trabajos concurrentes | 20 (5 macOS) | matriz con `max-parallel: 1` y `concurrency: pictoamigos-build` en el workflow → **una build a la vez**, la otra espera |
 | Duración | 6 h por job · 35 días por run | builds de ~40 min |
-| **Artefactos** | **500 MB** (plan Free) | retención de **1 día** (instaladores) y 7 (APK). A14 días acumulábamos **140 GB** vivos → limpiado con `gh api -X DELETE repos/…/actions/artifacts/<id>` (175 borrados el19/12); medir con `tools/medir-ci.sh` |
+| **Artefactos** | **500 MB** (plan Free) | retención de **1 día** (instaladores) y 7 (APK). A14 días acumulábamos **140 GB** vivos → limpiado con `gh api -X DELETE repos/…/actions/artifacts/<id>` (175 borrados el19/12); medir con `tools/medir-ci.sh` (revisarlo de vez en cuando: el24/12/2026 había **60 GB** vivos y se borraron49 GB — los de antes de que existiera la retención) |
 | Assets de release | **sin límite total** (2 GiB por fichero, 1000 por release) | ~15 GB en 11 releases: sin problema |
 | API con el token | 1.000 peticiones/hora | `publicar-instaladores.sh` hace ~30 llamadas por build |
 | CodeQL · Dependabot · Secret scanning | activados | avisos: `gh api repos/…/code-scanning/alerts?state=open` (o la pestaña Security) |
@@ -229,14 +260,23 @@ bash tools/medir-ci.sh
 
 ## 6. Cómo verificar (no dar nada por bueno sin medirlo)
 
-1. **Mide en el navegador**, no supongas. `tools.browse.emulate` con viewport
-   de móvil (`390×844`) y apaisado (`844×390`); las pantallas tienen que
+1. **Mide en el navegador**, no supongas. Si el navegador de `browse` está
+   conectado: `tools.browse.emulate({ tab, viewport: { width, height } })`
+   con móvil (`390×844`) y apaisado (`844×390`); las pantallas tienen que
    caber sin doble scroll.
-2. **Capturas**: `tools.browse.screenshot` con `selector` (fuerza el repintado;
-   la captura de viewport puede salir con la pantalla de carga).
-3. **Consola limpia**: `tools.browse.console({action:"start"|"read"})` →
-   `errorsOnly: true` → **0 errores**.
+   **Si NO está conectado** (`browse.status()` lo dice): andamio con un
+   `iframe` del tamaño exacto servido por `python3 -m http.server 8138` y
+   medir con `tools.browser.evaluate`/`frames` (así se midió la maqueta de
+   los juegos). Borrar el andamio antes de commitear.
+2. **Capturas**: `tools.browse.screenshot({ tab, selector })` (fuerza el
+   repintado) — ojo: las capturas pueden salir ANTES de que termine de pintar
+   un `background-image`; con esperar1–6 s se ve el estado real.
+3. **Consola limpia**: `tools.browse.console({ action: "start"|"read", tab,
+   errorsOnly: true })` → **0 errores**.
 4. Comprueba ids con `Contenido.idDe("palabra")` + `fetch` con `HTTP 200`.
+5. Las pruebas de los juegos se hacen **jugando**: clic real en el tablero y
+   comprobar la clase resultante (`.elegida`, `.acertada`, `.pareja`), no solo
+   que el elemento exista.
 
 ---
 
