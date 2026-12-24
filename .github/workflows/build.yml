@@ -105,7 +105,7 @@ jobs:
           echo "versión: $VER"
           echo "ver=$VER"      >> "$GITHUB_OUTPUT"
           echo "tag=v-app-v${VER}" >> "$GITHUB_OUTPUT"
-          echo "nombre=PictoAmigos v${VER} (alpha)" >> "$GITHUB_OUTPUT"
+          echo "nombre=PictoAmigos v${VER} (beta)" >> "$GITHUB_OUTPUT"
 
       - name: Compilar e empaquetar
         uses: tauri-apps/tauri-action@v0
@@ -121,12 +121,12 @@ jobs:
           tagName: ${{ steps.version.outputs.tag }}
           releaseName: ${{ steps.version.outputs.nombre }}
           releaseBody: |
-            **ESTADO: ALPHA** — versión de prueba, aún inestable.
+            **ESTADO: BETA** — versión en pruebas; si algo falla, dínoslo en un issue.
 
             App de pictogramas con voz para niños con TEA (pictogramas ARASAAC,
             licencia CC BY-NC-SA; código GPL-3.0-or-later).
 
-            **Versionado:** mientras esté en alpha la versión es0.x; la1.0.0 será
+            **Versionado:** mientras esté en beta la versión es0.x; la1.0.0 será
             el primer release maduro y estable.
 
             Versión actual: el instalador lleva dentro TODO el contenido, para que
@@ -138,7 +138,7 @@ jobs:
             como «`psicomotricidad» y la hora 23:15 como «23:!5h»). Nivel de
             contenido (Básico/Medio/Avanzado) configurable en Ajustes.
 
-            Conocido en alpha:
+            Conocido en beta:
             - El micrófono funciona en el NAVEGADOR/PWA y en la app de escritorio
               (desde la0.1.4).
             - La voz se genera con Piper TTS (es_MX-claude-high).
