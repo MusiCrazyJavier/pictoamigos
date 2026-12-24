@@ -425,6 +425,17 @@
        (el calentamiento de audio va con setTimeout y podría llegar antes). */
     await Contenido.iniciar();
 
+    /* ======================================================================
+       SECCIÓN: PANTALLA-ANDROID — que la app pueda dibujar BAJO el recorte
+       (notch/cámara) en las dos orientaciones. Solo en Android: en escritorio
+       el plugin no existe y la llamada rechazaría. Ver PantallaPlugin.kt.
+       ==================================================================== */
+    if (window.__TAURI_INTERNALS__ && window.Voz && Voz.movil) {
+      window.__TAURI_INTERNALS__.invoke("plugin:pantalla|completa")
+        .then(() => window.Diag && Diag("pantalla: recorte permitido"))
+        .catch((e) => window.Diag && Diag("pantalla: " + (e && e.message)));
+    }
+
     /* SECCIÓN: PRECARGA-VOZ — se dispara YA, con la pantalla de carga
        todavía visible, y `iniciarCarga()` espera su promesa antes de
        esconderse. El motor se prepara en Rust (app) o en el worker (web). */

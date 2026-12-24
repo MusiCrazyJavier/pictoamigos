@@ -8,12 +8,22 @@ fn main() {
     // permisos para `plugin:imprimir|pdf` y lo RECHAZARÍA en runtime.
     // `commands` genera allow-pdf/deny-pdf y el default permite todos los
     // comandos de la lista (→ imprimir:default, que va en capabilities).
-    let atributos = tauri_build::Attributes::new().plugin(
-        "imprimir",
-        tauri_build::InlinedPlugin::new()
-            .commands(&["pdf"])
-            .default_permission(tauri_build::DefaultPermissionRule::AllowAllCommands),
-    );
+    let atributos = tauri_build::Attributes::new()
+        .plugin(
+            "imprimir",
+            tauri_build::InlinedPlugin::new()
+                .commands(&["pdf"])
+                .default_permission(tauri_build::DefaultPermissionRule::AllowAllCommands),
+        )
+        .plugin(
+            // SECCIÓN: PANTALLA-ANDROID — dibujar bajo el recorte (ver
+            // PantallaPlugin.kt). Sin declararlo aquí, el ACL rechaza el
+            // comando en RUNTIME (no al compilar).
+            "pantalla",
+            tauri_build::InlinedPlugin::new()
+                .commands(&["completa"])
+                .default_permission(tauri_build::DefaultPermissionRule::AllowAllCommands),
+        );
     tauri_build::try_build(atributos).expect("failed to run tauri-build");
 
     /* SECCIÓN: BUILD-CLANG-RT (Fase E1b) — arreglo de pykeio/ort#681.

@@ -17,6 +17,10 @@
 -keep class app.tauri.plugin.** { *; }
 
 # El plugin y sus argumentos (parseArgs los instancia por reflexión).
+# SECCIÓN: PANTALLA-ANDROID — R8 la borraría por reflexión (el fallo solo
+# saldría en el teléfono, no al compilar)
+-keep class com.franciscojavier.pictoamigos.PantallaPlugin { *; }
+
 -keep class com.franciscojavier.pictoamigos.ImprimirPlugin {
     public <init>(android.app.Activity);
     public <methods>;

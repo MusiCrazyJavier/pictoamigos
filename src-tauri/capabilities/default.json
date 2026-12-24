@@ -1,13 +1,16 @@
 {
   "identifier": "default",
   "description": "Permisos de la ventana principal. APIs nativas: el micrófono (lo gestiona el WebView) y opener (enlaces externos: el gatito de GitHub y «Actualizar ahora»).",
-  "windows": ["main"],
+  "windows": [
+    "main"
+  ],
   "permissions": [
     "core:default",
     "opener:default",
     "opener:allow-open-path",
     "dialog:default",
     "fs:allow-write-file",
-    "imprimir:default"
+    "imprimir:default",
+    "pantalla:default"
   ]
 }

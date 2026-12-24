@@ -83,6 +83,16 @@ pub fn run() {
                         "com.franciscojavier.pictoamigos",
                         "ImprimirPlugin",
                     )?;
+                    // SECCIÓN: PANTALLA-ANDROID — recorte/notch (PantallaPlugin).
+                    // OJO: cada llamada necesita SU `#[cfg]`: el atributo solo
+                    // cubre la sentencia que tiene debajo, y sin él este crate
+                    // no compila en escritorio (`register_android_plugin` solo
+                    // existe en Android).
+                    #[cfg(target_os = "android")]
+                    api.register_android_plugin(
+                        "com.franciscojavier.pictoamigos",
+                        "PantallaPlugin",
+                    )?;
                     // En escritorio no se usa (el plugin es de Android):
                     // se toma prestado para no dejar el aviso de variable
                     // sin usar.
