@@ -9,12 +9,17 @@
 # el corte (onset −30 ms) se tragaba55 ms de la explosión de la «p».
 #
 # Métrica por palabra:
-#   inicio_real  primer tramo de2,5 ms por encima del0,5 % del pico (aquí
-#                empieza lo audible)
-#   inicio(u)    lo que detecta el algoritmo con el umbral `u` (los umbrales
-#                que se han usado:5 % = viejo,1 % = actual)
-#   pérdida(u)   cuántos ms de habla se cortarían = inicio_real − (inicio(u) −
-#                margen de30 ms); si sale negativo, no se toca nada
+#   inicio_real  primer tramo de2,5 ms por encima del0,05 % del pico (aquí
+#                empieza lo audible). OJO: tiene que ser MÁS SENSIBLE que el
+#                umbral que se evalúa; si se usa el mismo, la auditoría es
+#                CIRCULAR y siempre dice «0 pérdidas» (así decía antes).
+#                Ancla: el ruido del silencio inicial mide máx0,0039 % del
+#                pico → el0,05 % está13× por encima y el0,1 %25×.
+#   inicio(u)    lo que detecta el algoritmo con el umbral `u` (umbrales
+#                probados:5 % y1 % = viejos,0,1 % = vigente)
+#   pérdida(u)   (inicio(u) −30 ms de margen) − inicio_real: cuántos ms de
+#                habla se cortarían. Si sale negativo, el corte empieza ANTES
+#                de la habla (sobra colchón) y no se toca nada.
 #
 # Uso:
 #   uv run --with onnxruntime python3 tools/auditar-recorte.py            # vocabulario
@@ -36,9 +41,9 @@ RAIZ = pathlib.Path(__file__).resolve().parent.parent
 HZ = 24_000
 VENTANA = 60                     #2,5 ms — igual que voz.rs
 MARGEN_MS = 30                   # MARGEN de voz.rs
-ACTUAL = 0.01                    # UMBRAL vigente en voz.rs
-VIEJO = 0.05                     # el que se comía la «p»
-UMBRALES = (0.05, 0.02, 0.01, 0.005, 0.002)
+ACTUAL = 0.0005                   # UMBRAL vigente en voz.rs (v0.3.15)
+VIEJO = 0.05                      # el que se comía la «p»
+UMBRALES = (0.05, 0.02, 0.01, 0.005, 0.002, 0.001, 0.0005)
 
 
 def cargar_fonemas():
@@ -92,10 +97,12 @@ def envolvente(w):
 
 
 def inicio_real(e):
+    """Dónde empieza la habla audible:0,05 % del pico (MÁS sensible que
+    cualquier umbral evaluado, para que la medida no sea circular)."""
     pico = e.max()
     if pico <= 0:
         return None
-    u = max(1e-4, pico * 0.005)
+    u = max(1e-5, pico * 0.0005)
     for i in range(len(e) - 1):
         if e[i] > u and e[i + 1] > u:
             return i * 2.5
@@ -156,7 +163,6 @@ def main():
             continue
         fila = [p, real]
         perd = {}
-        onsets[u] if False else None
         for u in UMBRALES:
             ini = inicio_con_umbral(e, u)
             if ini is not None:

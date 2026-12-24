@@ -40,15 +40,27 @@ const FILAS_ESTILO: usize = 510;
 const ESTILO_DIM: usize = 256;
 /// Ventana de medición de energía:2,5 ms (60 muestras a24 kHz).
 const VENTANA: usize = HZ * 25 / 1000;
-/// Umbral de «aquí empieza el habla». Medido con `tools/auditar-recorte.py`
-/// sobre las473 palabras del vocabulario:
+/// Umbral de «aquí empieza la habla». Medido con `tools/auditar-recorte.py`
+/// sobre las473 palabras del vocabulario. OJO con la medida: el patrón de
+/// «habla audible» tiene que ser MÁS SENSIBLE que el umbral que se evalúa,
+/// o la auditoría es circular y siempre dice «0 palabras» (así pasó: con el
+/// patrón en0,5 % —el mismo que se evaluaba— el resumen decía0).
+/// Patrón actual:0,05 % del pico, que está13× por encima del ruido del
+/// silencio inicial del modelo (medido: máx0,0039 %).
 ///   ·5 % (lo viejo): se perdía el arranque en143 palabras (30 %), hasta
-///    170 ms — y los peores eran las «f» (fuerte170, fuego165, fruta165),
+///     170 ms — y los peores eran las «f» (fuerte170, fuego165, fruta165),
 ///     porque la «f» es fricativa y arranca despacio. «perro» perdía55 ms de
 ///     la explosión de la «p» → se oía «fero».
-///   ·0,5 %: **0 palabras** con pérdida, y el recorte sigue funcionando
-///     (onset mediano327 ms; el silencio inicial del modelo es ~330 ms).
-const UMBRAL: f32 = 0.005;
+///   ·0,5 %: dañaba20 palabras (4,2 %), hasta57,5 ms — «su» se perdía47,5 ms
+///     de su /s/ y sonaba igual que «tú» (reportado por el autor).
+///   ·0,1 %: todavía dañaba94 palabras (19,9 %), hasta90 ms («él»): el arranque
+///     de las vocales es muy tranquilo y ese umbral se lo comía.
+///   ·0,05 % (= el patrón): **0 palabras** por construcción, y sigue13× por
+///     encima del ruido del silencio (máx0,0039 %) → sigue recortando el
+///     silencio, pero sin tocar ni un ms de habla. Al bajar el umbral el corte
+///     se hace ANTES: se quita MÁS silencio inicial (el habla llega antes) y se
+///     conserva el arranque completo.
+const UMBRAL: f32 = 0.0005;
 /// Respiro que se conserva antes y después del habla:30 ms.
 const MARGEN: usize = HZ * 3 / 100;
 /// Nivel de voz: media objetivo en dBFS. Medido con ffmpeg sobre los MP3 de

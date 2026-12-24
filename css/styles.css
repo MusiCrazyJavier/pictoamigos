@@ -796,6 +796,150 @@ button { font-family: inherit; }
    baja de tamaño en consecuencia. */
 .pantalla-frases > .zona-imagen { margin: 3px; }
 
+/* ============ SECCIÓN: ZONA-JUEGOS (HOME) ============
+   Área especial en la pantalla de inicio (petición del autor, v0.3.15: «en lo
+   que salgan más minijuegos y le ponemos un área especial»). Va DEBAJO de los
+   niveles, con título propio y fondo distinto: no es una tarjeta más, es una
+   SECCIÓN (ahí cabrán más juegos). El borde va punteado para que se lea como
+   «zona», no como contenido del niño. */
+.zona-juegos {
+  max-width: 900px;
+  margin: 22px auto 0;
+  padding: 14px 14px 16px;
+  background: #FFF9EC;
+  border: 2px dashed #EFD79B;
+  border-radius: var(--radio-tarjeta);
+}
+.titulo-zona-juegos {
+  margin: 0 0 10px;
+  font-size: 17px;
+  font-weight: 800;
+  color: #8A6A1F;
+}
+.rejilla-juegos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+  gap: var(--gap);
+}
+
+/* ============ SECCIÓN: MEMORAMA (juego de pares) ============
+   Cartas boca abajo que se giran en3D de dos en dos. Medir en el navegador:
+   la rejilla usa `--cols` (3 o4) que pinta el JS según los pares. */
+.pantalla-memorama {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.opciones-memorama {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+.fila-opcion-memorama {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 230px;
+}
+.fila-opcion-memorama .segmentos { flex: 1 1 auto; }
+.etiqueta-opcion {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--tinta-suave);
+  white-space: nowrap;
+}
+/* El selector de tema (crearSelector) es una fila de Ajustes: aquí se le da
+   ancho propio o se colapsaría a una línea entera. */
+.opciones-memorama > .fila-ajuste {
+  flex: 1 1 230px;
+  width: auto;
+  margin: 0;
+}
+.rejilla-memorama {
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+  max-width: 900px;
+  margin-inline: auto;
+}
+/* Apaisado (móvil/tablet horizontal): el ancho es enorme y con4 columnas las
+   cartas se disparaban (medido:188×204 y el tablero418 px en390 de alto).
+   Aquí manda --cols-ap, que pinta el JS: una fila si cabe. */
+@media (orientation: landscape) and (max-height: 640px) {
+  .rejilla-memorama {
+    grid-template-columns: repeat(var(--cols-ap, 8), minmax(0, 1fr));
+  }
+}
+.carta-memorama {
+  position: relative;
+  aspect-ratio: 0.92;          /* la misma proporción que las tarjetas */
+  min-height: 84px;            /* red de seguridad si el navegador no hace aspect-ratio */
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  perspective: 700px;          /* la perspectiva va en el PADRE del que gira */
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.carta-memorama:focus-visible {
+  outline: 3px solid var(--primaria);
+  outline-offset: 2px;
+}
+/* El giro lo hace CADA CARA (no un envoltorio): la perspectiva está en el
+   botón, que es el padre de las caras, así que cada una gira en su sitio y
+   `backface-visibility` esconde la que está dando la espalda. */
+.cara {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 6px;
+  border-radius: 18px;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transition: transform .4s ease;
+}
+.cara-frente {
+  background: var(--superficie);
+  border: 3px solid #C9D4E3;
+  transform: rotateY(180deg);
+}
+.cara-atras {
+  background: linear-gradient(155deg, #5A87F2, #2F55C9);
+  border: 3px solid #2A4BAB;
+}
+/* Carta descubierta: la cara da la vuelta y la otra se va por detrás */
+.carta-memorama.boca-arriba .cara-frente { transform: rotateY(0deg); }
+.carta-memorama.boca-arriba .cara-atras { transform: rotateY(180deg); }
+.cara-atras::after {
+  content: "?";
+  font-size: clamp(24px, 6vw, 40px);
+  font-weight: 800;
+  color: rgba(255, 255, 255, .9);
+}
+.cara .pictograma { max-width: 92%; max-height: 62%; object-fit: contain; }
+.cara .etiqueta {
+  font-size: clamp(11px, 2.6vw, 15px);
+  font-weight: 800;
+  line-height: 1.05;
+  max-height: 2.1em;
+  overflow: hidden;
+  text-align: center;
+}
+/*acierto: la pareja se queda boca arriba y en verde tenue (mismo verde que
+   los huecos acertados de Formar Frases) */
+.carta-memorama.pareja .cara-frente {
+  border-color: #A6D9B6;
+  background: #F1FAF4;
+}
+
 .huecos {
   display: flex;
   flex-wrap: wrap;

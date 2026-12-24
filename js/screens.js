@@ -158,6 +158,29 @@ window.Pantallas = (function () {
     rejilla.className = "rejilla-niveles";
     raiz.appendChild(rejilla);
 
+    /* ======================================================================
+       SECCIÓN: ZONA-JUEGOS — área especial en el HOME (petición del autor,
+       v0.3.15): «por ahora en Home, en lo que salgan más minijuegos, y le
+       ponemos un área especial». Va DEBAJO de los niveles y FUERA de
+       .rejilla-niveles para que el repintado del filtro (fila Campos
+       Formativos) no la borre. De momento hay un juego: MEMORAMA.
+       ==================================================================== */
+    const zonaJuegos = document.createElement("div");
+    zonaJuegos.className = "zona-juegos";
+
+    const tituloJuegos = document.createElement("p");
+    tituloJuegos.className = "titulo-zona-juegos";
+    tituloJuegos.textContent = "Juegos";
+
+    const rejillaJuegos = document.createElement("div");
+    rejillaJuegos.className = "rejilla-juegos";
+    rejillaJuegos.appendChild(UI.tarjetaNivel(
+      { nombre: "Memorama", icono: "jugar", color: "#FFF3D6" },
+      () => ctx.irA("memorama", {})));
+
+    zonaJuegos.append(tituloJuegos, rejillaJuegos);
+    raiz.appendChild(zonaJuegos);
+
     /* Todo el montaje de tarjetas vive aquí dentro para poder REPINTARLO
        cuando se cambia el filtro (los botones de arriba). */
     function pintarRejilla() {
@@ -3574,6 +3597,210 @@ window.Pantallas = (function () {
   }
 
 
+  /* ==========================================================================
+     SECCIÓN: MEMORAMA — juego de pares (petición del autor, v0.3.15)
+     ---------------------------------------------------------------------------
+     Qué hace: cartas boca abajo con pictogramas; se dan la vuelta de dos en
+     dos y hay que encontrar los pares. Se elige el NÚMERO DE PARES y el TEMA
+     (o «Todo aleatorio») con el mismo estilo de selector que usa Ajustes; lo
+     que sale en cada carta es SIEMPRE aleatorio.
+     Dónde vive: tarjeta en la zona «Juegos» del HOME (SECCIÓN: ZONA-JUEGOS).
+     Trampas evitadas (medidas, no intuidas):
+       · Los valores de `crearSegmentos` van como CADENA: la función compara
+         contra `dataset.valor`, que siempre es string; con números no quedaba
+         ninguno seleccionado tras tocar.
+       · Al girar una carta se cambia la CLASE del nodo existente (no se
+         reconstruye): si se recrea el nodo, la transición3D no se anima y la
+         carta «aparece» ya dada vuelta.
+       · El `setTimeout` de los fallos comprueba `tablero.isConnected`: si el
+         niño sale de la pantalla, no se toca un tablero ya desechado.
+       · Solo cartas con pictograma real (`idDe`): si una palabra no tiene
+         imagen, la tarjeta se quedaría en el respaldo de texto.
+     ======================================================================== */
+  function memorama(ctx) {
+    const raiz = document.createElement("section");
+    raiz.className = "pantalla pantalla-memorama";
+
+    /* Opciones recordadas entre visitas (viven en ctx.estado, como fraseIdx). */
+    const op = ctx.estado.memorama ||
+      (ctx.estado.memorama = { pares: "4", tema: "" });
+
+    let cartas = [];            // [{palabra, id, bocaArriba, emparejada}]
+    let seleccion = [];         // posiciones boca arriba sin emparejar
+    let bloqueado = false;      // esperando a que se tapen las fallidas
+    let paresJugados = 0;
+    let aciertos = 0;
+
+    /* ------------------------- barra de opciones ------------------------- */
+    const barra = document.createElement("div");
+    barra.className = "opciones-memorama";
+
+    const filaPares = document.createElement("div");
+    filaPares.className = "fila-opcion-memorama";
+    const txtPares = document.createElement("span");
+    txtPares.className = "etiqueta-opcion";
+    txtPares.textContent = "Pares";
+    filaPares.append(txtPares, crearSegmentos(
+      [["3", "3"], ["4", "4"], ["6", "6"], ["8", "8"]],
+      op.pares,
+      (v) => { op.pares = v; repartir(); }
+    ));
+    barra.appendChild(filaPares);
+
+    const temas = listaNiveles().filter(n => (n.palabras || []).length >= 3);
+    barra.appendChild(crearSelector(
+      "Tema",
+      [["", "Todo aleatorio"]].concat(temas.map(n => [n.id, n.nombre])),
+      op.tema || "",
+      (v) => { op.tema = v; repartir(); }
+    ));
+    raiz.appendChild(barra);
+
+    /* ------------------------------ tablero ------------------------------ */
+    const tablero = document.createElement("div");
+    tablero.className = "rejilla-memorama";
+    raiz.appendChild(tablero);
+
+    const acciones = document.createElement("div");
+    acciones.className = "acciones";
+    acciones.appendChild(UI.boton("Barajar", "boton-secundario", () => repartir()));
+    raiz.appendChild(acciones);
+
+    /* ---------------------------- partida ------------------------------- */
+    /** Palabras disponibles: de un tema concreto o de todo lo visible. */
+    function palabrasDisponibles(temaId) {
+      const todos = listaNiveles();
+      const fuentes = temaId
+        ? todos.filter(n => n.id === temaId)
+        : todos;
+      const vistas = new Set();
+      const salida = [];
+      fuentes.forEach(n => (n.palabras || []).forEach(p => {
+        const k = String(p || "").trim();
+        if (!k || vistas.has(k) || !idDe(k)) return;   // sin repetir y con picto
+        vistas.add(k);
+        salida.push(k);
+      }));
+      return salida;
+    }
+
+    function repartir() {
+      raiz.classList.remove("con-celebracion");
+      bloqueado = false;
+      seleccion = [];
+      aciertos = 0;
+
+      const disponibles = palabrasDisponibles(op.tema);
+      paresJugados = Math.min(Number(op.pares) || 4, disponibles.length);
+      if (paresJugados < Number(op.pares)) {
+        UI.mostrarAviso("Aquí solo hay " + paresJugados +
+          " pictogramas; se juega con " + paresJugados + " pares");
+      }
+      const elegidas = UI.barajar(disponibles).slice(0, paresJugados);
+      cartas = UI.barajar(elegidas.flatMap(p => [p, p])).map(p => ({
+        palabra: p, id: idDe(p), bocaArriba: false, emparejada: false
+      }));
+      pintar();
+    }
+
+    function pintar() {
+      tablero.innerHTML = "";
+      const n = cartas.length;
+      /* Columnas por ORIENTACIÓN (las pinta el JS; la media query de
+         apaisado usa --cols-ap). Medido en390×844:3/4 columnas dejan cartas
+         de82×89 y TODO cabe sin scroll. En844×390 con las mismas4 columnas la
+         carta salía188×204 y el tablero medía418 px en una pantalla de390
+         (259 px fuera del borde): en apaisado va una FILA si cabe —
+         8 cartas →89×97,12 →56×61 — y solo se parte en dos si son16. */
+      tablero.style.setProperty("--cols", n <= 6 ? "3" : "4");
+      tablero.style.setProperty("--cols-ap", String(n <= 12 ? n : Math.ceil(n / 2)));
+      cartas.forEach((c, i) => tablero.appendChild(carta(c, i)));
+    }
+
+    function clasesDe(c) {
+      return "carta-memorama" +
+        (c.bocaArriba || c.emparejada ? " boca-arriba" : "") +
+        (c.emparejada ? " pareja" : "");
+    }
+
+    function repintarCarta(i) {
+      const el = tablero.children[i];         // MISMO nodo: así se anima el giro
+      if (!el) return;
+      const c = cartas[i];
+      el.className = clasesDe(c);
+      el.setAttribute("aria-label",
+        (c.bocaArriba || c.emparejada) ? c.palabra : "Carta boca abajo");
+    }
+
+    function carta(c, i) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = clasesDe(c);
+      b.dataset.pos = String(i);
+      b.setAttribute("aria-label",
+        (c.bocaArriba || c.emparejada) ? c.palabra : "Carta boca abajo");
+
+      const frente = document.createElement("span");
+      frente.className = "cara cara-frente";
+      frente.appendChild(UI.imagenPicto(c.id, c.palabra, 300));
+      const etiqueta = document.createElement("span");
+      etiqueta.className = "etiqueta";
+      etiqueta.textContent = c.palabra;
+      frente.appendChild(etiqueta);
+
+      const atras = document.createElement("span");
+      atras.className = "cara cara-atras";
+      atras.setAttribute("aria-hidden", "true");
+
+      b.append(frente, atras);
+      b.addEventListener("click", () => tocar(i));
+      return b;
+    }
+
+    function tocar(i) {
+      if (bloqueado) return;
+      const c = cartas[i];
+      if (!c || c.emparejada || c.bocaArriba) return;
+
+      c.bocaArriba = true;
+      seleccion.push(i);
+      repintarCarta(i);
+      Voz.hablar(c.palabra);                  // suena la palabra al descubrirla
+      UI.anunciar(c.palabra);
+      if (seleccion.length < 2) return;
+
+      const a = seleccion[0];
+      const b = seleccion[1];
+      seleccion = [];
+
+      if (cartas[a].palabra === cartas[b].palabra) {
+        cartas[a].emparejada = cartas[b].emparejada = true;
+        repintarCarta(a);
+        repintarCarta(b);
+        aciertos++;
+        if (aciertos >= paresJugados) {
+          UI.felicitar(raiz, "¡Muy bien! Encontraste todos los pares");
+          Voz.hablar("¡Muy bien!");
+          UI.anunciar("¡Muy bien! Encontraste todos los pares");
+        }
+        return;
+      }
+
+      bloqueado = true;                        // fallo: se tapan tras un momento
+      setTimeout(() => {
+        if (!tablero.isConnected) { bloqueado = false; return; }
+        cartas[a].bocaArriba = false;
+        cartas[b].bocaArriba = false;
+        repintarCarta(a);
+        repintarCarta(b);
+        bloqueado = false;
+      }, 900);
+    }
+
+    repartir();
+    return raiz;
+  }
+
   return { home, nivel, frases, catalogo, pizarra, imprimir, ajustes, creditos,
-           herramientas, agendas, emociones };
+           herramientas, agendas, emociones, memorama };
 })();

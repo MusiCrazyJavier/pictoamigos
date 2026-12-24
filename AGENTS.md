@@ -318,8 +318,23 @@ bash tools/medir-ci.sh
   arranque en **143 de473 palabras** (hasta170 ms) y los peores eran las «f»
   (fricativas, arrancan despacio): «perro» perdía55 ms de la explosión de la
   «p» y se oía «fero». Vigila con **`tools/auditar-recorte.py`** (sintetiza el
-  vocabulario y compara umbrales; con0,5 % la pérdida es **0/473**). Si cambias
-  `UMBRAL`, vuelve a pasarla.
+  vocabulario y compara umbrales).
+  **OJO: la propia auditoría puede mentir si es circular.** El patrón «habla
+  audible» (`inicio_real`) tiene que ser MÁS SENSIBLE que el umbral que se
+  evalúa; mientras usaba el mismo0,5 % que evaluaba, el resumen decía «0
+  pérdidas» **por construcción** (así estuvo escrito en AGENTS). Corregido el
+  patrón a **0,05 %** (medido: el ruido del silencio inicial es máx0,0039 %
+  del pico → ese patrón está13× por encima y sigue siendo señal):
+    ·0,5 % dañaba **20/473** (hasta57,5 ms; **«su»47,5 ms**) — el autor
+      reportó que «su» y «tú» sonaban igual y **era cierto**: a «su» se le
+      comía la /s/ y quedaba como «tú».
+    ·0,1 % todavía dañaba **94/473** (hasta90 ms; «él», «abajo», «ayuda»:
+      las vocales arrancan muy tranquilo).
+  Por eso `UMBRAL` está en **0,0005** (v0.3.15):0 pérdidas, y el ruido sigue
+  **13× por debajo**, así que el recorte sigue recortando (y al bajar el
+  umbral el corte se hace ANTES: se quita más silencio y el habla llega
+  antes). Si cambias `UMBRAL`: pasa la auditoría **y** actualiza `ACTUAL` en
+  la herramienta, o el resumen seguirá etiquetando otro umbral como «vigente».
 - **Cada plugin de Android necesita SU `Builder::new("<nombre>")` en `lib.rs`**.
   `api.register_android_plugin(pkg, clase)` carga la clase de Kotlin bajo
   **`self.name`** —el nombre del plugin RUSTO donde se invoca— (tauri

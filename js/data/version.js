@@ -8,4 +8,4 @@
    a partir de src-tauri/tauri.conf.json en cada compilación, así que siempre
    coincide con la versión del empaquetado y del release.
    ========================================================================== */
-window.__VERSION__ = "0.3.14";
+window.__VERSION__ = "0.3.15";

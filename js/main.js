@@ -41,6 +41,7 @@
     imprimir: "Imprimir Pictos",
     agendas: () => (estado.editorAgendas ? "Crear agendas" : "Primero – Después"),
     emociones: "¿Cómo me siento?",
+    memorama: "Memorama",
     herramientas: "Herramientas",
     ajustes: "Ajustes",
     creditos: "Créditos"
@@ -55,6 +56,7 @@
     imprimir: () => Pantallas.imprimir(ctx),
     agendas: () => Pantallas.agendas(ctx),
     emociones: () => Pantallas.emociones(ctx),
+    memorama: () => Pantallas.memorama(ctx),
     herramientas: () => Pantallas.herramientas(ctx),
     ajustes: () => Pantallas.ajustes(ctx),
     creditos: () => Pantallas.creditos(ctx)

@@ -44,7 +44,7 @@ const GAP_MUESTRAS = 3600;        //0,15 s entre chunks (GAP_S en voz.rs)
 /* Postproceso: constantes IDÉNTICAS a src-tauri/src/voz.rs (si cambia una,
    cambian las dos: el mismo audio en la app y en la web). */
 const VENTANA = 60;               //2,5 ms de ventana de energía
-const UMBRAL = 0.005;             //0,5 % — audited:0/473 palabras pierden arranque
+const UMBRAL = 0.0005;            //0,05 % — ver comentario en src-tauri/src/voz.rs
 const MARGEN = 720;               //30 ms de respiro antes/después
 const NIVEL_DB = -15.5;           // media objetivo (Piper medido: −15,1 dB)
 const RODILLA = 0.6;              // limitador suave: por debajo no se toca
