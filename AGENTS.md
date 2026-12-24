@@ -270,6 +270,17 @@ bash tools/medir-ci.sh
   Los docs ya se saltan solos con `paths-ignore`; si hay que saltárselo a
   propósito, pon la marca al FINAL del mensaje y comprueba `gh run list` justo
   después. Si se olvida: `gh workflow run build.yml` lo dispara a mano.
+- **`##[error]Resource not accessible by integration → create-a-release`**: el
+  paso «Compilar e empaquetar» compila bien pero **no puede crear el release**.
+  NO es el código ni el workflow: es el ajuste **Actions → Workflow
+  permissions** del repo (estaba en `read`). Comprobado el24/12/2026: mi token
+  sí creaba releases (prueba y borrado), el bloque `permissions: contents:
+  write` del workflow estaba presente y la build anterior había funcionado con
+  lo mismo → el cambio era externo. Arreglo:
+  `gh api -X PUT repos/OWNER/REPO/actions/permissions/workflow -F
+  default_workflow_permissions=write` (requiere admin).
+  Diagnóstico rápido: relanzar SOLO un job como sonda
+  (`gh run rerun <id> --job <id>`) en vez del run entero.
 - **macOS `cancelled` con `pasos=0` = no hubo runner** (GitHub no le asignó
   ninguno: el trabajo espera y lo cancelan; NO es el código — el mismo commit
   en Windows y Linux sale verde). Relanzar SOLO ese trabajo:
