@@ -83,19 +83,40 @@ pub fn run() {
                         "com.franciscojavier.pictoamigos",
                         "ImprimirPlugin",
                     )?;
-                    // SECCIÓN: PANTALLA-ANDROID — recorte/notch (PantallaPlugin).
-                    // OJO: cada llamada necesita SU `#[cfg]`: el atributo solo
-                    // cubre la sentencia que tiene debajo, y sin él este crate
-                    // no compila en escritorio (`register_android_plugin` solo
-                    // existe en Android).
+                    // En escritorio no se usa (el plugin es de Android):
+                    // se toma prestado para no dejar el aviso de variable
+                    // sin usar.
+                    #[cfg(not(target_os = "android"))]
+                    let _ = &api;
+                    Ok(())
+                })
+                .build(),
+        )
+        // SECCIÓN: PANTALLA-ANDROID — recorte/notch (PantallaPlugin).
+        //
+        // OJO (así se rompió la impresión en la 0.3.13): CADA plugin de
+        // Android necesita SU `Builder::new("<nombre>")`. `register_android_plugin`
+        // registra la clase de Kotlin bajo `self.name`, es decir, el nombre del
+        // plugin RUSTO donde se llama (tauri/src/plugin/mobile.rs:
+        // `let plugin_name = self.name;`). Al meter las DOS llamadas dentro del
+        // setup de "imprimir", PantallaPlugin se cargaba TAMBIÉN como
+        // "imprimir" y pisaba a ImprimirPlugin → `plugin:imprimir|pdf` dejó de
+        // encontrar el comando («se perdió la impresión nativa») y "pantalla"
+        // no existía en ningún sitio («el notch no se aplicó»). DOS síntomas,
+        // UN fallo. Cada uno en su propio builder, igual que en build.rs
+        // (InlinedPlugin "imprimir" + "pantalla") y en capabilities.
+        //
+        // Además, cada llamada necesita SU `#[cfg(target_os = "android")]`: el
+        // atributo solo cubre la sentencia siguiente y sin él este crate no
+        // compila en escritorio (`register_android_plugin` solo existe ahí).
+        .plugin(
+            tauri::plugin::Builder::new("pantalla")
+                .setup(|_app, api: tauri::plugin::PluginApi<tauri::Wry, ()>| {
                     #[cfg(target_os = "android")]
                     api.register_android_plugin(
                         "com.franciscojavier.pictoamigos",
                         "PantallaPlugin",
                     )?;
-                    // En escritorio no se usa (el plugin es de Android):
-                    // se toma prestado para no dejar el aviso de variable
-                    // sin usar.
                     #[cfg(not(target_os = "android"))]
                     let _ = &api;
                     Ok(())

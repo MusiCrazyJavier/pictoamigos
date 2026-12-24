@@ -320,6 +320,22 @@ bash tools/medir-ci.sh
   «p» y se oía «fero». Vigila con **`tools/auditar-recorte.py`** (sintetiza el
   vocabulario y compara umbrales; con0,5 % la pérdida es **0/473**). Si cambias
   `UMBRAL`, vuelve a pasarla.
+- **Cada plugin de Android necesita SU `Builder::new("<nombre>")` en `lib.rs`**.
+  `api.register_android_plugin(pkg, clase)` carga la clase de Kotlin bajo
+  **`self.name`** —el nombre del plugin RUSTO donde se invoca— (tauri
+  `src/plugin/mobile.rs`: `let plugin_name = self.name;`). Si registras dos
+  clases dentro del MISMO `setup`, **la segunda pisa a la primera**. Le pasó a
+  la 0.3.13: `PantallaPlugin` se registró dentro del setup de `imprimir` y
+  entonces (1) `plugin:imprimir|pdf` dejó de encontrar el comando → «se perdió
+  la impresión nativa» y (2) `plugin:pantalla|completa` no existía → «el notch
+  no se aplicó». **DOS síntomas, UN fallo** (los reportó el autor en días
+  distintos). Arreglo: un `.plugin(Builder::new("pantalla")…)` aparte, a
+  alinear con el `InlinedPlugin` de `build.rs` y con `pantalla:default` en
+  capabilities (esos dos ya estaban bien; solo estaba mal el `lib.rs`).
+  Diagnóstico que lo delató: leer la fuente de Tauri en
+  `~/.cargo/registry/src/*/tauri-*/src/plugin/mobile.rs` y ver que el nombre
+  sale de `self.name`, no de la clase. **No se puede probar en local** (hace
+  falta el teléfono): el síntoma solo sale en el APK.
 - **`values-night/themes.xml` NO fusiona el tema: lo SUSTITUYE**. Los
   qualifiers de Android (`-night`, `-land`, `-v21`…) **no heredan** los `<item>`
   de la variante base: si `values-night/themes.xml` define el mismo `<style>`,
