@@ -139,3 +139,37 @@ pub fn preparar_secuencia(palabras_json: &str) -> String {
 pub fn tamano_nivel(nivel: &str) -> u32 {
     contenido::vocabulario(datos(), nivel).len() as u32
 }
+
+/* ---------- Atención: «copia el patrón» (reglas nuevas en la 0.3.17) ---------- */
+
+/// Patrón de `puntos` puntos distintos sobre una rejilla `lado`×`lado` (como
+/// el bloqueo del móvil). Devuelve un `Uint32Array` de puntos numerados fila
+/// por fila. `semilla` es u32 (p. ej. `Date.now() % 2**32`): misma semilla →
+/// mismo patrón, para que la web y la app no diverjan y para poder testearlo.
+#[wasm_bindgen]
+pub fn atencion_camino(lado: u32, puntos: u32, semilla: u32) -> Vec<u32> {
+    picto_logica::atencion::camino(lado, puntos, semilla as u64)
+}
+
+/// ¿El trazo del niño reproduce el del modelo? Se comparan ARISTAS: el mismo
+/// patrón dibujado al revés también cuenta. Los dos van como `Uint32Array`.
+#[wasm_bindgen]
+pub fn atencion_coincide(nino: &[u32], modelo: &[u32]) -> bool {
+    picto_logica::atencion::coincide(nino, modelo)
+}
+
+/// Siguiente estado del progreso tras UN acierto, como JSON:
+/// `{"lado":3,"nivel":1,"hechos":0}` — sube de puntos (3,4,5,7,8,9) y, al
+/// terminar la última dificultad, pasa a la rejilla siguiente (3×3 → 4×4).
+/// Cuántos aciertos hacen falta para subir lo decide RUST (`POR_NIVEL`).
+#[wasm_bindgen]
+pub fn atencion_avanzar(lado: u32, nivel: u32, hechos: u32) -> String {
+    picto_logica::atencion::avanzar(lado, nivel as usize, hechos).to_string()
+}
+
+/// Lo que enseña la barra del ejercicio: `{"puntos":5,"porNivel":3}` (el
+/// JavaScript solo lo pinta; la tabla de dificultades vive en Rust).
+#[wasm_bindgen]
+pub fn atencion_nivel(nivel: u32) -> String {
+    picto_logica::atencion::nivel(nivel as usize).to_string()
+}

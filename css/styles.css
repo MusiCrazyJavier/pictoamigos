@@ -1070,6 +1070,96 @@ button { font-family: inherit; }
   .celda-letra { aspect-ratio: auto; font-size: clamp(14px, 3.4vw, 20px); }
 }
 
+/* ============ SECCIÓN: ATENCION (copia el patrón) ============
+   Dos cuadros de puntos lado a lado (como la lámina): uno con el patrón y
+   otro donde el niño toca los puntos EN ORDEN. Las líneas van en un <svg> con
+   viewBox0-100 y preserveAspectRatio="none" para que ENCAJEN con los puntos
+   (que van posicionados en %): con la escala por defecto, si el cuadro no
+   fuera exactamente cuadrado se desalinearían.
+   Medido en apaisado844×390: los dos cuadrados tienen que caber en la altura
+   disponible (320 px menos barra y botones) → el ancho del par se limita a
+  44vh por cuadrado. */
+.pantalla-atencion {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.indicador-atencion {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--tinta-suave);
+}
+.par-patrones {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  justify-content: center;
+  width: 100%;
+  max-width: 900px;
+  margin-inline: auto;
+}
+.grupo-patron {
+  flex: 1 1 0;
+  min-width: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.grupo-patron figcaption {
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+  color: var(--tinta-suave);
+}
+.marco-patron {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  background: var(--superficie);
+  border: 3px solid var(--linea);
+  border-radius: 14px;
+  box-shadow: var(--sombra);
+  overflow: hidden;
+}
+.marco-patron svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.marco-patron svg line {
+  stroke: #2F55C9;
+  stroke-width: 4.5;
+  stroke-linecap: round;
+}
+.marco-patron.nino svg line { stroke: #3FA96A; }
+.punto-patron {
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  margin: -7.5px 0 0 -7.5px;   /* que el CENTRO quede en la coordenada */
+  padding: 0;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #2F55C9;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.marco-patron.modelo .punto-patron { cursor: default; }
+.punto-patron.tocado { background: #3FA96A; transform: scale(1.2); }
+.marco-patron.bien { border-color: #7FCB93; background: #F1FAF4; }
+.marco-patron.mal { animation: parpadeo-error .42s ease-in-out 3; }
+@media (orientation: landscape) and (max-height: 640px) {
+  .pantalla-atencion { gap: 8px; }
+  /* dos cuadrados de40vh + el hueco entre ellos. Medido en844×390: con44vh
+     el conjunto se pasaba7 px (scrollH327 en320); con40vh cabe y sobran8. */
+  .par-patrones { max-width: calc(40vh * 2 + 14px); }
+  .grupo-patron figcaption { font-size: 12px; }
+}
+
 .huecos {
   display: flex;
   flex-wrap: wrap;

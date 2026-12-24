@@ -41,7 +41,7 @@ este orden:
 un giro, pintar una rejilla) puede quedarse en JS — pero las REGLAS (¿ha
 ganado?, ¿es pareja?, ¿está completo?) en Rust. **Estado actual**: los juegos
 nuevos (Memorama, Puzzle, Letras) tienen sus reglas todavía en JS por
-rapidez; moverlas a `logica/` es un **pendiente**.
+rapidez; moverlas a `logica/` es un **pendiente**. **Ejemplo de referencia para hacerlo bien**: el ejercicio Atención (v0.3.17) — reglas en `logica/src/atencion.rs` con pruebas, puente en `wasm/src/lib.rs`, `js/wasm/` regenerado y solo el DOM en `js/screens.js`.
 
 ---
 

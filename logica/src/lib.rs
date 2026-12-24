@@ -22,6 +22,7 @@
        localStorage del navegador y se pasan como parámetro.
    ============================================================================ */
 
+pub mod atencion;
 pub mod comparador;
 pub mod contenido;
 pub mod datos;

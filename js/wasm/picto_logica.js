@@ -1,4 +1,94 @@
 /**
+ * Siguiente estado del progreso tras UN acierto, como JSON:
+ * `{"lado":3,"nivel":1,"hechos":0}` — sube de puntos (3,4,5,7,8,9) y, al
+ * terminar la última dificultad, pasa a la rejilla siguiente (3×3 → 4×4).
+ * Cuántos aciertos hacen falta para subir lo decide RUST (`POR_NIVEL`).
+ * @param {number} lado
+ * @param {number} nivel
+ * @param {number} hechos
+ * @returns {string}
+ */
+export function atencion_avanzar(lado, nivel, hechos) {
+    let deferred1_0;
+    let deferred1_1;
+    try {
+        const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
+        wasm.atencion_avanzar(retptr, lado, nivel, hechos);
+        var r0 = getDataViewMemory0().getInt32(retptr + 4 * 0, true);
+        var r1 = getDataViewMemory0().getInt32(retptr + 4 * 1, true);
+        deferred1_0 = r0;
+        deferred1_1 = r1;
+        return getStringFromWasm0(r0, r1);
+    } finally {
+        wasm.__wbindgen_add_to_stack_pointer(16);
+        wasm.__wbindgen_export(deferred1_0, deferred1_1, 1);
+    }
+}
+
+/**
+ * Patrón de `puntos` puntos distintos sobre una rejilla `lado`×`lado` (como
+ * el bloqueo del móvil). Devuelve un `Uint32Array` de puntos numerados fila
+ * por fila. `semilla` es u32 (p. ej. `Date.now() % 2**32`): misma semilla →
+ * mismo patrón, para que la web y la app no diverjan y para poder testearlo.
+ * @param {number} lado
+ * @param {number} puntos
+ * @param {number} semilla
+ * @returns {Uint32Array}
+ */
+export function atencion_camino(lado, puntos, semilla) {
+    try {
+        const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
+        wasm.atencion_camino(retptr, lado, puntos, semilla);
+        var r0 = getDataViewMemory0().getInt32(retptr + 4 * 0, true);
+        var r1 = getDataViewMemory0().getInt32(retptr + 4 * 1, true);
+        var v1 = getArrayU32FromWasm0(r0, r1).slice();
+        wasm.__wbindgen_export(r0, r1 * 4, 4);
+        return v1;
+    } finally {
+        wasm.__wbindgen_add_to_stack_pointer(16);
+    }
+}
+
+/**
+ * ¿El trazo del niño reproduce el del modelo? Se comparan ARISTAS: el mismo
+ * patrón dibujado al revés también cuenta. Los dos van como `Uint32Array`.
+ * @param {Uint32Array} nino
+ * @param {Uint32Array} modelo
+ * @returns {boolean}
+ */
+export function atencion_coincide(nino, modelo) {
+    const ptr0 = passArray32ToWasm0(nino, wasm.__wbindgen_export2);
+    const len0 = WASM_VECTOR_LEN;
+    const ptr1 = passArray32ToWasm0(modelo, wasm.__wbindgen_export2);
+    const len1 = WASM_VECTOR_LEN;
+    const ret = wasm.atencion_coincide(ptr0, len0, ptr1, len1);
+    return ret !== 0;
+}
+
+/**
+ * Lo que enseña la barra del ejercicio: `{"puntos":5,"porNivel":3}` (el
+ * JavaScript solo lo pinta; la tabla de dificultades vive en Rust).
+ * @param {number} nivel
+ * @returns {string}
+ */
+export function atencion_nivel(nivel) {
+    let deferred1_0;
+    let deferred1_1;
+    try {
+        const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
+        wasm.atencion_nivel(retptr, nivel);
+        var r0 = getDataViewMemory0().getInt32(retptr + 4 * 0, true);
+        var r1 = getDataViewMemory0().getInt32(retptr + 4 * 1, true);
+        deferred1_0 = r0;
+        deferred1_1 = r1;
+        return getStringFromWasm0(r0, r1);
+    } finally {
+        wasm.__wbindgen_add_to_stack_pointer(16);
+        wasm.__wbindgen_export(deferred1_0, deferred1_1, 1);
+    }
+}
+
+/**
  * Buscador por prefijo, como JSON: `[{palabra,id}]` (mismo formato que el JS).
  * @param {string} nivel
  * @param {string} texto
@@ -10,9 +100,9 @@ export function buscar(nivel, texto, max) {
     let deferred3_1;
     try {
         const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
-        const ptr0 = passStringToWasm0(nivel, wasm.__wbindgen_export, wasm.__wbindgen_export2);
+        const ptr0 = passStringToWasm0(nivel, wasm.__wbindgen_export2, wasm.__wbindgen_export3);
         const len0 = WASM_VECTOR_LEN;
-        const ptr1 = passStringToWasm0(texto, wasm.__wbindgen_export, wasm.__wbindgen_export2);
+        const ptr1 = passStringToWasm0(texto, wasm.__wbindgen_export2, wasm.__wbindgen_export3);
         const len1 = WASM_VECTOR_LEN;
         wasm.buscar(retptr, ptr0, len0, ptr1, len1, max);
         var r0 = getDataViewMemory0().getInt32(retptr + 4 * 0, true);
@@ -22,7 +112,7 @@ export function buscar(nivel, texto, max) {
         return getStringFromWasm0(r0, r1);
     } finally {
         wasm.__wbindgen_add_to_stack_pointer(16);
-        wasm.__wbindgen_export3(deferred3_0, deferred3_1, 1);
+        wasm.__wbindgen_export(deferred3_0, deferred3_1, 1);
     }
 }
 
@@ -39,9 +129,9 @@ export function comparar_voz(objetivo, candidatos_json, umbral) {
     let deferred3_1;
     try {
         const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
-        const ptr0 = passStringToWasm0(objetivo, wasm.__wbindgen_export, wasm.__wbindgen_export2);
+        const ptr0 = passStringToWasm0(objetivo, wasm.__wbindgen_export2, wasm.__wbindgen_export3);
         const len0 = WASM_VECTOR_LEN;
-        const ptr1 = passStringToWasm0(candidatos_json, wasm.__wbindgen_export, wasm.__wbindgen_export2);
+        const ptr1 = passStringToWasm0(candidatos_json, wasm.__wbindgen_export2, wasm.__wbindgen_export3);
         const len1 = WASM_VECTOR_LEN;
         wasm.comparar_voz(retptr, ptr0, len0, ptr1, len1, umbral);
         var r0 = getDataViewMemory0().getInt32(retptr + 4 * 0, true);
@@ -51,7 +141,7 @@ export function comparar_voz(objetivo, candidatos_json, umbral) {
         return getStringFromWasm0(r0, r1);
     } finally {
         wasm.__wbindgen_add_to_stack_pointer(16);
-        wasm.__wbindgen_export3(deferred3_0, deferred3_1, 1);
+        wasm.__wbindgen_export(deferred3_0, deferred3_1, 1);
     }
 }
 
@@ -61,7 +151,7 @@ export function comparar_voz(objetivo, candidatos_json, umbral) {
  * @returns {boolean}
  */
 export function con_buscador(nivel) {
-    const ptr0 = passStringToWasm0(nivel, wasm.__wbindgen_export, wasm.__wbindgen_export2);
+    const ptr0 = passStringToWasm0(nivel, wasm.__wbindgen_export2, wasm.__wbindgen_export3);
     const len0 = WASM_VECTOR_LEN;
     const ret = wasm.con_buscador(ptr0, len0);
     return ret !== 0;
@@ -76,7 +166,7 @@ export function con_buscador(nivel) {
 export function fichero_de(texto) {
     try {
         const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
-        const ptr0 = passStringToWasm0(texto, wasm.__wbindgen_export, wasm.__wbindgen_export2);
+        const ptr0 = passStringToWasm0(texto, wasm.__wbindgen_export2, wasm.__wbindgen_export3);
         const len0 = WASM_VECTOR_LEN;
         wasm.fichero_de(retptr, ptr0, len0);
         var r0 = getDataViewMemory0().getInt32(retptr + 4 * 0, true);
@@ -84,7 +174,7 @@ export function fichero_de(texto) {
         let v2;
         if (r0 !== 0) {
             v2 = getStringFromWasm0(r0, r1);
-            wasm.__wbindgen_export3(r0, r1 * 1, 1);
+            wasm.__wbindgen_export(r0, r1 * 1, 1);
         }
         return v2;
     } finally {
@@ -106,7 +196,7 @@ export function hay_catalogo() {
  * @returns {boolean}
  */
 export function hay_local(texto) {
-    const ptr0 = passStringToWasm0(texto, wasm.__wbindgen_export, wasm.__wbindgen_export2);
+    const ptr0 = passStringToWasm0(texto, wasm.__wbindgen_export2, wasm.__wbindgen_export3);
     const len0 = WASM_VECTOR_LEN;
     const ret = wasm.hay_local(ptr0, len0);
     return ret !== 0;
@@ -131,7 +221,7 @@ export function hay_medio() {
  * @returns {number | undefined}
  */
 export function id_de(palabra) {
-    const ptr0 = passStringToWasm0(palabra, wasm.__wbindgen_export, wasm.__wbindgen_export2);
+    const ptr0 = passStringToWasm0(palabra, wasm.__wbindgen_export2, wasm.__wbindgen_export3);
     const len0 = WASM_VECTOR_LEN;
     const ret = wasm.id_de(ptr0, len0);
     return ret === Number.MAX_SAFE_INTEGER ? undefined : ret;
@@ -147,7 +237,7 @@ export function niveles_extra(nivel) {
     let deferred2_1;
     try {
         const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
-        const ptr0 = passStringToWasm0(nivel, wasm.__wbindgen_export, wasm.__wbindgen_export2);
+        const ptr0 = passStringToWasm0(nivel, wasm.__wbindgen_export2, wasm.__wbindgen_export3);
         const len0 = WASM_VECTOR_LEN;
         wasm.niveles_extra(retptr, ptr0, len0);
         var r0 = getDataViewMemory0().getInt32(retptr + 4 * 0, true);
@@ -157,7 +247,7 @@ export function niveles_extra(nivel) {
         return getStringFromWasm0(r0, r1);
     } finally {
         wasm.__wbindgen_add_to_stack_pointer(16);
-        wasm.__wbindgen_export3(deferred2_0, deferred2_1, 1);
+        wasm.__wbindgen_export(deferred2_0, deferred2_1, 1);
     }
 }
 
@@ -171,7 +261,7 @@ export function normalizar(texto) {
     let deferred2_1;
     try {
         const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
-        const ptr0 = passStringToWasm0(texto, wasm.__wbindgen_export, wasm.__wbindgen_export2);
+        const ptr0 = passStringToWasm0(texto, wasm.__wbindgen_export2, wasm.__wbindgen_export3);
         const len0 = WASM_VECTOR_LEN;
         wasm.normalizar(retptr, ptr0, len0);
         var r0 = getDataViewMemory0().getInt32(retptr + 4 * 0, true);
@@ -181,7 +271,7 @@ export function normalizar(texto) {
         return getStringFromWasm0(r0, r1);
     } finally {
         wasm.__wbindgen_add_to_stack_pointer(16);
-        wasm.__wbindgen_export3(deferred2_0, deferred2_1, 1);
+        wasm.__wbindgen_export(deferred2_0, deferred2_1, 1);
     }
 }
 
@@ -202,7 +292,7 @@ export function opciones() {
         return getStringFromWasm0(r0, r1);
     } finally {
         wasm.__wbindgen_add_to_stack_pointer(16);
-        wasm.__wbindgen_export3(deferred1_0, deferred1_1, 1);
+        wasm.__wbindgen_export(deferred1_0, deferred1_1, 1);
     }
 }
 
@@ -218,7 +308,7 @@ export function preparar_secuencia(palabras_json) {
     let deferred2_1;
     try {
         const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
-        const ptr0 = passStringToWasm0(palabras_json, wasm.__wbindgen_export, wasm.__wbindgen_export2);
+        const ptr0 = passStringToWasm0(palabras_json, wasm.__wbindgen_export2, wasm.__wbindgen_export3);
         const len0 = WASM_VECTOR_LEN;
         wasm.preparar_secuencia(retptr, ptr0, len0);
         var r0 = getDataViewMemory0().getInt32(retptr + 4 * 0, true);
@@ -228,7 +318,7 @@ export function preparar_secuencia(palabras_json) {
         return getStringFromWasm0(r0, r1);
     } finally {
         wasm.__wbindgen_add_to_stack_pointer(16);
-        wasm.__wbindgen_export3(deferred2_0, deferred2_1, 1);
+        wasm.__wbindgen_export(deferred2_0, deferred2_1, 1);
     }
 }
 
@@ -242,7 +332,7 @@ export function resumen(nivel) {
     let deferred2_1;
     try {
         const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
-        const ptr0 = passStringToWasm0(nivel, wasm.__wbindgen_export, wasm.__wbindgen_export2);
+        const ptr0 = passStringToWasm0(nivel, wasm.__wbindgen_export2, wasm.__wbindgen_export3);
         const len0 = WASM_VECTOR_LEN;
         wasm.resumen(retptr, ptr0, len0);
         var r0 = getDataViewMemory0().getInt32(retptr + 4 * 0, true);
@@ -252,7 +342,7 @@ export function resumen(nivel) {
         return getStringFromWasm0(r0, r1);
     } finally {
         wasm.__wbindgen_add_to_stack_pointer(16);
-        wasm.__wbindgen_export3(deferred2_0, deferred2_1, 1);
+        wasm.__wbindgen_export(deferred2_0, deferred2_1, 1);
     }
 }
 
@@ -263,9 +353,9 @@ export function resumen(nivel) {
  * @returns {number}
  */
 export function similitud(a, b) {
-    const ptr0 = passStringToWasm0(a, wasm.__wbindgen_export, wasm.__wbindgen_export2);
+    const ptr0 = passStringToWasm0(a, wasm.__wbindgen_export2, wasm.__wbindgen_export3);
     const len0 = WASM_VECTOR_LEN;
-    const ptr1 = passStringToWasm0(b, wasm.__wbindgen_export, wasm.__wbindgen_export2);
+    const ptr1 = passStringToWasm0(b, wasm.__wbindgen_export2, wasm.__wbindgen_export3);
     const len1 = WASM_VECTOR_LEN;
     const ret = wasm.similitud(ptr0, len0, ptr1, len1);
     return ret;
@@ -278,7 +368,7 @@ export function similitud(a, b) {
  * @returns {number}
  */
 export function tamano_nivel(nivel) {
-    const ptr0 = passStringToWasm0(nivel, wasm.__wbindgen_export, wasm.__wbindgen_export2);
+    const ptr0 = passStringToWasm0(nivel, wasm.__wbindgen_export2, wasm.__wbindgen_export3);
     const len0 = WASM_VECTOR_LEN;
     const ret = wasm.tamano_nivel(ptr0, len0);
     return ret >>> 0;
@@ -290,7 +380,7 @@ export function tamano_nivel(nivel) {
  * @returns {number}
  */
 export function umbral_de(nombre) {
-    const ptr0 = passStringToWasm0(nombre, wasm.__wbindgen_export, wasm.__wbindgen_export2);
+    const ptr0 = passStringToWasm0(nombre, wasm.__wbindgen_export2, wasm.__wbindgen_export3);
     const len0 = WASM_VECTOR_LEN;
     const ret = wasm.umbral_de(ptr0, len0);
     return ret;
@@ -306,7 +396,7 @@ export function vocabulario(nivel) {
     let deferred2_1;
     try {
         const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
-        const ptr0 = passStringToWasm0(nivel, wasm.__wbindgen_export, wasm.__wbindgen_export2);
+        const ptr0 = passStringToWasm0(nivel, wasm.__wbindgen_export2, wasm.__wbindgen_export3);
         const len0 = WASM_VECTOR_LEN;
         wasm.vocabulario(retptr, ptr0, len0);
         var r0 = getDataViewMemory0().getInt32(retptr + 4 * 0, true);
@@ -316,7 +406,7 @@ export function vocabulario(nivel) {
         return getStringFromWasm0(r0, r1);
     } finally {
         wasm.__wbindgen_add_to_stack_pointer(16);
-        wasm.__wbindgen_export3(deferred2_0, deferred2_1, 1);
+        wasm.__wbindgen_export(deferred2_0, deferred2_1, 1);
     }
 }
 function __wbg_get_imports() {
@@ -327,6 +417,11 @@ function __wbg_get_imports() {
         __proto__: null,
         "./picto_logica_bg.js": import0,
     };
+}
+
+function getArrayU32FromWasm0(ptr, len) {
+    ptr = ptr >>> 0;
+    return getUint32ArrayMemory0().subarray(ptr / 4, ptr / 4 + len);
 }
 
 let cachedDataViewMemory0 = null;
@@ -341,12 +436,27 @@ function getStringFromWasm0(ptr, len) {
     return decodeText(ptr >>> 0, len);
 }
 
+let cachedUint32ArrayMemory0 = null;
+function getUint32ArrayMemory0() {
+    if (cachedUint32ArrayMemory0 === null || cachedUint32ArrayMemory0.byteLength === 0) {
+        cachedUint32ArrayMemory0 = new Uint32Array(wasm.memory.buffer);
+    }
+    return cachedUint32ArrayMemory0;
+}
+
 let cachedUint8ArrayMemory0 = null;
 function getUint8ArrayMemory0() {
     if (cachedUint8ArrayMemory0 === null || cachedUint8ArrayMemory0.byteLength === 0) {
         cachedUint8ArrayMemory0 = new Uint8Array(wasm.memory.buffer);
     }
     return cachedUint8ArrayMemory0;
+}
+
+function passArray32ToWasm0(arg, malloc) {
+    const ptr = malloc(arg.length * 4, 4) >>> 0;
+    getUint32ArrayMemory0().set(arg, ptr / 4);
+    WASM_VECTOR_LEN = arg.length;
+    return ptr;
 }
 
 function passStringToWasm0(arg, malloc, realloc) {
@@ -421,6 +531,7 @@ function __wbg_finalize_init(instance, module) {
     wasm = instance.exports;
     wasmModule = module;
     cachedDataViewMemory0 = null;
+    cachedUint32ArrayMemory0 = null;
     cachedUint8ArrayMemory0 = null;
     return wasm;
 }

@@ -192,6 +192,9 @@ window.Pantallas = (function () {
     rejillaJuegos.appendChild(UI.tarjetaNivel(
       { nombre: "Busca la letra", icono: "leer", color: "#EAF7EC" },
       () => ctx.irA("letras", {})));
+    rejillaJuegos.appendChild(UI.tarjetaNivel(
+      { nombre: "Atención", icono: "mirar", color: "#F3EAFE" },
+      () => ctx.irA("atencion", {})));
 
     zonaJuegos.append(tituloJuegos, rejillaJuegos);
     raiz.appendChild(zonaJuegos);
@@ -4088,6 +4091,232 @@ window.Pantallas = (function () {
     return raiz;
   }
 
+  /* ==========================================================================
+     SECCIÓN: ATENCION — «copia el patrón» (petición del autor, v0.3.17)
+     ---------------------------------------------------------------------------
+     Qué hace: dos cuadros de puntos — uno con el patrón dibujado y otro en
+     blanco. El niño toca los puntos EN ORDEN (como el patrón de bloqueo del
+     móvil) y, cuando lleva los mismos puntos que el modelo, se compara el
+     trazo: en verde si coincide, en rojo si no (y se limpia para reintentar).
+
+     Las REGLAS NO viven aquí: es la primera pantalla hecha siguiendo la
+     preferencia «RUST PRIMERO» de AGENTS. El patrón, la comparación y la
+     subida de nivel los decide `logica/src/atencion.rs` a través del wasm
+     (`Logica.atencion_camino / _coincide / _avanzar / _nivel`) con15 pruebas
+     en Rust. Aquí solo queda el DOM: pintar puntos y trazos, leer clics,
+     enseñar verde/rojo y guardar el progreso en localStorage.
+
+     Progresión (petición del autor): rejilla 3×3 (básico) → 4×4; dentro de
+     cada una, 3 → 4 → 5 → 7 → 8 → 9 puntos (el 6 se salta) y `POR_NIVEL`
+     aciertos por dificultad («2 o 3» →3).
+     ======================================================================== */
+  function atencion(ctx) {
+    const raiz = document.createElement("section");
+    raiz.className = "pantalla pantalla-atencion";
+    const CLAVE = "pictoamigos.atencion";
+
+    let progreso = { lado: 3, nivel: 0, hechos: 0 };
+    try {
+      const g = JSON.parse(localStorage.getItem(CLAVE) || "null");
+      if (g && g.lado && typeof g.nivel === "number") progreso = g;
+    } catch (e) { /* sin almacenamiento: siempre se empieza de cero */ }
+
+    let modelo = [], mio = [], comparando = false, bloqueado = false;
+    const sinLogica = () => !(window.Logica && Logica.atencion_camino);
+
+    /* ------------------------------ barra ------------------------------ */
+    const barra = document.createElement("div");
+    barra.className = "opciones-juego";
+
+    const filaRejilla = document.createElement("div");
+    filaRejilla.className = "fila-opcion-juego";
+    const txtRejilla = document.createElement("span");
+    txtRejilla.className = "etiqueta-opcion";
+    txtRejilla.textContent = "Cuadrícula";
+    filaRejilla.append(txtRejilla, crearSegmentos(
+      [["3", "3×3"], ["4", "4×4"]], String(progreso.lado),
+      v => { progreso = { lado: Number(v), nivel: 0, hechos: 0 }; guardar(); repartir(); }));
+    barra.appendChild(filaRejilla);
+
+    const indicador = document.createElement("p");
+    indicador.className = "indicador-atencion";
+    barra.appendChild(indicador);
+    raiz.appendChild(barra);
+
+    /* -------------------------- los dos cuadros -------------------------- */
+    const par = document.createElement("div");
+    par.className = "par-patrones";
+
+    function crearGrupo(etiqueta, editable) {
+      const g = document.createElement("figure");
+      g.className = "grupo-patron";
+      const f = document.createElement("div");
+      f.className = "marco-patron " + (editable ? "nino" : "modelo");
+      const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      svg.setAttribute("viewBox", "0 0 100 100");
+      // "none": si el cuadro no fuera exactamente cuadrado, las líneas (que
+      // van en el viewBox) se desalinearían de los puntos (que van en %).
+      svg.setAttribute("preserveAspectRatio", "none");
+      f.appendChild(svg);
+      const pie = document.createElement("figcaption");
+      pie.textContent = etiqueta;
+      g.append(f, pie);
+      par.appendChild(g);
+      return f;
+    }
+
+    const marcoModelo = crearGrupo("Patrón", false);
+    const marcoNino = crearGrupo("Tu trazo", true);
+    raiz.appendChild(par);
+
+    const acciones = document.createElement("div");
+    acciones.className = "acciones";
+    acciones.appendChild(UI.boton("Borrar", "boton-secundario", borrar));
+    acciones.appendChild(UI.boton("Otra", "boton-secundario", repartir));
+    raiz.appendChild(acciones);
+
+    /* ------------------------------ pintar ------------------------------ */
+    function trazo() {
+      const paso = 80 / (progreso.lado - 1);
+      const xy = i => [10 + (i % progreso.lado) * paso,
+                       10 + Math.floor(i / progreso.lado) * paso];
+      return (f, camino) => {
+        const svg = f.querySelector("svg");
+        while (svg.firstChild) svg.removeChild(svg.firstChild);
+        for (let k = 1; k < (camino || []).length; k++) {
+          const [x1, y1] = xy(camino[k - 1]);
+          const [x2, y2] = xy(camino[k]);
+          const l = document.createElementNS("http://www.w3.org/2000/svg", "line");
+          l.setAttribute("x1", x1); l.setAttribute("y1", y1);
+          l.setAttribute("x2", x2); l.setAttribute("y2", y2);
+          svg.appendChild(l);
+        }
+      };
+    }
+    const pintarTrazo = trazo();
+
+    function pintarPuntos(f, editable) {
+      [...f.querySelectorAll(".punto-patron")].forEach(e => e.remove());
+      const paso = 80 / (progreso.lado - 1);
+      for (let i = 0; i < progreso.lado * progreso.lado; i++) {
+        const b = document.createElement(editable ? "button" : "span");
+        if (editable) b.type = "button";
+        b.className = "punto-patron";
+        b.dataset.pos = String(i);
+        b.style.left = (10 + (i % progreso.lado) * paso) + "%";
+        b.style.top = (10 + Math.floor(i / progreso.lado) * paso) + "%";
+        b.setAttribute("aria-label", "Punto " + (i + 1));
+        if (editable) b.addEventListener("click", () => tocar(i));
+        f.appendChild(b);
+      }
+    }
+
+    function tocados(f, limpiar) {
+      f.querySelectorAll(".punto-patron.tocado").forEach(e =>
+        e.classList[limpiar ? "remove" : "add"]("tocado"));
+    }
+
+    /* ------------------------------ partida ----------------------------- */
+    function guardar() {
+      try { localStorage.setItem(CLAVE, JSON.stringify(progreso)); } catch (e) {}
+    }
+
+    function pintarIndicador() {
+      if (sinLogica()) { indicador.textContent = ""; return; }
+      try {
+        const e = JSON.parse(Logica.atencion_nivel(progreso.nivel));
+        indicador.textContent = e.puntos + " puntos · " + progreso.hechos +
+                               " de " + e.porNivel;
+      } catch (err) { indicador.textContent = ""; }
+    }
+
+    function repartir() {
+      raiz.classList.remove("con-celebracion");
+      mio = [];
+      comparando = false;
+      bloqueado = false;
+      marcoNino.classList.remove("bien", "mal");
+      pintarIndicador();
+      if (sinLogica()) {
+        UI.mostrarAviso("No se pudo cargar la lógica del juego");
+        return;
+      }
+      const puntos = JSON.parse(Logica.atencion_nivel(progreso.nivel)).puntos;
+      const semilla = (Date.now() ^ Math.floor(Math.random() * 0xffffffff)) >>> 0;
+      modelo = Array.from(Logica.atencion_camino(progreso.lado, puntos, semilla));
+      pintarPuntos(marcoModelo, false);
+      pintarPuntos(marcoNino, true);
+      pintarTrazo(marcoModelo, modelo);
+      pintarTrazo(marcoNino, []);
+    }
+
+    function tocar(i) {
+      if (bloqueado || comparando) return;
+      if (mio.includes(i)) return;            // un punto no se repite
+      if (mio.length >= modelo.length) return;   // ni de más: el modelo manda
+      mio.push(i);
+      pintarTrazo(marcoNino, mio);
+      const b = marcoNino.querySelector('.punto-patron[data-pos="' + i + '"]');
+      if (b) b.classList.add("tocado");
+      if (mio.length === modelo.length) comprobar();
+    }
+
+    function comprobar() {
+      comparando = true;
+      let ok = false;
+      try {
+        ok = Logica.atencion_coincide(Uint32Array.from(mio),
+                                      Uint32Array.from(modelo));
+      } catch (e) { ok = false; }
+
+      if (ok) {
+        marcoNino.classList.add("bien");
+        const antes = Object.assign({}, progreso);
+        let sig = null;
+        try {
+          sig = JSON.parse(Logica.atencion_avanzar(
+            progreso.lado, progreso.nivel, progreso.hechos));
+        } catch (e) { sig = null; }
+        if (sig) { progreso = sig; guardar(); pintarIndicador(); }
+        const subio = !!sig && (sig.nivel !== antes.nivel || sig.lado !== antes.lado);
+        setTimeout(() => {
+          if (subio) {
+            const txt = sig.lado !== antes.lado
+              ? "¡Muy bien! Ahora en " + sig.lado + "×" + sig.lado
+              : "¡Muy bien! Siguiente dificultad";
+            UI.felicitar(raiz, txt);
+            Voz.hablar("¡Muy bien!");
+            UI.anunciar(txt);
+          }
+          repartir();
+        }, subio ? 1700 : 700);
+        return;
+      }
+
+      /* fallo: el cuadro parpadea en rojo (mismo keyframes que Formar Frases)
+         y a los900 ms se limpia el trazo para reintentar */
+      marcoNino.classList.add("mal");
+      setTimeout(() => {
+        marcoNino.classList.remove("mal");
+        mio = [];
+        comparando = false;
+        pintarTrazo(marcoNino, []);
+        tocados(marcoNino, true);
+      }, 900);
+    }
+
+    function borrar() {
+      if (bloqueado || comparando) return;
+      mio = [];
+      pintarTrazo(marcoNino, []);
+      tocados(marcoNino, true);
+      marcoNino.classList.remove("bien", "mal");
+    }
+
+    repartir();
+    return raiz;
+  }
+
   return { home, nivel, frases, catalogo, pizarra, imprimir, ajustes, creditos,
-           herramientas, agendas, emociones, memorama, puzzle, letras };
+           herramientas, agendas, emociones, memorama, puzzle, letras, atencion };
 })();

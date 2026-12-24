@@ -44,6 +44,7 @@
     memorama: "Memorama",
     puzzle: "Puzzle",
     letras: "Busca la letra",
+    atencion: "Atención",
     herramientas: "Herramientas",
     ajustes: "Ajustes",
     creditos: "Créditos"
@@ -61,6 +62,7 @@
     memorama: () => Pantallas.memorama(ctx),
     puzzle: () => Pantallas.puzzle(ctx),
     letras: () => Pantallas.letras(ctx),
+    atencion: () => Pantallas.atencion(ctx),
     herramientas: () => Pantallas.herramientas(ctx),
     ajustes: () => Pantallas.ajustes(ctx),
     creditos: () => Pantallas.creditos(ctx)
