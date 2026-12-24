@@ -21,6 +21,7 @@ Thumbs.db
 src-tauri/target/
 logica/target/
 wasm/target/
+tools/picto-tools/target/
 out/
 
 # ---- Empaquetado Tauri ----

@@ -2,10 +2,10 @@
 > - ✅ Pictogramas con voz, niveles, formar frases, PWA, instaladores.
 > - ✅ **Micrófono** de práctica disponible en el **navegador/PWA**, la **app de escritorio**
 >   y la **app de Android**.
-> - ⚠️ Puede haber cambios incompatibles entre versiones alpha: si algo se rompe,
+> - ⚠️ Puede haber cambios incompatibles entre versiones beta: si algo se rompe,
 >   avísame y lo arreglo (diagnóstico: `docs/DOCUMENTACION.md`).
 >
-> **Política de versiones:** mientras dure la alpha la versión será **0.x**
+> **Política de versiones:** mientras dure la beta la versión será **0.x**
 > (0.1.0, 0.2.0…); **la 1.0.0 se publicará cuando la considere madura y estable**.
 
 ---

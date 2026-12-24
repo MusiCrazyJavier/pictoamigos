@@ -1266,7 +1266,7 @@ window.Pantallas = (function () {
       '<path d="' + REPO_PATH + '"/></svg>';
 
     /* SECCIÓN: VERSIÓN — la fuente es js/data/version.js (la reescribe
-       tools/preparar-dist.mjs desde tauri.conf.json). */
+       tools/picto-tools (bin preparar-dist) desde tauri.conf.json). */
     const cajaVersion = document.createElement("p");
     cajaVersion.className = "nota-ajustes version-app";
     cajaVersion.id = "version-app";
