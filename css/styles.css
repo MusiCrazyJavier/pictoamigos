@@ -830,31 +830,40 @@ button { font-family: inherit; }
   flex-direction: column;
   gap: 14px;
 }
-.opciones-memorama {
+.opciones-juego {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
   align-items: center;
 }
-.fila-opcion-memorama {
+.fila-opcion-juego {
   display: flex;
   align-items: center;
   gap: 8px;
   flex: 1 1 230px;
 }
-.fila-opcion-memorama .segmentos { flex: 1 1 auto; }
+.fila-opcion-juego .segmentos { flex: 1 1 auto; }
 .etiqueta-opcion {
   font-size: 15px;
   font-weight: 700;
   color: var(--tinta-suave);
   white-space: nowrap;
 }
-/* El selector de tema (crearSelector) es una fila de Ajustes: aquí se le da
-   ancho propio o se colapsaría a una línea entera. */
-.opciones-memorama > .fila-ajuste {
+/* El selector de tema (crearSelector) es una fila de Ajustes: ALLÍ va en
+   COLUMNA (etiqueta sobre el desplegable), pero aquí eso estiraba la barra a
+   85 px y desbordaba la pantalla en apaisado (medido). Aquí va en FILA. */
+.opciones-juego > .fila-ajuste {
   flex: 1 1 230px;
   width: auto;
   margin: 0;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+.opciones-juego > .fila-ajuste .selector-voz {
+  width: auto;
+  flex: 1 1 auto;
+  min-width: 0;
 }
 .rejilla-memorama {
   display: grid;
@@ -938,6 +947,127 @@ button { font-family: inherit; }
 .carta-memorama.pareja .cara-frente {
   border-color: #A6D9B6;
   background: #F1FAF4;
+}
+
+/* ============ SECCIÓN: PUZZLE (rompecabezas) ============
+   Tablero CUADRADO (los pictos medidos son299×299: si el tablero no fuera
+   cuadrado, las piezas —que son porcentajes de fondo— deformarían la imagen).
+   La pista va en la barra (arriba a la derecha), nunca sobre el tablero. */
+.pantalla-puzzle {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.pista-rompecabezas {
+  flex: 0 0 auto;
+  width: 74px;
+  height: 74px;
+  margin-left: auto;
+  background-size: cover;
+  background-position: center;
+  background-color: #fff;
+  border: 3px solid #fff;
+  border-radius: 12px;
+  box-shadow: var(--sombra);
+}
+.rejilla-rompecabezas {
+  width: 100%;
+  max-width: 900px;
+  aspect-ratio: 1;
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr));
+  grid-template-rows: repeat(var(--rows, 2), minmax(0, 1fr));
+  gap: 3px;
+  padding: 3px;
+  background: #DCE6F5;
+  border-radius: var(--radio-tarjeta);
+}
+.pieza-rompecabezas {
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  background-color: #fff;
+  background-repeat: no-repeat;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.pieza-rompecabezas.elegida {
+  border-color: var(--primaria);
+  box-shadow: 0 0 0 2px #fff inset;
+}
+@media (orientation: landscape) and (max-height: 640px) {
+  /* En apaisado el ancho es enorme: manda el ALTO (con el ancho completo el
+     tablero salía796×796 en390 de alto). Medido en844×390: con la pista de74
+     y el hueco de14 el conjunto se pasaba40 px; se estrechan la pista y el
+     hueco y el tablero baja a48vh → todo cabe sin scroll. */
+  .pantalla-puzzle { gap: 8px; }
+  .pista-rompecabezas { width: 56px; height: 56px; }
+  .rejilla-rompecabezas { width: auto; height: min(48vh, 190px); }
+}
+
+/* ============ SECCIÓN: LETRAS (busca la letra) ============
+   LÁMINA con la letra a buscar (arriba, a la derecha) + cuadrícula donde esa
+   letra sale varias veces y el niño toca las iguales. */
+.pantalla-letras {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.lamina-letra {
+  flex: 0 0 auto;
+  margin-left: auto;
+  width: 66px;
+  height: 66px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40px;
+  font-weight: 800;
+  color: #14213D;
+  background: #FFFDF3;
+  border: 3px solid #2F55C9;
+  border-radius: 14px;
+  box-shadow: var(--sombra);
+}
+.rejilla-letras {
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 5), minmax(0, 1fr));
+  gap: 4px;
+  width: 100%;
+  max-width: 900px;
+  margin-inline: auto;
+}
+.celda-letra {
+  aspect-ratio: 1;
+  min-height: 34px;
+  font-size: clamp(16px, 5vw, 26px);
+  font-weight: 800;
+  color: var(--tinta);
+  background: #F3F7FC;
+  border: 2px solid #D8E2EE;
+  border-radius: 10px;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.celda-letra.acertada {
+  background: #DFF3E4;
+  border-color: #7FCB93;
+  color: #14532D;
+}
+/* fallo: reutiliza el parpadeo en rojo de los huecos de Formar Frases */
+.celda-letra.error { animation: parpadeo-error .42s ease-in-out 3; }
+@media (orientation: landscape) and (max-height: 640px) {
+  /* Las letras no necesitan celdas cuadradas: se estrecha la cuadrícula para
+     que quepa SIN scroll (medido: con ancho completo las5 filas pasaban de
+     los320 px disponibles; y con la lámina de66 + hueco14 se pasaba31 px más,
+     así que también se estrechan esos dos). */
+  .pantalla-letras { gap: 8px; }
+  .lamina-letra { width: 56px; height: 56px; font-size: 34px; }
+  .rejilla-letras { max-width: min(100%, 340px); }
+  .celda-letra { aspect-ratio: auto; font-size: clamp(14px, 3.4vw, 20px); }
 }
 
 .huecos {

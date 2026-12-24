@@ -364,6 +364,11 @@ bash tools/medir-ci.sh
   Segunda red de seguridad: `PantallaPlugin.completa()` **oculta la barra por
   código** (`insetsController.hide(statusBars())`), así el resultado no depende
   de que el tema acierte.
+- **`.fila-ajuste` va en COLUMNA** (etiqueta sobre el control): en Ajustes
+  está bien, pero metida en una **barra horizontal** estira la fila a85 px
+  (medido en844×390) y la pantalla se desborda ~30 px en apaisado. En las barras
+  de los JUEGOS hay que ponerle `flex-direction: row` (regla
+  `.opciones-juego > .fila-ajuste`). Síntoma: `#vista` con `scrollH > clientH`.
 - **Iconos**: `python3 tools/generar-iconos.py <png cuadrado>` genera los de
   Tauri **y** los web (favicon/192/512). Sin argumento dibuja el logo antiguo.
   El oficial ahora es el arcoíris de neurodiversidad.

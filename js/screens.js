@@ -86,6 +86,15 @@ window.Pantallas = (function () {
     return f.base.concat(f.nuevos, nivelesRestringidos());
   }
 
+  /* Palolas que usan LOS JUEGOS (Memorama, Puzzle, Contar): los temas visibles
+     SIN los niveles que van tras la puerta de adulto. Petición del autor tras
+     ver palabras de «Mi cuerpo y mi seguridad» saliendo en el Memorama:
+     «excluye los de supervisión con adulto». */
+  function nivelesDeJuego() {
+    const f = nivelesFusionados();
+    return f.base.concat(f.nuevos);
+  }
+
   /** Nombre en español del ajuste de contenido (para los textos del HOME). */
   function nombreNivelContenido() {
     if (!window.Contenido) return "Medio";
@@ -177,6 +186,12 @@ window.Pantallas = (function () {
     rejillaJuegos.appendChild(UI.tarjetaNivel(
       { nombre: "Memorama", icono: "jugar", color: "#FFF3D6" },
       () => ctx.irA("memorama", {})));
+    rejillaJuegos.appendChild(UI.tarjetaNivel(
+      { nombre: "Puzzle", icono: "cuaderno", color: "#E7F6FF" },
+      () => ctx.irA("puzzle", {})));
+    rejillaJuegos.appendChild(UI.tarjetaNivel(
+      { nombre: "Busca la letra", icono: "leer", color: "#EAF7EC" },
+      () => ctx.irA("letras", {})));
 
     zonaJuegos.append(tituloJuegos, rejillaJuegos);
     raiz.appendChild(zonaJuegos);
@@ -3597,6 +3612,23 @@ window.Pantallas = (function () {
   }
 
 
+  /* Palabras disponibles para LOS JUEGOS: de un tema concreto o de todo lo
+     visible, SIN repetir y solo las que tienen pictograma real. Usa
+     `nivelesDeJuego` (sin niveles con supervisión de adulto). */
+  function palabrasDeJuego(temaId) {
+    const todos = nivelesDeJuego();
+    const fuentes = temaId ? todos.filter(n => n.id === temaId) : todos;
+    const vistas = new Set();
+    const salida = [];
+    fuentes.forEach(n => (n.palabras || []).forEach(p => {
+      const k = String(p || "").trim();
+      if (!k || vistas.has(k) || !idDe(k)) return;
+      vistas.add(k);
+      salida.push(k);
+    }));
+    return salida;
+  }
+
   /* ==========================================================================
      SECCIÓN: MEMORAMA — juego de pares (petición del autor, v0.3.15)
      ---------------------------------------------------------------------------
@@ -3633,10 +3665,10 @@ window.Pantallas = (function () {
 
     /* ------------------------- barra de opciones ------------------------- */
     const barra = document.createElement("div");
-    barra.className = "opciones-memorama";
+    barra.className = "opciones-juego";
 
     const filaPares = document.createElement("div");
-    filaPares.className = "fila-opcion-memorama";
+    filaPares.className = "fila-opcion-juego";
     const txtPares = document.createElement("span");
     txtPares.className = "etiqueta-opcion";
     txtPares.textContent = "Pares";
@@ -3647,7 +3679,7 @@ window.Pantallas = (function () {
     ));
     barra.appendChild(filaPares);
 
-    const temas = listaNiveles().filter(n => (n.palabras || []).length >= 3);
+    const temas = nivelesDeJuego().filter(n => (n.palabras || []).length >= 3);
     barra.appendChild(crearSelector(
       "Tema",
       [["", "Todo aleatorio"]].concat(temas.map(n => [n.id, n.nombre])),
@@ -3667,30 +3699,13 @@ window.Pantallas = (function () {
     raiz.appendChild(acciones);
 
     /* ---------------------------- partida ------------------------------- */
-    /** Palabras disponibles: de un tema concreto o de todo lo visible. */
-    function palabrasDisponibles(temaId) {
-      const todos = listaNiveles();
-      const fuentes = temaId
-        ? todos.filter(n => n.id === temaId)
-        : todos;
-      const vistas = new Set();
-      const salida = [];
-      fuentes.forEach(n => (n.palabras || []).forEach(p => {
-        const k = String(p || "").trim();
-        if (!k || vistas.has(k) || !idDe(k)) return;   // sin repetir y con picto
-        vistas.add(k);
-        salida.push(k);
-      }));
-      return salida;
-    }
-
     function repartir() {
       raiz.classList.remove("con-celebracion");
       bloqueado = false;
       seleccion = [];
       aciertos = 0;
 
-      const disponibles = palabrasDisponibles(op.tema);
+      const disponibles = palabrasDeJuego(op.tema);
       paresJugados = Math.min(Number(op.pares) || 4, disponibles.length);
       if (paresJugados < Number(op.pares)) {
         UI.mostrarAviso("Aquí solo hay " + paresJugados +
@@ -3801,6 +3816,278 @@ window.Pantallas = (function () {
     return raiz;
   }
 
+  /* ==========================================================================
+     SECCIÓN: PUZZLE — rompecabezas (petición del autor, v0.3.16)
+     ---------------------------------------------------------------------------
+     Qué hace: se elige un pictograma al AZAR, se parte en4/6/9 piezas y hay
+     que armarlo. La imagen COMPLETA se ve pequeña en una esquina (la pista, en
+     la barra de opciones) y el tablero ocupa todo el ancho. Las piezas salen
+     REVUELTAS: se toca una y luego otra para intercambiarlas.
+     Trampas (medidas, no intuidas):
+       · Las piezas son porcentajes de fondo (`background-size` cols×100 % y
+         `background-position` c/(cols−1)×100 %): si el tablero no fuera
+         CUADRADO como el picto (medido:299×299), la imagen saldría estirada.
+       · En apaisado el tablero se limita por ALTO: con el ancho completo
+         medía796×796 en una pantalla de390.
+       · La pista NO va encima del tablero: taparía una pieza.
+     ======================================================================== */
+  function puzzle(ctx) {
+    const raiz = document.createElement("section");
+    raiz.className = "pantalla pantalla-puzzle";
+    const op = ctx.estado.puzzle ||
+      (ctx.estado.puzzle = { piezas: "4", tema: "" });
+
+    const DIMS = { "4": [2, 2], "6": [3, 2], "9": [3, 3] };
+    let cols = 2, rows = 2, orden = [], elegida = null, ganado = false;
+    let urlImagen = "";          // la del picto: la necesitan TODAS las piezas
+
+    /* ------------------------------ barra ------------------------------- */
+    const barra = document.createElement("div");
+    barra.className = "opciones-juego";
+
+    const filaPiezas = document.createElement("div");
+    filaPiezas.className = "fila-opcion-juego";
+    const txtPiezas = document.createElement("span");
+    txtPiezas.className = "etiqueta-opcion";
+    txtPiezas.textContent = "Piezas";
+    filaPiezas.append(txtPiezas, crearSegmentos(
+      [["4", "4"], ["6", "6"], ["9", "9"]], op.piezas,
+      v => { op.piezas = v; repartir(); }));
+    barra.appendChild(filaPiezas);
+
+    const temas = nivelesDeJuego().filter(n => (n.palabras || []).length >= 3);
+    barra.appendChild(crearSelector("Tema",
+      [["", "Todo aleatorio"]].concat(temas.map(n => [n.id, n.nombre])),
+      op.tema || "", v => { op.tema = v; repartir(); }));
+
+    const pista = document.createElement("div");
+    pista.className = "pista-rompecabezas";
+    pista.setAttribute("aria-hidden", "true");
+    barra.appendChild(pista);
+    raiz.appendChild(barra);
+
+    const tablero = document.createElement("div");
+    tablero.className = "rejilla-rompecabezas";
+    raiz.appendChild(tablero);
+
+    const acciones = document.createElement("div");
+    acciones.className = "acciones";
+    acciones.appendChild(UI.boton("Otra imagen", "boton-secundario", () => repartir()));
+    raiz.appendChild(acciones);
+
+    /* ----------------------------- partida ----------------------------- */
+    function repartir() {
+      raiz.classList.remove("con-celebracion");
+      elegida = null;
+      ganado = false;
+      const disponibles = palabrasDeJuego(op.tema);
+      if (!disponibles.length) {
+        UI.mostrarAviso("No hay pictogramas para jugar aquí");
+        return;
+      }
+      const palabra = UI.barajar(disponibles)[0];
+      const id = idDe(palabra);
+      const d = DIMS[op.piezas] || DIMS["4"];
+      cols = d[0];
+      rows = d[1];
+      const n = cols * rows;
+      do { orden = UI.barajar(Array.from({ length: n }, (_, i) => i)); }
+      while (n > 1 && orden.every((v, i) => v === i));   // nunca ya resuelto
+
+      const url = UI.urlPicto(id, 300);
+      urlImagen = url || "";      // OJO: sin esto las piezas salían en BLANCO
+      pista.style.backgroundImage = url ? 'url("' + url + '")' : "";
+      pista.setAttribute("aria-label", "Así queda: " + palabra);
+      pintar();
+    }
+
+    function pintar() {
+      tablero.innerHTML = "";
+      tablero.style.setProperty("--cols", String(cols));
+      tablero.style.setProperty("--rows", String(rows));
+      orden.forEach((_, i) => tablero.appendChild(pieza(i)));
+    }
+
+    function pintarFondo(el, idx) {
+      const c = idx % cols, r = Math.floor(idx / cols);
+      el.style.backgroundImage = urlImagen ? 'url("' + urlImagen + '")' : "";
+      el.style.backgroundSize = (cols * 100) + "% " + (rows * 100) + "%";
+      el.style.backgroundPosition =
+        (cols > 1 ? (c / (cols - 1)) * 100 : 0) + "% " +
+        (rows > 1 ? (r / (rows - 1)) * 100 : 0) + "%";
+    }
+
+    function pieza(i) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "pieza-rompecabezas" + (elegida === i ? " elegida" : "");
+      b.dataset.pos = String(i);
+      b.setAttribute("aria-label", "Pieza " + (i + 1));
+      pintarFondo(b, orden[i]);
+      b.addEventListener("click", () => tocar(i));
+      return b;
+    }
+
+    function repintar(i) {
+      const el = tablero.children[i];
+      if (!el) return;
+      el.className = "pieza-rompecabezas" + (elegida === i ? " elegida" : "");
+      pintarFondo(el, orden[i]);
+    }
+
+    function tocar(i) {
+      if (ganado) return;
+      if (elegida === null) { elegida = i; repintar(i); return; }
+      if (elegida === i) { elegida = null; repintar(i); return; }
+      const a = elegida;
+      const tmp = orden[a];
+      orden[a] = orden[i];
+      orden[i] = tmp;
+      elegida = null;
+      repintar(a);
+      repintar(i);
+      if (orden.every((v, k) => v === k)) vencer();
+    }
+
+    function vencer() {
+      ganado = true;
+      UI.felicitar(raiz, "¡Muy bien! Has armado el rompecabezas");
+      Voz.hablar("¡Muy bien!");
+      UI.anunciar("¡Muy bien! Has armado el rompecabezas");
+    }
+
+    repartir();
+    return raiz;
+  }
+
+  /* ==========================================================================
+     SECCIÓN: LETRAS — «busca la letra» (petición del autor, v0.3.16)
+     ---------------------------------------------------------------------------
+     Qué hace: una LÁMINA con una letra (arriba, en la barra) y una CUADRÍCULA
+     de letras aleatorias donde ESA letra sale VARIAS veces; el niño toca las
+     iguales y se quedan en verde. La letra sale ALEATORIA por defecto y el
+     maestro puede fijarla con el selector (petición: «que sea aleatoria o que
+     la elija el maestro»). La cuadrícula también se elige (4×4 ·5×5 ·7×5).
+     ======================================================================== */
+  function letras(ctx) {
+    const raiz = document.createElement("section");
+    raiz.className = "pantalla pantalla-letras";
+    const op = ctx.estado.letras ||
+      (ctx.estado.letras = { letra: "", tam: "5" });
+
+    const ABECEDARIO = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+    const TAM = { "4": [4, 4], "5": [5, 5], "35": [7, 5] };
+    let objetivo = "A", celdas = [], acertadas = 0, totalObjetivo = 0, ganado = false;
+
+    /* ------------------------------ barra ------------------------------- */
+    const barra = document.createElement("div");
+    barra.className = "opciones-juego";
+
+    barra.appendChild(crearSelector("Letra",
+      [["", "Aleatorio"]].concat(ABECEDARIO.map(l => [l, l])),
+      op.letra || "", v => { op.letra = v; repartir(); }));
+
+    const filaTam = document.createElement("div");
+    filaTam.className = "fila-opcion-juego";
+    const txtTam = document.createElement("span");
+    txtTam.className = "etiqueta-opcion";
+    txtTam.textContent = "Cuadrícula";
+    filaTam.append(txtTam, crearSegmentos(
+      [["4", "4×4"], ["5", "5×5"], ["35", "7×5"]], op.tam,
+      v => { op.tam = v; repartir(); }));
+    barra.appendChild(filaTam);
+
+    /* La LÁMINA: la letra a buscar, grande y en una esquina (arriba dcha.) */
+    const lamina = document.createElement("div");
+    lamina.className = "lamina-letra";
+    barra.appendChild(lamina);
+    raiz.appendChild(barra);
+
+    const tablero = document.createElement("div");
+    tablero.className = "rejilla-letras";
+    raiz.appendChild(tablero);
+
+    const acciones = document.createElement("div");
+    acciones.className = "acciones";
+    acciones.appendChild(UI.boton("Otra", "boton-secundario", () => repartir()));
+    raiz.appendChild(acciones);
+
+    /* ----------------------------- partida ----------------------------- */
+    function repartir() {
+      raiz.classList.remove("con-celebracion");
+      acertadas = 0;
+      ganado = false;
+      const d = TAM[op.tam] || TAM["5"];
+      const cols = d[0], rows = d[1], n = cols * rows;
+
+      objetivo = op.letra && ABECEDARIO.includes(op.letra)
+        ? op.letra
+        : UI.barajar(ABECEDARIO)[0];
+
+      /* La objetivo sale VARIAS veces (20 % de la cuadrícula, mínimo3) y en
+         el resto NO aparece: si no, el niño no sabría cuáles son. */
+      totalObjetivo = Math.max(3, Math.round(n / 5));
+      const resto = ABECEDARIO.filter(l => l !== objetivo);
+      const letras = [];
+      for (let i = 0; i < totalObjetivo; i++) letras.push(objetivo);
+      while (letras.length < n) letras.push(resto[Math.floor(Math.random() * resto.length)]);
+      celdas = UI.barajar(letras).map(l => ({ letra: l, ok: false }));
+
+      lamina.textContent = objetivo;
+      lamina.setAttribute("aria-label", "Busca todas las " + objetivo);
+      pintar();
+    }
+
+    function pintar() {
+      const d = TAM[op.tam] || TAM["5"];
+      tablero.innerHTML = "";
+      tablero.style.setProperty("--cols", String(d[0]));
+      tablero.style.setProperty("--rows", String(d[1]));
+      celdas.forEach((c, i) => tablero.appendChild(celda(c, i)));
+    }
+
+    function celda(c, i) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "celda-letra" + (c.ok ? " acertada" : "");
+      b.textContent = c.letra;
+      b.setAttribute("aria-label", c.letra + (c.ok ? ", encontrada" : ""));
+      b.addEventListener("click", () => tocar(i));
+      return b;
+    }
+
+    function tocar(i) {
+      if (ganado) return;
+      const c = celdas[i];
+      if (c.ok) return;
+      const el = tablero.children[i];
+      if (c.letra === objetivo) {
+        c.ok = true;
+        acertadas++;
+        el.className = "celda-letra acertada";
+        el.setAttribute("aria-label", c.letra + ", encontrada");
+        if (acertadas >= totalObjetivo) vencer();
+        return;
+      }
+      /* fallo: parpadea en rojo (mismo keyframes que los huecos de Formar
+         Frases) y NO se queda marcada, para que pueda seguir buscando. */
+      el.classList.remove("error");
+      void el.offsetWidth;                   // reinicia la animación
+      el.classList.add("error");
+    }
+
+    function vencer() {
+      ganado = true;
+      const txt = "¡Muy bien! Has encontrado todas las " + objetivo;
+      UI.felicitar(raiz, txt);
+      Voz.hablar("¡Muy bien!");
+      UI.anunciar(txt);
+    }
+
+    repartir();
+    return raiz;
+  }
+
   return { home, nivel, frases, catalogo, pizarra, imprimir, ajustes, creditos,
-           herramientas, agendas, emociones, memorama };
+           herramientas, agendas, emociones, memorama, puzzle, letras };
 })();

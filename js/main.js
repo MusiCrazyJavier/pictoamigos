@@ -42,6 +42,8 @@
     agendas: () => (estado.editorAgendas ? "Crear agendas" : "Primero – Después"),
     emociones: "¿Cómo me siento?",
     memorama: "Memorama",
+    puzzle: "Puzzle",
+    letras: "Busca la letra",
     herramientas: "Herramientas",
     ajustes: "Ajustes",
     creditos: "Créditos"
@@ -57,6 +59,8 @@
     agendas: () => Pantallas.agendas(ctx),
     emociones: () => Pantallas.emociones(ctx),
     memorama: () => Pantallas.memorama(ctx),
+    puzzle: () => Pantallas.puzzle(ctx),
+    letras: () => Pantallas.letras(ctx),
     herramientas: () => Pantallas.herramientas(ctx),
     ajustes: () => Pantallas.ajustes(ctx),
     creditos: () => Pantallas.creditos(ctx)
