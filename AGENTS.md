@@ -17,7 +17,7 @@ niños con TEA. Español, gratuita, sin anuncios **para siempre**.
 | Sin recolección | Ni analytics ni telemetría. La versión web guarda **solo** en el dispositivo. |
 | Cita ARASAAC | Se preserva siempre: pictogramas CC BY-NC-SA, código GPL-3.0-or-later. |
 | **No borrar pictogramas** | Si una palabra sobra de una lista, se quita de la lista; el picto **sigue en el catálogo** (búsqueda y `idDe`). |
-| Versión alpha | Mientras dure, la versión es `0.x`. La `1.0.0` será el primer release maduro. |
+| Versión beta | Mientras dure, la versión es `0.x` (pasó de alpha a beta el24/12/2026). La `1.0.0` será el primer release maduro. |
 
 ---
 
