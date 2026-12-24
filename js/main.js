@@ -471,6 +471,38 @@
     document.getElementById("boton-ajustes").addEventListener("click", () => {
       if (estado.pantalla !== "ajustes") irA("ajustes");
     });
+    /* ======================================================================
+       SECCIÓN: MENU-CABECERA — las3 rayitas abren/cierran el desplegable que
+       contiene Herramientas y Ajustes (están DENTRO en el HTML: mismos id y
+       mismos manejadores; mover un nodo por el DOM NO pierde los listeners).
+       Se cierra al tocar fuera, con Escape y al elegir una opción.
+       ==================================================================== */
+    const botonMenu = document.getElementById("boton-menu");
+    const desplegable = document.getElementById("desplegable-cabecera");
+    if (botonMenu && desplegable) {
+      const cerrar = () => {
+        desplegable.hidden = true;
+        botonMenu.setAttribute("aria-expanded", "false");
+      };
+      botonMenu.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        const abierto = desplegable.hidden;
+        desplegable.hidden = !abierto;
+        botonMenu.setAttribute("aria-expanded", String(abierto));
+        if (abierto) window.Diag && Diag("menú de cabecera abierto");
+      });
+      document.addEventListener("click", (ev) => {
+        if (desplegable.hidden) return;
+        if (desplegable.contains(ev.target)) return;
+        if (ev.target === botonMenu || botonMenu.contains(ev.target)) return;
+        cerrar();
+      });
+      document.addEventListener("keydown", (ev) => {
+        if (ev.key === "Escape") cerrar();
+      });
+      desplegable.addEventListener("click", () => setTimeout(cerrar, 0));
+    }
+
     /* SECCIÓN: HERRAMIENTAS — el botón de al lado abre las herramientas del
        adulto (Pizarra, Primero – Después, Imprimir Pictos). */
     const botonHerr = document.getElementById("boton-herramientas");

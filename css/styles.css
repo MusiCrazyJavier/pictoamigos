@@ -131,6 +131,29 @@ button { font-family: inherit; }
 }
 
 /* ============================ C) CABECERA ============================ */
+/* SECCIÓN: MENU-CABECERA — botón de3 rayitas arriba a la derecha. Los botones
+   de antes (Herramientas y Ajustes) se DESPLIEGAN desde ahí: en la vista
+   vertical del móvil, la fila se llenaba y se cortaban el nombre de la app y
+   el de la sección. Mismos id → los mismos manejadores de js/main.js. */
+.menu-cabecera {
+  position: relative;
+  flex: 0 0 auto;
+}
+.desplegable-cabecera {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  display: flex;
+  gap: 8px;
+  padding: 8px;
+  background: var(--superficie);
+  border: 2px solid var(--linea);
+  border-radius: 14px;
+  box-shadow: var(--sombra-alta);
+  z-index: 60;
+}
+.desplegable-cabecera[hidden] { display: none; }
+.boton-menu svg { width: 24px; height: 24px; }
 /* SECCIÓN: ICONO-CABECERA — el icono de la app, SIEMPRE visible junto al
    título. La pantalla de carga vuela hasta aquí al terminar de cargar
    (SECCIÓN: VUELO-DEL-LOGO en js/main.js). */
@@ -1417,10 +1440,16 @@ button { font-family: inherit; }
   .pantalla-frases {
     display: grid;
     grid-template-columns: minmax(0, 44%) minmax(0, 1fr);
-    grid-template-rows: auto auto minmax(0, 1fr) auto;
+    /* OJO: ya NO `height:100%` + `overflow:hidden` — eso RECORTABA y los
+       botones se empalmaban con lo de arriba. Ahora la pantalla crece con su
+       contenido (min-height:100%) y el scroll lo pone `.vista`, que es donde
+       siempre ha hecho scroll: si no cabe, se baja a ver los botones (lo que
+       pidió el autor: «aunque tenga un pequeño scroll»).
+       Y la fila de opciones no puede colapsar por debajo de una tarjeta
+       (minmax(104px,1fr)), así que nunca se aplasta. */
+    grid-template-rows: auto auto minmax(104px, 1fr) auto;
     gap: 8px;
-    height: 100%;
-    overflow: hidden;
+    min-height: 100%;
   }
   .pantalla-frases > .contador { grid-column: 2; grid-row: 1; }
   .pantalla-frases > .zona-imagen {
@@ -1445,7 +1474,11 @@ button { font-family: inherit; }
   /* la escena se AJUSTA a su columna (antes medía414 px en390 de alto) */
   .zona-imagen .contenedor-imagen { min-height: 0; }
   .zona-imagen .pictograma.escena {
-    max-height: min(100%, 210px);
+    /* −10 % sobre los210 anteriores (petición del autor: «se ve todo
+       empalmado»). OJO: sin `min(100%, …)`: en una celda de rejilla con alto
+       AUTO el porcentaje no resuelve y el navegador DESCARTA toda la regla
+       (medido: la imagen salía227 px en vez de189). */
+    max-height: 189px;
     max-width: 100%;
     object-fit: contain;
   }
@@ -1453,11 +1486,13 @@ button { font-family: inherit; }
   /* recuadros y pictos más compactos para que quepan en la columna derecha,
      pero RELLENANDO el ancho disponible (si no, en una columna ancha se
      quedaban en70 px y se veían minúsculos) */
-  .pantalla-frases > .huecos { justify-content: stretch; }
-  .pantalla-frases > .huecos .hueco { flex: 1 1 auto; }
-  .hueco { min-width: 70px; min-height: 52px; padding: 3px; }
-  .hueco .pictograma { max-height: 32px; max-width: 52px; }
-  .hueco .etiqueta { font-size: 12px; }
+  /* Los recuadros van con la MISMA PROPORCIÓN que los pictos: la tarjeta de
+     opciones mide138×150 (0,92) y los recuadros estaban en70×52 (1,35: «muy
+     aplanados»). Se les quita el `flex:1 1 auto` (con él se estiraban a135 px
+     de ancho y la proporción se iba a1,49) y se fijan en84×91 =0,92. */
+  .hueco { min-width: 84px; min-height: 91px; padding: 4px; }
+  .hueco .pictograma { max-height: 48px; max-width: 70px; }
+  .hueco .etiqueta { font-size: 13px; }
   .pantalla-frases .opciones .tarjeta-palabra { min-width: 84px; min-height: 96px; font-size: 15px; }
   .pantalla-frases .opciones .tarjeta-palabra .pictograma { max-height: 54px; max-width: 74px; }
   .pantalla-frases .opciones .tarjeta-palabra .etiqueta { font-size: 14px; }
