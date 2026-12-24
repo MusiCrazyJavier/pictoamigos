@@ -13,8 +13,10 @@ name: Diagnóstico de permisos
 on:
   workflow_dispatch:
 
+# MISMO bloque que build.yml: si no, el diagnóstico se limita solo a leer y
+# no demuestra nada (medido: salía push=false por esto).
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   permisos:
