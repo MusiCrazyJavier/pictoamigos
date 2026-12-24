@@ -281,6 +281,14 @@ bash tools/medir-ci.sh
   default_workflow_permissions=write` (requiere admin).
   Diagnóstico rápido: relanzar SOLO un job como sonda
   (`gh run rerun <id> --job <id>`) en vez del run entero.
+  **El workflow `.github/workflows/diagnostico.yml`** (solo
+  `workflow_dispatch`) imprime en segundos qué puede el token de la CI:
+  permisos sobre el repo, ajuste de workflow permissions y una prueba real
+  de crear/borrar un release. Lanzarlo con `gh workflow run diagnostico.yml`.
+  OJO: tiene que pedir **`contents: write`** (con `read` la prueba solo
+  demuestra que no puede escribir), y una **re-ejecución hereda el token de
+  la run original** — si el token arrancó mal, `gh run rerun` no lo arregla:
+  hace falta un run NUEVO (`gh workflow run build.yml`).
 - **macOS `cancelled` con `pasos=0` = no hubo runner** (GitHub no le asignó
   ninguno: el trabajo espera y lo cancelan; NO es el código — el mismo commit
   en Windows y Linux sale verde). Relanzar SOLO ese trabajo:
