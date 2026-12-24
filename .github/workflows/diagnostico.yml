@@ -1,0 +1,43 @@
+# ============================================================================
+# DIAGNÓSTICO DE PERMISOS — solo se lanza a mano (workflow_dispatch).
+# ---------------------------------------------------------------------------
+# Para qué: cuando la CI falla con «Resource not accessible by integration» al
+# crear un release, hace falta saber QUÉ puede el GITHUB_TOKEN de la CI (no el
+# del autor). Este workflow lo imprime en segundos, sin compilar nada.
+#
+# Uso:  gh workflow run diagnostico.yml --repo OWNER/REPO
+#       gh run list --workflow diagnostico.yml → ver el log
+# ============================================================================
+name: Diagnóstico de permisos
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  permisos:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Qué puede el token de la CI
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "== token =="
+          gh api /user --jq '"login: \(.login) · tipo: \(.type)"' 2>/dev/null || echo "(no es un usuario: es el token de la acción)"
+          echo "== permisos sobre ESTE repositorio =="
+          gh api /repos/"$GITHUB_REPOSITORY" --jq '.permissions | "admin=\(.admin) push=\(.push) pull=\(.pull)"'
+          echo "== ¿puede escribir en Actions? =="
+          gh api /repos/"$GITHUB_REPOSITORY"/actions/permissions/workflow --jq '"workflow_permissions: \(.default_workflow_permissions)"' 2>/dev/null || echo "(sin permiso para leerlo)"
+          echo "== prueba real: crear y borrar un release de mentira =="
+          if gh api -X POST "/repos/$GITHUB_REPOSITORY/releases" \
+               -f tag_name="diagnostico-NO-BORRAR" -f name="diagnostico" \
+               -F draft=true -F prerelease=true > /tmp/r.json 2>/tmp/r.err; then
+            ID=$(jq -r .id /tmp/r.json)
+            echo "  CREAR release: OK (id=$ID)"
+            gh api -X DELETE "/repos/$GITHUB_REPOSITORY/releases/$ID" >/dev/null \
+              && echo "  BORRAR release: OK"
+          else
+            echo "  CREAR release: FALLÓ →"; cat /tmp/r.err
+          fi
