@@ -4176,24 +4176,25 @@ window.Pantallas = (function () {
     raiz.appendChild(acciones);
 
     /* ------------------------------ pintar ------------------------------ */
-    function trazo() {
+    /* OJO: el paso se calcula AL PINTAR, no al crear la función. Si se
+       calculara antes, cambiar de 3×3 a 4×4 dejaría las líneas con el paso
+       viejo y NO CUADRARIAN con los puntos (medido en el móvil del autor:
+       «en 4×4 no cuadran las líneas y los puntos»). */
+    function pintarTrazo(f, camino) {
       const paso = 80 / (progreso.lado - 1);
       const xy = i => [10 + (i % progreso.lado) * paso,
                        10 + Math.floor(i / progreso.lado) * paso];
-      return (f, camino) => {
-        const svg = f.querySelector("svg");
-        while (svg.firstChild) svg.removeChild(svg.firstChild);
-        for (let k = 1; k < (camino || []).length; k++) {
-          const [x1, y1] = xy(camino[k - 1]);
-          const [x2, y2] = xy(camino[k]);
-          const l = document.createElementNS("http://www.w3.org/2000/svg", "line");
-          l.setAttribute("x1", x1); l.setAttribute("y1", y1);
-          l.setAttribute("x2", x2); l.setAttribute("y2", y2);
-          svg.appendChild(l);
-        }
-      };
+      const svg = f.querySelector("svg");
+      while (svg.firstChild) svg.removeChild(svg.firstChild);
+      for (let k = 1; k < (camino || []).length; k++) {
+        const [x1, y1] = xy(camino[k - 1]);
+        const [x2, y2] = xy(camino[k]);
+        const l = document.createElementNS("http://www.w3.org/2000/svg", "line");
+        l.setAttribute("x1", x1); l.setAttribute("y1", y1);
+        l.setAttribute("x2", x2); l.setAttribute("y2", y2);
+        svg.appendChild(l);
+      }
     }
-    const pintarTrazo = trazo();
 
     function pintarPuntos(f, editable) {
       [...f.querySelectorAll(".punto-patron")].forEach(e => e.remove());
@@ -4250,18 +4251,111 @@ window.Pantallas = (function () {
       pintarTrazo(marcoNino, []);
     }
 
-    function tocar(i) {
-      if (bloqueado || comparando) return;
-      if (mio.includes(i)) return;            // un punto no se repite
-      if (mio.length >= modelo.length) return;   // ni de más: el modelo manda
+    /** Añade un punto al trazo (lo usan el toque Y el deslizar el dedo).
+        Devuelve false si ya no se puede: completado, repetido o bloqueado. */
+    function anadir(i) {
+      if (bloqueado || comparando) return false;
+      if (mio.includes(i)) return false;           // un punto no se repite
+      if (mio.length >= modelo.length) return false;   // ni de más: el modelo manda
       mio.push(i);
       pintarTrazo(marcoNino, mio);
       const b = marcoNino.querySelector('.punto-patron[data-pos="' + i + '"]');
       if (b) b.classList.add("tocado");
+      return true;
+    }
+
+    function tocar(i) {
+      anadir(i);
       if (mio.length === modelo.length) comprobar();
     }
 
+    /* ===== DESLIZAR EL DEDO (además de tocar) — como el bloqueo del móvil =====
+       Petición del autor para el móvil: «no solo seleccionar punto por punto,
+       sino deslizar el dedo en pantalla táctil».
+       Clave: el paso se detecta por el SEGMENTO entre la posición anterior y
+       la actual, NO por la posición puntual — así un gesto rápido no se salta
+       un punto. Los cruzados se añaden en orden de avance. */
+    function coord(ev) {
+      const r = marcoNino.getBoundingClientRect();
+      return [(ev.clientX - r.left) / r.width * 100,
+              (ev.clientY - r.top) / r.height * 100];
+    }
+
+    function posicion(i) {
+      const paso = 80 / (progreso.lado - 1);
+      return [10 + (i % progreso.lado) * paso,
+              10 + Math.floor(i / progreso.lado) * paso];
+    }
+
+    /** Punto más cercano a (x,y), si está a menos de media distancia entre puntos. */
+    function cercano(x, y) {
+      const paso = 80 / (progreso.lado - 1);
+      let mejor = -1, dMejor = Infinity;
+      for (let i = 0; i < progreso.lado * progreso.lado; i++) {
+        const [cx, cy] = posicion(i);
+        const d = Math.hypot(cx - x, cy - y);
+        if (d < dMejor) { dMejor = d; mejor = i; }
+      }
+      return dMejor <= paso / 2 ? mejor : -1;
+    }
+
+    /** Puntos LIBRES que toca el segmento (x0,y0)→(x1,y1), en orden de avance. */
+    function cruzados(x0, y0, x1, y1) {
+      const paso = 80 / (progreso.lado - 1);
+      const radio = paso / 2;
+      const dx = x1 - x0, dy = y1 - y0;
+      const largo2 = dx * dx + dy * dy;
+      const salida = [];
+      for (let i = 0; i < progreso.lado * progreso.lado; i++) {
+        if (mio.includes(i)) continue;
+        const [cx, cy] = posicion(i);
+        let t = largo2 > 0 ? ((cx - x0) * dx + (cy - y0) * dy) / largo2 : 0;
+        t = Math.max(0, Math.min(1, t));
+        if (Math.hypot(cx - (x0 + t * dx), cy - (y0 + t * dy)) <= radio) {
+          salida.push({ i, t });
+        }
+      }
+      return salida.sort((a, b) => a.t - b.t).map(o => o.i);
+    }
+
+    let arrastrando = false, ultimo = null;
+
+    marcoNino.addEventListener("pointerdown", ev => {
+      if (bloqueado || comparando) return;
+      const [x, y] = coord(ev);
+      const i = cercano(x, y);
+      if (i < 0) return;
+      ev.preventDefault();                 // que no se mueva la página
+      try { marcoNino.setPointerCapture(ev.pointerId); } catch (e) {}
+      arrastrando = true;
+      ultimo = [x, y];
+      anadir(i);
+    });
+
+    marcoNino.addEventListener("pointermove", ev => {
+      if (!arrastrando) return;
+      ev.preventDefault();
+      const [x, y] = coord(ev);
+      const antes = ultimo || [x, y];
+      ultimo = [x, y];
+      for (const i of cruzados(antes[0], antes[1], x, y)) {
+        if (!anadir(i)) break;
+        if (mio.length >= modelo.length) break;
+      }
+      if (mio.length === modelo.length) comprobar();
+    });
+
+    const soltar = () => {
+      if (!arrastrando) return;
+      arrastrando = false;
+      ultimo = null;
+      if (mio.length === modelo.length) comprobar();
+    };
+    marcoNino.addEventListener("pointerup", soltar);
+    marcoNino.addEventListener("pointercancel", soltar);
+
     function comprobar() {
+      if (comparando) return;   // que no se dispare dos veces (toque + puntero)
       comparando = true;
       let ok = false;
       try {

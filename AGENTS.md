@@ -409,6 +409,14 @@ bash tools/medir-ci.sh
   (medido en844×390) y la pantalla se desborda ~30 px en apaisado. En las barras
   de los JUEGOS hay que ponerle `flex-direction: row` (regla
   `.opciones-juego > .fila-ajuste`). Síntoma: `#vista` con `scrollH > clientH`.
+- **Un cálculo que depende de un selector se hace AL PINTAR, no al crear**:
+  en el ejercicio Atención, `pintarTrazo` se construía con un
+  `const paso = 80/(lado-1)` FUERA de la función → al cambiar de 3×3 a 4×4 los
+  puntos se recolocaban pero las líneas seguían con el paso viejo («en 4×4 no
+  cuadran las líneas y los puntos», reportado por el autor). Cualquier valor
+  que dependa de una opción del usuario tiene que calcularse dentro de la
+  función que lo usa. Detectado en el móvil; en el navegador solo salía si se
+  cambiaba de rejilla (mi primera prueba no la cambiaba).
 - **Iconos**: `python3 tools/generar-iconos.py <png cuadrado>` genera los de
   Tauri **y** los web (favicon/192/512). Sin argumento dibuja el logo antiguo.
   El oficial ahora es el arcoíris de neurodiversidad.
