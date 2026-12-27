@@ -753,6 +753,10 @@ button { font-family: inherit; }
    Se apaga en Ajustes → «Bloquear los pictogramas mientras practicas». */
 .vista.bloqueando-practica .tarjeta { pointer-events: none; }
 .vista.bloqueando-practica .tarjeta-palabra { pointer-events: none; }
+/* ABECEDARIO: sus tarjetas son .tarjeta-letra (no .tarjeta), así que también
+   se bloquean mientras el micrófono escucha; el botón-mic es hermano y sigue
+   respondiendo para cortar la escucha. */
+.vista.bloqueando-practica .tarjeta-letra { pointer-events: none; }
 
 /* ========================= F) PANTALLA-FRASES ========================= */
 .pantalla-frases { display: flex; flex-direction: column; gap: 14px; }
