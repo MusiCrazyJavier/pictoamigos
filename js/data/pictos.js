@@ -69,7 +69,8 @@ window.PICTOS = {
   "cuadrado": 4616,
   "cuatro": 2630,
   "de": 7074,
-  "diez": 7025,
+  /* 29254 = número 10 (ARASAAC); 7025 era una mano contando y salía en Números en vez del numeral. */
+  "diez": 29254,
   "dolor": 2367,
   "dormir": 6479,
   "dos": 2628,
