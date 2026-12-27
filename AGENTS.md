@@ -409,6 +409,12 @@ bash tools/medir-ci.sh
   (medido en844×390) y la pantalla se desborda ~30 px en apaisado. En las barras
   de los JUEGOS hay que ponerle `flex-direction: row` (regla
   `.opciones-juego > .fila-ajuste`). Síntoma: `#vista` con `scrollH > clientH`.
+- **`margin-inline:auto` en un ítem de flex ANULA el `stretch`**: si un hijo
+  de una columna flex (p. ej. `.rejilla-niveles` dentro de `.pantalla-agendas`)
+  lleva márgenes automáticos, NO se estira al ancho del padre: toma su
+  «max-content» (medido:796 px dentro de un padre de358 → 5 columnas de148 en
+  un móvil de390 y nombres cortados). Arreglo: **`width:100%`** explícito en la
+  rejilla (con `max-width:900px` + `margin-inline:auto` sigue centrándose).
 - **Un cálculo que depende de un selector se hace AL PINTAR, no al crear**:
   en el ejercicio Atención, `pintarTrazo` se construía con un
   `const paso = 80/(lado-1)` FUERA de la función → al cambiar de 3×3 a 4×4 los

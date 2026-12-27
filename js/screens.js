@@ -3099,7 +3099,7 @@ window.Pantallas = (function () {
       function tarjetaAgenda(agenda, propia) {
         const b = document.createElement("button");
         b.type = "button";
-        b.className = "tarjeta tarjeta-nivel" + (propia ? " agenda-propia" : "");
+        b.className = "tarjeta tarjeta-nivel tarjeta-agenda" + (propia ? " agenda-propia" : "");
         b.style.background = propia ? "#F3EEFF" : "#FFF1DC";
         b.setAttribute("aria-label", "Abrir la agenda " + agenda.nombre +
           ", " + agenda.pasos.length + " pasos");

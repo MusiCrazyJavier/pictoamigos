@@ -313,6 +313,21 @@ button { font-family: inherit; }
    etiqueta: si no, «Formar Frases» (2 líneas) alzaba su fila y el resto de
    tarjetas del HOME quedaban más bajas (medido:206 px vs183 px en la misma
    pantalla → proporción0,76 vs0,85). */
+/* SECCIÓN: AGENDA-TARJETA-TEXTO — en la lista de agendas los nombres son largos
+   («Rutina de la mañana», «Primero comer, después jugar») y estas tarjetas se
+   montan a mano (no pasan por ajustarEtiqueta): con nowrap + centrado se
+   recortaban POR LOS DOS LADOS («ina de la mañ»). Aquí el nombre PARTE en
+   hasta3 líneas. */
+.tarjeta.tarjeta-agenda .etiqueta {
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  white-space: normal;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-height: 46px;
+  text-align: center;
+}
 .tarjeta-nivel .etiqueta,
 .tarjeta-pictograma .etiqueta {
   /* Reserva FIJA de dos líneas (46 px a19 px). Ojo: NO en em, porque
@@ -706,6 +721,14 @@ button { font-family: inherit; }
   gap: var(--gap);
   max-width: 900px;
   margin-inline: auto;
+  /* width:100% OBLIGATORIO: el `margin-inline:auto` de aquí abajo IMPIDE que
+     un ítem de flex se estire (los márgenes automáticos anulan el stretch) →
+     la rejilla tomaba su ancho «max-content»: medido en la lista de agendas,
+     796 px de ancha dentro de un padre de 358 → 5 columnas de148 en un móvil
+     de390 (y los nombres cortados). Con width:100% + max-width:900 se centra
+     igual y las columnas se calculan sobre el ancho REAL. */
+  width: 100%;
+  min-width: 0;
 }
 
 /* SECCIÓN: DENSIDAD-DE-TARJETAS (Ajustes → Contenido). Especificidad
