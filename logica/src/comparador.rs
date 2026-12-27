@@ -134,6 +134,36 @@ const VARIANTES: &[(&str, &[&str])] = &[
     ("león", &["leoncito"]),
     ("niño", &["nenito"]),
     ("niña", &["nenita"]),
+    // Nombres de las letras (SECCIÓN: ABECEDARIO): el micrófono compara contra
+    // el NOMBRE («be», «zeta»…). Homófonos del español y formas que devuelve
+    // el reconocedor (mismo contenido que VARIANTES en la referencia congelada).
+    ("a", &["ha"]),
+    ("be", &["ve", "b", "v"]),
+    ("ce", &["se", "c"]),
+    ("de", &["d"]),
+    ("e", &["he"]),
+    ("efe", &["f"]),
+    ("ge", &["je", "g", "j"]),
+    ("hache", &["ache", "h"]),
+    ("i", &["y", "hi"]),
+    ("jota", &["j"]),
+    ("ka", &["ca", "k"]),
+    ("ele", &["l"]),
+    ("eme", &["m"]),
+    ("ene", &["n"]),
+    ("eñe", &["ñ", "ene"]),
+    ("o", &["oh"]),
+    ("pe", &["p"]),
+    ("cu", &["ku", "q"]),
+    ("erre", &["ere", "r"]),
+    ("ese", &["s"]),
+    ("te", &["t"]),
+    ("u", &["hu"]),
+    ("uve", &["v", "ube"]),
+    ("uve doble", &["doble uve", "doble u", "doble ve", "w"]),
+    ("equis", &["x"]),
+    ("ye", &["lle", "y", "i griega", "y griega"]),
+    ("zeta", &["ceta", "z", "theta"]),
 ];
 
 /// Variantes normalizadas de una palabra (obj = normalizar(objetivo)).

@@ -187,8 +187,10 @@ fn main() {
                 }
                 true
             } else {
-                // ids.txt y el resto no van en el paquete (solo leeme.txt)
-                nombre.eq_ignore_ascii_case("leeme.txt")
+                // ids.txt y el resto no van en el paquete: solo leeme.txt y los
+                // dedos del nivel Números (pictos/dedos-N_300.webp, se generan
+                // con tools/generar-dedos.py y no tienen id de ARASAAC)
+                nombre.eq_ignore_ascii_case("leeme.txt") || nombre.starts_with("dedos-")
             };
             if !paso {
                 continue;

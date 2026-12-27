@@ -430,6 +430,6 @@ window.UI = (function () {
   }
 
   return { urlPicto, imagenPicto, tarjetaPictograma, tarjetaPalabra, tarjetaNivel,
-           boton, barajar, anunciar, mostrarAviso, felicitar, burbuja,
+           boton, botonMic, barajar, anunciar, mostrarAviso, felicitar, burbuja,
            puertaAdulto };
 })();

@@ -207,6 +207,10 @@ async function sintetizar(chunks, velocidad) {
 }
 
 self.onmessage = async (ev) => {
+  /* CodeQL js/missing-origin-check: se comprueba que el mensaje viene de
+     NUESTRO origen (el worker es dedicado y solo lo crea js/audio.js, pero la
+     comprobación es obligatoria). */
+  if (ev.origin && ev.origin !== self.location.origin) return;
   const m = ev.data;
   if (!m || !m.tipo) return;
   try {

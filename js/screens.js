@@ -256,6 +256,11 @@ window.Pantallas = (function () {
         () => ctx.irA("emociones", {}));
       rejilla.appendChild(tarjetaEmociones);
 
+      /* SECCIÓN: ABECEDARIO — sección nueva en el HOME (petición del autor). */
+      rejilla.appendChild(UI.tarjetaNivel(
+        { nombre: "Abecedario", icono: "leer", color: "#EAF7EC" },
+        () => ctx.irA("abecedario", {})));
+
       /* SECCIÓN: IMPRIMIR-PICTOS — en TODOS los niveles. Detrás de PUERTA DE
          ADULTO: es una herramienta para el adulto, no un juego del niño. */
       // SECCIÓN: DATOS-CUERPO-Y-SEGURIDAD — solo lo que un adulto activó
@@ -430,18 +435,58 @@ window.Pantallas = (function () {
       rejilla.classList.add("densidad-" + Contenido.densidad());
     }
     const puedePracticar = !!(window.Mic && Mic.activo());
-    nivel.palabras.forEach(palabra => {
-      rejilla.appendChild(UI.tarjetaPictograma({
-        palabra,
-        pictoId: idDe(palabra),
-        onClic: () => {
-          Voz.hablar(palabra);
-          UI.anunciar(palabra);
-        },
-        onMic: puedePracticar ? practicar : null
-      }));
-    });
-    raiz.appendChild(rejilla);
+
+    /* ======================================================================
+       SECCIÓN: NUMEROS-CON-DEDOS — solo en el nivel «Números»: botón doble
+       (Números | Dedos) en la parte superior (petición del autor: «muestra 10
+       con dedos no con número; un botón doble para cambiar todos los pictos
+       de números a dedos»). Los dibujos son pictos/dedos-N_300.webp, hechos
+       con tools/generar-dedos.py. La elección se recuerda en localStorage.
+       ====================================================================== */
+    const NUMEROS_DEDOS = { uno: 1, dos: 2, tres: 3, cuatro: 4, cinco: 5,
+                            seis: 6, siete: 7, ocho: 8, nueve: 9, diez: 10 };
+    let conDedos = false;
+    if (nivel.id === "numeros") {
+      try { conDedos = localStorage.getItem("pictoamigos.numerosDedos") === "1"; } catch (e) {}
+    }
+
+    function pintarTarjetas() {
+      rejilla.innerHTML = "";
+      nivel.palabras.forEach(palabra => {
+        const n = NUMEROS_DEDOS[palabra];
+        rejilla.appendChild(UI.tarjetaPictograma({
+          palabra,
+          pictoId: conDedos && n ? ("dedos-" + n) : idDe(palabra),
+          onClic: () => {
+            Voz.hablar(palabra);
+            UI.anunciar(palabra);
+          },
+          onMic: puedePracticar ? practicar : null
+        }));
+      });
+    }
+    pintarTarjetas();
+    raiz.appendChild(rejilla);          // ANTES de insertBefore: si no, NotFoundError
+
+    if (nivel.id === "numeros") {
+      const barra = document.createElement("div");
+      barra.className = "opciones-juego barra-numeros";
+      const fila = document.createElement("div");
+      fila.className = "fila-opcion-juego";
+      const et = document.createElement("span");
+      et.className = "etiqueta-opcion";
+      et.textContent = "Contar";
+      fila.append(et, crearSegmentos(
+        [["0", "Números"], ["1", "Dedos"]],
+        conDedos ? "1" : "0",
+        v => {
+          conDedos = v === "1";
+          try { localStorage.setItem("pictoamigos.numerosDedos", conDedos ? "1" : "0"); } catch (e) {}
+          pintarTarjetas();
+        }));
+      barra.appendChild(fila);
+      raiz.insertBefore(barra, rejilla);
+    }
 
     const pista = document.createElement("p");
     pista.className = "pista-ayuda";
@@ -2051,12 +2096,46 @@ window.Pantallas = (function () {
       pintarTodo();
     }
 
-    /* ================= ARRASTRAR =================
-       Carrusel -> hueco · hueco -> otro hueco (mover) · hueco -> fuera (vuelve) */
+    /* ================= ARRASTRAR + DESLIZAR EL CARRUSEL =================
+       Carrusel -> hueco · hueco -> otro hueco (mover) · hueco -> fuera (vuelve)
+       REGLAS DEL GESTO (petición del autor):
+         · DESLIZAR EL DEDO EN HORIZONTAL sobre el carrusel lo desplaza (ya no
+           hay que usar solo las flechas).
+         · Para ARRASTRAR un picto NO vale cogerlo al vuelo: hay que MANTENER
+           PULSADO ~0,5 s sin mover mucho el dedo, o hacer un DESLIZAMIENTO
+           CLARO HACIA ARRIBA (con su umbral). Así no se coge un picto sin
+           querer al intentar deslizar el carrusel. */
     let arrastre = null;
     let ignorarClicHasta = 0;
+    const LARGO_PULSACION = 500;    // ms con el dedo quieto para coger el picto
+    const TOLERA_MOVIMIENTO = 10;   // px que puede temblar el dedo sin cancelar la pulsación
+    const UMBRAL_ARRIBA = 28;       // px hacia arriba para arrastrar deslizando
 
     function montarArrastre(el, origen) {
+      function activarArrastre(a, x, y) {
+        if (a.modo !== "nada") return;
+        clearTimeout(a.temporizador);
+        a.modo = "arrastrar";
+        a.activo = true;
+        a.fantasma = el.cloneNode(true);
+        const r = el.getBoundingClientRect();
+        a.fantasma.classList.add("fantasma-arrastr");
+        // el clon no debe arrastrar la ✕ dentro
+        const eqClon = a.fantasma.querySelector(".quitar-picto");
+        if (eqClon) eqClon.remove();
+        a.fantasma.style.width = r.width + "px";
+        a.fantasma.style.height = r.height + "px";
+        a.dx = a.x0 - r.left;
+        a.dy = a.y0 - r.top;
+        document.body.appendChild(a.fantasma);
+        el.classList.add("arrastrando");
+        a.fantasma.style.transform =
+          `translate(${Math.round(x - a.dx)}px, ${Math.round(y - a.dy)}px)`;
+        resaltar(x, y);
+        // aviso suave de que se ha cogido el picto (solo Android/WebView)
+        try { if (navigator.vibrate) navigator.vibrate(12); } catch (e) {}
+      }
+
       el.addEventListener("pointerdown", (ev) => {
         if (ev.button !== undefined && ev.button !== 0) return;
         // Si el toque empieza sobre la ✕, NO es un arrastre: es QUITAR el
@@ -2066,46 +2145,65 @@ window.Pantallas = (function () {
         // haría nada.
         const enQuitar = !!(ev.target && ev.target.closest &&
                             ev.target.closest(".quitar-picto"));
-        arrastre = { origen, el, id: ev.pointerId,
-                     x0: ev.clientX, y0: ev.clientY,
-                     activo: false, fantasma: null, esQuitar: enQuitar };
+        const a = { origen, el, id: ev.pointerId,
+                    x0: ev.clientX, y0: ev.clientY,
+                    activo: false, modo: "nada", fantasma: null,
+                    esQuitar: enQuitar, temporizador: null,
+                    scroll0: carrusel.scrollLeft };
+        arrastre = a;
         try { el.setPointerCapture(ev.pointerId); } catch (e) {}
+        if (!enQuitar) {
+          a.temporizador = setTimeout(() => {
+            if (arrastre === a && a.modo === "nada") activarArrastre(a, a.x0, a.y0);
+          }, LARGO_PULSACION);
+        }
       });
 
       el.addEventListener("pointermove", (ev) => {
         if (!arrastre || arrastre.id !== ev.pointerId) return;
-        if (arrastre.esQuitar) return;          // es quitar, no arrastrar
-        if (!arrastre.activo) {
-          if (Math.hypot(ev.clientX - arrastre.x0, ev.clientY - arrastre.y0) < UMBRAL_ARRASTRE) return;
-          arrastre.activo = true;
-          arrastre.fantasma = arrastre.el.cloneNode(true);
-          const r = arrastre.el.getBoundingClientRect();
-          arrastre.fantasma.classList.add("fantasma-arrastr");
-          // el clon no debe arrastrar la ✕ dentro
-          const eqClon = arrastre.fantasma.querySelector(".quitar-picto");
-          if (eqClon) eqClon.remove();
-          arrastre.fantasma.style.width = r.width + "px";
-          arrastre.fantasma.style.height = r.height + "px";
-          arrastre.dx = arrastre.x0 - r.left;
-          arrastre.dy = arrastre.y0 - r.top;
-          arrastre.fantasma.style.transform = `translate(${r.left}px, ${r.top}px)`;
-          document.body.appendChild(arrastre.fantasma);
-          arrastre.el.classList.add("arrastrando");
+        const a = arrastre;
+        if (a.esQuitar) return;                 // es quitar, no arrastrar
+        if (a.modo === "nada") {
+          const dx = ev.clientX - a.x0, dy = ev.clientY - a.y0;
+          const dist = Math.hypot(dx, dy);
+          if (dist < TOLERA_MOVIMIENTO) return;
+          if (dy <= -UMBRAL_ARRIBA && Math.abs(dy) > Math.abs(dx)) {
+            activarArrastre(a, ev.clientX, ev.clientY);       // deslizar arriba
+          } else if (origen.tipo === "carrusel" && Math.abs(dx) > Math.abs(dy)) {
+            clearTimeout(a.temporizador);
+            a.modo = "scroll";                               // deslizar carrusel
+          } else {
+            // movimiento que no es ni arrastre ni scroll: se espera un poco;
+            // si se mueve de más se cancela la pulsación larga
+            if (dist > TOLERA_MOVIMIENTO * 4) clearTimeout(a.temporizador);
+            return;
+          }
         }
-        arrastre.fantasma.style.transform =
-          `translate(${Math.round(ev.clientX - arrastre.dx)}px,` +
-          ` ${Math.round(ev.clientY - arrastre.dy)}px)`;
-        resaltar(ev.clientX, ev.clientY);
+        if (a.modo === "scroll") {
+          carrusel.scrollLeft = a.scroll0 - (ev.clientX - a.x0);
+          return;
+        }
+        if (a.modo === "arrastrar") {
+          a.fantasma.style.transform =
+            `translate(${Math.round(ev.clientX - a.dx)}px,` +
+            ` ${Math.round(ev.clientY - a.dy)}px)`;
+          resaltar(ev.clientX, ev.clientY);
+        }
       });
 
       const terminar = (ev, cancelado) => {
         if (!arrastre || arrastre.id !== ev.pointerId) return;
         const a = arrastre;
         arrastre = null;
+        clearTimeout(a.temporizador);
         try { el.releasePointerCapture(ev.pointerId); } catch (e) {}
         if (a.esQuitar) {                         // toque sobre la ✕
           ignorarClicHasta = Date.now() + 500;    // su click no debe repetir la voz
           if (a.origen.tipo === "hueco") devolver(a.origen.pos);
+          return;
+        }
+        if (a.modo === "scroll") {                // deslizó el carrusel: sin clic
+          ignorarClicHasta = Date.now() + 350;
           return;
         }
         if (!a.activo) return;                    // fue un toque: lo gestiona el clic
@@ -2944,8 +3042,12 @@ window.Pantallas = (function () {
   }
 
   function buscarAgenda(id) {
-    const todas = (window.AGENDAS_PLANTILLA || []).concat(agendasGuardadas());
-    return todas.find(a => a.id === id) || null;
+    /* SECCIÓN: AGENDAS-EDITABLES — primero las GUARDADAS: si una plantilla se
+       modificó, queda una copia con su MISMO id en pictoamigos.agendas y esa
+       gana a la de fábrica. */
+    const propia = agendasGuardadas().find(a => a.id === id);
+    if (propia) return propia;
+    return (window.AGENDAS_PLANTILLA || []).find(a => a.id === id) || null;
   }
 
   function agendas(ctx) {
@@ -3021,12 +3123,16 @@ window.Pantallas = (function () {
 
       function pintar() {
         guardadas = agendasGuardadas();
+        const porId = new Set(guardadas.map(a => a.id));
         rejilla.innerHTML = "";
-        (window.AGENDAS_PLANTILLA || []).forEach(a =>
-          rejilla.appendChild(tarjetaAgenda(a, false)));
+        // plantillas NO modificadas (una modificada vive en guardadas con su id)
+        (window.AGENDAS_PLANTILLA || []).forEach(a => {
+          if (!porId.has(a.id)) rejilla.appendChild(tarjetaAgenda(a, false));
+        });
         guardadas.forEach(a => rejilla.appendChild(tarjetaAgenda(a, true)));
-        contador.textContent =
-          ((window.AGENDAS_PLANTILLA || []).length + guardadas.length) + " agendas";
+        const nFabrica = (window.AGENDAS_PLANTILLA || [])
+          .filter(a => !porId.has(a.id)).length;
+        contador.textContent = (nFabrica + guardadas.length) + " agendas";
       }
 
       pintar();
@@ -3185,6 +3291,7 @@ window.Pantallas = (function () {
     /* ---------------- EDITOR (tras la puerta de adulto) ---------------- */
     function editor() {
       let pasos = [];
+      let editandoId = null;      // id de la agenda que se modifica (null = nueva)
 
       const cabecera = document.createElement("div");
       cabecera.className = "cabecera-nivel";
@@ -3222,11 +3329,16 @@ window.Pantallas = (function () {
             return;
           }
           const lista = agendasGuardadas();
-          lista.push({
-            id: "c" + Date.now(),
-            nombre: (campoNombre.value || "").trim() || "Mi agenda",
-            pasos: pasos.slice()
-          });
+          const nombre = (campoNombre.value || "").trim() || "Mi agenda";
+          if (editandoId) {
+            /* modificar una agenda existente (también las de fábrica): se
+               guarda con su MISMO id → gana a la plantilla (AGENDAS-EDITABLES) */
+            const i = lista.findIndex(x => x.id === editandoId);
+            const nueva = { id: editandoId, nombre, pasos: pasos.slice() };
+            if (i >= 0) lista[i] = nueva; else lista.push(nueva);
+          } else {
+            lista.push({ id: "c" + Date.now(), nombre, pasos: pasos.slice() });
+          }
           guardarAgendas(lista);
           UI.mostrarAviso("Agenda guardada");
           ctx.irA("agendas", { agendaId: null, editorAgendas: false });
@@ -3344,34 +3456,71 @@ window.Pantallas = (function () {
       const propias = document.createElement("div");
       propias.className = "editor-propias";
 
-      function pintarPropias() {
-        propias.innerHTML = "";
-        const lista = agendasGuardadas();
-        if (!lista.length) return;
+      /* SECCIÓN: AGENDAS-EDITABLES — antes solo se podían CREAR; ahora también
+         se MODIFICAN (petición del autor): las de fábrica y las propias. Editar
+         una de fábrica guarda una copia con su mismo id (override) y se puede
+         RESTAURAR (↺). */
+      function filaAgenda(a, esPlantilla, modificada) {
+        const fila = document.createElement("div");
+        fila.className = "fila-paso";
 
-        const titulo = document.createElement("h3");
-        titulo.textContent = "Tus agendas";
-        propias.appendChild(titulo);
+        const t = document.createElement("span");
+        t.className = "etiqueta";
+        t.textContent = a.nombre + " (" + a.pasos.length + " pasos)" +
+          (modificada ? " · modificada" : "");
 
-        lista.forEach(a => {
-          const fila = document.createElement("div");
-          fila.className = "fila-paso";
+        const editar = UI.boton("Editar", "boton-secundario", () => {
+          editandoId = a.id;
+          pasos = a.pasos.slice();
+          campoNombre.value = a.nombre;
+          pintarPasos();
+          pintarPropias();
+          UI.anunciar("Editando " + a.nombre);
+          try { campoNombre.scrollIntoView({ block: "nearest" }); } catch (e) {}
+        });
+        editar.setAttribute("aria-label", "Editar la agenda " + a.nombre);
 
-          const t = document.createElement("span");
-          t.className = "etiqueta";
-          t.textContent = a.nombre + " (" + a.pasos.length + " pasos)";
+        fila.append(t, editar);
 
+        if (!esPlantilla) {
           const borrar = UI.boton("✕", "boton-mini boton-quitar", () => {
             guardarAgendas(agendasGuardadas().filter(x => x.id !== a.id));
             guardarProgreso(a.id, 0);                 // su progreso también se va
+            if (editandoId === a.id) editandoId = null;
             pintarPropias();
             UI.mostrarAviso("Agenda borrada");
           });
           borrar.setAttribute("aria-label", "Borrar la agenda " + a.nombre);
+          fila.appendChild(borrar);
+        } else if (modificada) {
+          const restaurar = UI.boton("↺", "boton-mini", () => {
+            guardarAgendas(agendasGuardadas().filter(x => x.id !== a.id));
+            guardarProgreso(a.id, 0);
+            if (editandoId === a.id) editandoId = null;
+            pintarPropias();
+            UI.mostrarAviso("Restaurada la agenda de fábrica");
+          });
+          restaurar.setAttribute("aria-label", "Restaurar " + a.nombre + " de fábrica");
+          fila.appendChild(restaurar);
+        }
+        return fila;
+      }
 
-          fila.append(t, borrar);
-          propias.appendChild(fila);
+      function pintarPropias() {
+        propias.innerHTML = "";
+        const guardadas = agendasGuardadas();
+        const porId = new Map(guardadas.map(a => [a.id, a]));
+
+        const titulo = document.createElement("h3");
+        titulo.textContent = "Editar una agenda";
+        propias.appendChild(titulo);
+
+        (window.AGENDAS_PLANTILLA || []).forEach(a => {
+          propias.appendChild(filaAgenda(porId.get(a.id) || a, true, porId.has(a.id)));
         });
+        guardadas
+          .filter(a => !(window.AGENDAS_PLANTILLA || []).some(p => p.id === a.id))
+          .forEach(a => propias.appendChild(filaAgenda(a, false, false)));
       }
 
       let retardo = null;
@@ -3615,9 +3764,17 @@ window.Pantallas = (function () {
   }
 
 
+  /* Palabras que NO salen en los juegos (petición del autor: «evitar que salgan
+     frases como sangre, partes del cuerpo, menstruación, violentas…»). Es una
+     RED de seguridad: hoy el único tema normal que traía algo así es «Casa»
+     (cuchillo) — los de «Mi cuerpo y mi seguridad» ya están fuera por ser de
+     supervisión de adulto. */
+  const JUEGOS_EVITAR = /\b(sangre|menstruac|vagina|pene|culo|pecho|pez[oó]n|testicul|semen|viola|violencia|matar|muerte|muert|arma|pistola|cuchillo|navaja|fusil|guerra|soldado|golpear|herida|pu[ñn]etazo|bofetada|cigarro|droga|borrach|prostitu|suicid|desnud|sexo|sexual|aborto|sida|enfermedad)/i;
+
   /* Palabras disponibles para LOS JUEGOS: de un tema concreto o de todo lo
      visible, SIN repetir y solo las que tienen pictograma real. Usa
-     `nivelesDeJuego` (sin niveles con supervisión de adulto). */
+     `nivelesDeJuego` (sin niveles con supervisión de adulto) y salta las
+     palabras sensibles (JUEGOS_EVITAR). */
   function palabrasDeJuego(temaId) {
     const todos = nivelesDeJuego();
     const fuentes = temaId ? todos.filter(n => n.id === temaId) : todos;
@@ -3625,7 +3782,7 @@ window.Pantallas = (function () {
     const salida = [];
     fuentes.forEach(n => (n.palabras || []).forEach(p => {
       const k = String(p || "").trim();
-      if (!k || vistas.has(k) || !idDe(k)) return;
+      if (!k || vistas.has(k) || !idDe(k) || JUEGOS_EVITAR.test(k)) return;
       vistas.add(k);
       salida.push(k);
     }));
@@ -3920,6 +4077,20 @@ window.Pantallas = (function () {
         (rows > 1 ? (r / (rows - 1)) * 100 : 0) + "%";
     }
 
+    /* Arrastrar una pieza sobre otra = intercambiarlas (petición del autor:
+       «permitir arrastrar las piezas a su lugar»). El toque sin mover sigue
+       siendo seleccionar, como antes. */
+    let arrastreP = null;
+    let ignorarClicPuzzle = 0;
+
+    function resaltarPieza(x, y) {
+      const previa = tablero.querySelector(".pieza-rompecabezas.sobre");
+      if (previa) previa.classList.remove("sobre");
+      const el = document.elementFromPoint(x, y);
+      const p = el && el.closest && el.closest(".pieza-rompecabezas");
+      if (p && p !== (arrastreP && arrastreP.el)) p.classList.add("sobre");
+    }
+
     function pieza(i) {
       const b = document.createElement("button");
       b.type = "button";
@@ -3928,7 +4099,52 @@ window.Pantallas = (function () {
       b.setAttribute("aria-label", "Pieza " + (i + 1));
       pintarFondo(b, orden[i]);
       b.addEventListener("click", () => tocar(i));
+      b.addEventListener("pointerdown", (ev) => {
+        if (ev.button !== undefined && ev.button !== 0) return;
+        if (ganado) return;
+        arrastreP = { i, el: b, id: ev.pointerId, x: ev.clientX, y: ev.clientY, activo: false };
+        try { b.setPointerCapture(ev.pointerId); } catch (e) {}
+      });
+      b.addEventListener("pointermove", (ev) => {
+        if (!arrastreP || arrastreP.id !== ev.pointerId) return;
+        if (!arrastreP.activo) {
+          if (Math.hypot(ev.clientX - arrastreP.x, ev.clientY - arrastreP.y) < 12) return;
+          arrastreP.activo = true;
+          b.classList.add("arrastrando");
+          try { if (navigator.vibrate) navigator.vibrate(10); } catch (e) {}
+        }
+        resaltarPieza(ev.clientX, ev.clientY);
+      });
+      const soltar = (ev, cancelado) => {
+        if (!arrastreP || arrastreP.id !== ev.pointerId) return;
+        const a = arrastreP;
+        arrastreP = null;
+        try { b.releasePointerCapture(ev.pointerId); } catch (e) {}
+        if (!a.activo) return;                 // fue un toque: lo hace el click
+        ignorarClicPuzzle = Date.now() + 300;  // su click posterior no cuenta
+        b.classList.remove("arrastrando");
+        const previa = tablero.querySelector(".pieza-rompecabezas.sobre");
+        if (previa) previa.classList.remove("sobre");
+        if (cancelado) return;
+        const el = document.elementFromPoint(ev.clientX, ev.clientY);
+        const otra = el && el.closest && el.closest(".pieza-rompecabezas");
+        if (!otra) return;
+        const j = Number(otra.dataset.pos);
+        if (j !== a.i && !ganado) intercambiar(a.i, j);
+      };
+      b.addEventListener("pointerup", (ev) => soltar(ev, false));
+      b.addEventListener("pointercancel", (ev) => soltar(ev, true));
       return b;
+    }
+
+    function intercambiar(a, b) {
+      const tmp = orden[a];
+      orden[a] = orden[b];
+      orden[b] = tmp;
+      elegida = null;
+      repintar(a);
+      repintar(b);
+      if (orden.every((v, k) => v === k)) vencer();
     }
 
     function repintar(i) {
@@ -3940,16 +4156,10 @@ window.Pantallas = (function () {
 
     function tocar(i) {
       if (ganado) return;
+      if (Date.now() < ignorarClicPuzzle) return;   // viene de un arrastre
       if (elegida === null) { elegida = i; repintar(i); return; }
       if (elegida === i) { elegida = null; repintar(i); return; }
-      const a = elegida;
-      const tmp = orden[a];
-      orden[a] = orden[i];
-      orden[i] = tmp;
-      elegida = null;
-      repintar(a);
-      repintar(i);
-      if (orden.every((v, k) => v === k)) vencer();
+      intercambiar(elegida, i);
     }
 
     function vencer() {
@@ -4261,6 +4471,9 @@ window.Pantallas = (function () {
       pintarTrazo(marcoNino, mio);
       const b = marcoNino.querySelector('.punto-patron[data-pos="' + i + '"]');
       if (b) b.classList.add("tocado");
+      /* micro-vibración al seleccionar un punto (Android; en escritorio no
+         existe navigator.vibrate). Necesita el permiso VIBRATE del manifiesto. */
+      try { if (navigator.vibrate) navigator.vibrate(8); } catch (e) {}
       return true;
     }
 
@@ -4411,6 +4624,84 @@ window.Pantallas = (function () {
     return raiz;
   }
 
+  /* ==========================================================================
+     SECCIÓN: ABECEDARIO — las letras y su nombre, con micrófono (v0.3.19)
+     ---------------------------------------------------------------------------
+     Qué hace: las 27 letras (A–Z + Ñ) en tarjetas como las de los pictos: la
+     letra grande y debajo su NOMBRE («B · be», «Z · zeta»…) y micrófono para
+     practicar la pronunciación del nombre (petición del autor: «microfono que
+     valide tanto el nombre como la pronunciacion»; las variantes de cada
+     nombre están en VARIANTES: «be» acepta «ve», «ce» acepta «se»…).
+     Botón doble arriba: MAYÚSCULAS / minúsculas (se recuerda la elección).
+     ======================================================================== */
+  const ABECEDARIO = [
+    ["A", "a", "a"], ["B", "b", "be"], ["C", "c", "ce"], ["D", "d", "de"],
+    ["E", "e", "e"], ["F", "f", "efe"], ["G", "g", "ge"], ["H", "h", "hache"],
+    ["I", "i", "i"], ["J", "j", "jota"], ["K", "k", "ka"], ["L", "l", "ele"],
+    ["M", "m", "eme"], ["N", "n", "ene"], ["Ñ", "ñ", "eñe"], ["O", "o", "o"],
+    ["P", "p", "pe"], ["Q", "q", "cu"], ["R", "r", "erre"], ["S", "s", "ese"],
+    ["T", "t", "te"], ["U", "u", "u"], ["V", "v", "uve"], ["W", "w", "uve doble"],
+    ["X", "x", "equis"], ["Y", "y", "ye"], ["Z", "z", "zeta"]
+  ];
+
+  function abecedario(ctx) {
+    const raiz = document.createElement("section");
+    raiz.className = "pantalla pantalla-abecedario";
+
+    let mayus = true;
+    try { mayus = localStorage.getItem("pictoamigos.abecedarioMayus") !== "0"; } catch (e) {}
+
+    const barra = document.createElement("div");
+    barra.className = "opciones-juego";
+    const fila = document.createElement("div");
+    fila.className = "fila-opcion-juego";
+    const et = document.createElement("span");
+    et.className = "etiqueta-opcion";
+    et.textContent = "Letras";
+    fila.append(et, crearSegmentos([["1", "ABC"], ["0", "abc"]], mayus ? "1" : "0", v => {
+      mayus = v === "1";
+      try { localStorage.setItem("pictoamigos.abecedarioMayus", mayus ? "1" : "0"); } catch (e) {}
+      pintar();
+    }));
+    barra.appendChild(fila);
+    raiz.appendChild(barra);
+
+    const rejilla = document.createElement("div");
+    rejilla.className = "rejilla-abc";
+    raiz.appendChild(rejilla);
+
+    const puedePracticar = !!(window.Mic && Mic.activo());
+
+    function pintar() {
+      rejilla.innerHTML = "";
+      ABECEDARIO.forEach(([MAY, min, nombre]) => {
+        const envoltura = document.createElement("div");
+        envoltura.className = "envoltura-tarjeta";
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "tarjeta-letra";
+        b.setAttribute("aria-label", "Letra " + (mayus ? MAY : min) + ", " + nombre);
+        const letra = document.createElement("span");
+        letra.className = "letra-grande";
+        letra.textContent = mayus ? MAY : min;
+        const nom = document.createElement("span");
+        nom.className = "etiqueta";
+        nom.textContent = nombre;
+        b.append(letra, nom);
+        b.addEventListener("click", () => {
+          Voz.hablar(nombre);
+          UI.anunciar(nombre);
+        });
+        envoltura.appendChild(b);
+        if (puedePracticar) envoltura.appendChild(UI.botonMic(nombre, practicar));
+        rejilla.appendChild(envoltura);
+      });
+    }
+    pintar();
+    return raiz;
+  }
+
   return { home, nivel, frases, catalogo, pizarra, imprimir, ajustes, creditos,
-           herramientas, agendas, emociones, memorama, puzzle, letras, atencion };
+           herramientas, agendas, emociones, memorama, puzzle, letras, atencion,
+           abecedario };
 })();

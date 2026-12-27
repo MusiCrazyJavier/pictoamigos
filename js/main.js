@@ -45,6 +45,7 @@
     puzzle: "Puzzle",
     letras: "Busca la letra",
     atencion: "Atención",
+    abecedario: "Abecedario",
     herramientas: "Herramientas",
     ajustes: "Ajustes",
     creditos: "Créditos"
@@ -63,6 +64,7 @@
     puzzle: () => Pantallas.puzzle(ctx),
     letras: () => Pantallas.letras(ctx),
     atencion: () => Pantallas.atencion(ctx),
+    abecedario: () => Pantallas.abecedario(ctx),
     herramientas: () => Pantallas.herramientas(ctx),
     ajustes: () => Pantallas.ajustes(ctx),
     creditos: () => Pantallas.creditos(ctx)
@@ -72,11 +74,74 @@
      De un solo botón: la CASITA de la cabecera vuelve al menú principal.
      Ya no hay gestos de deslizar (SECCIÓN: GESTOS-NAVEGACION eliminada) ni
      pila de "volver a la pantalla anterior": menos formas de salir sin querer. */
+  /* ======================================================================
+     SECCIÓN: ATRAS-ANDROID — el gesto/botón de atrás del teléfono regresa a
+     la pantalla anterior y SOLO sale de la app cuando ya se está en el inicio
+     (petición del autor).
+       · `historial` guarda una foto de `estado` por cada cambio de PANTALLA
+         (dentro de la misma pantalla —p. ej. siguiente frase— no se apila).
+       · En Android, Tauri v2 emite el evento «back-button» del plugin app
+         solo si hay un oyente; si no lo hay, el sistema hace su gesto normal
+         (salir). Por eso el oyente se registra SOLO fuera de home y se quita
+         al llegar a home.
+     ====================================================================== */
+  const historial = [];
+  let oyenteAtras = null;          // { id } del canal registrado
+
   function irA(pantalla, datos) {
     if (!PANTALLAS_DE_ABAJO[pantalla]) return;
+    if (pantalla === PANTALLA_INICIAL) {
+      historial.length = 0;        // el inicio es la raíz: se vacía
+    } else if (estado.pantalla && estado.pantalla !== pantalla) {
+      historial.push(Object.assign({}, estado));
+    }
     estado.pantalla = pantalla;
     Object.assign(estado, datos || {});
     render();
+  }
+
+  function volverAtras() {
+    const previa = historial.pop();
+    if (!previa) return false;
+    Object.keys(estado).forEach(k => { delete estado[k]; });
+    Object.assign(estado, previa);
+    render();
+    return true;
+  }
+
+  function registrarOyenteAtras() {
+    const TI = window.__TAURI_INTERNALS__;
+    if (!TI || !TI.transformCallback || oyenteAtras) return;
+    try {
+      let id = 0;
+      id = TI.transformCallback((ev) => {
+        if (ev && "end" in ev) return;           // fin del canal
+        volverAtras();
+      });
+      const peticion = { event: "back-button", handler: "__CHANNEL__:" + id };
+      const ok = () => { oyenteAtras = { id }; };
+      TI.invoke("plugin:app|register_listener", peticion)
+        .then(ok)
+        .catch(() => TI.invoke("plugin:app|registerListener", peticion).then(ok).catch(() => {}));
+    } catch (e) {}
+  }
+
+  function quitarOyenteAtras() {
+    const TI = window.__TAURI_INTERNALS__;
+    if (!TI || !oyenteAtras) return;
+    const id = oyenteAtras.id;
+    oyenteAtras = null;
+    try { if (TI.unregisterCallback) TI.unregisterCallback(id); } catch (e) {}
+    try {
+      TI.invoke("plugin:app|remove_listener", { event: "back-button", channelId: id })
+        .catch(() => {});
+    } catch (e) {}
+  }
+
+  function actualizarOyenteAtras() {
+    if (!window.__TAURI_INTERNALS__) return;     // web/escritorio: no aplica
+    if (estado.pantalla === PANTALLA_INICIAL) quitarOyenteAtras();
+    else registrarOyenteAtras();
   }
 
   const ctx = { irA, estado };
@@ -95,11 +160,21 @@
 
     const t = TITULOS[estado.pantalla];
     titulo.textContent = typeof t === "function" ? t() : t;
+    /* SECCIÓN: TITULO-CABECERA-AJUSTE — si el título no cabe en una línea se
+       BAJA la fuente (22 → 13 px) en vez de cortarlo con «…» (medido con
+       scrollWidth/clientWidth; "Primero – Después" salía como "Primero …"). */
+    titulo.style.fontSize = "";
+    let fuente = 22;
+    while (fuente > 13 && titulo.scrollWidth > titulo.clientWidth + 1) {
+      fuente -= 1;
+      titulo.style.fontSize = fuente + "px";
+    }
     botonVolver.hidden = estado.pantalla === PANTALLA_INICIAL;
     document.title = (typeof t === "function" ? t() : t) + " — PictoAmigos";
 
     vista.scrollTop = 0;
     UI.anunciar(titulo.textContent);
+    actualizarOyenteAtras();
   }
 
   /* SECCIÓN: PRECARGA-VOZ — promesa del motor de voz, que se dispara en

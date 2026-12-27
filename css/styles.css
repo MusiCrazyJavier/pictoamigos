@@ -997,6 +997,9 @@ button { font-family: inherit; }
   border-color: var(--primaria);
   box-shadow: 0 0 0 2px #fff inset;
 }
+.pieza-rompecabezas { touch-action: none; }          /* se arrastra */
+.pieza-rompecabezas.arrastrando { opacity: .55; }
+.pieza-rompecabezas.sobre { outline: 3px dashed var(--primaria); outline-offset: -5px; }
 @media (orientation: landscape) and (max-height: 640px) {
   /* En apaisado el ancho es enorme: manda el ALTO (con el ancho completo el
      tablero salía796×796 en390 de alto). Medido en844×390: con la pista de74
@@ -1160,11 +1163,92 @@ button { font-family: inherit; }
 .punto-patron.tocado { background: #3FA96A; transform: scale(1.2); }
 .marco-patron.bien { border-color: #7FCB93; background: #F1FAF4; }
 .marco-patron.mal { animation: parpadeo-error .42s ease-in-out 3; }
+/* VERTICAL (petición del autor): los dos cuadros UNO DEBAJO DEL OTRO y más
+   amplios, para tener mejor control de los puntos. El alto de cada cuadro sale
+   del hueco libre: (100vh − cabecera − barra − botones − leyendas − huecos)/2;
+   con 340 px de descuento, en390×844 quedan252 px (antes164) y caben (con310 se pasaba19 px). */
+@media (orientation: portrait) {
+  .par-patrones { flex-direction: column; align-items: center; }
+  .grupo-patron { flex: 0 0 auto; width: min(100%, calc((100vh - 340px) / 2)); }
+}
+/* APAISADO (petición del autor): los controles (3×3 / 4×4) a la IZQUIERDA,
+   los botones (Borrar / Otra) a la DERECHA y los cuadros en el CENTRO con
+   todo el espacio: así crecen de156 a ~236 px. */
+/* ============ SECCIÓN: ABECEDARIO (letras + nombre + micrófono) ============
+   Tarjetas como las de los pictos: letra grande y debajo el nombre («B · be»).
+   Rejilla auto-ajustada como la de niveles (tope en la rejilla, celdas1fr). */
+.pantalla-abecedario {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.rejilla-abc {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  gap: var(--gap);
+  max-width: 900px;
+  margin-inline: auto;
+}
+.tarjeta-letra {
+  width: 100%;
+  min-height: 112px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 10px 6px;
+  background: var(--superficie);
+  border: 2px solid var(--linea);
+  border-radius: var(--radio-tarjeta);
+  box-shadow: var(--sombra);
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.tarjeta-letra:active { transform: scale(.97); }
+.tarjeta-letra .letra-grande {
+  font-size: 46px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--tinta);
+}
+.tarjeta-letra .etiqueta {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--tinta-suave);
+}
+/* donde va el micrófono (hermano de la tarjeta), se deja hueco abajo */
+.envoltura-tarjeta .tarjeta-letra { padding-bottom: 48px; }
 @media (orientation: landscape) and (max-height: 640px) {
-  .pantalla-atencion { gap: 8px; }
-  /* dos cuadrados de40vh + el hueco entre ellos. Medido en844×390: con44vh
-     el conjunto se pasaba7 px (scrollH327 en320); con40vh cabe y sobran8. */
-  .par-patrones { max-width: calc(40vh * 2 + 14px); }
+  .pantalla-abecedario { gap: 8px; }
+  .rejilla-abc { grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; }
+  .tarjeta-letra { min-height: 96px; }
+  .tarjeta-letra .letra-grande { font-size: 36px; }
+}
+@media (orientation: landscape) and (max-height: 640px) {
+  .pantalla-atencion {
+    display: grid;
+    grid-template-columns: 168px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px;
+  }
+  .pantalla-atencion > .opciones-juego {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+  }
+  .pantalla-atencion > .opciones-juego .fila-opcion-juego {
+    flex: 0 0 auto;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+  }
+  .pantalla-atencion > .opciones-juego .segmentos { width: 100%; }
+  .pantalla-atencion > .acciones { flex-direction: column; }
+  .pantalla-atencion .grupo-patron { flex: 1 1 0; width: auto; }
   .grupo-patron figcaption { font-size: 12px; }
 }
 
@@ -2489,6 +2573,21 @@ button { font-family: inherit; }
   font-size: 26px;
   font-weight: 800;
   color: var(--tinta-suave);
+}
+/* VERTICAL (petición del autor: «en vertical no se ajusta a la pantalla, los
+   textos no se ajustan, se cortan»): los pasos van en REJILLA de2 columnas y
+   SIN flechas → (en vertical quedaban colgando al final de cada fila), las
+   tarjetas son más anchas y el texto cabe (hasta3 líneas). En apaisado se
+   queda en fila con flechas, que es donde se ve bien. */
+@media (orientation: portrait) {
+  .pasos-agenda {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+  }
+  .flecha-paso { display: none; }
+  .paso-agenda { width: 100%; }
+  .paso-agenda .etiqueta { -webkit-line-clamp: 3; }
 }
 
 /* --- editor de agendas (tras la puerta de adulto) --- */

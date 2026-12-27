@@ -75,8 +75,17 @@ window.PREDICTIVO = {
   "baño":     ["ayuda", "mamá"],
 
   /* --- acciones --- */
-  "comer":    ["pan", "manzana", "galleta"],
-  "beber":    ["agua", "leche"],
+  /* Más opciones de comida y bebida (petición del autor): al colocar «comer»
+     o «beber» el carrusel enseña primero qué se puede comer/beber. Solo
+     palabras que EXISTEN en el vocabulario (comprobado contra catalogo.js). */
+  "comer":    ["pan", "manzana", "galleta", "plátano", "naranja", "uvas", "fresas",
+               "queso", "huevo", "arroz", "pollo", "sopa", "pasta", "pastel",
+               "helado", "dulce", "chocolate", "sandía", "pera", "piña", "tomate",
+               "zanahoria", "pescado", "yogur", "cereal", "tortilla", "palomitas",
+               "pizza", "hamburguesa", "salchichas", "fruta", "verduras", "lechuga"],
+  "beber":    ["agua", "leche", "jugo", "zumo", "refresco", "té", "café", "batido",
+               "chocolate", "agua con gas", "zumo de naranja", "zumo de manzana",
+               "té helado", "soda"],
   "jugar":    ["pelota", "juguete", "mamá"],
   "dormir":   ["cama", "noche"],
   "leer":     ["libro"],
