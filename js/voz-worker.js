@@ -25,7 +25,9 @@
 
    Mensajes (protocolo):
      → { tipo: "calentar" }                     pide cargar modelo y fonemas
-     → { tipo: "sintetizar", id, chunks, vel }  chunks = [[ids], …] (FONEMAS[t])
+     → { tipo: "sintetizar", id, chunks, velocidad, recortar }
+                                               chunks = [[ids], …] (FONEMAS[t]);
+                                               recortar = 1 si t está en PORTADORES
      ← { tipo: "listo" }                        ya se puede sintetizar
      ← { tipo: "audio", id, wav }               ArrayBuffer WAV (transferido)
      ← { tipo: "error", id, mensaje }           quien llama reserva a la cadena
@@ -46,6 +48,14 @@ const GAP_MUESTRAS = 3600;        //0,15 s entre chunks (GAP_S en voz.rs)
 const VENTANA = 60;               //2,5 ms de ventana de energía
 const UMBRAL = 0.0001;            //0,01 % — ver comentario en src-tauri/src/voz.rs (v0.3.26: letras)
 const MARGEN = 720;               //30 ms de respiro antes/después
+/* Recorte de PORTADOR (v0.3.27) — mismas constantes que voz.rs (recorte_portador).
+   Las letras/palabras de una sílaba se sintetizan dentro de «la letra, X» o
+   «dime... X» y aquí se deja solo el último bloque de habla tras la pausa. */
+const VENTANA_PORTADOR = 60;      //2,5 ms (HZ/400)
+const UMBRAL_PORTADOR = 0.01;     //1 % del pico (conserva la fricativa /x/ de «ge»)
+const HUECO_PORTADOR = 18;        //ventanas (45 ms) por debajo del umbral = la pausa
+const MARGEN_PORTADOR = 720;      //30 ms de respiro
+const FADE_PORTADOR = 96;         //4 ms
 const NIVEL_DB = -15.5;           // media objetivo (Piper medido: −15,1 dB)
 const RODILLA = 0.6;              // limitador suave: por debajo no se toca
 const TECHO = 0.891;              // −1 dBFS
@@ -135,6 +145,49 @@ function postproceso(wavCrudo) {
   return w;
 }
 
+/** Recorte del PORTADOR — réplica de voz.rs::recorte_portador.
+ *  Deja solo el ÚLTIMO bloque de habla tras la pausa (la letra/palabra).
+ *  Si no hay pausa (no hay hueco > 45 ms por debajo del 1 %), devuelve todo. */
+function recortePortador(wav) {
+  const v = VENTANA_PORTADOR;
+  const n = Math.floor(wav.length / v);
+  if (n === 0) return wav;
+  const rms = new Float64Array(n);
+  let pico = 0;
+  for (let i = 0; i < n; i++) {
+    let s = 0;
+    const b = i * v;
+    for (let j = 0; j < v; j++) { const x = wav[b + j]; s += x * x; }
+    rms[i] = Math.sqrt(s / v);
+    if (rms[i] > pico) pico = rms[i];
+  }
+  if (!isFinite(pico) || pico <= 0) return wav;
+  const u = pico * UMBRAL_PORTADOR;
+  let fin = -1;
+  for (let i = n - 1; i >= 0; i--) if (rms[i] > u) { fin = i; break; }
+  if (fin < 0) return wav;
+  let ini = 0, corriendo = 0;
+  for (let i = fin; i >= 0; i--) {
+    if (rms[i] <= u) {
+      corriendo++;
+      if (corriendo > HUECO_PORTADOR) { ini = Math.min(fin, i + corriendo); break; }
+    } else {
+      corriendo = 0; ini = i;
+    }
+  }
+  const a0 = Math.max(0, ini * v - MARGEN_PORTADOR);
+  const b0 = Math.min(wav.length, (fin + 1) * v + MARGEN_PORTADOR);
+  if (b0 <= a0) return wav;
+  const y = wav.slice(a0, b0);
+  const f = Math.min(FADE_PORTADOR, Math.floor(y.length / 8));
+  for (let i = 0; i < f; i++) {
+    const g = i / f;
+    y[i] *= g;
+    y[y.length - 1 - i] *= g;
+  }
+  return y;
+}
+
 /** Nivel de Piper con limitador suave — réplica de voz.rs::normalizar.
  *  Los MP3 viejos medían media −15,1 dB y el modelo salía a ≈ −22 dB. */
 function normalizar(w) {
@@ -176,8 +229,9 @@ function wav16(m) {
   return new Uint8Array(buf);
 }
 
-/** Sintetiza todos los chunks y devuelve los bytes del WAV. */
-async function sintetizar(chunks, velocidad) {
+/** Sintetiza todos los chunks y devuelve los bytes del WAV.
+ *  Si `recortar` es true (texto en window.PORTADORES) deja solo la palabra. */
+async function sintetizar(chunks, velocidad, recortar) {
   await cargar();
   const n = Number(velocidad);
   const vel = (isFinite(n) && n >= 0.25 && n <= 4) ? n : 1;   // igual que voz.rs
@@ -202,8 +256,9 @@ async function sintetizar(chunks, velocidad) {
     o += partes[i].length;
     if (i < partes.length - 1) o += GAP_MUESTRAS;   // pausa entre chunks
   }
-  normalizar(salida);                        // nivel de Piper (ver NIVEL_DB)
-  return wav16(salida);
+  const w = recortar ? recortePortador(salida) : salida;
+  normalizar(w);                             // nivel de Piper (ver NIVEL_DB)
+  return wav16(w);
 }
 
 self.onmessage = async (ev) => {
@@ -222,7 +277,7 @@ self.onmessage = async (ev) => {
       return;
     }
     if (m.tipo === "sintetizar") {
-      const wav = await sintetizar(m.chunks, m.velocidad);
+      const wav = await sintetizar(m.chunks, m.velocidad, !!m.recortar);
       self.postMessage({ tipo: "audio", id: m.id, wav: wav.buffer }, [wav.buffer]);
       return;
     }

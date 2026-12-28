@@ -8,7 +8,8 @@
    Flujo (el contrato EXACTO está documentado en tools/fonemas.py):
      JS (FONEMAS) → chunks de tokens [0]+ids+[10,0] → este módulo →
      ONNX int4 (input_ids/speed/style) → waveform + durations →
-     recorte por energía + fades + pausa entre chunks → WAV 16 bits.
+     recorte por energía + fades + pausa entre chunks →
+     [recorte de PORTADOR si el texto está en window.PORTADORES] → WAV 16 bits.
 
    Por qué así:
    - Los fonemas van PRECALCULADOS en js/data/fonemas.js (espeak-ng es-419
@@ -69,6 +70,22 @@ const VENTANA: usize = HZ * 25 / 1000;
 const UMBRAL: f32 = 0.0001;
 /// Respiro que se conserva antes y después del habla:30 ms.
 const MARGEN: usize = HZ * 3 / 100;
+/// Recorte de PORTADOR (v0.3.27): las letras y palabras de una sílaba se
+/// sintetizan dentro de una frase portadora («la letra, ge» / «dime... sol»)
+/// y la app reproduce solo el ÚLTIMO bloque de habla tras la pausa. Mismos
+/// valores que `recortePortador` en js/voz-worker.js (si cambia uno, cambian
+/// los dos).
+/// · VENTANA_PORTADOR: 60 muestras = 2,5 ms.
+/// · UMBRAL_PORTADOR: 1 % del pico (con el 4 % del primer intento se comía la
+///   fricativa /x/ de «ge» y sonaba «que»; lo oyó el autor).
+/// · HUECO_PORTADOR: 18 ventanas = 45 ms por debajo del umbral: la pausa del
+///   portador (con «dime... X» —tres puntos— separa en todas; con coma no).
+/// · MARGEN_PORTADOR: 30 ms de respiro; FADE_PORTADOR: 4 ms.
+const VENTANA_PORTADOR: usize = HZ / 400;      // 60 muestras = 2,5 ms
+const UMBRAL_PORTADOR: f32 = 0.01;
+const HUECO_PORTADOR: usize = 18;              // ventanas (45 ms)
+const MARGEN_PORTADOR: usize = HZ * 30 / 1000;
+const FADE_PORTADOR: usize = HZ * 4 / 1000;
 /// Nivel de voz: media objetivo en dBFS. Medido con ffmpeg sobre los MP3 de
 /// Piper (`tools/voces-ejemplo/…`): **media −15,1 dB · pico −0,4 dB**; el
 /// modelo local salía a media ≈ −22 dB → **7 dB más bajo**, que es el
@@ -239,6 +256,66 @@ fn postproceso(wav: &[f32]) -> Vec<f32> {
     w
 }
 
+/// Recorta el wav al ÚLTIMO bloque de habla (la letra/palabra del portador).
+/// Réplica exacta de `recortePortador` en js/voz-worker.js.
+///
+/// Se mide la energía por ventanas de 2,5 ms; se busca la última ventana por
+/// encima de `UMBRAL_PORTADOR` del pico y se retrocede hasta encontrar un
+/// hueco de más de `HUECO_PORTADOR` ventanas por debajo del umbral (la pausa
+/// del portador). Se conserva `MARGEN_PORTADOR` a cada lado y se aplican
+/// fades de `FADE_PORTADOR`. Si no hay hueco, devuelve el wav entero.
+fn recorte_portador(w: &[f32]) -> Vec<f32> {
+    let v = VENTANA_PORTADOR;
+    let n = w.len() / v;
+    if n == 0 {
+        return w.to_vec();
+    }
+    let rms: Vec<f32> = (0..n)
+        .map(|i| {
+            let t = &w[i * v..(i + 1) * v];
+            (t.iter().map(|x| x * x).sum::<f32>() / v as f32).sqrt()
+        })
+        .collect();
+    let pico = rms.iter().copied().fold(0.0f32, f32::max);
+    if !pico.is_finite() || pico <= 0.0 {
+        return w.to_vec();
+    }
+    let u = pico * UMBRAL_PORTADOR;
+    let Some(fin) = (0..n).rev().find(|&i| rms[i] > u) else {
+        return w.to_vec();
+    };
+    let mut ini = 0usize;
+    let mut corriendo = 0usize;
+    for i in (0..=fin).rev() {
+        if rms[i] <= u {
+            corriendo += 1;
+            if corriendo > HUECO_PORTADOR {
+                ini = (i + corriendo).min(fin);
+                break;
+            }
+        } else {
+            corriendo = 0;
+            ini = i;
+        }
+    }
+    let a0 = (ini * v).saturating_sub(MARGEN_PORTADOR);
+    let b0 = ((fin + 1) * v + MARGEN_PORTADOR).min(w.len());
+    if b0 <= a0 {
+        return w.to_vec();
+    }
+    let mut y = w[a0..b0].to_vec();
+    let f = FADE_PORTADOR.min(y.len() / 8);
+    if f > 0 {
+        let m = y.len();
+        for i in 0..f {
+            let g = i as f32 / f as f32;
+            y[i] *= g;
+            y[m - 1 - i] *= g;
+        }
+    }
+    y
+}
+
 /// Sube la voz hasta `NIVEL_DB` de media, con limitador suave a `TECHO`.
 ///
 /// Se aplica a la frase COMPLETA (ya unidos los chunks): así todas las
@@ -288,13 +365,17 @@ fn wav16(m: &[f32]) -> Vec<u8> {
     out
 }
 
-/// Comando Tauri: `sintetizar(chunks, velocidad) -> WAV bytes`.
+/// Comando Tauri: `sintetizar(chunks, velocidad, recortar) -> WAV bytes`.
+/// `recortar` = true para los textos de `window.PORTADORES` (letras/palabras de
+/// una sílaba que se sintetizan con portador: se recorta la frase y queda solo
+/// la letra/palabra; ver `recorte_portador`).
 /// `chunks` los calcula JS desde js/data/fonemas.js (texto → [[ids], …]).
 /// Si falla, el JS reserva a MP3 → voz del sistema (cadena de siempre).
 #[tauri::command]
 pub fn sintetizar(
     chunks: Vec<Vec<i64>>,
     velocidad: f32,
+    recortar: Option<bool>,
     voz: State<VozLocal>,
 ) -> Result<Vec<u8>, String> {
     let vel = if velocidad.is_finite() && (0.25..=4.0).contains(&velocidad) {
@@ -316,6 +397,9 @@ pub fn sintetizar(
     }
     if todo.is_empty() {
         return Err("sin fonemas para sintetizar".into());
+    }
+    if recortar.unwrap_or(false) {
+        todo = recorte_portador(&todo);     // dejar solo la letra/palabra
     }
     normalizar(&mut todo);                  // nivel de Piper (ver NIVEL_DB)
     Ok(wav16(&todo))
@@ -432,6 +516,50 @@ mod pruebas {
                 "arranque suave perdido (rms {r})");
         assert!(rms(&w[150 * HZ / 1000..250 * HZ / 1000]) > 0.05,
                 "el golpe fuerte no está donde toca");
+    }
+
+    /// v0.3.27: «ge» dentro de «la letra, ge» → el recorte del portador deja
+    /// solo la letra (tras la pausa de la coma) y conserva la fricativa /x/
+    /// porque el umbral es 1 % del pico (no el 4 % que sonaba «que»).
+    #[test]
+    fn recorte_portador_deja_solo_la_letra_ge() {
+        const LETRA_GE: [i64; 17] = [0, 54, 43, 16, 54, 156, 47, 62, 125, 43,
+                                      3, 16, 66, 156, 47, 10, 0];
+        let voz = VozLocal::nueva();
+        let w = voz
+            .con_sesion(|s| chunk(s, &LETRA_GE, 1.0))
+            .expect("sintetizar la frase portadora");
+        let antes = w.len() / 24;
+        let r = recorte_portador(&w);
+        let despues = r.len() / 24;
+        assert!(antes > 1200, "frase portadora demasiado corta: {antes} ms");
+        assert!(despues > 150 && despues < 700,
+                "el corte debería ser solo la letra: {despues} ms");
+        assert!(r.iter().all(|x| x.is_finite()));
+    }
+
+    /// Recorte de portador con señal sintética: dos "palabras" separadas por
+    /// una pausa; solo debe quedar la última (el tono de 400 Hz, no el de 300).
+    #[test]
+    fn recorte_portador_con_senal_sintetica() {
+        let mut w: Vec<f32> = Vec::new();
+        let hz = HZ as f32;
+        for i in 0..HZ * 200 / 1000 {
+            w.push(0.3 * (2.0 * std::f32::consts::PI * 300.0 * i as f32 / hz).sin());
+        }
+        w.extend(std::iter::repeat_n(0.0f32, HZ * 120 / 1000));
+        for i in 0..HZ * 150 / 1000 {
+            w.push(0.3 * (2.0 * std::f32::consts::PI * 400.0 * i as f32 / hz).sin());
+        }
+        w.extend(std::iter::repeat_n(0.0f32, HZ * 100 / 1000));
+        let r = recorte_portador(&w);
+        let min = HZ * 145 / 1000;
+        let max = HZ * 215 / 1000;
+        assert!(r.len() >= min && r.len() <= max,
+                "longitud {} fuera de [{min}, {max}]", r.len());
+        let cruces = r.windows(2).filter(|p| (p[0] >= 0.0) != (p[1] >= 0.0)).count();
+        assert!(cruces > 100,
+                "pocos cruces ({cruces}): ¿se coló el portador de 300 Hz?");
     }
 
     #[test]

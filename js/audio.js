@@ -260,12 +260,13 @@ window.Voz = (function () {
     return workerVoz;
   }
 
-  function sintetizarEnWeb(chunks, velocidad) {
+  function sintetizarEnWeb(chunks, velocidad, recortar) {
     return new Promise((resolver, rechazar) => {
       try {
         const id = ++contadorVoz;
         esperasVoz[id] = { resolver, rechazar };
-        workerDeVoz().postMessage({ tipo: "sintetizar", id, chunks, velocidad });
+        workerDeVoz().postMessage({ tipo: "sintetizar", id, chunks, velocidad,
+                                    recortar: !!recortar });
       } catch (e) { rechazar(e); }
     });
   }
@@ -396,10 +397,14 @@ window.Voz = (function () {
         if (!(await cargarFonemas())) { soltar(); return false; }
         const chunks = window.FONEMAS[t];
         if (!chunks || !chunks.length) { soltar(); return false; }   // sin fonemas
+        /* PORTADORES (v0.3.27): las letras/palabras de una sílaba se
+           sintetizan dentro de una frase portadora y hay que recortar el
+           último bloque (voz.rs::recorte_portador / worker::recortePortador). */
+        const recortar = !!(window.PORTADORES && window.PORTADORES.indexOf(t) >= 0);
         const wav = ES_TAURI
           ? await window.__TAURI_INTERNALS__.invoke("sintetizar",
-              { chunks, velocidad: cfg.velocidad })
-          : await sintetizarEnWeb(chunks, cfg.velocidad);   // E3-web
+              { chunks, velocidad: cfg.velocidad, recortar })
+          : await sintetizarEnWeb(chunks, cfg.velocidad, recortar);   // E3-web
         url = URL.createObjectURL(new Blob([new Uint8Array(wav)],
                                            { type: "audio/wav" }));
         cacheKitten[clave] = url;

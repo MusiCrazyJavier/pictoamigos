@@ -17,6 +17,15 @@ varios, igual que al generar). La FUENTE son los vocabularios (pictos,
    NO sonidos.js: desde la E3 ese mapa está vacío y usarlo como fuente
    borraría los fonemas (ver textos_de_vocabulario).
 
+PORTADORES (v0.3.27): las letras y palabras de UNA sílaba se sintetizan mal
+aisladas (el modelo alucina una consonante: «a» → «ma», «ka» → «ja»…) pero
+bien dentro de una frase corta con pausa. Para ellas se guardan los tokens de
+una frase portadora — «la letra, X» (letras) o «dime... X» (palabras) — y se
+añade su texto a `window.PORTADORES`. La app (voz.rs::recorte_portador) y la
+web (voz-worker.js::recortePortador) recortan el último bloque de habla tras
+la pausa y reproducen solo X. Las de DOS sílabas (efe, erre, casa…) suenan
+bien aisladas y NO se portan. Ver es_portador()/texto_portador().
+
 CONTRATO EXACTO con el modelo (para quien porte esto a Rust/WASM — leído de
 kittenml/kittentts2_tiny/model.py, hay que reproducirlo AL PIE DE LA LETRA):
   1. Fonemas: frontend v1 con ESPEAK_VOICE["es"] = "es-419" (español de
@@ -73,6 +82,34 @@ NOMBRES_ABECEDARIO = (
     "uve", "uve doble", "equis", "ye", "zeta",
 )
 
+# Letras que usan PORTADOR (ver cabecera). Las 15 de una sílaba que se
+# probaron: sin portador el modelo alucina consonante inicial; con «la letra, X»
+# y el recorte del último bloque suenan bien. Las demás (efe, hache, erre…) ya
+# suenan bien aisladas.
+LETRAS_PORTADOR = (
+    "a", "be", "ce", "de", "e", "ge", "i", "ka", "pe", "cu", "te", "u",
+    "uve", "ye", "o",
+)
+
+# Palabras de una sílaba que suenan MEJOR sin portador (validado de oído en
+# v0.3.27): «dar» y «diez» ya se dicen bien aisladas y el portador las empeoraba.
+SIN_PORTADOR = {"dar", "diez"}
+
+# Ajustes de fonemas por palabra validados de oído (v0.3.27) — se aplican a la
+# cola de la palabra dentro de "dime... X" (la lista sustituye los fonemas de
+# la palabra; el portador sigue siendo "dime... X"):
+#   · cruz: la vibrante simple /ɾ/ (125) se perdía y sonaba «cuz» → r múltiple
+#     doble [60, 60] → [k, r, r, ˈ, u, s].
+#   · tres: /tɾ/ salía «te-res» (con acento entre la t y la r) → vibrante
+#     múltiple (60) en vez de /ɾ/ (125) → [t, r, ˈ, e, s].
+#   · no: el acento inicial en n+o hacía que sonara «eno» → sin acento (156)
+#     → [n, o].
+PALABRAS_AJUSTE = {
+    "cruz": [53, 60, 60, 156, 63, 61],
+    "tres": [62, 60, 156, 47, 61],
+    "no": [56, 57],
+}
+
 REPO = "KittenML/kitten-tts-2-nano"
 ESPEAK_MX = "es-419"          # español de México (el default de kittenml es "es")
 END_TOKEN = 10                # kittenml/kittentts2_tiny/model.py: END_TOKEN = 10
@@ -103,6 +140,60 @@ def tokens_de(fonemas, vocab):
         elif c in "()":
             ids.append(vocab[","])
     return [0] + ids + [END_TOKEN, 0]
+
+
+_FUERTES = set("aeoáéó")
+_DEBILES = set("iuüíú")
+
+
+def silabas(texto):
+    """Nº de sílabas ESTIMADO (heurística): grupos de vocales; dentro de un
+    grupo es diptongo si una es débil (i/u/ü) y ninguna lleva tilde (í/ú).
+    No es un silabeo exacto; sirve para detectar las palabras de UNA sílaba
+    (las que el modelo pronuncia mal aisladas). Si una bisílaba dudosa entra
+    en la lista, el portador no la empeora (la dice igual y se recorta)."""
+    n = 0
+    for g in re.findall(r"[aeiouáéíóúü]+", texto.lower()):
+        i = 0
+        while i < len(g):
+            n += 1
+            if i + 1 < len(g):
+                a, b = g[i], g[i + 1]
+                if (a in _DEBILES or b in _DEBILES) and a not in "íú" and b not in "íú":
+                    i += 2
+                    if i < len(g) and g[i] in _DEBILES:      # triptongo
+                        i += 1
+                    continue
+            i += 1
+    return n
+
+
+def es_portador(texto):
+    """¿El texto se sintetiza con frase portadora + recorte?
+    · letras de una sílaba (LETRAS_PORTADOR) → «la letra, X»;
+    · palabras de una sílaba del vocabulario → «dime... X».
+    Se excluyen las letras de dos sílabas (ya suenan bien), las siglas (2+
+    mayúsculas: espeak las deletrea), lo que no sea solo letras españolas
+    (signos, dígitos, diacríticos extranjeros) y la «y» conjunción (sin
+    vocal: se porta igual, suena «i»)."""
+    if texto in LETRAS_PORTADOR:
+        return True
+    if texto in NOMBRES_ABECEDARIO:
+        return False
+    if texto.lower() in SIN_PORTADOR:
+        return False
+    if texto == "y":
+        return True
+    if not re.fullmatch(r"[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+", texto):
+        return False
+    if sum(1 for c in texto if c.isupper()) > 1:
+        return False
+    return silabas(texto) == 1
+
+
+def texto_portador(texto):
+    """La frase que se sintetiza para un texto portador."""
+    return f"la letra, {texto}" if texto in LETRAS_PORTADOR else f"dime... {texto}"
 
 
 def textos_de_vocabulario():
@@ -210,11 +301,14 @@ def main():
 
     fonemas = {}
     vacios = []
+    portadores = []
     por_chunk = 0
     total_tokens = 0
     for i, texto in enumerate(textos, 1):
         try:
-            chunks, _rep = frontend(texto, "es")
+            portador = es_portador(texto)
+            trad = texto_portador(texto) if portador else texto
+            chunks, _rep = frontend(trad, "es")
         except Exception as e:                      # espeak no debería fallar
             vacios.append((texto, str(e)[:80]))
             continue
@@ -222,6 +316,23 @@ def main():
         if not lista:
             vacios.append((texto, "sin fonemas"))
             continue
+        if portador:
+            portadores.append(texto)
+            if len(lista) != 1:
+                print(f"  ⚠ portador en {len(lista)} chunks: {texto!r} ({trad!r})",
+                      file=sys.stderr)
+            clave = texto.lower()
+            cola_aj = PALABRAS_AJUSTE.get(clave)
+            if cola_aj is not None and len(lista) == 1:
+                # sustituir la cola de la palabra por la validada de oído
+                cp, _ = frontend(clave, "es")
+                cols = [tokens_de(c, vocab)[1:-2] for c in cp if c]
+                if len(cols) == 1:
+                    k = len(cols[0])
+                    lista[0] = lista[0][:len(lista[0]) - 2 - k] + list(cola_aj) + [10, 0]
+                else:
+                    print(f"  ⚠ no se pudo aplicar el ajuste a {texto!r}",
+                          file=sys.stderr)
         fonemas[texto] = lista
         por_chunk += len(lista)
         total_tokens += sum(len(t) for t in lista)
@@ -259,12 +370,21 @@ def main():
         "   ========================================================================== */\n"
         "window.FONEMAS = " + cuerpo + ";\n"
     )
+    portadores.sort()
+    cuerpo_port = json.dumps(portadores, ensure_ascii=False, separators=(",", ":"))
+    cola = (
+        "\n/* v0.3.27: textos con PORTADOR (ver la cabecera y tools/fonemas.py).\n"
+        "   La app y el worker les aplican recorte_portador/recortePortador:\n"
+        "   reproducen solo el ultimo bloque de habla tras la pausa. */\n"
+        "window.PORTADORES = " + cuerpo_port + ";\n"
+    )
     with open(args.salida, "w", encoding="utf-8") as f:
-        f.write(cabecera)
+        f.write(cabecera + cola)
 
     kb = len(cabecera.encode("utf-8")) / 1024
-    print(f"\nListo: {len(fonemas)} textos · {por_chunk} chunks · "
-          f"{total_tokens} tokens · {kb:.0f} KB · {time.time()-t0:.0f}s")
+    print(f"\nListo: {len(fonemas)} textos ({len(portadores)} con portador) · "
+          f"{por_chunk} chunks · {total_tokens} tokens · {kb:.0f} KB · "
+          f"{time.time()-t0:.0f}s")
     print(f"Fichero: {args.salida}")
     return 0
 

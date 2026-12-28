@@ -159,7 +159,7 @@ js/mic.js             práctica de pronunciación (comparador en Rust/WASM; Vosk
 js/voz-worker.js      KittenTTS2 en WASM para la web (E3-web)
 js/data/*.js          niveles (+ CAMPOS FORMATIVOS de la SEP), frases,
                       pictos (ids), predictivo, sonidos (vacío desde E3),
-                      fonemas (tokens KittenTTS), agendas (Fase C)…
+                      fonemas (tokens KittenTTS + PORTADORES), agendas (Fase C)…
 css/styles.css        todo el CSS, con secciones A)…N) comentadas
 logica/                puerto a Rust de la lógica PURA (Fase R1): niveles,
                        buscador y comparador de voz. Se testea contra un oro
@@ -401,6 +401,30 @@ bash tools/medir-ci.sh
   «Esta palabra aún no tiene voz incluida». Si cambia un nombre de letra,
   actualiza `NOMBRES_ABECEDARIO` y regenera con
   `uv run --with kittenml python tools/fonemas.py`.
+- **Letras y palabras de UNA sílaba: frase portadora + recorte** (v0.3.27):
+  KittenTTS2 alucina una consonante inicial al sintetizar utterances de una
+  sílaba aislados («a» → «ma», «ka» → «ja», «pe» → «fe»…) y la G salía «que»;
+  dentro de «la letra, X» / «dime... X» (el mismo modelo) suenan bien.
+  `tools/fonemas.py` guarda para esos textos los tokens de la frase portadora y
+  escribe `window.PORTADORES` (169 textos: las 15 letras de `LETRAS_PORTADOR` +
+  154 palabras de una sílaba según `es_portador()`/`silabas()`, que excluye
+  siglas, signos y letras de dos sílabas; `SIN_PORTADOR` saca «dar» y «diez»,
+  que suenan mejor aisladas). `PALABRAS_AJUSTE` corrige los fonemas validados
+  de oído: «cruz» → r múltiple doble [k, r, r, ˈ, u, s] (se perdía la /ɾ/ y
+  sonaba «cuz»), «tres» → vibrante múltiple [t, r, ˈ, e, s] (salía «te-res»),
+  «no» → sin acento [n, o] (sonaba «eno»). La app recorta con
+  `voz.rs::recorte_portador` y la web con `voz-worker.js::recortePortador`
+  (espejo EXACTO): último bloque de habla tras la pausa con umbral **1 %** del
+  pico (con 4 % se comía la fricativa /x/ de «ge» → «que»), hueco **45 ms**
+  (18 ventanas de 2,5 ms), margen 30 ms y fades 4 ms. **La coma no basta** para
+  palabras: «dime, X» deja una pausa débil y el corte incluía «dime»; las
+  palabras usan **puntos suspensivos** («dime... X»), que separan en todas.
+  `audio.js` pasa `recortar: true` a `sintetizar`/worker si el texto está en
+  `window.PORTADORES`. No editar `fonemas.js` a mano; regenerar con
+  `uv run --with kittenml python tools/fonemas.py`. Las constantes del portador
+  se cambian a la vez en `voz.rs` y `voz-worker.js`. `window.PORTADORES` va
+  como array después de `window.FONEMAS` para no romper a los parsers que leen
+  los fonemas hasta la última llave.
 - **`navigator.vibrate()` NO funciona en el WebView de Android** (se queda
   silencioso aunque esté `VIBRATE` en el manifiesto y haya gesto): para la
   vibración de Atención/Pizarra/Puzzle/acierto la app llama a `UI.vibrar(ms)`

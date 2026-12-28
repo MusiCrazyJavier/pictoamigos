@@ -136,7 +136,9 @@ familias en esta situación, y por eso **me comprometo públicamente** a que est
   navegador; y si no hay voz en español o se elige **«Voz local»**, el mismo modelo
   KittenTTS2 sintetiza en el navegador (WASM; la primera vez se descarga ~23 MB y queda
   en caché). **Cada pictograma se pronuncia** al tocarlo aunque el dispositivo no tenga
-  voces instaladas ni red.
+  voces instaladas ni red. Las letras y palabras de una sola sílaba (donde el
+  modelo aislado tiende a confundir el arranque) se sintetizan dentro de una
+  frase corta que se recorta al vuelo, **sin audios pregrabados**.
 - **Micrófono en cada tarjeta** (y en cada letra del **Abecedario**) para practicar la pronunciación: el niño dice la palabra, la app la compara y, si acierta, sale una **animación de felicitación** («¡Muy bien!» con estrellas). Si falla, una burbuja suave «¡Otra vez!» y vuelve a pronunciar la palabra. **Nunca hay castigos ni errores en rojo.**
   - Dos motores: el del navegador (Web Speech API, 0 MB) y el **modelo sin conexión Vosk (34 MB)** incluido en `modelos/`. En la app de escritorio y en Android se usa Vosk (en Android WebView el reconocimiento del navegador cierra la app); en la web se puede usar cualquiera.
   - Exigencia ajustable (Fácil / Normal / Estricto) en **Ajustes**.
@@ -145,7 +147,7 @@ familias en esta situación, y por eso **me comprometo públicamente** a que est
     si devuelve la cifra (`8` = ocho) o un sinónimo (`pescado` = pez).
 - **Vibración en Android** (*Ajustes → Voz y sonido → **Vibración al tocar***): nivel **Apagada · Suave · Normal · Fuerte** (se recuerda) y botón **Probar vibración** con el resultado, el estado del sistema o el error real. Vibra al tocar o deslizar cada punto de **Atención**, al empezar a arrastrar en **Pizarra/Puzzle** y al acertar en la práctica. En Android 13+ usa el canal de accesibilidad (funciona aunque la vibración táctil del sistema esté apagada). En la web se usa el respaldo del navegador.
 - **Formar Frases**: imagen + 3 o 4 palabras desordenadas → el niño las **arrastra** (o las toca) en orden (p. ej. *«El perro juega»*, *«El niño come dulces»*) y al terminar se lee la frase completa con un refuerzo positivo.
-- **Abecedario**: las **27 letras** (A–Z + Ñ) en tarjetas con la letra grande y debajo su **nombre** («B · be», «Z · zeta»); **todas las letras tienen voz** y en **vertical** la rejilla va en **2 columnas** (scroll solo vertical). Botón **ABC / abc** (se recuerda) y **micrófono** en cada letra para practicar el nombre; mientras escucha, las tarjetas quedan bloqueadas (el micro sigue activo para cortar). Su tarjeta del HOME tiene un picto **ABC de colores** propio (`990010`).
+- **Abecedario**: las **27 letras** (A–Z + Ñ) en tarjetas con la letra grande y debajo su **nombre** («B · be», «Z · zeta»); **todas las letras tienen voz** (las de una sílaba con frase portadora y recorte) y en **vertical** la rejilla va en **2 columnas** (scroll solo vertical). Botón **ABC / abc** (se recuerda) y **micrófono** en cada letra para practicar el nombre; mientras escucha, las tarjetas quedan bloqueadas (el micro sigue activo para cortar). Su tarjeta del HOME tiene un picto **ABC de colores** propio (`990010`).
 - **Números con dedos**: en el nivel **Números**, botón **Números / Dedos** (se recuerda): los 10 números pasan a manos contando (dibujos propios `dedos-1..10`). En modo Números, el **10** es el número de ARASAAC.
 - **Juegos** (zona al final del HOME):
   - **Memorama**: pares de pictogramas boca abajo; se elige número de pares y tema (o todo aleatorio).
