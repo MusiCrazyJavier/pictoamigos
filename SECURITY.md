@@ -5,14 +5,14 @@ niños con TEA y sus familias.
 
 ## 📌 Versiones con soporte
 
-PictoAmigos está en **alpha**: la versión es `0.x`.
+PictoAmigos está en **beta**: la versión es `0.x`.
 
 | Versión | Soporte |
 |---|---|
 | Última publicada en [Releases](https://github.com/MusiCrazyJavier/pictoamigos/releases) | ✅ Sí |
 | Cualquier otra | ❌ No (actualízate a la última) |
 
-Mientras dure la alpha pueden haber cambios incompatibles entre versiones:
+Mientras dure la beta pueden haber cambios entre versiones:
 usa siempre la **última**.
 
 ## 🚨 Cómo informar de una vulnerabilidad
@@ -38,9 +38,9 @@ formulario.
 ### Qué está fuera de alcance
 
 - Reportes que necesiten **acceso físico** al dispositivo del niño.
-- Problemas de **servicios de terceros** (ARASAAC, GitHub Pages, las voces
-  de Piper): avísame igualmente y lo tramito, pero no son de este código.
-- Cosas que ya se describen en el README como limitaciones de la alpha.
+- Problemas de **servicios de terceros** (ARASAAC, GitHub Pages, los motores
+  de voz del sistema/navegador): avísame igualmente y lo tramito, pero no son de este código.
+- Cosas que ya se describen en el README como limitaciones de la beta.
 
 ## 🛡️ Qué protege este proyecto
 

@@ -40,12 +40,12 @@ REGLAS A RESPETAR:
 | **DATOS-CATALOGO** | `js/data/catalogo.js` | Vocabulario del nivel **Avanzado**: `CATALOGO` (11 473 palabra→ID, con sinónimos) para el buscador. Lo genera `tools/niveles-arasaac.py`; **no editar a mano**. |
 | **DATOS-FRASES** | `js/data/frases.js` | Las 12 frases de 3–4 palabras de la sección «Formar Frases». |
 | **DATOS-CUERPO-Y-SEGURIDAD** | `js/data/cuerpo.js` | ⚠ **Sección restringida, desactivada por defecto**: Mi cuerpo · Higiene · Público y privado · Límites y seguridad · Pubertad. |
-| **DATOS-AGENDAS-Y-CALMA** | `js/data/agendas.js` | Fase C: `AGENDAS_PLANTILLA` (5 rutinas de ejemplo de «Primero – Después», todas con palabras de `PICTOS` para que tengan imagen y MP3 en **cualquier** paquete) y `EMOCIONES`: `palabras` (las9), `respira` (las6 que piden pausa de respiración), **`estrategias`** (tabla POR EMOCIÓN con4 estrategias cada una —o3 en «cansado»—) y `calma` (las5 de respaldo si a una emoción le falta la suya). **Origen de la tabla: marcos reconocidos adaptados al vocabulario Básico** — Zones of Regulation (zona azul/amarilla/verde), apoyos de calma del ámbito TEA (abrazo, contarle a un adulto, ayuda) y la ESE de preescolar—; **NO es una lista de la SEP** (verificado: la SEP no publica una por emoción; su «ABC de las emociones» es para14-18 años). Lo único SEP y verificado sigue siendo el FILTRO-SEP. Todas las palabras tienen picto y MP3 en el Básico. Solo datos, sin lógica. Las agendas del adulto NO viven aquí: van en `localStorage` (`pictoamigos.agendas`). |
-| **SONIDOS-LOCALES** | `js/data/sonidos.js` | Mapa `texto → MP3 incluido`. **VACÍO desde la Fase E3** (sin MP3: la voz es el modelo local); solo lo rellena la E2 con las excepciones de Pocket TTS. **E2 APLAZADA** (21/12/2026): tras el arreglo del postproceso —primera letra y +7 dB de nivel—, el autor volvió a probar la batería de voces y las palabras que tenía medidas ya suenan bien; se retoma SOLO si aparece alguna nueva. Se genera solo; **no editar a mano**. |
-| **GENERADOR-DE-AUDIOS** | `tools/generar-audios.py` | Regenera los MP3 de voz con **Piper (la voz de la app)**, Kokoro o espeak-ng; verifica con Vosk y corrige palabras raras. `--sin-borrar` añade sin tocar los existentes, `--desde-fichero` lee `tools/audios-nuevos.txt`. |
-| **CORRECCIONES-DE-VOZ** | `tools/pronunciacion.json` | Grafía/velocidad alternativa por palabra cuando el motor la pronuncia mal (la busca y la guarda `--probar`). |
-| **AUDIOS-NUEVOS** | `tools/audios-nuevos.txt` | Lista de palabras del nivel Medio que aún no tienen MP3. La escribe `tools/niveles-arasaac.py` y se la come `generar-audios.py --desde-fichero`. |
-| **VOZ-LOCAL-KITTEN** | `js/audio.js` + `src-tauri/src/voz.rs` | Fase **E1b**; desde la **E3 es LA VOZ DE LA APP**: en Tauri cualquier modo salvo «sistema» explícito va por aquí (el defecto guardado es `kitten`). `Voz.hablar()` → si `ES_TAURI && cfg.modo !== "sistema"` → `hablarKitten()`: trae `js/data/fonemas.js` bajo demanda, llama al comando Tauri **`sintetizar(chunks, velocidad)`** (sesión ONNX en Estado, modelo int4 embebido con `include_bytes!` + `commit_from_memory`) y reproduce el WAV en el MISMO `<audio>` que los MP3. Reserva: kitten → MP3 → voz del sistema. `kittenPendiente` evita que `hablarSecuencia` se salte palabras con la latencia de la invocación; `detener()` invalida lo que esté en vuelo. Ajustes → Origen de la voz: la opción **«Voz local» solo aparece en la app** (`Voz.tauri`). Tests: `cargo test --lib` (sintetiza de verdad, ~2 s) — **6 pruebas**. **Postproceso (SECCIÓN: VOZ-POSTPROCESO)**: el recorte NO usa ya `durations`. Medido con el modelo: en «azul» `dur[0]` afirma475 ms de silencio pero la «a» **empieza a338 ms** → el recorte `(dur[0]−1)·spf` se comía la **primera letra** (media69 ms y máx175 ms en138 palabras: el94 % salía recortado; «azul»→«zul», «su»→«u»). Ahora `limite_habla()` **mide la energía** (ventanas de2,5 ms, umbral **0,05 %** del pico (v0.3.15; = el propio patrón «habla audible»: tiene que ser MÁS sensible que el umbral que se evalúa, o la auditoría es circular — ver AGENTS), DOS seguidas para no confundir un clic con el arranque) y corta **solo silencio**, dejando30 ms de respiro (`MARGEN`) — la referencia `kittenml/model.py` lo esquiva con `keep_start`, pero eso deja ~300 ms de pausa delante de cada palabra, que en una app AAC se nota como retraso. La cola se mide igual: antes solo quitaba75 ms y quedaban **~400 ms de silencio muerto** al final de cada palabra. **Nivel**: los MP3 de Piper medían **media −15,1 dB · pico −0,4 dB** (ffmpeg sobre `tools/voces-ejemplo/`) y el modelo salía a≈ −22 dB → `normalizar()` sube a **−15,5 dB** con limitador suave (`tanh` por encima de0,6, techo0,891 = −1 dBFS): medido −15,5 dB y pico máx0,885 en138 palabras, sin saturar. **OJO: `js/voz-worker.js` es el ESPEJO EXACTO** de `voz.rs` (mismas constantes): si cambia uno, cambian los dos. |
+| **DATOS-AGENDAS-Y-CALMA** | `js/data/agendas.js` | Fase C: `AGENDAS_PLANTILLA` (5 rutinas de ejemplo de «Primero – Después», todas con palabras de `PICTOS` para que tengan imagen y fonemas/voz en **cualquier** paquete) y `EMOCIONES`: `palabras` (las9), `respira` (las6 que piden pausa de respiración), **`estrategias`** (tabla POR EMOCIÓN con4 estrategias cada una —o3 en «cansado»—) y `calma` (las5 de respaldo si a una emoción le falta la suya). **Origen de la tabla: marcos reconocidos adaptados al vocabulario Básico** — Zones of Regulation (zona azul/amarilla/verde), apoyos de calma del ámbito TEA (abrazo, contarle a un adulto, ayuda) y la ESE de preescolar—; **NO es una lista de la SEP** (verificado: la SEP no publica una por emoción; su «ABC de las emociones» es para14-18 años). Lo único SEP y verificado sigue siendo el FILTRO-SEP. Todas las palabras tienen picto y fonemas en el Básico. Solo datos, sin lógica. Las agendas del adulto NO viven aquí: van en `localStorage` (`pictoamigos.agendas`). |
+| **SONIDOS-LOCALES** | `js/data/sonidos.js` | Mapa `texto → audio pregrabado`. **VACÍO desde la Fase E3**: la voz de la app es el modelo local KittenTTS2 (`js/data/fonemas.js` + `voz.rs` / `js/voz-worker.js`) y **no hay audios MP3**. Solo lo rellenaría la Fase E2 (excepciones), **APLAZADA** (21/12/2026); no editar a mano. |
+| **GENERADOR-DE-AUDIOS** | `tools/generar-audios.py` | **Herramienta DORMIDA desde la E3**: NO es la voz actual de la app; generaba los MP3 históricos con Piper/Kokoro/espeak-ng y verifica con Vosk. Solo se retomaría si se decidiera la Fase E2 (excepciones pregrabadas, hoy aplazada). Ver cabecera del script. |
+| **CORRECCIONES-DE-VOZ** | `tools/pronunciacion.json` | Correcciones históricas de grafía/velocidad para la herramienta de audios (dormida). No lo usa la voz local actual. |
+| **AUDIOS-NUEVOS** | `tools/audios-nuevos.txt` | Cola histórica de palabras sin MP3 que generaba `tools/niveles-arasaac.py`; sin uso desde la E3 (la voz local usa `fonemas.js`). |
+| **VOZ-LOCAL-KITTEN** | `js/audio.js` + `src-tauri/src/voz.rs` + `js/voz-worker.js` | **Voz de la app (Fase E; desde la E3)**: modelo local **KittenTTS2** (ONNX int4 + estilo Sofia, ~9,4 MB embebido en el binario de Tauri). `Voz.hablar()`: en la app (`ES_TAURI`) usa `hablarKitten()` salvo modo `sistema` explícito; en la web usa KittenTTS2 en WASM (`js/voz-worker.js`, ~23 MB la primera vez, en caché) si el modo es `kitten` o si `auto` no encuentra voz en español. En la app llama al comando Tauri **`sintetizar(chunks, velocidad)`** (sesión ONNX en Rust) y reproduce el WAV en el mismo `<audio>`. Reserva: en web/Android si falla cae a la voz del sistema; en escritorio no se llama a `speechSynthesis` (WebKitGTK se bloquea) y se avisa. Ajustes → Origen de la voz: en la app, «Voz local» (defecto) o «Voz del dispositivo»; en la web, Automática / Voz local / Voz del dispositivo (Voz local solo si `Voz.soportaLocal`). **Sin MP3** (`sonidos.js` vacío desde E3). **Postproceso (SECCIÓN: VOZ-POSTPROCESO)**: el recorte NO usa ya `durations`; `limite_habla()` **mide la energía** (ventanas de2,5 ms, umbral **0,0005** = 0,05 % del pico (v0.3.15), dos seguidas, deja30 ms de respiro `MARGEN`); la cola se mide igual; `normalizar()` sube a **−15,5 dB** (referencia histórica de los MP3 de Piper, que ya no se usan) con limitador suave (`tanh` >0,6, techo0,891 = −1 dBFS). **`js/voz-worker.js` es el ESPEJO EXACTO** de `voz.rs` (mismas constantes): si cambia una, cambian las dos. |
 | **LOGICA-WASM** | `logica/` + `wasm/` + `js/wasm/` + `js/contenido.js` | **Fase R1 del port a Rust** (el objetivo: una sola implementación para la app y la web, que no tiene Rust). `logica/` es un crate puro (sin Tauri) con la lógica de `contenido.js` (niveles, `idDe`, buscador, resumen) y del comparador de `mic.js` (normalizar, Levenshtein, muletillas, variantes, umbrales); **las pruebas de paridad** `logica/tests/paridad.rs` lo comparan contra `golden.json`, que genera `tools/paridad.mjs` ejecutando el JS REAL. `wasm/` es el puente wasm-bindgen (493 KB, con los datos dentro) y `js/contenido.js` quedó como adaptador delgado: conserva SOLO el estado de localStorage y delega el resto; `main.js` espera `Contenido.iniciar()` antes del primer render. `tools/build-wasm.sh` lo regenera; la CI lo comprueba. Ojo: `u64` en wasm-bindgen es **BigInt** → `id_de` devuelve `u32`. |
 | **RENDIMIENTO-Y-FLUJO** | `js/main.js` + `js/audio.js` + `js/mic.js` | Lo que pidió el autor para que «el primer clic funcione ya». **(1) PRECARGA-VOZ**: comando Rust `calentar` (crea la sesión ONNX) y `Voz.calentarMotor()` se lanzan CON LA PANTALLA DE CARGA visible, y `iniciarCarga()` no se esconde hasta que lleguen imágenes + motor (tope3 s); en la web calenta el worker SOLO si el modo es «Voz local» (si no serían23 MB para nada). **(2) BIENVENIDA**: `FRASES_BIENVENIDA` (11 frases, una al azar) al terminar de cargar — wry trae el autoplay activado, así que suena en Android sin tocar nada; si no hay voz capaz de decirla, se calla en vez de enseñar un aviso. **(3) ANTI-TAP**: un toque repetido en la MISMA palabra mientras la síntesis está en vuelo se ignora (los niños pulsan mucho). **(4) PRECARGA-MIC**: `Mic.precarga()` carga `vosk.js` + modelo (34 MB) + AudioContext en segundo plano si el modelo ya está disponible y hay≥4 GB de RAM; el AudioContext se REUTILIZA en todas las prácticas (crearlo en cada una era parte del «tarda al cambiar de plantilla»). |
 | **AUTO-RESERVA-DE-VOZ** | `js/audio.js` (SECCIÓN: AUTO-RESERVA) | Si el navegador NO tiene ninguna voz en español (`getVoices()` vacío: Firefox, Brave, Zen, Linux sin TTS), el modo «Automática» reserva a **nuestra voz local** en vez de quedarse en silencio; y si se eligió «Voz del dispositivo» a secas, se **avisa** con mensaje accionable en vez de llamar a `speak()` a ciegas (que sin voces no hace nada y devolvía `true`). Solo en la web: en la app (ES_TAURI) la voz es el modelo salvo «sistema» explícito. |
@@ -55,26 +55,26 @@ REGLAS A RESPETAR:
 | **MAQUETA-AP AISADA** | `css/styles.css` (bloque `@media (max-height:520px) and (orientation:landscape)`) | Lo que pidió el autor al girar el móvil. **Formar Frases**: la escena pasa a la IZQUIERDA (46 %) y a la derecha quedan contador, huecos, opciones y **los botones abajo** (rejilla de4 filas: `auto auto minmax(0,1fr) auto` con `height:100%` — sin altura definida las filas se quedan con el tamaño del contenido y la escena medía414 px en390 de alto). **Rejillas**: tarjetas encogidas (imagen72 px, etiqueta14 px, micrófono32 px) para que entre **una fila COMPLETA y un poco de la siguiente** (medido:2,05 filas visibles en844×390; antes se cortaban). |
 | **ETIQUETA-AJUSTADA** | `js/ui.js` → `ajustarEtiqueta()` | Si el texto no cabe en **una línea**, se baja la fuente (mínimo12 px) en vez de hacer dos: con dos, esa tarjeta alzaba SU fila y las demás quedaban más bajas («Familia» y «Necesidades» más pequeños que «Comunicación»). La medición va **diferida (rAF)** — hecha en el momento, el ancho aún no era el definitivo y bajaba todo al mínimo — y se repite con `ResizeObserver` **solo si cambia el ancho** (si no, bucle: «ResizeObserver loop completed…»). El CSS pone `width:100%` en la etiqueta (si no, al ser ítem flex con `align-items:center` medía contra su propio ancho) + `nowrap/ellipsis` como red de seguridad, y la reserva de altura es **fija en px** (46 px): en `em` cada tarjeta reservaría una altura distinta al reducir la fuente. |
 | **PROPORCIÓN-DE-TARJETAS** | `css/styles.css` | Medido con iframes a390/800/1280 px: la tarjeta pasaba de165×227 (0,73) a235×247 (0,95) — «unos estirados, otros aplastados». Arreglo: **tope en la REJILLA** (`max-width:900px` + celdas `1fr`, mínimo160 desde768 px) y **dos líneas de etiqueta reservadas** (`.tarjeta-nivel/.tarjeta-pictograma .etiqueta {min-height:2.4em}`) — antes «Formar Frases» alzaba SU fila y el resto del HOME quedaba23 px más bajo (206 vs183). Resultado: **0,62 / 0,64 / 0,66** en las3 pantallas (desviación del31 % al6 %) y HOME a una sola altura. OJO: no sirve `minmax(148px,180px)` (ver AGENTS). |
-| **VOZ-DECISIONES-RUST** | `logica/src/voz.rs` + `wasm/` + `js/audio.js` | **Fase R4**: la parte **pura** de la cadena de voz vive en Rust y sale por el MISMO wasm. `fichero_de()` (qué MP3 le corresponde a una palabra: tolerancia a mayúsculas e índice de minúsculas — el índice ya no se reconstruye en cada toque), `hay_local()` (¿tiene MP3? → manda la cadena de reserva) y `preparar_secuencia()` (el troceado de `hablarSecuencia`: recorta, quita vacías y **omite cada palabra si la siguiente empieza por ella**, evitando «dolor dolor de pecho» sin partir «el»/«un» por el mínimo de4 letras). **La reproducción se queda en JS** (`<audio>`, speechSynthesis, timers de la secuencia): son APIs del navegador. `SONIDOS` está **vacío desde la E3** (así lo comprueban las pruebas) y la **Fase E2** (excepciones de voz) lo rellenará: `voz.rs` es el código que la llevará. `main.js` espera `Contenido.iniciar()` **antes** de programar nada que hable (el calentamiento va con `setTimeout` y llegaba antes). Pruebas propias en `logica/tests/voz.rs` (4, con datos sintéticos). |
+| **VOZ-DECISIONES-RUST** | `logica/src/voz.rs` + `wasm/` + `js/audio.js` | **Fase R4**: la parte **pura** de la cadena de voz vive en Rust y sale por el MISMO wasm. `fichero_de()`/`hay_local()` (decisión de MP3 heredada de R4; con `SONIDOS` vacío desde E3 siempre manda la voz local; se conserva para la Fase E2 aplazada y la reserva web) y `preparar_secuencia()` (troceado de `hablarSecuencia`: recorta, quita vacías y **omite cada palabra si la siguiente empieza por ella**, evitando «dolor dolor de pecho» sin partir «el»/«un» por el mínimo de4 letras). **La reproducción se queda en JS** (`<audio>`, speechSynthesis, timers de la secuencia): son APIs del navegador. `main.js` espera `Contenido.iniciar()` **antes** de programar nada que hable. Pruebas propias en `logica/tests/voz.rs` (4, con datos sintéticos). |
 | **IMPRESION-ANDROID** | `ImprimirPlugin.kt` + `build.rs` + `lib.rs` | Issue #3 resuelto con impresión **NATIVA**: en Android `window.print()` es un no-op (wry lo deja vacío), así que el botón **«Imprimir ahora»** genera el PDF (jsPDF, `soloBytes`) y se lo pasa al plugin Kotlin `ImprimirPlugin` → `PrintManager.print(...)` con un `PrintDocumentAdapter` que vuelca los bytes tal cual → el **sistema** abre SU diálogo (impresora o «Guardar como PDF»). El plugin es **inline**: se declara en `build.rs` con `InlinedPlugin::commands(&["pdf"])` (si no, el ACL de Tauri rechaza `plugin:imprimir|pdf`), se registra en `lib.rs` con `register_android_plugin("com.franciscojavier.pictoamigos", "ImprimirPlugin")` y su permiso `imprimir:default` va en `capabilities/default.json`. Ojo: el build de release usa R8 (`optimization.enable`), así que `gen/android/app/pictoamigos.pro` tiene la regla `-keep` (si no, R8 borra la clase por reflexión y el fallo solo saldría en el teléfono). |
 | **VOZ-LOCAL-WEB-WORKER** | `js/voz-worker.js` + `js/vendor/onnxruntime/` | **E3-web**: el MISMO KittenTTS2 int4 sintetizando **en WASM dentro del navegador**, para los navegadores sin voz o muy robóticos (Firefox, Brave, Zen…). Es un **module worker** (`new Worker(..., {type:"module"})`) que hace `import()` de `ort.wasm.min.mjs` (**build solo WASM,14 MB** — ojo: `ort.min.js` usa la variante **jsep** de28 MB, que es para WebGPU y aquí no se usa), trae `modelos/kitten-tts/*.onnx` + `sofia-style.bin` y los fonemas, y devuelve un **WAV mono16/24 kHz** (réplica de `voz.rs::wav16`) por `postMessage` con el buffer transferido. Protocolo: `{tipo:"calentar"|"sintetizar", …}` → `{tipo:"listo"|"audio"|"error"}`. `js/audio.js` lo usa solo si `cfg.modo === "kitten"` y `!ES_TAURI` (en la app manda Rust); si falla, reserva a la cadena de siempre. **NO va en los paquetes** (lo quita `preparar-dist`): la web sirve la raíz del repo, no `dist/`. |
-| **GENERADOR-DE-FONEMAS** | `tools/fonemas.py` | Fase **E1a**: escribe `js/data/fonemas.js` (**GENERADO**, no editar) con los tokens de fonemas de KittenTTS2 para los13.518 textos de los **vocabularios** (pictos, cuerpo, niveles, medio, catálogo + literales). **NO usa `sonidos.js`**: desde la E3 está vacío y usarlo como fuente borraría los fonemas (el script lo protege con un guardián de regresiones). Fonematiza con espeak-ng **es-419** — el default de kittenml es `"es"` (España): **no cambiarlo**, así coinciden con los MP3 de la batería—. Reproduce el contrato exacto de `model.py::_tokens` (`[0] + ids + [10,0]`) y su cabecera documenta TODO el contrato para el puerto a Rust/WASM (ONNX int4 opset21/ORT≥1.20, estilo `sofia.npy` fila `min(L-1,509)`, recortes por `dur`, fades5 ms, `GAP_S`0,15 s,24 kHz). Regenerar: `uv run --with kittenml python tools/fonemas.py`. Va en todos los paquetes pero **NO en `index.html`**: se carga bajo demanda con la «Voz local» (E1b) **y también en la web** (E3-web, desde el worker). ⚠ El fichero hace `window.FONEMAS = …`: en un worker no hay `window`, por eso `js/voz-worker.js` hace `self.window = self` **antes** de sus `import()` dinámicos (un `import` estático se evaluaría antes que cualquier línea). |
+| **GENERADOR-DE-FONEMAS** | `tools/fonemas.py` | Fase **E1a**: escribe `js/data/fonemas.js` (**GENERADO**, no editar) con los tokens de fonemas de KittenTTS2 para los13.518 textos de los **vocabularios** (pictos, cuerpo, niveles, medio, catálogo + literales). **NO usa `sonidos.js`**: desde la E3 está vacío y usarlo como fuente borraría los fonemas (el script lo protege con un guardián de regresiones). Fonematiza con espeak-ng **es-419** — el default de kittenml es `"es"` (España): **no cambiarlo**, así coincidían con los MP3 históricos de la batería de voces—. Reproduce el contrato exacto de `model.py::_tokens` (`[0] + ids + [10,0]`) y su cabecera documenta TODO el contrato para el puerto a Rust/WASM (ONNX int4 opset21/ORT≥1.20, estilo `sofia.npy` fila `min(L-1,509)`, recortes por `dur`, fades5 ms, `GAP_S`0,15 s,24 kHz). Regenerar: `uv run --with kittenml python tools/fonemas.py`. Va en todos los paquetes pero **NO en `index.html`**: se carga bajo demanda con la «Voz local» (E1b) **y también en la web** (E3-web, desde el worker). ⚠ El fichero hace `window.FONEMAS = …`: en un worker no hay `window`, por eso `js/voz-worker.js` hace `self.window = self` **antes** de sus `import()` dinámicos (un `import` estático se evaluaría antes que cualquier línea). |
 | **GENERADOR-DE-PICTOGRAMAS** | `tools/preparar-pictos.py` | Convierte PNG de pictogramas a WebP sin pérdida (300 px; 500 px solo para FRASES). |
-| **DESCARGA-ARASAAC** | `tools/descargar-pictos-arasaac.py` | Descarga el catálogo completo de ARASAAC (recorre los IDs del CDN) y lo deja en WebP (14 079 imágenes, 107 MB en `pictos/`). |
+| **DESCARGA-ARASAAC** | `tools/descargar-pictos-arasaac.py` | Descarga el catálogo completo de ARASAAC (recorre los IDs del CDN) y lo deja en WebP (14.079 imágenes; `pictos/` ronda los 137 MB con los 5 pictos de IA y los 10 dedos). |
 | **CATALOGO-ARASAAC** | `tools/catalogo-arasaac.py` | Baja los **metadatos** de cada pictograma descargado (palabra, sinónimos, categorías, marca CAA) a `pictos/nombres.jsonl`. Reanudable. |
 | **NIVELES-ARASAAC** | `tools/niveles-arasaac.py` | Reparte el catálogo en **Básico / Medio / Avanzado** por relevancia y escribe `niveles-medio.js`, `catalogo.js`, `audios-nuevos.txt` y la auditoría `tools/relevancia.json`. Arregla además las erratas que ARASAAC tiene en el nombre (`CORREGIDOS`, por ID) y tira los nombres que no dicen nada. |
 | **REVISIÓN-DE-IMÁGENES** | `tools/revision-cuerpo.py` | Genera la página para que un adulto revise los pictogramas de la sección restringida. |
 | **GENERADOR-DE-ESCENAS** | `tools/generar-escenas.py` | Genera la imagen GRANDE de cada frase de **Formar Frases** (`escenas/fXX.webp`) con **ComfyUI + SDXL** y les pone el fondo en blanco puro. El estilo está fijado en la constante `ESTILO` (plano, colores sólidos, trazo grueso, un solo personaje, sin fondo); `NEGETIVO` evita bocetos a lápiz, escenas recargadas y segundo personaje. Uso: `python3 tools/generar-escenas.py` (las que faltan), `--f03` (una), `--todo` (regenerar todas). Requiere ComfyUI con API en `:8188` y `sd_xl_base_1.0.safetensors` en `checkpoints/` (**no se versiona**,6,9 GB fuera del repo). La hoja de revisión es `escenas/todas.html` (los `.html` de `escenas/` **no van al paquete**, lo filtra `preparar-dist`). |
-| **GENERADOR-DE-PICTOS-IA** | `tools/generar-pictos-ia.py` | Genera con **ComfyUI + SDXL** (mismo flujo que las escenas, se reutiliza su cliente) los **pictogramas que ARASAAC no tiene**: frijoles, agua de sabor, Día de Muertos, colación, tianguis y peinarse. Salen en `pictos/99000X_300.webp` (300×300, fondo blanco con `a_blanco`). **Ids reservados 990000+**: los de ARASAAC van por debajo de40000, así que no pueden chocar; van en el bloque `PICTOS-GENERADOS-CON-IA` de `js/data/pictos.js`. Uso: `--lista` (qué falta), `--frijoles` (uno), por defecto (los que faltan), `--todo`. Después hay que añadirlos a un nivel y generar su MP3 (`generar-audios.py --solo`). Licencia: Open RAIL++-M, no reclama derechos sobre la salida. |
-| **EMPACADO-TAURI** | `src-tauri/` + `tools/picto-tools/src/bin/preparar-dist.rs` | Versión de escritorio/móvil (Tauri v2) que no depende de un navegador. `preparar-dist --nivel` elige qué contenido va dentro; `tauri.conf.json` fija **`--nivel completo`** (catálogo ARASAAC entero: 14.096 imágenes, **sin MP3** desde E3). |
+| **GENERADOR-DE-PICTOS-IA** | `tools/generar-pictos-ia.py` | Genera con **ComfyUI + SDXL** (mismo flujo que las escenas, se reutiliza su cliente) los **pictogramas que ARASAAC no tiene**: frijoles, agua de sabor, Día de Muertos, colación y tianguis (5). Salen en `pictos/99000X_300.webp` (300×300, fondo blanco con `a_blanco`). **Ids reservados 990000+**: los de ARASAAC van por debajo de40000, así que no pueden chocar; van en el bloque `PICTOS-GENERADOS-CON-IA` de `js/data/pictos.js`. Uso: `--lista` (qué falta), `--frijoles` (uno), por defecto (los que faltan), `--todo`. Después hay que añadirlos a un nivel y regenerar los fonemas (`uv run --with kittenml python tools/fonemas.py`) para que la voz local los pronuncie. Licencia: Open RAIL++-M, no reclama derechos sobre la salida. «Peinarse» NO es de IA: reutiliza el picto de ARASAAC «peinado» (16331). |
+| **EMPACADO-TAURI** | `src-tauri/` + `tools/picto-tools/src/bin/preparar-dist.rs` | Versión de escritorio/móvil (Tauri v2) que no depende de un navegador. `preparar-dist --nivel` elige qué contenido va dentro; `tauri.conf.json` fija **`--nivel completo`** (catálogo ARASAAC entero: 14.096 imágenes y voz local KittenTTS2 embebida en el binario; sin MP3 desde E3). |
 | **ACTUALIZADOR** | `tools/picto-tools/src/bin/generar-actualizador.rs` + job `actualizador` de `build.yml` + `plugins.updater` de `tauri.conf.json` | SECCIÓN: **UPDATER**. El botón «Actualizar ahora» de Ajustes es **real en escritorio**: `plugin:updater|check` mira `https://raw.githubusercontent.com/…/actualizaciones/latest.json` (manifiesto firmado que publica la CI en esa rama; la rama no dispara CI porque el workflow solo escucha `main`), y si hay versión más nueva se llama a `download_and_install` (baja el instalador, verifica la **firma minisign** con el `.pub` de `tauri.conf`) y a `plugin:process|restart`. **Android no puede** (`tauri-plugin-updater` no soporta móvil) → ahí el botón abre el repositorio; en la web, igual. El manifiesto lleva una entrada **por `bundle_type`** (`linux-x86_64-appimage`/`-deb`/`-rpm`, `windows-x86_64-nsis`/`-msi`, `darwin-aarch64-app`) para que cada usuario reciba el instalador que le corresponde. Firma: `createUpdaterArtifacts: true` en `bundle` + secretos `TAURI_SIGNING_PRIVATE_KEY(+_PASSWORD)` (la clave vive en `~/.tauri/pictoamigos.key`, **jamás en git**); sin ellos `tauri build` no escribe los `.sig` y no hay actualización. |
-| **MOTOR-DE-VOZ** | `js/audio.js` | Todo el sonido: voz incluida (MP3) y voz del dispositivo (Web Speech API), velocidad, campanita. **En la app de escritorio (Tauri) usa solo los MP3** por `EN_ESCRITORIO`, para evitar bloqueos de WebKitGTK. |
+| **MOTOR-DE-VOZ** | `js/audio.js` | Todo el sonido: síntesis de voz local **KittenTTS2** en la app (Rust/ONNX, por defecto) y opcional en la web (WASM, «Voz local»), voz del dispositivo (Web Speech API), campanita, velocidad y desbloqueo de audio. **No usa MP3**: `js/data/sonidos.js` está vacío desde la E3. En escritorio no se usa la voz del sistema salvo que se elija explícitamente (WebKitGTK puede bloquearse). |
 | **COMPONENTES-UI** | `js/ui.js` | Tarjetas, botones, imágenes con respaldo, avisos, vibración (`UI.vibrar()`) y barajado. |
-| **PANTALLAS** | `js/screens.js` | Contenido y lógica de las10 pantallas: home, nivel, frases, catalogo, pizarra, imprimir, agendas, emociones, ajustes y créditos (ver subsecciones abajo). |
-| **PANTALLA-PIZARRA** | `js/screens.js` + `js/data/predictivo.js` | Sección **Pizarra** (solo nivel Avanzado): el niño arma sus propias frases. Cuadrícula de huecos con un recuadro **«+»** que añade más (máx. 10), **carrusel predictivo** abajo (al colocar una palabra salen primero las que suelen venir después: `PREDICTIVO` + bigramas de `DATOS-FRASES`), **botón verde «Escuchar»** que lee la secuencia, **✕** o arrastrar fuera para devolver el picto al carrusel, y **«Limpiar»** en la esquina. Se guarda en `localStorage` (`pictoamigos.pizarra`) → **solo en el dispositivo** (la versión web no envía nada: promesa de no recolección de datos). |
+| **PANTALLAS** | `js/screens.js` | Contenido y lógica de las pantallas: home, nivel, frases, catalogo, pizarra, imprimir, agendas, emociones, herramientas, memorama, puzzle, letras, atencion, abecedario, ajustes y creditos (ver subsecciones abajo). |
+| **PANTALLA-PIZARRA** | `js/screens.js` + `js/data/predictivo.js` | Sección **Pizarra** (en Herramientas; ya no depende del nivel Avanzado): el niño arma sus propias frases. Cuadrícula de huecos con un recuadro **«+»** que añade más (máx. 10), **carrusel predictivo** abajo (al colocar una palabra salen primero las que suelen venir después: `PREDICTIVO` + bigramas de `DATOS-FRASES`), **botón verde «Escuchar»** que lee la secuencia, **✕** o arrastrar fuera para devolver el picto al carrusel, y **«Limpiar»** en la esquina. **Gestos (v0.3.19)**: el carrusel se desliza con el dedo en horizontal (scrollLeft manual); un picto se arrastra solo con **pulsación larga** (~500 ms, tolerancia10 px) o **deslizándolo hacia arriba** (umbral28 px); ver PIZARRA-GESTOS. Se guarda en `localStorage` (`pictoamigos.pizarra`) → **solo en el dispositivo** (la versión web no envía nada: promesa de no recolección de datos). |
 | **PANTALLA-IMPRIMIR** | `js/screens.js` | Sección **Imprimir Pictos**: herramienta de **adulto** con **puerta de adulto** y visible en **cualquier nivel** (Básico/Medio/Avanzado). Cabecera de **4 botones** (2×3 · 3×4 · 4×6 + lupa); al elegir el tipo se dibuja la **cuadrícula vacía**. La lupa abre una **ventana flotante** con buscador y contador **«N de M»**: tocar un picto alterna **✅** (al cambiar de búsqueda sigue marcado) y, si la hoja está llena, ese picto **vibra** y se pone rojo. **«Aceptar» siempre habilitado** aunque no se llene; al volver se ve la hoja rellena y el botón **«Imprimir ahora»**. Imprime **hoja Carta** con la **cita de ARASAAC al pie** (`@page` + `position:fixed`, en todas las páginas: obligatorio por CC BY-NC-SA). Claves de la impresión: filas `minmax(0,1fr)` y picto **posicionado**, por eso **no se recortan ni cambian de tamaño** aunque las imágenes carguen tarde; margen de4 mm dentro de cada celda. Botón **«Exportar PDF»** (SECCIÓN: **EXPORTAR-PDF**, Fase F): genera la MISMA hoja como PDF (jsPDF MIT,357 KB en `js/vendor/`, cargado **bajo demanda**; las WebP se pasan a JPEG en canvas con fondo blanco, con reserva al CDN de ARASAAC) y lo entrega **por plataforma**: en la **app empaquetada** abre el **«Guardar como…» nativo** (SECCIÓN citada abajo) y escribe el fichero con `plugin:fs|write_file` — en Android el selector entrega un `content://` que fs resuelve con el SAF — y aparece **«Abrir PDF»** (escritorio, `plugin:opener|open_path`); en la **web** usa `navigator.share` y, si no, `<a download>`. Motivo: en el WebView de la app el `<a download>` de un blob **no hace nada** (el autor: «PDF guardado: undefined»). **Tamaño de papel (SECCIÓN: PAPEL)**: Carta (por defecto, México) o A4, elegible con el selector de la fila de acciones y guardado en `pictoamigos.papel`. El cambio afecta a TRES sitios: la regla `@page` (se **inyecta** desde JS con `<style id="estilo-papel">` — `@page` no admite variables, y como va al final de `<head>` gana en la cascada sobre la de `styles.css`), la proporción de la hoja en pantalla (`--papel-ratio`) y el PDF (`format: "letter"|"A4"` con su W/H y altura de cuadrícula:250 mm en Carta,271 en A4). Verificado por el `MediaBox` del PDF: 612×792 pt (Carta) y595×842 pt (A4). `raiz.exportarPdf({guardar:false})` devuelve métricas para tests; el flujo completo está probado con `window.__TAURI_INTERNALS__.invoke` simulado. Acepta **`agendaId`** (SECCIÓN: **IMPRIMIR-AGENDAS**): llega de la vista de una agenda, se precargan sus pasos **en orden** con el tipo **3×4** (12 huecos ≥ los8 pasos máximos) y se limpia el estado al leerlo para que el HOME no arrastre nada. |
-| **PANTALLA-AGENDAS** | `js/screens.js` + `js/data/agendas.js` | Sección **Primero – Después** (FASE C): agendas visuales. **LISTA** con las plantillas + las creadas (contador «N agendas»); **VISTA** con los pasos en orden —el primero etiquetado «Primero» y el resto «Después»—: tocar un paso lo **pronuncia**, si es el que toca se marca ✓ y si no sale una burbuja suave «Primero va «X»» (sin castigos); «Escuchar todo» usa `Voz.hablarSecuencia`, y al terminar: `Voz.sonidoExito` + felicitación. Botón **«Imprimir»** → manda los pasos a PANTALLA-IMPRIMIR (**IMPRIMIR-AGENDAS**), que los recibe precargados tras su puerta. **EDITOR** detrás de puerta de adulto (botón «Crear o borrar agendas»): nombre, buscador `Contenido.buscar()` y pasos con **↑ ↓ ✕** (2–8 pasos, sin duplicados). El niño **solo SIGUE** la rutina establecida (es agenda visual de apoyo, no un ejercicio de ordenar; así lo decidió el autor). Se guarda en `localStorage` (`pictoamigos.agendas`) y lo que va cumpliendo en `pictoamigos.agendas-progreso` (`{id: {fecha, hechos}}`): si cierra la app a mitad, **al volver sigue donde estaba**; al cambiar de día se empieza de cero (las rutinas son diarias) y «Reiniciar» lo borra. **Solo en el dispositivo**. |
-| **PANTALLA-EMOCIONES** | `js/screens.js` + `js/data/agendas.js` | Sección **¿Cómo me siento?** (FASE C, módulo de autorregulación; NO confundir con el nivel de vocabulario «Emociones»). **1)** rejilla con las9 emociones de `EMOCIONES.palabras` (mismos pictos/MP3 que el nivel). **2)** al elegir: la tarjeta en grande + estrategias de la EMOCIÓN ELEGIDA (`EMOCIONES.estrategias`, tabla por emoción basada en Zones of Regulation + apoyos TEA + ESE preescolar, con `EMOCIONES.calma` de respaldo; **no es lista de la SEP** — ver DATOS-AGENDAS-Y-CALMA) que suenan al tocarlas, y —**solo** si la emoción está en `EMOCIONES.respira` (triste, enfadado, asustado, nervioso, cansado, aburrido)— el **EJERCICIO-DE-RESPIRACION** con su título «Respira un momento» (círculo que crece/encoge8 s con «Inhala…/Suelta…», **animación solo con CSS**: ningún temporizador de JS queda vivo al cambiar de pantalla; con `prefers-reduced-motion` se queda estático con «Respira despacio»). Feliz, alegre y sorprendido pasan directo a «¿Qué me ayuda?»: no se les pide «suelta». **Intención del módulo**: (1) poner nombre a lo que siente —identificación emocional, clave en TEA—, (2) una pausa de respiración para bajar el ritmo cuando lo necesita, (3) estrategias concretas y visibles; siempre sin puntuaciones, cronómetros ni castigos. |
+| **PANTALLA-AGENDAS** | `js/screens.js` + `js/data/agendas.js` | Sección **Primero – Después** (FASE C): agendas visuales. **LISTA** con las plantillas + las creadas (contador «N agendas»); **VISTA** con los pasos en orden —el primero etiquetado «Primero» y el resto «Después»—: tocar un paso lo **pronuncia**, si es el que toca se marca ✓ y si no sale una burbuja suave «Primero va «X»» (sin castigos); «Escuchar todo» usa `Voz.hablarSecuencia`, y al terminar: `Voz.sonidoExito` + felicitación. Botón **«Imprimir»** → manda los pasos a PANTALLA-IMPRIMIR (**IMPRIMIR-AGENDAS**), que los recibe precargados tras su puerta. **EDITOR** detrás de puerta de adulto: crear, editar o borrar agendas (también las de fábrica: se guarda una copia con el mismo id que gana a la plantilla; botón **↺** para restaurar), con nombre, buscador `Contenido.buscar()` y pasos con **↑ ↓ ✕** (2–8 pasos, sin duplicados). En vertical los pasos van en rejilla de2 columnas y el nombre de la tarjeta admite hasta4 líneas (ver AGENDAS-EDITABLES). El niño **solo SIGUE** la rutina establecida (es agenda visual de apoyo, no un ejercicio de ordenar; así lo decidió el autor). Se guarda en `localStorage` (`pictoamigos.agendas`) y lo que va cumpliendo en `pictoamigos.agendas-progreso` (`{id: {fecha, hechos}}`): si cierra la app a mitad, **al volver sigue donde estaba**; al cambiar de día se empieza de cero (las rutinas son diarias) y «Reiniciar» lo borra. **Solo en el dispositivo**. |
+| **PANTALLA-EMOCIONES** | `js/screens.js` + `js/data/agendas.js` | Sección **¿Cómo me siento?** (FASE C, módulo de autorregulación; NO confundir con el nivel de vocabulario «Emociones»). **1)** rejilla con las9 emociones de `EMOCIONES.palabras` (mismos pictos y voz que el nivel). **2)** al elegir: la tarjeta en grande + estrategias de la EMOCIÓN ELEGIDA (`EMOCIONES.estrategias`, tabla por emoción basada en Zones of Regulation + apoyos TEA + ESE preescolar, con `EMOCIONES.calma` de respaldo; **no es lista de la SEP** — ver DATOS-AGENDAS-Y-CALMA) que suenan al tocarlas, y —**solo** si la emoción está en `EMOCIONES.respira` (triste, enfadado, asustado, nervioso, cansado, aburrido)— el **EJERCICIO-DE-RESPIRACION** con su título «Respira un momento» (círculo que crece/encoge8 s con «Inhala…/Suelta…», **animación solo con CSS**: ningún temporizador de JS queda vivo al cambiar de pantalla; con `prefers-reduced-motion` se queda estático con «Respira despacio»). Feliz, alegre y sorprendido pasan directo a «¿Qué me ayuda?»: no se les pide «suelta». **Intención del módulo**: (1) poner nombre a lo que siente —identificación emocional, clave en TEA—, (2) una pausa de respiración para bajar el ritmo cuando lo necesita, (3) estrategias concretas y visibles; siempre sin puntuaciones, cronómetros ni castigos. |
 | **MICRÓFONO-PRACTICA** | `js/mic.js` | Práctica de pronunciación: comparador de voz, motor del navegador y motor offline (Vosk). Códigos de error: `sin-permiso`, `sin-voz`, `tiempo`, `red`, `sin-motor`, `modelo-no-encontrado`, `modelo-fallo`, `sin-biblioteca`, `sin-modelo`, `escritorio-sin-mic`. En la app de escritorio funciona desde la **0.1.4**: la CSP lleva `script-src … 'unsafe-eval'` (sin él el trabajador de Vosk no arrancaba) y el modelo se le pasa por URL directa (`tauri://`). |
 | **CONTROLADOR-PRINCIPAL** | `js/main.js` | Estado, navegación, cabecera, arranque y registro del modo offline. |
 | **VOZ-OFFLINE (Vosk)** | `js/vendor/vosk.js` | Biblioteca de reconocimiento sin conexión (fichero de terceros, no editar). |
@@ -87,7 +87,7 @@ REGLAS A RESPETAR:
 | **MEMORAMA** | `js/screens.js` (nueva pantalla) + `css/styles.css` | Juego de pares: cartas boca abajo con pictogramas, se giran de dos en dos y hay que encontrarlas. **Selección** (igual que en Ajustes/Imprimir): número de pares (3·4·6·8, `crearSegmentos`) y tema (`crearSelector`, con «Todo aleatorio»); lo que sale es **siempre aleatorio** (`UI.barajar`), sin repetir y solo con pictograma real. Al descubrir suena la palabra; al acertar la pareja se queda en verde y al terminar `UI.felicitar`. Registrada en `main.js` (`TITULOS` + `PANTALLAS_DE_ABAJO`). **Medido en el navegador**:390×844 y844×390 sin scroll, 0 solapes,0 errores de consola; victoria probada de punta a punta. El pool usa `nivelesDeJuego()` (SIN niveles con supervisión de adulto, petición del autor). Trampas: los valores de `crearSegmentos` van como **cadena** (compara con `dataset.valor`), el giro se hace rotando **las caras** (la perspectiva va en el botón) y en apaisado las columnas las pinta el JS en `--cols-ap` (con4 columnas el tablero medía418 px en390 de alto; ahora una fila:91×99). |
 | **PUZZLE** | `js/screens.js` (nueva pantalla) + `css/styles.css` | Rompecabezas: picto al AZAR, parte en4/6/9 piezas y hay que armarlo; la imagen completa se ve pequeña en la barra (arriba a la derecha) y el tablero ocupa todo el ancho. Se toca una pieza y otra para intercambiarlas, o se ARRASTRA una pieza sobre otra. Las piezas son **porcentajes de fondo** (`background-size` cols×100 % + `background-position` c/(cols−1)×100 %): el tablero tiene que ser **cuadrado** como el picto (medido 299×299) o la imagen sale estirada. **Trampa**: hay que poner TAMBIÉN `background-image` en cada pieza — solo con size/position salían en blanco. En apaisado se limita por ALTO (con el ancho completo medía796×796 en390). |
 | **LETRAS** | `js/screens.js` (nueva pantalla) + `css/styles.css` | «Busca la letra»: una LÁMINA con la letra a buscar (arriba, a la derecha) y una cuadrícula de letras aleatorias donde ESA letra sale el20 % de las casillas (mínimo3) y en el resto NO aparece, para que el niño sepa cuáles contar. La letra es **aleatoria** o la elige el maestro (selector A–Z); la cuadrícula se elige (4×4 ·5×5 ·7×5). Tocar una igual la deja en verde; una distinta parpadea en rojo y NO se queda. Al terminar felicita. |
-| **ATENCION** | `logica/src/atencion.rs` + `wasm/src/lib.rs` + `js/screens.js` | «Copia el patrón» (petición del autor, v0.3.17): dos cuadros de puntos lado a lado — uno con el patrón y otro en blanco — y el niño toca los puntos EN ORDEN (como el patrón de bloqueo del móvil); cuando lleva los mismos puntos que el modelo se compara el trazo (verde/rojo). **Es la primera pantalla hecha con la regla «RUST PRIMERO»**: las REGLAS viven en `logica/src/atencion.rs` (`camino`, `coincide`, `avanzar`, `nivel` +6 pruebas en `logica/tests/atencion.rs`) y salen al JS por el wasm (`Logica.atencion_camino/_coincide/_avanzar/_nivel`, puente nuevo en `wasm/src/lib.rs`; `js/wasm/` regenerado con `tools/build-wasm.sh`). En el JS solo queda el DOM. Progresión: rejilla3×3 →4×4; puntos3,4,5,7,8,9 (el6 se salta) y `POR_NIVEL`=3 («2 o 3» →3) — todo decideso EN RUST. Progreso en `localStorage` (`pictoamigos.atencion`). **Trampas**: las líneas van en un `<svg viewBox0 0100100 preserveAspectRatio="none">` para que ENCAJEN con los puntos (que van en %): con la escala por defecto se desalinearían si el cuadro no fuera cuadrado; y en apaisado el ancho del par se limita a `40vh` por cuadrado (con44vh se pasaba7 px → scroll). **v0.3.19**: en VERTICAL los dos cuadros van uno debajo del otro y más grandes (252 px, `calc((100vh − 340px)/2)`); en APAISADO los controles 3×3/4×4 a la IZQUIERDA, los botones Borrar/Otra a la DERECHA y los cuadros en el centro; micro-vibración al tocar un punto (permiso VIBRATE en el manifiesto). **v0.3.18**: (a) DESLIZAR EL DEDO en pantalla táctil —petición del autor— con `pointerdown/pointermove/pointerup` sobre el cuadro del niño y detección por **SEGMENTO** (posición anterior→actual), no por posición puntual, para que un gesto rápido no se salte un punto; y (b) arreglo del **paso de las líneas**: se calculaba al CREAR la función, así que al cambiar a4×4 los puntos se movían pero las líneas se quedaban con el paso de3×3 («no cuadran»). Medido: desfase línea-punto **0** tras el arreglo y arrastre probado de punta a punta (verde). |
+| **ATENCION** | `logica/src/atencion.rs` + `wasm/src/lib.rs` + `js/screens.js` | «Copia el patrón» (petición del autor, v0.3.17): dos cuadros de puntos lado a lado — uno con el patrón y otro en blanco — y el niño toca los puntos EN ORDEN (como el patrón de bloqueo del móvil); cuando lleva los mismos puntos que el modelo se compara el trazo (verde/rojo). **Es la primera pantalla hecha con la regla «RUST PRIMERO»**: las REGLAS viven en `logica/src/atencion.rs` (`camino`, `coincide`, `avanzar`, `nivel` +6 pruebas en `logica/tests/atencion.rs`) y salen al JS por el wasm (`Logica.atencion_camino/_coincide/_avanzar/_nivel`, puente nuevo en `wasm/src/lib.rs`; `js/wasm/` regenerado con `tools/build-wasm.sh`). En el JS solo queda el DOM. Progresión: rejilla3×3 →4×4; puntos3,4,5,7,8,9 (el6 se salta) y `POR_NIVEL`=3 («2 o 3» →3) — todo decideso EN RUST. Progreso en `localStorage` (`pictoamigos.atencion`). **Trampas**: las líneas van en un `<svg viewBox0 0100100 preserveAspectRatio="none">` para que ENCAJEN con los puntos (que van en %): con la escala por defecto se desalinearían si el cuadro no fuera cuadrado; y en apaisado el ancho del par se limita a `40vh` por cuadrado (con44vh se pasaba7 px → scroll). **v0.3.19**: en VERTICAL los dos cuadros van uno debajo del otro y más grandes (252 px, `calc((100vh − 340px)/2)`); en APAISADO los controles 3×3/4×4 a la IZQUIERDA, los botones Borrar/Otra a la DERECHA y los cuadros en el centro; vibración nativa al tocar o deslizar cada punto (`UI.vibrar(18)` → `VibrarPlugin`; ver VIBRACION-ANDROID). **v0.3.18**: (a) DESLIZAR EL DEDO en pantalla táctil —petición del autor— con `pointerdown/pointermove/pointerup` sobre el cuadro del niño y detección por **SEGMENTO** (posición anterior→actual), no por posición puntual, para que un gesto rápido no se salte un punto; y (b) arreglo del **paso de las líneas**: se calculaba al CREAR la función, así que al cambiar a4×4 los puntos se movían pero las líneas se quedaban con el paso de3×3 («no cuadran»). Medido: desfase línea-punto **0** tras el arreglo y arrastre probado de punta a punta (verde). |
 | **ABECEDARIO** | `js/screens.js` (nueva pantalla) + `css/styles.css` | Las 27 letras (A–Z + Ñ) en tarjetas con la letra grande y debajo su NOMBRE («B · be», «Z · zeta»), con botón doble ABC/abc (se recuerda) y micrófono que valida el nombre (`VARIANTES` nuevas en `logica/src/comparador.rs` Y en `tools/referencia/mic-original.js`: «be» acepta «ve», «ce» acepta «se»…; oro regenerado). Tarjeta en el HOME.  **v0.3.22**: sus tarjetas usan `.tarjeta-letra` (no `.tarjeta`), así que no quedaban bloqueadas mientras el micrófono escucha; añadida a `.vista.bloqueando-practica .tarjeta-letra { pointer-events:none }` (el botón-mic es hermano y sigue respondiendo para cortar la escucha). |
 | **NUMEROS-CON-DEDOS** | `tools/generar-dedos.py` + `js/screens.js` + `preparar-dist.rs` | En el nivel «Números», botón doble Números / Dedos (se recuerda): cambia los10 pictos de números por manos contando con los dedos (`pictos/dedos-N_300.webp`, dibujados por el script; `preparar-dist` los copia porque no son ids de ARASAAC). Se pidió «muestra10 con dedos no con número». **v0.3.21**: en modo Números el 10 salía con dedos porque `pictos.js` tenía «diez» → 7025 (una mano de ARASAAC); ahora «diez» → **29254** (el número 10). ARASAAC NO tiene una serie de manos contando 1–10 (solo genéricos: 9826/26035 «dedos», 3298 «dedo», 2714 «contar»), así que los `dedos-N` dibujados se quedan para el modo Dedos. |
 | **AGENDAS-EDITABLES** | `js/screens.js` (agendas) | `buscarAgenda` busca primero en las guardadas → una plantilla modificada (mismo id) gana a la de fábrica; la lista no la duplica; el editor tiene «Editar una agenda» (de fábrica y propias) y «↺» para restaurar una de fábrica. Antes solo se podían crear. **Lista de agendas (v0.3.20)**: el rótulo de las tarjetas parte en hasta4 líneas (`.tarjeta-agenda .etiqueta`, que se monta a mano y no pasa por `ajustarEtiqueta`), y `.rejilla-niveles` lleva `width:100%` porque `margin-inline:auto` anulaba el stretch y la rejilla tomaba796 px dentro de358 (5 columnas de148 en un móvil de390 → nombres cortados). Medido a360/390/1024 sin textos cortados. |
@@ -103,29 +103,29 @@ REGLAS A RESPETAR:
 
 | NOMBRE DE SECCIÓN | Qué controla |
 |---|---|
-| **PANTALLA-HOME** | Menú principal con las tarjetas de nivel, «Formar Frases» y, al final (como Imprimir, **en todos los niveles** y sin que las toque el filtro SEP), las actividades **Primero – Después** y **¿Cómo me siento?**. En **Modo Docente** añade arriba la fila **FILTRO-SEP** (los4 Campos Formativos); en Modo Alumno no se ve. |
+| **PANTALLA-HOME** | Menú principal con **Formar Frases**, los niveles, la tarjeta **Buscar palabras** (solo Avanzado), **¿Cómo me siento?**, **Abecedario**, las secciones de adulto si están activas y la zona **Juegos** (Memorama · Puzzle · Busca la letra · Atención). En **Modo Docente** añade arriba la fila **FILTRO-SEP** (los4 Campos Formativos); en Modo Alumno no se ve. |
 | **PANTALLA-NIVEL** | Rejilla de pictogramas que suenan al tocarlos (para cambiar de nivel se vuelve al menú con la casita). |
 | **PRACTICA-DE-PRONUNCIACION** | Botón de micrófono de cada tarjeta: escucha, compara, felicita o pide repetir. |
 | **PANTALLA-FRASES** | Lógica de «arma la frase»: imagen, huecos, opciones, acierto/error, frase completa. |
-| **PANTALLA-AJUSTES** | Agrupado en **6 bloques con título** (**BLOQUES-DE-AJUSTES**): Modo de uso · Contenido · Secciones con supervisión de adulto · Voz y sonido · Micrófono · Acerca de. Dentro van el nivel (Básico/Medio/Avanzado), la densidad de tarjetas, la velocidad y el **origen de la voz** (en la app: **Voz local KittenTTS, defecto** · Voz del dispositivo; en la web: Automática · Voz del dispositivo), el micrófono y el sonido. |
+| **PANTALLA-AJUSTES** | Agrupado en **6 bloques con título** (**BLOQUES-DE-AJUSTES**): Modo de uso · Contenido · Secciones con supervisión de adulto · Voz y sonido · Micrófono · Acerca de. Dentro van el nivel (Básico/Medio/Avanzado), la densidad de tarjetas, la velocidad y el **origen de la voz** (en la app: **Voz local KittenTTS, defecto** · Voz del dispositivo; en la web: Automática · Voz local (si el navegador soporta Worker+WASM) · Voz del dispositivo), el micrófono y el sonido. |
 | **AJUSTE-DE-CONTENIDO** | Pastilla dividida en tres (**Básico · Medio · Avanzado**) al principio de Ajustes: cuántas palabras enseña la app. Básico viene elegido por defecto y se guarda en el dispositivo. |
 | **BUSCADOR-DE-CATALOGO** | Pantalla «catalogo»: caja de texto + rejilla con las palabras del catálogo de ARASAAC que empiezan igual. Solo aparece en el nivel **Avanzado**. |
-| **PANTALLA-CREDITOS** | Autoría (Francisco Javier Fuentes Rodriguez), licencias de ARASAAC/piper/Vosk y **CREDITOS-DE-IA**. Botón «Créditos y licencias» al final de Ajustes. |
-| **PUERTA-DE-ADULTO** | Componente ÚNICO en **`js/ui.js` → `UI.puertaAdulto()`**: pregunta de adulto (multiplicación) que hay que acertar antes de activar algo. Lo usan **los4 sitios**: los dos interruptores de Ajustes (*Autocuidado* y *Temas sensibles*, apagados por defecto), el **Modo Docente**, **Imprimir Pictos** y **Crear o borrar agendas** (PANTALLA-AGENDAS). Antes había3 copias del panel; ahora solo una. |
+| **PANTALLA-CREDITOS** | Autoría (Francisco Javier Fuentes Rodriguez), licencia GPL-3.0, pictogramas ARASAAC (CC BY-NC-SA), voz Kitten TTS 2 Nano · Sofia (Apache-2.0) + espeak-ng, Vosk y **CREDITOS-DE-IA** (Kitten TTS 2, Vosk/Kaldi, Vosk-Browser, SDXL; usados para crear: MiMo, Qwen3.8 Flash Next, OpenCode). Botón «Créditos y licencias» al final de Ajustes. |
+| **PUERTA-DE-ADULTO** | Componente ÚNICO en **`js/ui.js` → `UI.puertaAdulto()`**: pregunta de adulto (multiplicación) que hay que acertar antes de activar algo. Lo usan **los5 sitios**: los dos interruptores de Ajustes (*Autocuidado* y *Temas sensibles*, apagados por defecto), el **Modo Docente**, **Imprimir Pictos** y **crear/editar agendas** (PANTALLA-AGENDAS). Antes había3 copias del panel; ahora solo una. |
 | **AJUSTES-DEL-MICRÓFONO** | Interruptor del micrófono, exigencia (fácil/normal/estricto), motor y descarga sin conexión. |
 | **BLOQUES-DE-AJUSTES** | Agrupa las filas de Ajustes en6 bloques con un `p.titulo-bloque`. Solo reordena: no quita ningún ajuste. |
 | **MODO-DE-USO** | Pastilla **Alumno · Docente** (en `js/contenido.js`, clave `pictoamigos.modo`). Alumno por defecto. Activar Docente pide puerta de adulto; volver a Alumno es inmediato. |
 | **DENSIDAD-DE-TARJETAS** | Cuántos pictogramas por fila en la rejilla de un nivel (`pictoamigos.densidad`): automática (defecto) o **1 · 2 · 3**. Clase `.densidad-N` sobre `.rejilla-pictogramas` → gana a los media query responsivos. |
 | **FILTRO-SEP** | Fila de *chips* con los4 Campos Formativos que solo se pinta en Modo Docente. Filtra `fusion.base` y `fusion.nuevos`; las herramientas (Formar Frases, Buscar, Pizarra, Imprimir) y las secciones de adulto **no se filtran**. |
-| **PANTALLA-AGENDAS** | Agendas «Primero – Después»: lista, vista con pasos en orden (Primero/Después, ✓ y burbuja «Primero va…») y editor tras puerta de adulto. Clave `pictoamigos.agendas` en `localStorage`. |
+| **PANTALLA-AGENDAS** | Agendas «Primero – Después»: lista, vista con pasos en orden (Primero/Después, ✓ y burbuja «Primero va…»; en vertical rejilla de2 columnas) y editor tras puerta de adulto (crear, editar y borrar; también rutinas de fábrica, con ↺ para restaurar). Clave `pictoamigos.agendas` en `localStorage`. |
 | **PANTALLA-EMOCIONES** | «¿Cómo me siento?»:9 emociones → tarjeta en grande + estrategias de la emoción elegida (con `calma` de respaldo) + ejercicio de respiración (solo CSS, según la emoción). |
 
 ### Subsecciones dentro de **MICRÓFONO-PRACTICA** (`js/mic.js`)
 
 | NOMBRE DE SECCIÓN | Qué controla |
 |---|---|
-| **COMPARADOR-DE-VOZ** | Normaliza y compara lo dicho con la palabra (Levenshtein + tolerancias). Tolera **muletillas** (`el ocho`, `número uno`, `es un león`, `dame diez`), acepta **cifras** (`8` = ocho) y **sinónimos** (`pescado` = pez) — todo en la constante `VARIANTES` de `js/mic.js`. Umbrales: fácil 0,5 · normal 0,6 · estricto 0,8. Si el reconocedor no devuelve nada con una palabra suelta (**sin-voz/vacio/tiempo**) se **reintenta una vez** automáticamente; al fallar se enseña lo oído («Te oí: …»). |
-| **MOTOR-NAVEGADOR** | Web Speech API (0 MB), con modo sin conexión si el navegador lo permite. |
+| **COMPARADOR-DE-VOZ** | Normaliza y compara lo dicho con la palabra (Levenshtein + tolerancias). Tolera **muletillas** (`el ocho`, `número uno`, `es un león`, `dame diez`), acepta **cifras** (`8` = ocho) y **sinónimos** (`pescado` = pez) — **en Rust (`logica/src/comparador.rs`)**, con la referencia congelada en `tools/referencia/mic-original.js` para la paridad; el JS delega en el wasm. Umbrales: fácil 0,5 · normal 0,6 · estricto 0,8. Si el reconocedor no devuelve nada con una palabra suelta (**sin-voz/vacio/tiempo**) se **reintenta una vez** automáticamente; al fallar se enseña lo oído («Te oí: …»). |
+| **MOTOR-NAVEGADOR** | Web Speech API (0 MB), con modo sin conexión si el navegador lo permite. En Android WebView no se usa (el proceso muere): allí va directo a Vosk. |
 | **MOTOR-OFFLINE-VOSK** | Modelo Vosk local (34 MB): descarga, caché y reconocimiento sin internet. |
 | **SELECCION-DE-MOTOR** | Qué motor usar, reintentos y códigos de error. |
 
@@ -143,7 +143,7 @@ REGLAS A RESPETAR:
 `H) AVISOS` · `I) ANIMACIONES` · `J) RESPONSIVE` (tablet/PC/móvil pequeño) ·
 `M) PIZARRA EN MÓVIL` · `N) PANTALLA CORTA` (móvil apaisado) ·
 `O) IMPRIMIR PICTOS` · `P) IMPRESIÓN (hoja Carta)` · `O) BLOQUES DE AJUSTES Y FILTRO SEP` ·
-`Q) FASE C — AGENDAS Y CALMA` · `K) ACCIBILIDAD` (foco, contraste, movimiento reducido)
+`Q) FASE C — AGENDAS Y CALMA` · `K) ACCESIBILIDAD` (foco, contraste, movimiento reducido)
 
 ---
 
@@ -155,13 +155,15 @@ Archivo: **DATOS-NIVELES** (`js/data/niveles.js`)
 { id: "mascotas", nombre: "Mascotas", icono: "perro",
   color: "#E8F6EC", palabras: ["perro", "gato", "pez", "mariposa"] },
 ```
-Si una palabra no está en **DATOS-PICTOGRAMAS**, la tarjeta sale sin imagen (solo texto) y aun así se pronuncia.
+Si una palabra no está en **DATOS-PICTOGRAMAS**, la tarjeta sale sin imagen (solo texto). Para que la **voz local** la pronuncie necesita estar en `js/data/fonemas.js` (ver paso 5 de la receta 2).
 
 ### 2. Añadir una palabra a un nivel existente
 1. Buscar el ID: `https://api.arasaac.org/api/pictograms/es/search/PALABRA` → campo `_id`.
 2. Añadir `"palabra": ID,` en **DATOS-PICTOGRAMAS**.
 3. Añadir `"palabra"` en la lista `palabras` del nivel en **DATOS-NIVELES**.
 4. **Comprobar visualmente** que la imagen corresponde a la palabra.
+5. Regenerar los fonemas para la voz local: `uv run --with kittenml python tools/fonemas.py`.
+   Si tocaste datos de `js/data/`, regenera también `datos.json` + golden + wasm (ver `AGENTS.md`).
 
 ### 3. Añadir una frase
 Archivo: **DATOS-FRASES** (`js/data/frases.js`)
@@ -180,7 +182,7 @@ Archivo: **DATOS-AGENDAS-Y-CALMA** (`js/data/agendas.js`)
   pasos: ["familia", "comer", "jugar"] },
 ```
 - Cada paso tiene que ser una palabra de **DATOS-PICTOGRAMAS** (vocabulario
-  Básico): así hay imagen y MP3 en **cualquier** paquete, incluso el Básico,
+  Básico): así hay imagen y fonemas/voz en **cualquier** paquete, incluso el Básico,
   que no lleva `catalogo.js`. Si falta, la tarjeta sale sin imagen.
 - De **2 a 8 pasos** (más de8 y la vista no cabe sin scroll). El `id` de
   plantilla empieza por `pl-`; las que crea el adulto llevan `c<timestamp>`
@@ -194,67 +196,43 @@ Ajustes → **Contenido** → pastilla de tres (*Básico · Medio · Avanzado*).
 Está en **Básico** por defecto y se queda guardado en el dispositivo:
 - **Básico**: los niveles de siempre, todos con imagen y voz dentro de la app.
 - **Medio**: aparecen 10 niveles nuevos bajo el rótulo «Más palabras (nivel Medio)»,
-  con su imagen y su MP3 incluidos.
+  con su imagen y sus fonemas para la voz local.
 - **Avanzado**: además aparece la tarjeta **Buscar palabras**: escribes dos letras y
   salen los pictogramas del catálogo de ARASAAC que empiezan igual.
 
-En Avanzado conviene estar con internet la primera vez: las imágenes que no están
-en el instalador se descargan y se quedan guardadas, y esas palabras las pronuncia
-la voz del dispositivo. Ver **NIVEL-DE-CONTENIDO** (`js/contenido.js`) y la receta 5ter.
+En Avanzado conviene estar con internet la primera vez si el paquete no lleva las
+imágenes del catálogo: las que falten se descargan al CDN y se quedan guardadas; la
+voz local tiene fonemas para todo el vocabulario (o se puede usar la voz del dispositivo).
+Ver **NIVEL-DE-CONTENIDO** (`js/contenido.js`) y la receta 5ter.
 
 ### 4. Cambiar la voz o su velocidad
-Archivo: **MOTOR-DE-VOZ** → `CAMBIAR_IDIOMA` y velocidad inicial.
-El usuario también puede ajustarla en **PANTALLA-AJUSTES** (se guarda en el dispositivo).
+Archivo: **MOTOR-DE-VOZ** (`js/audio.js`). La velocidad y el Origen de la voz se ajustan en **Ajustes** (se guarda en el dispositivo).
 
-**La app tiene DOS fuentes de voz** (por eso suena en cualquier dispositivo):
+**La voz actual (Fase E3, sin MP3)** es el modelo local **KittenTTS2** (ONNX int4 + estilo Sofia, ~9,4 MB embebido en el binario de Tauri; `src-tauri/src/voz.rs`). En la web se usa la voz del dispositivo (Web Speech API); si no hay voz en español o se elige **«Voz local»**, el mismo modelo se descarga (~23 MB, queda en caché) y sintetiza en WASM (`js/voz-worker.js`). **No hay audios MP3**: `js/data/sonidos.js` está vacío desde la E3 y la voz se apoya en los fonemas de `js/data/fonemas.js`.
 
-| Modo (`Voz.config.modo`) | Comportamiento |
+| Dónde / modo (`Voz.config.modo`) | Comportamiento |
 |---|---|
-| `auto` (por defecto) | Voz del sistema si hay voces en español; si no, los MP3 incluidos. |
-| `local` | Siempre los MP3 incluidos (`/audio`). |
-| `sistema` | Siempre la Web Speech API del dispositivo. |
+| **App** (`kitten`, por defecto, «Voz local») | KittenTTS2 en el dispositivo (Rust/ONNX), sin red. |
+| **App** (`sistema`, «Voz del dispositivo») | Web Speech API del dispositivo. |
+| **Web** `auto` («Automática», por defecto) | Voz del dispositivo si hay voces en español; si no, pasa sola a KittenTTS2 en WASM. |
+| **Web** `kitten` («Voz local (la de la app)») | KittenTTS2 en WASM dentro del navegador (~23 MB la primera vez, en caché). |
+| **Web** `sistema` («Voz del dispositivo») | Web Speech API del dispositivo. |
 
-**Si una palabra nueva no tiene MP3**: ejecuta
-`python3 tools/generar-audios.py` y sube `CACHE_VERSION` en **PWA-OFFLINE**.
-(Sin regenerar, la palabra se pronuncia con la voz del sistema o no suena).
-
-**La voz de la app es Piper** (`es_MX-claude-high`). Se compararon las voces de
-Piper y de Kokoro-82M con el reconocedor de la propia app (Vosk) sobre los audios
-incluidos: **Kokoro suena más "humano" pero pronuncia mal varias palabras**
-(«jabón»→«japón», «rojo»→«logía», «ropa»→«europa», «zumo»→«humor»), así que
-**quedó descartado** y se sigue con Piper, que se entiende. Piper es el motor por
-defecto del script:
+**Si una palabra nueva no se pronuncia con la voz local**: falta su entrada en `js/data/fonemas.js`. Regenera los fonemas con:
 
 ```bash
-python3 tools/generar-audios.py --listar-voces                 # voces instaladas
-python3 tools/generar-audios.py                                # regenera todo (Piper)
-python3 tools/generar-audios.py --sin-borrar --desde-fichero tools/audios-nuevos.txt
-python3 tools/generar-audios.py --muestra                      # comparar voces
-python3 tools/generar-audios.py --motor kokoro --voz ef_dora   # experimental
+uv run --with kittenml python tools/fonemas.py
 ```
-- Piper se instala **fuera** de la carpeta de la app: en Windows, el binario
-  autocontenido (`piper_windows_amd64.zip` de github.com/rhasspy/piper) en
-  `%LOCALAPPDATA%\piper` y las voces en `%LOCALAPPDATA%\piper\voices`; en
-  Linux/macOS, el venv `~/.local/share/piper` (instrucciones en la cabecera de
-  `tools/generar-audios.py`).
-- `--sin-borrar` respeta los MP3 que ya están (no cambia la voz del contenido
-  Básico) y `--desde-fichero` genera solo la lista de palabras nueva.
-- `--verificar` escucha los MP3 con **Vosk** (el mismo reconocedor con el que la
-  app escucha al niño). Ojo: con palabras sueltas cortas Vosk falla a veces
-  aunque el audio esté bien («pies» lo oye unas veces bien y otras «pieza»), así
-  que sirve para detectar casos claros, no como sentencia final. El motor neuronal
-  no da siempre el mismo audio: re-genera las dudosas (`--intentos`, 3 por defecto)
-  y guarda la mejor toma.
-- `tools/pronunciacion.json` guarda correcciones por palabra (otra grafía o otra
-  velocidad, p. ej. `"rojo": ["rojo."]`); se buscan y guardan con
-  `--probar "palabra" --aplicar`.
-- Sin Piper instalado, el script usa Kokoro si está, y si no `espeak-ng` (robótica).
+
+(Es un fichero GENERADO: no editarlo a mano; ver **GENERADOR-DE-FONEMAS**).
+
+**Histórico**: hasta la Fase E3 la app incluía audios pregrabados generados con Piper TTS. La **Fase E2** (excepciones pregrabadas para palabras que KittenTTS pronuncie mal) está **APLAZADA** y `tools/generar-audios.py` queda **dormido**; no forma parte de la app actual.
 
 ### 4bis. Solucionar «no se escucha la voz»
-1. **PANTALLA-AJUSTES → Origen de la voz**: mira cuántas voces detecta el dispositivo.
-2. Si dice *«no tiene voces en español»*, deja **Automática** o elige **Voz de la app**.
-3. Comprueba que existe `audio/<palabra>.mp3` y que `js/data/sonidos.js` la mapea.
-4. Sube `CACHE_VERSION` y recarga con Ctrl+F5 (o vacía la caché del navegador).
+1. **Ajustes → Origen de la voz**: en la app, *Voz local (recomendada)* o *Voz del dispositivo*; en la web, *Automática*, *Voz local* (si aparece) o *Voz del dispositivo*.
+2. En la web, si no hay voces en español, deja **Automática** (pasa a Voz local) o elige **Voz local**.
+3. En la app, comprueba que el paquete lleva la voz local y que el texto tiene fonemas (`js/data/fonemas.js`); si es nuevo, ejecuta `tools/fonemas.py`.
+4. Tras cambiar JS/HTML, sube `CACHE_VERSION` en **PWA-OFFLINE** (`sw.js`) y recarga con Ctrl+F5.
 
 ### 5. Cambiar colores, tamaños o esquinas
 Archivo: **SISTEMA-DISEÑO** → sección `A) TOKENS`.
@@ -264,8 +242,9 @@ Los radios de las tarjetas están en `--radio-tarjeta`.
 Los pictogramas empaquetados son **WebP sin pérdida** (imagen idéntica al PNG,
 ~45 % menos peso): `pictos/{ID}_300.webp` para todas las tarjetas y
 `pictos/{ID}_500.webp` SOLO para las imágenes grandes de FRASES.
-Ahora mismo `pictos/` trae el **catálogo completo de ARASAAC**: 14.079
-pictogramas (~107 MB) y `pictos/ids.txt` lista los IDs que hay en la carpeta.
+Ahora mismo `pictos/` trae el **catálogo completo de ARASAAC** (14.079
+pictogramas) más 5 pictos propios de IA y los 10 dedos del modo Dedos: 14.094
+WebP de 300 px + 11 de 500 px para frases (~137 MB). `pictos/ids.txt` lista los IDs.
 
 **Traer el catálogo completo (o reponer lo que falte):**
 ```bash
@@ -299,16 +278,17 @@ palabras ve el niño. Qué hay dentro de cada nivel se genera, no se escribe a m
 
 | Nivel | Qué incluye | Ficheros |
 |---|---|---|
-| **Básico** (por defecto) | Lo de siempre: 217 palabras y 10 niveles, todos con su MP3 | `pictos.js`, `niveles.js`, `sonidos.js` |
-| **Medio** | +1.783 palabras y +10 niveles elegidos por relevancia, también con su MP3 | `niveles-medio.js` |
-| **Avanzado** | +7.226 palabras en un buscador. **Sin MP3 ni WebP incluidos**: las dice la voz del dispositivo y la imagen se pide al CDN (y se queda en la caché) | `catalogo.js` |
+| **Básico** (por defecto) | Lo de siempre: 217 palabras y 10 niveles, con imagen y voz local (fonemas) | `pictos.js`, `niveles.js` |
+| **Medio** | +1.783 palabras y +10 niveles elegidos por relevancia, con imagen y voz local | `niveles-medio.js` |
+| **Avanzado** | +7.226 palabras en un buscador. En el paquete Avanzado ligero no van las WebP del catálogo (se piden al CDN y quedan en caché); la voz local tiene fonemas para todo el vocabulario y siempre queda la voz del dispositivo | `catalogo.js` |
 
-**Regenerar Medio y Avanzado** (tres pasos, en este orden):
+**Regenerar Medio y Avanzado** (en este orden):
 ```bash
-python3 tools/catalogo-arasaac.py        # 1. metadatos de los 14.079 pictogramas -> pictos/nombres.jsonl
-python3 tools/niveles-arasaac.py         # 2. reparte el catálogo -> niveles-medio.js, catalogo.js, audios-nuevos.txt
-python3 tools/generar-audios.py --motor piper --sin-borrar \
-        --desde-fichero tools/audios-nuevos.txt     # 3. MP3 de las palabras nuevas
+python3 tools/catalogo-arasaac.py        # 1. metadatos de los pictogramas -> pictos/nombres.jsonl
+python3 tools/niveles-arasaac.py         # 2. reparte el catálogo -> niveles-medio.js, catalogo.js (+ audios-nuevos.txt histórico)
+uv run --with kittenml python tools/fonemas.py   # 3. fonemas de la voz local para las palabras nuevas
+node tools/datos-json.mjs && node tools/paridad.mjs   # 4. datos y golden del port a Rust
+cargo test --manifest-path logica/Cargo.toml && bash tools/build-wasm.sh
 ```
 Después: subir `CACHE_VERSION` en **PWA-OFFLINE**. Los pasos 1 y 2 son **reanudables**
 (no repiden lo que ya tienen) y el 2 se puede simular sin escribir nada con
@@ -337,7 +317,7 @@ ni se carga desde `index.html` ni desde la caché de `sw.js`.
 
 ### 7bis. Texto en otro idioma / variante (MEJORA FUTURA)
 
-La app está **en español de México**: la voz es `es_MX-claude-high` y las
+La app está **en español de México**: la voz local es KittenTTS2 (fonemas es-419) y las
 palabras de las listas usan la forma mexicana (`ustedes`, no `os` ni
 `vuestro`). Los **identificadores** y el catálogo siguen siendo los de
 ARASAAC (España): no se tocan, y los pictos no se borran.
@@ -349,14 +329,14 @@ A futuro se plantea un **menú de idioma** en Ajustes con tres opciones
 1. Ficheros de cadenas por idioma (todos los textos de las pantallas).
 2. Una tabla de equivalencias de palabras por variante
    (`vosotros` ↔ `ustedes`, `os` ↔ `ustedes`…).
-3. Un juego de MP3 por idioma (o dejar que hable la voz del dispositivo).
+3. Un juego de fonemas/modelo de voz por idioma (hoy es-419) o dejar que hable la voz del dispositivo.
 
 Por ahora **no se hace**: es un cambio transversal, no una palabra suelta.
 
 ### 8. Cambiar la práctica de pronunciación (micrófono)
 
 - **Exigencia** (cuánto se parece para contar como acierto): `UMBRALES` en **COMPARADOR-DE-VOZ**
-  (`0.5` fácil · `0.7` normal · `0.85` estricto). El usuario lo cambia en **AJUSTES-DEL-MICRÓFONO**.
+  (`0.5` fácil · `0.6` normal · `0.8` estricto; calculados en `logica/src/comparador.rs`). El usuario lo cambia en **AJUSTES-DEL-MICRÓFONO**.
 - **Textos de premio / repetición**: **FELICITACIONES** (`UI.felicitar`, `UI.burbuja`) y
   **PRACTICA-DE-PRONUNCIACION** (`practicar()` en `js/screens.js`).
 - **Activar o desactivar el botón**: `Mic.configurar({ activado: false })` desde Ajustes,
@@ -394,22 +374,23 @@ Archivo: **DATOS-CUERPO-Y-SEGURIDAD** (`js/data/cuerpo.js`)
   añadirla a `PICTOS_CUERPO` y a la lista `palabras` del sub-nivel.
 - **Obligatorio después**: revisar la imagen en `python3 tools/revision-cuerpo.py`
   → `http://localhost:8137/tools/revision-cuerpo/index.html` (**REVISIÓN-DE-IMÁGENES**),
-  regenerar audios (`python3 tools/generar-audios.py`) y subir `CACHE_VERSION`.
+  regenerar fonemas (`uv run --with kittenml python tools/fonemas.py`) y subir `CACHE_VERSION` (más `datos.json`/golden/wasm si cambió el vocabulario).
 - Quitar una palabra o un sub-nivel: borrar su línea.
 
 ### 12. Quitar la sección entera
 1. Borrar `js/data/cuerpo.js`.
 2. Borrar su `<script>` en **NÚCLEO-HTML** (`index.html`).
 3. Borrar el bloque **PUERTA-DE-ADULTO** y el de `listaNiveles()`/HOME en `js/screens.js`.
-4. Regenerar audios y subir `CACHE_VERSION`.
+4. Regenerar fonemas/datos (si tocó vocabulario) y subir `CACHE_VERSION`.
 
 ### 13. Cambiar los créditos (o añadir una licencia)
 Archivo: **PANTALLA-CREDITOS** (`js/screens.js`).
 - **Nunca borrar ni reformular la cita de ARASAAC**: es obligatoria por licencia
   CC BY-NC-SA (ver `docs/INVESTIGACION.md` §5).
 - Para añadir un componente nuevo, añadir su ficha con: nombre, autoría, licencia y enlace.
-- La **SECCIÓN: CREDITOS-DE-IA** lista los modelos usados por la app (Piper TTS, Vosk)
-  y los usados para crearla (MiMo, OpenCode): si se añade otro modelo, añadirlo ahí.
+- La **SECCIÓN: CREDITOS-DE-IA** lista los modelos usados por la app (Kitten TTS 2,
+  Vosk/Kaldi, Vosk-Browser, SDXL) y los usados para crearla (MiMo, Qwen3.8 Flash Next,
+  OpenCode): si se añade otro modelo, añadirlo ahí.
 
 ### 14. Compilar la versión de escritorio / móvil (Tauri)
 Archivo: **EMPACADO-TAURI** (`src-tauri/`) + `tools/picto-tools/src/bin/preparar-dist.rs`.
@@ -455,8 +436,10 @@ export PATH="$JAVA_HOME/bin:$HOME/.cargo/bin:$ANDROID_HOME/platform-tools:$PATH"
 
 - **CI**: el job `android` de `.github/workflows/build.yml` hace todo esto en el
   runner de GitHub y sube el APK como artefacto (`pictoamigos-android`).
-- **Firma**: sin `keystore.properties` el APK de **release sale sin firmar**; por
-  eso la CI compila `--apk` en depuración, que sí es instalable.
+- **Firma**: si existe `key.properties` se usa ese keystore; si no, `app/build.gradle.kts`
+  firma el release con la clave de depuración para que el APK sea instalable (es lo que
+  hace la CI con `tauri android build --target aarch64 --apk`). Para firma propia, crear
+  el keystore y rellenar `key.properties` (ver comentario en `app/build.gradle.kts`).
 - **Micrófono**: `RECORD_AUDIO` está en `app/src/main/AndroidManifest.xml` y es
   `required="false"`: sin él la app funciona y solo se oculta el botón de práctica.
 - ⚠ **`EN_ESCRITORIO` en `js/audio.js`** distingue escritorio de móvil
@@ -465,7 +448,7 @@ export PATH="$JAVA_HOME/bin:$HOME/.cargo/bin:$ANDROID_HOME/platform-tools:$PATH"
   del primer toque.
 
 - **CSP** (`tauri.conf.json > app > security > csp`): permite imágenes de
-  `static.arasaac.org`, `blob:` (trabajador de Vosk y reproducción de MP3) y audio
+  `static.arasaac.org`, `blob:` (trabajador de Vosk y audio de la voz local) y audio
   local. Si añades un dominio externo, añádelo también ahí, si no el navegador lo bloqueará.
 - ⚠ **Assets del binario**: `tauri::generate_context!()` lee `dist/` al expandir la
   macro en `src-tauri/src/lib.rs`. Si `lib.rs` no cambia, la compilación incremental
@@ -479,7 +462,8 @@ export PATH="$JAVA_HOME/bin:$HOME/.cargo/bin:$ANDROID_HOME/platform-tools:$PATH"
 - **En escritorio no se registra el Service Worker** (todo es local; un SW viejo
   podría servir contenido obsoleto). Se desregistra el que hubiera.
 - **Iconos**: `src-tauri/icons/` (PNG32/128/256/512 + `icon.ico`). Para regenerarlos
-  desde el logo: `python3 tools/generar-iconos.py` (o `cargo tauri icon logo.png`).
+  desde una imagen cuadrada: `python3 tools/generar-iconos.py <png>` (genera también los
+  web; el icono oficial es el arcoíris de neurodiversidad; sin argumento dibuja el antiguo).
 - **Android** exige Android Studio + SDK; **iOS/macOS** exigen un Mac con Xcode.
 - **AppImage y audio**: `bundle.linux.appimage.bundleMediaFramework = true` es
   **obligatorio**; sin él el AppImage no lleva los plugins de GStreamer y la app se
@@ -487,10 +471,12 @@ export PATH="$JAVA_HOME/bin:$HOME/.cargo/bin:$ANDROID_HOME/platform-tools:$PATH"
   Para recompilarlo en Arch/Linux hacen falta:
   `export PATH="$HOME/.local/bin:$PATH"` (patchelf) y
   `export GSTREAMER_HELPERS_DIR=/usr/lib/gstreamer-1.0`.
-- El modelo de voz (34 MB) **se incluye en `dist/`** para que el reconocimiento
-  funcione sin internet. Si quieres un instalador más ligero, quita `"modelos"` de
-  `INCLUIR` en `tools/picto-tools/src/bin/preparar-dist.rs` (la práctica de pronunciación pedirá
-  descargarlo, pero sin servidor no podrá: mejor mantenerlo).
+- El modelo de **reconocimiento** Vosk (34 MB) **se incluye en `dist/`** para que la
+  práctica de pronunciación funcione sin internet. El modelo de **síntesis** de voz
+  KittenTTS2 (~9,4 MB) va embebido en el binario Rust (`src-tauri/src/voz.rs`,
+  `include_bytes!`), no en `dist/`. Si quieres un instalador más ligero, quita `"modelos"`
+  de `INCLUIR` en `tools/picto-tools/src/bin/preparar-dist.rs` (en la web el micrófono
+  usaría el motor del navegador; en la app empaquetada el micrófono dejaría de funcionar).
 - **Qué contenido va dentro del instalador** (`--nivel` de `tools/picto-tools/src/bin/preparar-dist.rs`).
   Estas cifras están medidas ejecutando el script, no estimadas:
 
@@ -501,12 +487,12 @@ export PATH="$JAVA_HOME/bin:$HOME/.cargo/bin:$ANDROID_HOME/platform-tools:$PATH"
   cargo run --release --manifest-path tools/picto-tools/Cargo.toml --bin preparar-dist -- --nivel basico     # paquete ligero (solo el Básico)
   ```
 
-  | Paquete | Pictogramas | Audios MP3 | Modelo Vosk | `dist/` | ficheros |
-  |---|---|---|---|---|---|
-  | Completo (**el del instalador**) | 14.096 | **0** (E3: la voz es el modelo local) | 32,9 MB | **156,4 MB** | 14.140 |
-  | Avanzado | 1.985 | 0 | 32,9 MB | 63,1 MB | 2.029 |
-  | Medio | 1.985 | 0 | 32,9 MB | 62,8 MB | 2.028 |
-  | Básico | 225 | 0 | 32,9 MB | 50,3 MB | 267 |
+  | Paquete | Pictogramas | Modelo Vosk | `dist/` |
+  |---|---|---|---|
+  | Completo (**el del instalador**) | 14.096 | 32,9 MB | **157,7 MB** |
+  | Avanzado | 1.985 | 32,9 MB | 64,4 MB |
+  | Medio | 1.985 | 32,9 MB | 64,2 MB |
+  | Básico | 225 | 32,9 MB | 51,7 MB |
 
   Se empaqueta el nivel **Completo** a propósito: la idea es que un niño pueda usar la app
   **sin internet sin límites** — ver y oír cualquiera de las ~11.400 palabras que la app sabe
@@ -521,9 +507,9 @@ export PATH="$JAVA_HOME/bin:$HOME/.cargo/bin:$ANDROID_HOME/platform-tools:$PATH"
     local**: comprobado sobre el `dist/`, los IDs que mencionan los vocabularios tienen su
     WebP (14.096 imágenes) y `fonemas.js` cubre los 13.518 textos que la app puede hablar.
 
-  El precio es un instalador de unos **150 MB** (el `dist/` completo mide 156,4 MB; en la
-  build v0.2.0 se vio un factor ~0,95 al `.msi`). Si hace falta repartir la app en una red
-  lenta, `--nivel avanzado` recorta solo las imágenes (63,1 MB).
+  El precio es un instalador de unos **160 MB** (el `dist/` completo mide 157,7 MB medido
+  con `preparar-dist`; el `.msi`/`.dmg` salen un poco por debajo). Si hace falta repartir la
+  app en una red lenta, `--nivel avanzado` recorta solo las imágenes (64,4 MB).
 
 ---
 
@@ -588,7 +574,10 @@ no hay permiso ni servicio que lo salve, el proceso muere igual.
 8. **Tras modificar cualquier fichero cacheado**, subir `CACHE_VERSION` en **PWA-OFFLINE** (`sw.js`), o los usuarios no verán el cambio.
    ⚠ El `activate` de `sw.js` solo debe borrar cachés `pictoamigos-v*` (versiones de la app):
    **nunca `pictoamigos-modelo`**, ahí vive la voz sin conexión de 34 MB que descargó el usuario.
-9. **Tras añadir palabras o frases nuevas**, ejecutar `python3 tools/generar-audios.py` (**GENERADOR-DE-AUDIOS**) para que tengan MP3; después subir `CACHE_VERSION`.
+9. **Tras añadir palabras o frases nuevas**, regenerar los fonemas de la voz local con
+   `uv run --with kittenml python tools/fonemas.py` (**GENERADOR-DE-FONEMAS**) y, si cambian
+   los datos de `js/data/`, regenerar `datos.json` + golden + wasm (ver AGENTS); después subir
+   `CACHE_VERSION` en `sw.js`.
 10. **Nunca castigar en la práctica de pronunciación**: si falla, burbuja «¡Otra vez!» y
     volver a pronunciar la palabra. Sin cruces rojas ni mensajes de error para el niño
     (los mensajes para el adulto van en el aviso flotante).
@@ -600,14 +589,14 @@ no hay permiso ni servicio que lo salve, el proceso muere igual.
 13. **El nivel de contenido arranca en Básico** y solo se cambia en Ajustes. Los ficheros
     `js/data/niveles-medio.js` y `js/data/catalogo.js` los genera
     **NIVELES-ARASAAC**: no editarlos a mano (se pisan al regenerar). El **Básico no debe
-    perder sus MP3 ni sus WebP** al cambiar los niveles: si se toca el empaquetado,
+    perder sus WebP ni sus fonemas/voz** al cambiar los niveles: si se toca el empaquetado,
     comprobar que el paquete Básico sigue sonando sin internet.
 14. **Las erratas de ARASAAC se corrigen en el generador**, en `CORREGIDOS`
     (por ID de pictograma) de **NIVELES-ARASAAC**, nunca en `pictos/nombres.jsonl` ni en
     `catalogo.js`: se pisan al regenerar. ARASAAC publica un pictograma llamado «:» (id
     3420), otro como «\`psicomotricidad» (id 6193) y la hora 23:15 como «23:!5h» (id
-    39365). Esos nombres no se pueden escribir en el buscador y Piper no los pronuncia,
-    así que también se descarta cualquier nombre sin ni una letra ni un dígito.
+    39365). Esos nombres no se pueden escribir en el buscador y la voz local no los
+    pronuncia, así que también se descarta cualquier nombre sin ni una letra ni un dígito.
 
 ---
 
@@ -621,19 +610,23 @@ index.html
          ├── data/niveles.js ......... DATOS-NIVELES      (qué se ve en el HOME)
          ├── data/frases.js .......... DATOS-FRASES       (frases de 3-4 palabras)
          ├── data/agendas.js ......... DATOS-AGENDAS-Y-CALMA (Fase C: agendas y emociones)
-         ├── data/sonidos.js ......... SONIDOS-LOCALES    (texto → MP3 incluido)
+         ├── data/sonidos.js ......... SONIDOS-LOCALES    (vacío desde E3; E2 aplazada)
+         ├── data/fonemas.js ......... GENERADOR-DE-FONEMAS (tokens KittenTTS2, generado)
          ├── data/niveles-medio.js ... DATOS-MEDIO        (palabras + niveles del nivel Medio)
          ├── data/catalogo.js ........ DATOS-CATALOGO     (vocabulario del buscador, Avanzado)
-         ├── contenido.js ............ NIVEL-DE-CONTENIDO (Básico / Medio / Avanzado)
-         ├── audio.js ................ MOTOR-DE-VOZ       (habla, detiene, campanita)
-         ├── ui.js ................... COMPONENTES-UI     (tarjetas, botones, avisos)
-         ├── screens.js .............. PANTALLAS          (home, nivel, frases, catalogo, agendas, emociones, ajustes)
+         ├── contenido.js ............ NIVEL-DE-CONTENIDO (Básico / Medio / Avanzado) + wasm
+         ├── audio.js ................ MOTOR-DE-VOZ       (KittenTTS2 local / voz del dispositivo)
+         ├── voz-worker.js ........... VOZ-LOCAL-WEB      (KittenTTS2 en WASM para la web)
+         ├── mic.js .................. MICRÓFONO-PRACTICA (Vosk / Web Speech; comparador en Rust)
+         ├── ui.js ................... COMPONENTES-UI     (tarjetas, botones, avisos, vibrar)
+         ├── screens.js .............. PANTALLAS          (todas las pantallas)
          └── main.js ................. CONTROLADOR-PRINCIPAL (estado + navegación)
 
 Imágenes: https://static.arasaac.org/pictograms/{ID}/{ID}_300.png  (y _500.png)
-Voz:      1) MP3 incluidos en /audio (SECCIÓN: SONIDOS-LOCALES, generados con
-             tools/generar-audios.py)  2) Web Speech API si el sistema tiene voces
-Offline:  sw.js (caché de app + imágenes + audios)
+Voz:      KittenTTS2 local (app: ONNX en Rust; web: WASM si se elige «Voz local» o
+          no hay voz del sistema) + Web Speech API opcional. SIN MP3.
+          Los fonemas (es-419) están en js/data/fonemas.js.
+Offline:  sw.js (caché de app e imágenes; el modelo de voz local web queda en caché aparte)
 ```
 
 ---
@@ -690,52 +683,64 @@ App Autismo/
 ├── index.html               NÚCLEO-HTML
 ├── manifest.json            PWA-IDENTIDAD
 ├── sw.js                    PWA-OFFLINE
-├── README.md
-├── audio/                   SONIDOS-LOCALES (vacío desde E3; LEEME.md explica la E2)
-├── pictos/                  pictogramas ARASAAC en WebP (14.079 + LEEME.txt + ids.txt
-│                            + nombres.jsonl: palabra y categoría de cada ID)
-├── modelos/                 MODELO-DE-VOZ (Vosk español, 34 MB, sin conexión)
+├── README.md · AGENTS.md · SECURITY.md
+├── audio/                   SONIDOS-LOCALES (vacío desde E3; LEEME.md)
+├── docs/                    DOCUMENTACION.md · INVESTIGACION.md · capturas/
+├── pictos/                  ARASAAC en WebP (14.079) + 5 de IA + 10 dedos + _500 para frases
+│                            (ids.txt, nombres.jsonl, LEEME.txt)
+├── escenas/                 imágenes de Formar Frases (f01.webp…f12.webp)
+├── modelos/                 kitten-tts/ (KittenTTS2: onnx + estilo + vocab, ~9,4 MB)
+│                            vosk-model-small-es-0.3.tar.gz (reconocimiento, 34 MB)
+├── logica/                  lógica PURA en Rust (niveles, buscador, comparador,
+│                            voz, atención) + tests y golden.json
+├── wasm/                    puente wasm-bindgen (fuente) · js/wasm/ (build commiteado)
 ├── tools/
-│   ├── generar-audios.py    GENERADOR-DE-AUDIOS (voz: Piper, Kokoro, espeak-ng)
-│   ├── pronunciacion.json   CORRECCIONES-DE-VOZ (grafía/velocidad por palabra)
-│   ├── audios-nuevos.txt    AUDIOS-NUEVOS (palabras del Medio sin MP3, generado)
+│   ├── fonemas.py           GENERADOR-DE-FONEMAS (espeak-ng es-419 → js/data/fonemas.js)
+│   ├── generar-audios.py    GENERADOR-DE-AUDIOS (DORMIDO desde E3; E2 aplazada)
+│   ├── generar-dedos.py     pictos de manos 1–10 para el modo Dedos
+│   ├── generar-escenas.py   GENERADOR-DE-ESCENAS (SDXL/ComfyUI)
+│   ├── generar-pictos-ia.py GENERADOR-DE-PICTOS-IA (5 pictos SDXL, ids 990000+)
+│   ├── generar-iconos.py    ICONOS-DE-LA-APP (recibe PNG cuadrado; oficial: arcoíris)
 │   ├── niveles-arasaac.py   NIVELES-ARASAAC (reparte el catálogo en 3 niveles)
-│   ├── catalogo-arasaac.py  CATALOGO-ARASAAC (palabra y categoría de cada ID)
-│   ├── descargar-pictos-arasaac.py  DESCARGA-ARASAAC (baja el catálogo a WebP)
+│   ├── catalogo-arasaac.py  CATALOGO-ARASAAC
+│   ├── descargar-pictos-arasaac.py  DESCARGA-ARASAAC (catálogo a WebP)
 │   ├── preparar-pictos.py   GENERADOR-DE-PICTOGRAMAS (PNG → WebP)
 │   ├── revision-cuerpo.py   REVISIÓN-DE-IMÁGENES
-│   ├── picto-tools/      EMPACADO-TAURI en RUST (bins: preparar-dist, generar-actualizador)
-│   ├── relevancia.json      auditoría del ranking de palabras (generado)
-│   ├── revision-cuerpo/     (salida: página de revisión)
-│   └── voces-ejemplo/       (muestras para comparar voces)
-├── src-tauri/               EMPACADO-TAURI (proyecto Tauri v2)
-│   ├── tauri.conf.json      ventana, CSP, iconos, bundle
-│   ├── capabilities/        permisos
-│   ├── src/                 main.rs + lib.rs
-│   └── icons/               PNG + ICO
+│   ├── picto-tools/         EMPACADO-TAURI en RUST (preparar-dist, generar-actualizador)
+│   ├── datos-json.mjs / paridad.mjs  puente JS → Rust (datos.json y golden)
+│   ├── build-wasm.sh        compila logica/ + wasm/ → js/wasm/
+│   ├── medir-ci.sh · publicar-instaladores.sh · auditar-recorte.py
+│   └── voces-ejemplo/ · referencia/ · referencias/ · revisión-cuerpo/ · relevancia.json
+├── src-tauri/               EMPACADO-TAURI (Rust + Tauri v2)
+│   ├── tauri.conf.json      ventana, CSP, iconos, bundle, updater
+│   ├── capabilities/        permisos (incl. pantalla, imprimir, vibrar)
+│   ├── src/                 main.rs · lib.rs · voz.rs (KittenTTS2 en ONNX)
+│   ├── build.rs             plugins Android inline (imprimir, pantalla, vibrar)
+│   └── gen/android/         proyecto Android + MainActivity y plugins Kotlin
 ├── dist/                    (generado por preparar-dist; no se sube a git)
-├── css/
-│   └── styles.css           SISTEMA-DISEÑO
+├── css/styles.css           SISTEMA-DISEÑO
 ├── icons/                   ICONOS (icon-192, icon-512, favicon)
 ├── js/
 │   ├── audio.js             MOTOR-DE-VOZ
 │   ├── mic.js               MICRÓFONO-PRACTICA (4 subsecciones)
-│   ├── contenido.js         NIVEL-DE-CONTENIDO (Básico · Medio · Avanzado)
-│   ├── vendor/
-│   │   └── vosk.js          VOZ-OFFLINE (Vosk, 5,6 MB, no editar)
-│   ├── ui.js                COMPONENTES-UI (incluye BOTÓN-DE-MICRÓFONO y FELICITACIONES)
-│   ├── screens.js           PANTALLAS (+ 9 subsecciones)
+│   ├── contenido.js         NIVEL-DE-CONTENIDO (+ adaptador del wasm)
+│   ├── voz-worker.js        VOZ-LOCAL-WEB (KittenTTS2 en WASM)
+│   ├── wasm/                lógica Rust compilada (picto_logica.js/.wasm + origen.sha256)
+│   ├── vendor/              vosk.js (VOZ-OFFLINE) · onnxruntime/ (web) · jsPDF (PDF)
+│   ├── ui.js                COMPONENTES-UI (tarjetas, micrófono, vibrar…)
+│   ├── screens.js           PANTALLAS (todas las pantallas y juegos)
 │   ├── main.js              CONTROLADOR-PRINCIPAL
 │   └── data/
 │       ├── pictos.js        DATOS-PICTOGRAMAS (nivel Básico)
 │       ├── cuerpo.js        DATOS-CUERPO-Y-SEGURIDAD (restringida)
 │       ├── niveles.js       DATOS-NIVELES
 │       ├── frases.js        DATOS-FRASES
+│       ├── predictivo.js    DATOS-PREDICTIVO
 │       ├── agendas.js       DATOS-AGENDAS-Y-CALMA (Fase C)
 │       ├── niveles-medio.js DATOS-MEDIO (generado)
-│       ├── catalogo.js      DATOS-CATALOGO (generado, buscador del nivel Avanzado)
-│       └── sonidos.js       SONIDOS-LOCALES (mapa, generado)
-└── docs/
-    ├── DOCUMENTACION.md     ← este fichero
-    └── INVESTIGACION.md     INVESTIGACIÓN (buenas prácticas aplicadas)
+│       ├── catalogo.js      DATOS-CATALOGO (generado)
+│       ├── sonidos.js       SONIDOS-LOCALES (vacío desde E3)
+│       ├── fonemas.js       GENERADOR-DE-FONEMAS (generado)
+│       └── version.js       VERSIÓN (la reescribe preparar-dist)
+└── (servidor-https.sh/.bat/.py, LICENSE, rust-toolchain.toml…)
 ```

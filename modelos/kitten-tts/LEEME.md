@@ -1,9 +1,10 @@
 # modelos/kitten-tts — KittenTTS 2 Nano (español, int4)
 
-Motor de voz **local** de la Fase E de PictoAmigos («Voz sin 189 MB de MP3»).
-Aún no se usa desde la app: lo consume `src-tauri/examples/kitten_spike.rs`
-(primera prueba del puerto a Rust) y, cuando aterrice E1b, el comando
-`sintetizar`.
+Motor de voz **local** de PictoAmigos (Fase E). **Desde la Fase E3 es la voz
+de la app**: lo usa el comando Tauri `sintetizar` de `src-tauri/src/voz.rs`
+(Rust + ONNX, pesos embebidos con `include_bytes!`). En la web lo usa
+`js/voz-worker.js` (WASM, E3-web). `src-tauri/examples/kitten_spike.rs` fue
+la primera prueba del puerto a Rust.
 
 | Fichero | Tamaño | Qué es |
 |---|---|---|

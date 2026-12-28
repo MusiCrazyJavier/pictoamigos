@@ -38,7 +38,7 @@
 | 10 | Accesibilidad cognitiva + WCAG | Contraste alto, foco visible, `aria-live` para anunciar, sin parpadeos | **SISTEMA-DISEÑO** (`K`), **NÚCLEO-HTML** |
 | 11 | Móvil + tablet + PC (y uso en aula con conexión irregular) | PWA: se instala como app y **funciona sin internet con lo que ya se haya usado** (el catálogo completo solo va en los instaladores) | **PWA-IDENTIDAD**, **PWA-OFFLINE** |
 | 12 | Evitar cambios de pantalla sin querer (un niño que arrastra una tarjeta) | **Sin gestos de deslizar** (se eliminaron): navegación solo con el botón de la casita del menú principal | **CONTROLADOR-PRINCIPAL** |
-| 13 | Sin fricción operativa | **Doble fuente de voz**: MP3 incluidos (siempre funcionan) + Web Speech API si el sistema tiene voces; velocidad ajustable | **MOTOR-DE-VOZ**, **SONIDOS-LOCALES**, **GENERADOR-DE-AUDIOS** |
+| 13 | Sin fricción operativa | **Voz sintetizada en el dispositivo**: KittenTTS2 local en la app (ONNX en Rust, ~10 MB) y opcional en la web (WASM); Web Speech API como alternativa; velocidad ajustable. Sin audios pregrabados desde la Fase E3 | **MOTOR-DE-VOZ**, **VOZ-LOCAL-KITTEN**, **VOZ-LOCAL-WEB-WORKER** |
 | 14 | Diferenciar categorías por color (Goossens'/Fitzgerald) | Cada nivel tiene un fondo de color suave propio (sin saturación) | **DATOS-NIVELES** (`color`) |
 
 ---
@@ -46,23 +46,19 @@
 ## 3. Estrategia de voz (decisión tras la investigación)
 
 La primera versión usaba solo **Web Speech API**. En la prueba real apareció el problema
-*«no se escucha la voz»*: **el navegador no tenía ninguna voz instalada** (`getVoices()` = 0),
-así que `speechSynthesis.speak()` no producía sonido. Solución aplicada (doble fuente):
+*«no se escucha la voz»*: el navegador no tenía ninguna voz instalada (`getVoices()` = 0)
+y `speechSynthesis.speak()` no producía sonido. Se probaron varias soluciones:
 
-| Fuente | Ventaja | Límite |
+| Etapa | Fuente | Resultado |
 |---|---|---|
-| **Voz incluida** (`/audio/*.mp3`, generada con **Piper TTS**, voz neuronal,96 kbps) | Funciona **siempre**: sin instalar voces, offline, mismo sonido en todos los dispositivos, y **suena natural** | Hay que regenerarla al añadir palabras (`tools/generar-audios.py`); necesita Piper instalado una sola vez (ver cabecera del script) |
-| **Voz del dispositivo** (Web Speech API) | Natural y gratis, se adapta a cualquier palabra | Depende de que el sistema tenga voces en español |
+| Primera | Web Speech API | Falla si el dispositivo no tiene voces en español |
+| Fase E (hasta E3) | Audios pregrabados generados con Piper TTS | Funcionaba sin red, pero pesaba ~189 MB y había que regenerarlos al añadir palabras |
+| **Actual (desde E3)** | **KittenTTS2 local** (ONNX int4 + estilo Sofia, ~9,4 MB embebido en la app; WASM en la web) | Voz natural sin red y sin audios pregrabados: sintetiza cualquier texto que tenga fonemas (`js/data/fonemas.js`) |
 
-- Modo **automático** (por defecto): usa la voz del sistema si la hay; si no, la incluida.
-- El usuario puede forzar cualquiera de las dos en **PANTALLA-AJUSTES → Origen de la voz**.
-- Las palabras sin MP3 caen automáticamente a la otra fuente.
-- **Actualización:** la voz incluida se generaba con `espeak-ng` (muy robótica) y se pasó a
-  **Piper TTS** (voz neuronal, offline, gratuita) → mismo mecanismo, mucha más naturalidad.
-  Para cambiar de voz: `python3 tools/generar-audios.py --muestra` (escuchar opciones) y
-  `--voz NOMBRE` (regenerar). Ver `tools/generar-audios.py`.
-
----
+- En la **app instalada** la opción por defecto es **«Voz local» (KittenTTS2)**; también puede elegirse «Voz del dispositivo».
+- En la **web** se usa la voz del dispositivo por defecto; si no hay voz en español (Firefox, Brave, Zen…), *Automática* pasa sola a **Voz local** (KittenTTS2 en WASM, ~23 MB la primera vez, queda en caché) o se puede elegir a mano.
+- Las palabras nuevas necesitan su entrada en `js/data/fonemas.js` para que la voz local las pronuncie: se regeneran con `uv run --with kittenml python tools/fonemas.py`.
+- La **Fase E2** (excepciones pregrabadas para palabras que la voz local pronuncie mal) está **APLAZADA** y `tools/generar-audios.py` queda **dormido**; no forma parte de la app actual.
 
 ## 3bis. Práctica de pronunciación con micrófono (investigación y decisión)
 
@@ -74,7 +70,7 @@ por eso un fallo es una burbuja «¡Otra vez!» + repetir la palabra, jamás un 
 
 | Opción | Tamaño | ¿Sin internet? | Veredicto |
 |---|---|---|---|
-| **Web Speech API** (`SpeechRecognition`) | 0 MB | Solo si el navegador permite modo local (Chrome 135+/Edge con `processLocally`; en el resto el audio va al servidor) | ✅ Motor principal: gratis, en todos los navegadores, sin instalar nada |
+| **Web Speech API** (`SpeechRecognition`) | 0 MB | Solo si el navegador permite modo local (Chrome 135+/Edge con `processLocally`; en el resto el audio va al servidor) | ✅ Motor principal en la web (no en Android WebView: allí se usa Vosk; tampoco en la app de escritorio) |
 | **Vosk en WebAssembly** (modelo español) | 34 MB + 5,6 MB de biblioteca | ✅ Total | ✅ Motor de respaldo: cargado en **2,9 s** en pruebas y **sin necesitar cabeceras COOP/COEP** (verificado con `crossOriginIsolated = false`) |
 | Whisper.cpp (WASM) | 75–150 MB | ✅ | ❌ Demasiado grande y lento para tablets |
 | Modelo de detección de palabra (TensorFlow.js) | 1–5 MB | ✅ | ❌ Habría que entrenarlo con voz de niños; sin datos, no fiable |
@@ -84,8 +80,10 @@ por eso un fallo es una burbuja «¡Otra vez!» + repetir la palabra, jamás un 
 
 - Normalización: minúsculas, sin acentos, `ñ`→`n`, sin puntuación.
 - Distancia de Levenshtein → similitud 0–1; se acepta si supera el umbral
-  (**0,5 fácil · 0,7 normal · 0,85 estricto**), configurable porque algunos niños tienen
-  dislalia o pronunciación atípica: ser demasiado estricto sería desmotador.
+  (**0,5 fácil · 0,6 normal · 0,8 estricto**), configurable porque algunos niños tienen
+  dislalia o pronunciación atípica: ser demasiado estricto sería desmotivador. El
+  comparador vive en Rust (`logica/src/comparador.rs`) y se usa desde la app y la web
+  a través del WASM (con paridad contra `tools/referencia/mic-original.js`).
 - Tolerancias: «come» cuenta dentro de «come dulces»; se mira también cada palabra suelta.
 
 **Datos de privacidad:** con el motor del navegador en modo local el audio no sale del
@@ -101,14 +99,16 @@ de diseño centrado en el usuario) y ajustar el umbral por niño.
 
 1. **Personalización por niño**: permitir a la familia subir fotos propias (p. ej. «mi mamá») — recomendación de diseño centrado en el usuario.
 2. **Tablero de comunicación** (PECS): elegir pictogramas para construir mensajes libres, no solo frases cerradas.
-3. **Agenda visual** con pictogramas (rutinas «primero – después»), alta utilidad en TEA.
+3. ~~**Agenda visual** con pictogramas (rutinas «primero – después»)~~ → **HECHO** en la Fase C: «Primero – Después» está en **Herramientas** (editable y con progreso guardado).
 4. **Modo terapeuta**: medir aciertos/errores y exportar informes (aquí encaja también el **micrófono**: nº de intentos, umbral usado y tiempo de respuesta).
 5. **Micrófono en la pantalla de frases**: el niño podría decir la palabra en lugar de tocarla.
 6. **Umbral por niño** y calibración automática a partir de los primeros intentos.
 7. **Idioma extra** (catalán, inglés, francés): ARASAAC ya tiene traducciones; cambiar `CAMBIAR_IDIOMA` en **MOTOR-DE-VOZ** y las etiquetas.
 8. **Validación con usuarios** (obligatorio según la literatura): probar con 2–3 niños y sus terapeutas antes de dar la app por terminada.
-9. **Velocidad por palabra**: al comparar voces se vio que algunas palabras suenan mejor con `es_MX-claude-high` y otras con `es_MX-claude-high-lento` (×1,25). Pendiente decidirla palabra a palabra y regenerar solo esas. Comparación actual: `tools/voces-ejemplo/index.html` (6 voces ×20 palabras).
+9. **Más idiomas**: la voz local y los fonemas están en español de México (es-419); un idioma nuevo requiere modelo/fonemas y textos (ver receta 7bis de `docs/DOCUMENTACION.md`).
 10. ~~**Micrófono en la app de escritorio**~~ **RESUELTO en la 0.1.4**: la causa era la **CSP** del paquete (`script-src` sin `'unsafe-eval'`), que impedía que el trabajador de Vosk arrancara; además el modelo se le pasa por URL directa (`tauri://`) en vez de `blob:`. La vía «servidor HTTP local» (`docs/INVESTIGACION.md` §4) queda como alternativa por si apareciera otro bloqueo.
+11. **Portar a Rust las reglas de los juegos que aún viven en JS** (Memorama, Puzzle, Letras), siguiendo el ejemplo de Atención (`logica/src/atencion.rs`).
+12. **Accesibilidad física**: valorar vibración/háptica nativa en más juegos si se pide (ya existe en Atención, Pizarra y Puzzle).
 
 ---
 

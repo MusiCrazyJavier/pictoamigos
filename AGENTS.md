@@ -47,10 +47,16 @@ rapidez; moverlas a `logica/` es un **pendiente**. **Ejemplo de referencia para 
 
 ## 2. Idioma: español de México
 
-La app está **en español de México**. **La voz es el modelo LOCAL KittenTTS**
-(empaquetado en la app, Fase E3). Piper (`es_MX-claude-high`) solo se usaba
-ANTES para generar los MP3: `js/data/sonidos.js` está **vacío desde la E3** y
-`tools/generar-audios.py` queda **dormido** (ver sección 5).
+La app está **en español de México**. **La voz es el modelo LOCAL KittenTTS2**
+(ONNX int4, ~9,4 MB embebido en el binario de la app; en la web el mismo
+modelo se puede cargar en WASM ~23 MB si se elige «Voz local» o si no hay voz
+del sistema). **No hay MP3 en la app**: `js/data/sonidos.js` está **vacío
+desde la E3** y la voz se sintetiza en el dispositivo con los fonemas de
+`js/data/fonemas.js`. La Fase E2 (excepciones con audios pregrabados) está
+**APLAZADA** y `tools/generar-audios.py` queda **dormido** (no es la voz
+actual; las grabaciones históricas de Piper TTS se retiraron). Si añades
+palabras al vocabulario, regenera los fonemas:
+`uv run --with kittenml python tools/fonemas.py`.
 
 - **NO** se usan `os`, `vosotros`, `vuestro` → el plural de tú es **`ustedes`**.
 - Tercera persona del plural → **`ellos`**.
@@ -89,9 +95,9 @@ y los binarios de la 0.2.3 se subieron al release viejo.
 
 **Texto del borrador del release**: el `releaseBody` de
 `.github/workflows/build.yml` es lo que se ve en el borrador hasta que corre
-«Notas del release»; se quedó con la voz vieja (MP3 de Piper /
-`es_MX-claude-high`). Mantenerlo al día: la voz es **KittenTTS2 local**, sin
-MP3 ni Piper.
+«Notas del release». Tiene que reflejar la app REAL (voz local **KittenTTS2**
+embebida, sin audios pregrabados; catálogo completo de ARASAAC). No copiar
+textos de versiones antiguas ni mencionar tecnologías retiradas.
 
 **Assets del release** (los nombra `tools/publicar-instaladores.sh`):
 
@@ -140,15 +146,17 @@ anterior si va a tocar el release.
 index.html            carga de scripts en orden
 js/main.js            arranque, navegación, ctx.irA(pantalla, datos)
 js/screens.js         TODAS las pantallas (home, nivel, frases, catalogo,
-                      pizarra, imprimir, agendas, emociones, ajustes, creditos,
-                      herramientas, memorama, puzzle, letras)
+                      pizarra, imprimir, agendas, emociones, herramientas,
+                      memorama, puzzle, letras, atencion, abecedario,
+                      ajustes, creditos)
 js/contenido.js       niveles, vocabulario(), idDe(), buscar(), SIN_PICTO,
                       y además MODO (alumno/docente) y DENSIDAD de tarjetas
                       (las3 preferencias que viven en localStorage)
 js/ui.js              tarjetaPictograma(), boton(), imagenPicto(), avisos, vibrar()
 js/audio.js           Voz: hablar(), hablarSecuencia() (palabra por palabra) y el origen
                       «kitten» (voz local con el modelo empaquetado, Fase E)
-js/mic.js             práctica de pronunciación
+js/mic.js             práctica de pronunciación (comparador en Rust/WASM; Vosk o Web Speech)
+js/voz-worker.js      KittenTTS2 en WASM para la web (E3-web)
 js/data/*.js          niveles (+ CAMPOS FORMATIVOS de la SEP), frases,
                       pictos (ids), predictivo, sonidos (vacío desde E3),
                       fonemas (tokens KittenTTS), agendas (Fase C)…
@@ -157,7 +165,8 @@ logica/                puerto a Rust de la lógica PURA (Fase R1): niveles,
                        buscador y comparador de voz. Se testea contra un oro
                        generado por tools/paridad.mjs con el JS real; la web
                        LO CONSUME ya como WASM (`js/wasm/`, commiteado). Además, Fase R4:
-                       `voz.rs` decide qué MP3 toca y trocea las frases.
+                       `voz.rs` trocea las frases y conserva la decisión de MP3
+                       (sin uso hoy: SONIDOS vacío); `atencion.rs` = reglas de Atención.
 wasm/ + js/wasm/       puente wasm-bindgen y su build commiteado (R1 y R4).
 tools/picto-tools/     herramientas en RUST (Fase R3): preparar-dist y
                        generar-actualizador (cargo run; ver comandos abajo)
@@ -221,7 +230,7 @@ y commitea el oro (si no, el job `logica` de la CI falla):
 ```bash
 node tools/datos-json.mjs     # js/data/*.js → logica/src/datos/datos.json
 node tools/paridad.mjs        # ejecuta el JS real → logica/tests/golden.json
-cargo test --manifest-path logica/Cargo.toml    #5 paridad +4 voz =9
+cargo test --manifest-path logica/Cargo.toml    #6 atención +5 paridad +4 voz =15
 bash tools/build-wasm.sh      # Rust → js/wasm/ (lo consumen la app y la web)
 ```
 
@@ -354,7 +363,8 @@ bash tools/medir-ci.sh
   de silencio y la «a» empieza a338 ms) → recortar por `(dur[0]−1)·spf` se comía la
   **primera letra** (el94 % de138 palabras salía recortado). El recorte mide ahora la
   **energía** (`limite_habla`) y deja30 ms de respiro; el nivel lo pone `normalizar()`
-  (−15,5 dB, el de Piper medido). **`js/voz-worker.js` es el espejo EXACTO** de
+  (−15,5 dB, referencia histórica de los MP3 de Piper que ya no se usan).
+  **`js/voz-worker.js` es el espejo EXACTO** de
   `src-tauri/src/voz.rs`: mismas constantes (`VENTANA`, `UMBRAL`, `MARGEN`, `NIVEL_DB`,
   `RODILLA`, `TECHO`); si cambia una, cambian las dos — **y haz `node --check`**.
   ⚠ El worker se cachea en el navegador: para probarlo en local, carga la URL con
@@ -540,6 +550,11 @@ agradece siempre**.
 - Lo que **NO**: «la app usa `window.print()` y el WebView no lo implementa».
 - Lo que **SÍ**: «en Android el botón no hacía nada; ya está corregido y ahora
   abre la ventana de impresión del teléfono».
+
+**En las notas del lanzamiento y en el README la voz es la REAL**: modelo local
+**KittenTTS2** embebido (y voz del dispositivo/opcional en la web), **sin audios
+pregrabados**. No copiar frases de versiones antiguas que hablen de MP3, Piper o
+voces retiradas; si se menciona la historia, que quede claro que ya NO se usa.
 
 **Lo técnico va en las notas del lanzamiento** (el cuerpo del release): ahí sí
 se cuentan los detalles (qué se cambió, por qué y con qué herramientas) y se da

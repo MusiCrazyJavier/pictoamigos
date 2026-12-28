@@ -1,8 +1,8 @@
-> ## 🧪 ESTADO: **ALPHA** (versión de prueba, aún inestable)
-> - ✅ Pictogramas con voz, niveles, formar frases, PWA, instaladores.
+> ## 🧪 ESTADO: **BETA** (versión de prueba, en desarrollo activo)
+> - ✅ Pictogramas con voz, niveles, formar frases, juegos, PWA e instaladores.
 > - ✅ **Micrófono** de práctica disponible en el **navegador/PWA**, la **app de escritorio**
 >   y la **app de Android**.
-> - ⚠️ Puede haber cambios incompatibles entre versiones beta: si algo se rompe,
+> - ⚠️ Puede haber cambios entre versiones beta: si algo se rompe,
 >   avísame y lo arreglo (diagnóstico: `docs/DOCUMENTACION.md`).
 >
 > **Política de versiones:** mientras dure la beta la versión será **0.x**
@@ -118,41 +118,43 @@ familias en esta situación, y por eso **me comprometo públicamente** a que est
 - **Pictogramas incluidos en el paquete** (`pictos/`): salen al instante y
   **funcionan sin internet**. El instalador lleva el **catálogo completo de ARASAAC**
   (14.096 imágenes, 137 MB) y la **voz local** (modelo KittenTTS2 de ~10 MB): el niño
-  ve y oye cualquier palabra sin conexión y **sin MP3** — la voz se sintetiza en el
+  ve y oye cualquier palabra sin conexión y **sin audios pregrabados** — la voz se sintetiza en el
   dispositivo. La versión ligera
-  (`cargo run --release --manifest-path tools/picto-tools/Cargo.toml --bin preparar-dist -- --nivel basico`) lleva 226 imágenes; en
+  (`cargo run --release --manifest-path tools/picto-tools/Cargo.toml --bin preparar-dist -- --nivel basico`) lleva 225 imágenes; en
   ese caso lo que falte se pide al CDN de ARASAAC (y se queda guardado) y, si no hay
   red, queda el texto.
-- **HOME** con los niveles: Familia · Necesidades · Colores · Formas · Números · Animales · Comidas · Emociones · Ropa · Escuela · **Comunicación** (con los pronombres) + **Formar Frases**. **Una tarjeta por tema**: al activar Medio o Avanzado las palabras nuevas se **suman dentro** de su sección (p. ej. *Animales* pasa de12 a40) en vez de abrir una segunda tarjeta igual.
+- **HOME** con Formar Frases y los niveles: Comunicación · Familia · Necesidades · Colores · Formas · Números · Animales · Comidas · Emociones · Ropa · Escuela, más **¿Cómo me siento?**, **Abecedario** y la zona **Juegos** (Memorama · Puzzle · Busca la letra · Atención). **Una tarjeta por tema**: al activar Medio o Avanzado las palabras nuevas se **suman dentro** de su sección (p. ej. *Animales* pasa de12 a40) en vez de abrir una segunda tarjeta igual. El menú **☰** de la cabecera abre **Herramientas** (Pizarra · Primero – Después · Imprimir Pictos) y **Ajustes**.
 - **Cuánto contenido ve el niño** se elige en **Ajustes → Contenido** (*Básico · Medio · Avanzado*,
   por defecto Básico): **Medio** añade 10 niveles nuevos con las ~1.800 palabras más útiles del
   catálogo de ARASAAC (con su voz) y **Avanzado** añade un **buscador** con las ~11.400 restantes (incluidos sus sinónimos).
 - **Modo Alumno / Docente** (en **Ajustes**, con pregunta de adulto): en **Alumno** el menú es tal y como lo ve el niño; en **Docente** aparece un filtro con los **4 Campos Formativos de la Nueva Escuela Mexicana** (Lenguajes · Saberes y Pensamiento Científico · Ética, Naturaleza y Sociedades · De lo Humano y lo Comunitario) para agrupar los mismos temas y encuadrarlos en la planeación. La clasificación es **orientativa**: la SEP no publica un mapeo oficial de tema → campo.
 - **Tamaño de las tarjetas ajustable**: en **Ajustes → Contenido** se puede pedir **1, 2 o 3 pictogramas por fila** en los niveles (para baja visión o dificultad motriz).
-- **Voz sintetizada en el dispositivo**: en la **app instalada** habla el modelo
-  **KittenTTS2 (10 MB incluidos)**: genera la voz de **todas** las palabras al momento,
-  **sin MP3 ni internet** (*Ajustes → Origen de la voz*; también puede elegirse la voz
-  del dispositivo). En la **web** usa la voz del navegador. **Cada pictograma se
-  pronuncia** al tocarlo aunque el dispositivo no tenga voces instaladas ni red.
-- **Micrófono en cada tarjeta** para practicar la pronunciación: el niño dice la palabra, la app la compara y, si acierta, sale una **animación de felicitación** («¡Muy bien!» con estrellas). Si falla, una burbuja suave «¡Otra vez!» y vuelve a pronunciar la palabra. **Nunca hay castigos ni errores en rojo.**
-  - Dos motores: el del navegador (0 MB) y, si no hay internet o el navegador no lo permite, un **modelo pequeño sin conexión de 34 MB** incluido en `modelos/`.
+- **Voz sintetizada en el dispositivo**: en la **app instalada** habla el modelo local
+  **KittenTTS2** (~10 MB incluidos en el binario): genera la voz de **todas** las
+  palabras al momento, sin audios pregrabados ni internet (*Ajustes → Origen de la voz*:
+  «Voz local» por defecto o «Voz del dispositivo»). En la **web** se usa la voz del
+  navegador; y si no hay voz en español o se elige **«Voz local»**, el mismo modelo
+  KittenTTS2 sintetiza en el navegador (WASM; la primera vez se descarga ~23 MB y queda
+  en caché). **Cada pictograma se pronuncia** al tocarlo aunque el dispositivo no tenga
+  voces instaladas ni red.
+- **Micrófono en cada tarjeta** (y en cada letra del **Abecedario**) para practicar la pronunciación: el niño dice la palabra, la app la compara y, si acierta, sale una **animación de felicitación** («¡Muy bien!» con estrellas). Si falla, una burbuja suave «¡Otra vez!» y vuelve a pronunciar la palabra. **Nunca hay castigos ni errores en rojo.**
+  - Dos motores: el del navegador (Web Speech API, 0 MB) y el **modelo sin conexión Vosk (34 MB)** incluido en `modelos/`. En la app de escritorio y en Android se usa Vosk (en Android WebView el reconocimiento del navegador cierra la app); en la web se puede usar cualquiera.
   - Exigencia ajustable (Fácil / Normal / Estricto) en **Ajustes**.
   - **Tolerante a muletillas y variantes**: cuenta como acierto si el niño dice la
     palabra sola o acompañada (`el ocho`, `número uno`, `es un león`, `dame diez`),
     si devuelve la cifra (`8` = ocho) o un sinónimo (`pescado` = pez).
 - **Formar Frases**: imagen + 3 o 4 palabras desordenadas → el niño las **arrastra** (o las toca) en orden (p. ej. *«El perro juega»*, *«El niño come dulces»*) y al terminar se lee la frase completa con un refuerzo positivo.
-- **Pizarra** (nivel **Avanzado**): el niño arma sus propias frases en una cuadrícula con un recuadro **«+»** para añadir huecos. Abajo va un **carrusel predictivo** (pone primero las palabras que suelen venir después) con **búsqueda**; se **arrastra** o se toca un picto para colocarlo, la **✕** lo devuelve, el botón verde **«Escuchar»** lee la frase **palabra por palabra** y **«Limpiar»** la vacía. Todo se guarda **solo en el dispositivo**.
+- **Abecedario**: las **27 letras** (A–Z + Ñ) en tarjetas con la letra grande y debajo su **nombre** («B · be», «Z · zeta»). Botón **ABC / abc** (se recuerda) y **micrófono** en cada letra para practicar el nombre; mientras escucha, las tarjetas quedan bloqueadas (el micro sigue activo para cortar).
+- **Números con dedos**: en el nivel **Números**, botón **Números / Dedos** (se recuerda): los 10 números pasan a manos contando (dibujos propios `dedos-1..10`). En modo Números, el **10** es el número de ARASAAC.
+- **Juegos** (zona al final del HOME):
+  - **Memorama**: pares de pictogramas boca abajo; se elige número de pares y tema (o todo aleatorio).
+  - **Puzzle**: rompecabezas de 4, 6 o 9 piezas; se toca una pieza y otra o se arrastra una sobre otra.
+  - **Busca la letra**: encuentra la letra objetivo varias veces en una cuadrícula (4×4, 5×5 o 7×5); la letra es aleatoria o la elige el maestro.
+  - **Atención**: copia el patrón de puntos (primero 3×3 y luego 4×4, cada vez más puntos): se toca punto a punto o se **desliza el dedo**; en Android la app **vibra** al tocar cada punto (plugin nativo). El progreso se guarda en el dispositivo.
+- **Pizarra** (en **Herramientas**, menú ☰): el niño arma sus propias frases en una cuadrícula con un recuadro **«+»** para añadir huecos. Abajo va un **carrusel predictivo** (pone primero las palabras que suelen venir después) con **búsqueda**; el carrusel se **desliza con el dedo** en horizontal, se **toca** un picto para colocarlo o se **arrastra** manteniéndolo pulsado (~0,5 s) o deslizándolo hacia arriba; la **✕** lo devuelve, el botón verde **«Escuchar»** lee la frase **palabra por palabra** y **«Limpiar»** la vacía. Todo se guarda **solo en el dispositivo**.
 - **Imprimir Pictos** (herramienta de **adulto**: pide una pregunta de adulto y aparece en **cualquier nivel**): eliges el tipo de hoja **2×3 · 3×4 · 4×6** (**Carta**), buscas los pictos en una ventana flotante y los marcas con **✅** (contador «N de M»; si la hoja está llena el picto vibra y se pone rojo). Al aceptar los ves en la cuadrícula y **«Imprimir ahora»** saca la hoja con la **cita de ARASAAC al pie**, obligatoria por la licencia CC BY-NC-SA. Sale en **una sola página**, sin recortes. La hoja se imprime en **Carta** o **A4** (selector junto a los botones; se recuerda la elección). Y como en **Android el WebView no sabe imprimir**, ahí «Imprimir ahora» usa la **impresión nativa del teléfono** (se abre el diálogo del sistema: elegir impresora o *Guardar como PDF*); además la hoja se puede **exportar como PDF** con el botón *Exportar PDF*: en la app se abre el **«Guardar como…» del sistema** (y desde escritorio el botón *Abrir PDF* la abre para mandarla a la impresora); en el navegador se guarda o se comparte. **En escritorio, «Imprimir ahora» sí imprime directo**: abre el diálogo de impresión del sistema.
-  - **Agendas «Primero – Después»**: rutinas visuales con los pasos en orden — el primero
-    se etiqueta **«Primero»** y el resto **«Después»**. El niño toca cada paso y lo escucha;
-    si se salta, una burbuja suave dice «Primero va…» (nunca castigos) y al terminar sale la
-    felicitación de siempre. Trae **5 rutinas de ejemplo** (mañana, noche, baño, escuela,
-    comer/jugar) y el adulto puede **crear o borrar agendas** con pregunta de adulto: nombre,
-    buscador de palabras y pasos con **↑ ↓ ✕** (de 2 a 8). Un botón **«Imprimir»** saca la
-    rutina en **papel** (hoja Carta con la cita de ARASAAC). Lo que el niño va cumpliendo
-    **se queda guardado**: si cierra la app a mitad de la rutina, al volver sigue donde
-    estaba (cada día empieza de nuevo; «Reiniciar» lo borra). Todo **solo en el dispositivo**.
-  - **¿Cómo me siento?** (emociones y calma): el niño elige entre **9 emociones** y la app
+- **Primero – Después** (en **Herramientas**, menú ☰): rutinas visuales con los pasos en orden — el primero se etiqueta **«Primero»** y el resto **«Después»**. El niño toca cada paso y lo escucha; si se salta, una burbuja suave dice «Primero va…» (nunca castigos) y al terminar sale la felicitación de siempre. Trae **5 rutinas de ejemplo** (mañana, noche, baño, escuela, comer/jugar); el adulto puede **crear, editar o borrar agendas** con pregunta de adulto: nombre, buscador de palabras y pasos con **↑ ↓ ✕** (de 2 a 8). Las rutinas de fábrica también se pueden editar (se guarda tu versión) y **restaurar** (↺). En vertical los pasos van en **dos columnas**. Un botón **«Imprimir»** saca la rutina en **papel** (hoja Carta con la cita de ARASAAC). Lo que el niño va cumpliendo **se queda guardado**: si cierra la app a mitad de la rutina, al volver sigue donde estaba (cada día empieza de nuevo; «Reiniciar» lo borra). Todo **solo en el dispositivo**.
+- **¿Cómo me siento?** (emociones y calma): el niño elige entre **9 emociones** y la app
     propone **estrategias para ESA emoción** —abrazar y familia si está *triste*; esperar,
     saltar y *contar a alguien* si está *enfadado*; jugar y bailar si está *feliz*…— según
     marcos reconocidos (Zones of Regulation, apoyos de calma para TEA y educación
@@ -161,12 +163,14 @@ familias en esta situación, y por eso **me comprometo públicamente** a que est
     aburrido), un **ejercicio de respiración** — un círculo que crece y encoge con
     *«Inhala… / Suelta…»* —; con feliz, alegre o sorprendido se pasa directo a las
     estrategias. Sin puntuaciones, cronómetros ni prisa.
-- **Voz local también en la web (E3-web)**: si el navegador no tiene voz en español o la tiene muy robótica (Firefox, Brave, Zen…), en *Ajustes → Origen de la voz* aparece **«Voz local»**: el mismo modelo KittenTTS que la app, sintetizando en WASM dentro del navegador (la primera vez baja ~23 MB y queda en caché; funciona sin red después). En Edge/Chrome puedes seguir con la voz del dispositivo.
-- **Botón de inicio (casita)** en la cabecera: vuelve al menú principal desde cualquier pantalla. (Los gestos de deslizar se eliminaron: cambiaban de pantalla sin querer.)
+- **Voz local también en la web (E3-web)**: si el navegador no tiene voz en español o la tiene muy robótica (Firefox, Brave, Zen…), *Automática* pasa sola a **«Voz local»**; también se puede elegir en *Ajustes → Origen de la voz*: el mismo modelo KittenTTS2 sintetizando en WASM dentro del navegador (la primera vez descarga ~23 MB y queda en caché; funciona sin red después). En Edge/Chrome puedes seguir con la voz del dispositivo.
+- **Botón de inicio (casita)** en la cabecera: vuelve al menú principal desde cualquier pantalla. (Los gestos de deslizar para navegar se eliminaron: cambiaban de pantalla sin querer.)
+- **Botón Atrás de Android**: regresa a la pantalla anterior y solo sale de la app cuando ya estás en el Inicio.
 - **Tarjetas amigables** de esquinas redondeadas, fondos claros, sin parpadeos ni estímulos que distraigan.
 - **PWA**: se instala como app en el móvil/tablet. Funciona **sin internet con lo
   que ya hayas usado** (los pictogramas abiertos se quedan en la
-  caché del navegador); el **catálogo completo** solo va dentro de los instaladores.
+  caché del navegador; si eliges «Voz local» en la web, el modelo también queda en
+  caché); el **catálogo completo** solo va dentro de los instaladores.
 - **Actualizaciones**: en la app de **escritorio** (Windows, macOS y Linux), *Ajustes →
   Hay versión nueva → Actualizar ahora* **descarga e instala la nueva versión desde
   dentro** (el manifiesto va firmado con criptografía minisign; la clave de firma solo
@@ -228,13 +232,15 @@ cada parte tiene un nombre de sección.
 index.html            NÚCLEO-HTML          manifest.json    PWA-IDENTIDAD
 css/styles.css        SISTEMA-DISEÑO       sw.js            PWA-OFFLINE
 js/audio.js           MOTOR-DE-VOZ         js/ui.js         COMPONENTES-UI
-js/screens.js         PANTALLAS (home, nivel, frases, buscador, pizarra, ajustes)
+js/screens.js         PANTALLAS            js/mic.js        MICRÓFONO-PRACTICA
 js/main.js            CONTROLADOR-PRINCIPAL
-js/data/pictos.js     DATOS-PICTOGRAMAS    js/data/niveles.js  DATOS-NIVELES
-js/data/frases.js     DATOS-FRASES        js/data/predictivo.js DATOS-PREDICTIVO
-js/data/version.js    VERSIÓN (la reescribe preparar-dist)
-audio/                (vacío: excepciones E2) pictos/         PICTOS ARASAAC
-modelos/              Vosk sin conexión     tools/          scripts de build
+js/contenido.js       NIVEL-DE-CONTENIDO   js/wasm/         lógica Rust en WASM
+js/voz-worker.js      VOZ-LOCAL-WEB        js/data/         datos (pictos, niveles, frases, agendas, fonemas…)
+logica/               lógica pura en Rust  wasm/            puente wasm-bindgen
+src-tauri/            EMPACADO-TAURI       tools/           generadores y build
+audio/                (vacío desde E3; LEEME.md)   pictos/  PICTOS ARASAAC + propios
+modelos/              KittenTTS2 (voz) + Vosk (práctica)   docs/  DOCUMENTACION e INVESTIGACION
+escenas/              imágenes de Formar Frases
 servidor-https.sh/.bat/.py   SERVIDOR-LOCAL-HTTPS (web por LAN con micrófono)
 ```
 
@@ -249,8 +255,10 @@ Ejemplo de petición de cambio:
 
 - **HTML + CSS + JavaScript puro** (sin frameworks ni build) → fácil de modificar y de alojar.
 - **Pictogramas**: ARASAAC (API pública `api.arasaac.org`), IDs verificados uno a uno.
-- **Sonido**: Web Speech API (`speechSynthesis`) en español + campanita suave con WebAudio.
-- **Offline**: Service Worker con caché de app y de imágenes.
+- **Sonido**: modelo local **KittenTTS2** (ONNX en Rust en la app; WASM en la web si se elige «Voz local»), voz del dispositivo (Web Speech API), micrófono con **Vosk** y campanita suave con WebAudio.
+- **Vibración Android**: plugin nativo Kotlin `VibrarPlugin` para la micro-vibración de Atención, Pizarra y Puzzle.
+- **Lógica en Rust**: `logica/` compilada a WASM (`js/wasm/`) para niveles, buscador, comparador de voz y Atención; JS solo pinta el DOM.
+- **Offline**: Service Worker con caché de app e imágenes (el catálogo completo y la voz local van dentro de los instaladores).
 
 ---
 
@@ -273,11 +281,11 @@ misma licencia. Ver `docs/INVESTIGACION.md` §5.
 |---|---|
 | Código de la app | **GPL-3.0-or-later** (`LICENSE`) |
 | Pictogramas ARASAAC | **CC BY-NC-SA** (no comercial + atribución + compartir igual) |
-| Voz local (Kitten TTS 2 Nano · Sofia) | **Apache-2.0** (© Kitten ML): los pesos van incluidos en el binario; los fonemas es-419 se generaron con **espeak-ng** (GPL-3.0) solo al compilar y **no se distribuye** |
-| Audios MP3 (solo excepciones E2, si las hay) | derivados de la voz con que se generen (ver `audio/LEEME.md`) |
+| Voz local (Kitten TTS 2 Nano · Sofia) | **Apache-2.0** (© Kitten ML): los pesos (~9,4 MB) van incluidos en el binario; los fonemas es-419 se generaron con **espeak-ng** (GPL-3.0) solo al compilar y **no se distribuye** |
 | Escenas de «Formar Frases» | generadas con **Stable Diffusion XL base 1.0** (Stability AI) bajo *CreativeML Open RAIL++-M*: esa licencia **no reclama derechos sobre las salidas**, así que las imágenes van con la app (GPL-3.0). El modelo (6,9 GB) **no se distribuye** |
-| Pictogramas generados con IA | mismas imágenes de **SDXL** (ver arriba), generadas con `tools/generar-pictos-ia.py` para6 palabras que ARASAAC no tiene (frijoles, agua de sabor, Día de Muertos, colación, tianguis, peinarse). **No son de ARASAAC**: usan ids **reservados 990000+**, no llevan su cita y el *Día de Muertos* se generó con una **referencia** de *La Catrina* de José Guadalupe Posada (**dominio público**, Wikimedia Commons, en `tools/referencias/`). se distinguen en `js/data/pictos.js` (bloque PICTOS-GENERADOS-CON-IA) |
-| Piper TTS · Vosk · Vosk-Browser · espeak-ng | GPL-3.0 · Apache-2.0 · Apache-2.0 · GPL-3.0 |
+| Pictogramas generados con IA | 5 imágenes de **SDXL** (ver arriba), generadas con `tools/generar-pictos-ia.py` para palabras que ARASAAC no tiene (frijoles, agua de sabor, Día de Muertos, colación, tianguis). **No son de ARASAAC**: usan ids **reservados 990000+**, no llevan su cita y el *Día de Muertos* se generó con una **referencia** de *La Catrina* de José Guadalupe Posada (**dominio público**, Wikimedia Commons, en `tools/referencias/`); se distinguen en `js/data/pictos.js` (bloque PICTOS-GENERADOS-CON-IA). «Peinarse» reutiliza el picto de ARASAAC «peinado» (16331) y los **dedos 1–10** del modo Dedos los dibuja `tools/generar-dedos.py` (propios, no ARASAAC) |
+| Vosk / Kaldi (modelo `vosk-model-small-es-0.3`) · Vosk-Browser | Apache-2.0 |
+| espeak-ng (solo al compilar los fonemas; no se distribuye) | GPL-3.0 |
 | Créditos completos | **Ajustes → «Créditos y licencias»** en la app |
 
 Al redistribuir la app, incluye este `README`, el `LICENSE` y no elimines la cita de ARASAAC.
@@ -286,22 +294,21 @@ Al redistribuir la app, incluye este `README`, el `LICENSE` y no elimines la cit
 
 ## 🎙 Cambiar la voz de la app
 
-La voz de la **app instalada** la sintetiza el modelo **local KittenTTS2**
-(Apache-2.0, incluido en el binario): **no hay MP3 que regenerar**. Lo que sí se puede:
+La voz de la **app instalada** la sintetiza el modelo local **KittenTTS2**
+(Apache-2.0, ~10 MB incluidos en el binario): **no usa audios pregrabados**.
+Lo que sí se puede:
 
 ```bash
-# Regenerar los fonemas de todos los textos (es-419) tras cambiar sonidos.js
+# Regenerar los fonemas de todos los textos (es-419) tras añadir/cambiar palabras
 uv run --with kittenml python tools/fonemas.py
-
-# Excepciones (Fase E2): palabras que KittenTTS no pronuncie bien → MP3;
-# la herramienta escribe el fichero Y su entrada en sonidos.js
-python3 tools/generar-audios.py --motor piper --desde-fichero lista.txt
 ```
 
-La voz histórica era **Piper TTS** (`es_MX-claude-high`): sus MP3 se
-retiraron en la **Fase E3**; Piper sigue como herramienta en
-`tools/generar-audios.py` (`--muestra`, `--listar-voces`, `--voz …`).
-La web, al no poder ejecutar ONNX, usa la **voz del dispositivo**.
+La web usa por defecto la **voz del dispositivo** (Web Speech API) y, si no
+hay voz en español o se elige **«Voz local»**, sintetiza el mismo modelo
+KittenTTS2 en WASM dentro del navegador (~23 MB la primera vez, queda en
+caché). La Fase E2 (excepciones con audios pregrabados) está **aplazada** y
+`tools/generar-audios.py` queda **dormido**; las grabaciones históricas de
+Piper TTS se retiraron en la Fase E3.
 
 
 ## 💥 Solucionar: «la app de escritorio se cierra sola (al pasar el ratón)»
@@ -349,7 +356,7 @@ con el paso exacto (`ERROR: …`), y los errores de JS también se imprimen en c
 **AppImage seteaba un `PYTHONHOME` roto** (Python sin stdlib) que hacía morir a
 `gst-plugin-scan` y obligaba a reescanear los plugins de GStreamer **en cada uso**.
 Se elimina esa variable al arrancar (`src-tauri/src/lib.rs`) y ahora la app
-**precarga (cuando los hay) los MP3 y calienta el reproductor al abrirse** (`Voz.precargar()`), de
+**precarga el motor de voz local y calienta el reproductor al abrirse** (`Voz.precargar()`), de
 modo que el escaneo de ~6 s ocurre mientras el niño mira la pantalla:
 **clic → sonido ≈ 65 ms** (antes, 9–10 s).
 
@@ -377,14 +384,16 @@ por su **URL directa** dentro del paquete. Diagnosticado paso a paso con la lín
 3. **Ajustes** → interruptor del micrófono · exigencia (Fácil/Normal/Estricto) ·
    motor (Automático/Navegador/Sin conexión) · descarga de la voz sin conexión (34 MB).
 
-**El modelo de voz ya viene integrado**: `modelos/vosk-model-small-es-0.3.tar.gz` (34 MB)
-va dentro del paquete (`dist/`), así que **no hace falta descargar nada**: Ajustes debe
+**El modelo de reconocimiento (Vosk) ya viene integrado**: `modelos/vosk-model-small-es-0.3.tar.gz`
+(34 MB) va dentro del paquete (`dist/`), así que **no hace falta descargar nada**: Ajustes debe
 indicar *«Voz sin conexión: lista»*. Si dice «sin descargar», es que la comprobación
 falló (mira `Mic.estadoModelo()` en **MICRÓFONO-PRACTICA**).
 
 **Peso añadido:** `modelos/vosk-model-small-es-0.3.tar.gz` (34 MB) + `js/vendor/vosk.js` (5,6 MB).
-Si no quieres la práctica sin conexión, puedes borrar `modelos/` y `js/vendor/`: el resto de la app
-funciona igual y el micrófono usará el motor del navegador.
+Si no quieres la práctica sin conexión **en la web**, puedes borrar `modelos/` y `js/vendor/`:
+el resto de la app funciona igual y el micrófono usará el motor del navegador. En la app
+empaquetada (Android y escritorio) el motor del navegador no está disponible, así que sin
+Vosk el micrófono dejaría de funcionar.
 
 ## 🔒 Sección «Mi cuerpo y mi seguridad» (desactivada por defecto)
 
@@ -440,8 +449,7 @@ La app ya se compila para Android y la **CI publica el APK en cada release**.
 
 **Requisitos:** Android 7.0 o superior (minSdk24) · **arm64** (la inmensa
   mayoría de móviles actuales). Lleva **todo el contenido dentro** (catálogo
-  completo y modelo de voz local, sin MP3) → funciona sin internet.
-dentro** (catálogo completo,9.272 audios y modelo de voz) → funciona sin internet.
+  completo y modelo de voz local KittenTTS2) → funciona sin internet.
 
 <a id="instalar-linux"></a>
 ### 🐧 Instalar en Linux
@@ -471,9 +479,10 @@ La primera vez: clic derecho → *Abrir* (aviso de seguridad de macOS).
 - En desarrollo: `python3 -m http.server 8137` y `cargo tauri dev` (abre la app apuntando a ese servidor).
   - Antes de compilar, `tools/picto-tools/src/bin/preparar-dist.rs` crea `dist/` con **solo** lo necesario
     (catálogo completo, fonemas y modelos: **funciona sin internet**).
-- **Sobre la voz en las apps de escritorio:** ninguna usa los modelos de voz de Chrome.
-    Aquí se usa la **voz local (KittenTTS, empaquetada)** + la **voz del sistema** +
-    **Vosk** para el micrófono, así que todo funciona **sin conexión** en Tauri.
+- **Sobre la voz en la app de escritorio:** usa el modelo local **KittenTTS2**
+    (embebido, sin audios pregrabados) por defecto; «Voz del dispositivo» es opcional
+    (en Linux/WebKitGTK puede bloquearse, por eso no es la opción recomendada). El
+    micrófono usa **Vosk** sin conexión.
 
 **Para probar la versión web sin instalar nada:**
 
@@ -503,19 +512,20 @@ mata el proceso (ver `docs/DOCUMENTACION.md`).
 En **Ajustes → «Créditos y licencias»** (último botón) está la pantalla **PANTALLA-CREDITOS**:
 
 - **Autoría:** Francisco Javier Fuentes Rodriguez.
+- **Licencia:** GNU GPL-3.0 o superior.
 - **Pictogramas:** cita obligatoria de ARASAAC (CC BY-NC-SA) con enlaces.
-- **Voz:** Piper TTS y licencias de cada voz.
-- **Modelos de IA:** los que usa la app (Piper TTS, Vosk/Kaldi, Vosk-Browser) y los
-  usados para crearla (MiMo, OpenCode).
-- Otras herramientas (ffmpeg, espeak-ng).
+- **Voz:** **Kitten TTS 2 Nano · Sofia** (Apache-2.0, © Kitten ML), pesos incluidos en el instalador (~10 MB); los fonemas es-419 se precalcularon con **espeak-ng** (GPL-3.0, no se distribuye).
+- **Modelos de IA usados por la app:** Kitten TTS 2, Vosk/Kaldi (`vosk-model-small-es-0.3`), Vosk-Browser y Stable Diffusion XL (escenas de Formar Frases).
+- **Usados para crear la app:** MiMo (opencode-go), Qwen3.8 Flash Next (Strata) y OpenCode.
+- **Otras herramientas:** ARASAAC API, Vosk, espeak-ng (y ffmpeg/LAME para conversiones históricas de audio).
 
 ## 🔊 Solucionar: «no se escucha la voz»
 
 La app elige sola la voz que funcione:
 
-1. Entra en **Ajustes** (icono de engranaje) y mira la línea *«Origen de la voz»*:
-   - En la **app instalada**: *«Voz local»* (recomendada: sin red ni voces del sistema) o *«Voz del dispositivo»*.
-   - En la **web**: *«Automática»* usa la voz del navegador; si avisa de que *«no tiene voces en español»*, la web quedará sin voz (la **app instalada** sí tiene la suya).
+1. Entra en **Ajustes** (menú ☰) y mira la línea *«Origen de la voz»*:
+   - En la **app instalada**: *«Voz local (recomendada)»* (modelo KittenTTS2 incluido, sin red) o *«Voz del dispositivo»*.
+   - En la **web**: *«Automática»* usa la voz del navegador y, si no hay voz en español, pasa sola a **«Voz local»**; también puedes elegir *«Voz local (la de la app)»* (descarga ~23 MB la primera vez y queda en caché) o *«Voz del dispositivo»*.
 2. Comprueba que no esté en silencio el navegador ni el equipo, y que **Ajustes → Pronunciar al tocar** esté activado.
 3. Si añadiste palabras nuevas, regenera sus fonemas para que la voz local las hable:
    ```bash
@@ -545,7 +555,7 @@ más frecuente y la encontramos en las pruebas):
 
 1. HOME → tarjetas con imagen.
 2. Tocar un pictograma → **suena la palabra**.
-3. Deslizar en un nivel → siguiente/anterior nivel; borde izquierdo → atrás.
+3. Navegación: la **casita** vuelve al Inicio; el menú **☰** abre Herramientas y Ajustes; en **Android**, el botón Atrás retrocede de pantalla y solo sale desde el Inicio.
 4. Formar Frases → tocar palabras (suenan) → ordenarlas → **«¡Muy bien!»** y frase leída.
 5. Ajustes → velocidad de voz y prueba.
 6. Sin errores en la consola del navegador.
@@ -554,6 +564,7 @@ más frecuente y la encontramos en las pruebas):
 
 ## 🗓 Siguientes pasos sugeridos
 
-Fotos personalizadas por la familia, tablero libre tipo PECS, agenda visual de rutinas,
-modo terapeuta con métricas, más idiomas y **validación con niños y terapeutas** (imprescindible).
+Fotos personalizadas por la familia, tablero libre tipo PECS, modo terapeuta con métricas,
+más idiomas, **portar a Rust las reglas de los juegos que aún viven en JS** (Memorama,
+Puzzle, Letras) y **validación con niños y terapeutas** (imprescindible).
 Detalles en `docs/INVESTIGACION.md` §4.
