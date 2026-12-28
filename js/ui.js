@@ -357,24 +357,115 @@ window.UI = (function () {
   }
 
   /* ==========================================================================
-     SECCIÓN: VIBRACION-ANDROID — micro-vibración (nativa en la app Android)
+     SECCIÓN: VIBRACION-ANDROID — vibración con niveles (Ajustes → Vibración)
      ---------------------------------------------------------------------------
      En el WebView de Android `navigator.vibrate` no mueve el motor (se queda
      silencioso aunque esté el permiso VIBRATE). En la APP Android se llama al
-     plugin Kotlin `vibrar` (VibrarPlugin.kt → Vibrator del sistema); en la web
-     normal se usa navigator.vibrate como respaldo. En escritorio no hace nada.
+     plugin Kotlin `vibrar` (VibrarPlugin.kt → Vibrator del sistema) con
+     duración + amplitud; en la web normal se usa `navigator.vibrate` como
+     respaldo. En escritorio no hace nada.
+
+     Niveles (se guardan en localStorage `pictoamigos.vibracion`):
+       off    → apagada
+       suave  → 70 % de duración, amplitud 120
+       normal → duración normal, amplitud 200 (por defecto)
+       fuerte → 150 % de duración, amplitud 255
+     `probarVibracion()` devuelve un texto con el resultado o el error REAL
+     del plugin (para el botón «Probar vibración» de Ajustes).
      ========================================================================== */
-  function vibrar(duracion) {
-    const ms = Math.max(1, Math.min(80, Math.round(duracion || 16)));
+  const CLAVE_VIBRACION = "pictoamigos.vibracion";
+  const VIBRACION_NIVELES = {
+    off:    { nombre: "Apagada", factor: 0,   amplitud: 0   },
+    suave:  { nombre: "Suave",   factor: 0.7, amplitud: 120 },
+    normal: { nombre: "Normal",  factor: 1,   amplitud: 200 },
+    fuerte: { nombre: "Fuerte",  factor: 1.5, amplitud: 255 }
+  };
+
+  function vibracionNivel() {
+    try {
+      const g = localStorage.getItem(CLAVE_VIBRACION);
+      if (g && VIBRACION_NIVELES[g]) return g;
+    } catch (e) {}
+    return "normal";
+  }
+
+  function vibracionConfigurar(nivel) {
+    if (!VIBRACION_NIVELES[nivel]) return false;
+    try { localStorage.setItem(CLAVE_VIBRACION, nivel); } catch (e) {}
+    return true;
+  }
+
+  function esAndroid() {
+    return typeof navigator !== "undefined" &&
+      /Android/i.test(navigator.userAgent || "");
+  }
+
+  function vibracionDisponible() {
+    return esAndroid() || typeof navigator.vibrate === "function" ||
+      !!(window.__TAURI_INTERNALS__ && window.Voz && Voz.movil);
+  }
+
+  function textoError(e) {
+    if (!e) return "error desconocido";
+    if (typeof e === "string") return e;
+    if (e.message) return String(e.message);
+    try { return JSON.stringify(e); } catch (_) { return String(e); }
+  }
+
+  /** Devuelve la promesa de invocación nativa en Android o null si no aplica. */
+  function vibrarNativo(ms, amplitud) {
     const TI = window.__TAURI_INTERNALS__;
-    if (TI && typeof TI.invoke === "function" && window.Voz && Voz.movil) {
-      try {
-        const p = TI.invoke("plugin:vibrar|tick", { duracion: ms });
-        if (p && p.catch) p.catch(() => {});
-        return;
-      } catch (e) { /* cae al respaldo web */ }
+    if (!TI || typeof TI.invoke !== "function" || !esAndroid()) return null;
+    return TI.invoke("plugin:vibrar|tick", { duracion: ms, amplitud: amplitud });
+  }
+
+  function vibrar(duracion) {
+    const nivel = vibracionNivel();
+    if (nivel === "off") return;
+    const cfg = VIBRACION_NIVELES[nivel];
+    const ms = Math.max(1, Math.min(200, Math.round((duracion || 30) * cfg.factor)));
+    let p = null;
+    try { p = vibrarNativo(ms, cfg.amplitud); } catch (e) {
+      window.Diag && Diag("vibrar: " + textoError(e));
+    }
+    if (p) {
+      if (p.catch) p.catch((e) => {
+        window.Diag && Diag("vibrar: " + textoError(e));
+      });
+      return;
     }
     try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) {}
+  }
+
+  /** Botón «Probar vibración»: devuelve un texto legible con el resultado. */
+  async function probarVibracion() {
+    const nivel = vibracionNivel();
+    if (nivel === "off") return "Vibración apagada";
+    const cfg = VIBRACION_NIVELES[nivel];
+    const ms = Math.max(1, Math.min(200, Math.round(90 * cfg.factor)));
+    let p = null;
+    try { p = vibrarNativo(ms, cfg.amplitud); } catch (e) {
+      return "No se pudo vibrar: " + textoError(e);
+    }
+    if (p) {
+      try {
+        await p;
+        return "Vibración nativa enviada (" + cfg.nombre.toLowerCase() + ", " + ms + " ms)";
+      } catch (e) {
+        return "No se pudo vibrar: " + textoError(e);
+      }
+    }
+    if (navigator.vibrate) {
+      try {
+        const ok = navigator.vibrate(ms);
+        return ok
+          ? "Vibración web enviada (" + cfg.nombre.toLowerCase() + ", " + ms + " ms)"
+          : "El navegador no ha vibrado";
+      } catch (e) {
+        return "No se pudo vibrar: " + textoError(e);
+      }
+    }
+    return "Este dispositivo no tiene vibración disponible";
   }
 
   /* ==========================================================================
@@ -452,5 +543,6 @@ window.UI = (function () {
 
   return { urlPicto, imagenPicto, tarjetaPictograma, tarjetaPalabra, tarjetaNivel,
            boton, botonMic, barajar, anunciar, mostrarAviso, felicitar, burbuja,
-           vibrar, puertaAdulto };
+           vibrar, vibracionNivel, vibracionConfigurar, vibracionDisponible,
+           probarVibracion, puertaAdulto };
 })();

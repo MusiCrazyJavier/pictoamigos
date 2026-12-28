@@ -143,6 +143,7 @@ familias en esta situación, y por eso **me comprometo públicamente** a que est
   - **Tolerante a muletillas y variantes**: cuenta como acierto si el niño dice la
     palabra sola o acompañada (`el ocho`, `número uno`, `es un león`, `dame diez`),
     si devuelve la cifra (`8` = ocho) o un sinónimo (`pescado` = pez).
+- **Vibración en Android** (*Ajustes → Voz y sonido → **Vibración al tocar***): nivel **Apagada · Suave · Normal · Fuerte** (se recuerda) y botón **Probar vibración** con el resultado o el error real. Vibra al tocar o deslizar cada punto de **Atención**, al empezar a arrastrar en **Pizarra/Puzzle** y al acertar en la práctica. En la web se usa el respaldo del navegador.
 - **Formar Frases**: imagen + 3 o 4 palabras desordenadas → el niño las **arrastra** (o las toca) en orden (p. ej. *«El perro juega»*, *«El niño come dulces»*) y al terminar se lee la frase completa con un refuerzo positivo.
 - **Abecedario**: las **27 letras** (A–Z + Ñ) en tarjetas con la letra grande y debajo su **nombre** («B · be», «Z · zeta»). Botón **ABC / abc** (se recuerda) y **micrófono** en cada letra para practicar el nombre; mientras escucha, las tarjetas quedan bloqueadas (el micro sigue activo para cortar).
 - **Números con dedos**: en el nivel **Números**, botón **Números / Dedos** (se recuerda): los 10 números pasan a manos contando (dibujos propios `dedos-1..10`). En modo Números, el **10** es el número de ARASAAC.

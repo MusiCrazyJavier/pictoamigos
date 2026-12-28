@@ -2651,7 +2651,7 @@ dependencies = [
 
 [[package]]
 name = "pictoamigos"
-version = "0.3.23"
+version = "0.3.24"
 dependencies = [
  "ort",
  "serde",

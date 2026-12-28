@@ -394,9 +394,16 @@ bash tools/medir-ci.sh
 - **`navigator.vibrate()` NO funciona en el WebView de Android** (se queda
   silencioso aunque esté `VIBRATE` en el manifiesto y haya gesto): para la
   vibración de Atención/Pizarra/Puzzle/acierto la app llama a `UI.vibrar(ms)`
-  → `plugin:vibrar|tick` (Kotlin `VibrarPlugin.kt` + `InlinedPlugin` en
-  `build.rs` + `Builder::new("vibrar")` en `lib.rs` + `vibrar:default` +
-  `-keep` en `.pro`); en la web normal se usa `navigator.vibrate` de respaldo.
+  → `plugin:vibrar|tick` con `{duracion, amplitud}` (Kotlin `VibrarPlugin.kt` +
+  `InlinedPlugin` en `build.rs` + `Builder::new("vibrar")` en `lib.rs` +
+  `vibrar:default` + `-keep` en `.pro`); en la web normal se usa
+  `navigator.vibrate` de respaldo. El nivel sale de Ajustes → «Vibración al
+  tocar» (`localStorage`: `pictoamigos.vibracion`: off/suave/normal/fuerte) y
+  el botón «Probar vibración» muestra el resultado/error real del plugin. La
+  detección nativa usa el userAgent Android (no `Voz.movil`). Si alguien dice
+  que no vibra: pedirle el texto que sale al pulsar «Probar vibración» (dice
+  si el plugin respondió o el error exacto) y recordar que el móvil puede
+  tener la vibración del sistema desactivada.
 - **Cada plugin de Android necesita SU `Builder::new("<nombre>")` en `lib.rs`**.
   `api.register_android_plugin(pkg, clase)` carga la clase de Kotlin bajo
   **`self.name`** —el nombre del plugin RUSTO donde se invoca— (tauri

@@ -1210,6 +1210,47 @@ window.Pantallas = (function () {
     // Botón de prueba
     const prueba = UI.boton("Probar la voz", "boton-primario", () => Voz.hablar("Hola, soy tu voz"));
 
+    /* SECCIÓN: VIBRACION-ANDROID — nivel de vibración (Ajustes → Voz y sonido).
+       Apagada / Suave / Normal / Fuerte se guarda en el dispositivo
+       (`pictoamigos.vibracion`). «Probar vibración» avisa del resultado REAL
+       (o del error del plugin) para poder diagnosticar en el móvil. */
+    let filaVibracion = null;
+    let pruebaVibracion = null;
+    if (UI.vibracionDisponible()) {
+      filaVibracion = document.createElement("div");
+      filaVibracion.className = "fila-ajuste";
+      const tituloVibracion = document.createElement("span");
+      tituloVibracion.textContent = "Vibración al tocar";
+      const ayudaVibracion = document.createElement("span");
+      ayudaVibracion.className = "nota-ajustes";
+      const nombres = { off: "Apagada", suave: "Suave", normal: "Normal", fuerte: "Fuerte" };
+      const pintarAyuda = () => {
+        ayudaVibracion.textContent =
+          "Nivel: " + nombres[UI.vibracionNivel()].toLowerCase() +
+          ". En Android vibra al tocar los puntos de Atención y al arrastrar en Pizarra/Puzzle. " +
+          "Si no lo notas, elige «Fuerte» o pulsa «Probar vibración».";
+      };
+      const segVibracion = crearSegmentos(
+        [["off", "Apagada"], ["suave", "Suave"], ["normal", "Normal"], ["fuerte", "Fuerte"]],
+        UI.vibracionNivel(),
+        (nivel) => {
+          UI.vibracionConfigurar(nivel);
+          pintarAyuda();
+          UI.mostrarAviso("Vibración: " + nombres[nivel]);
+          if (nivel !== "off") UI.vibrar(50);
+        });
+      pintarAyuda();
+      filaVibracion.append(tituloVibracion, segVibracion, ayudaVibracion);
+
+      pruebaVibracion = UI.boton("Probar vibración", "boton-secundario", async () => {
+        ayudaVibracion.textContent = "Probando vibración…";
+        const resultado = await UI.probarVibracion();
+        ayudaVibracion.textContent = resultado;
+        UI.mostrarAviso(resultado);
+        UI.anunciar(resultado);
+      });
+    }
+
     /* ======================================================================
        SECCIÓN: BLOQUES-DE-AJUSTES  (dentro de PANTALLA-AJUSTES)
        Antes era una lista plana de filas. Ahora van agrupados en6 bloques
@@ -1365,7 +1406,7 @@ window.Pantallas = (function () {
     cajaVersion.id = "version-app";
     const num = window.__VERSION__ || "";
     cajaVersion.textContent = num
-      ? "PictoAmigos · versión " + num + " (alpha)"
+      ? "PictoAmigos · versión " + num + " (beta)"
       : "PictoAmigos · versión no disponible";
     if (window.__BUILD_STAMP__) cajaVersion.title = "Compilación: " + window.__BUILD_STAMP__;
 
@@ -1384,7 +1425,7 @@ window.Pantallas = (function () {
          · WEB → enlace al repositorio (el navegador se actualiza recargando).
          · Consulta de reserva: api.github.com/releases?per_page=5, la primera
            PUBLICADA. Ojo: NO sirve releases/latest — todos nuestros releases
-           son pre-release (alpha) y esa API solo devuelve los estables
+           son pre-release (beta) y esa API solo devuelve los estables
            (daba 404 siempre). Los borradores no se ven sin autenticación.
          · Un fallo (sin red, sin API, CORS, límite de peticiones) no muestra
            NADA y no rompe nada. sessionStorage: una consulta por pestaña.
@@ -1392,7 +1433,7 @@ window.Pantallas = (function () {
        sube a mano al publicar (ver AGENTS.md → versión y release).
          · Consulta api.github.com/releases?per_page=5 y coge la primera
            PUBLICADA. Ojo: NO sirve releases/latest — todos nuestros
-           releases son pre-release (alpha) y esa API solo devuelve los
+           releases son pre-release (beta) y esa API solo devuelve los
            estables (daba404 siempre). Los borradores tampoco se ven sin
            autenticación → el botón aparece solo cuando algo se publica.
          · Un fallo (sin red, sin API, CORS, límite de peticiones) no
@@ -1541,7 +1582,9 @@ window.Pantallas = (function () {
     }
 
     ficha.appendChild(bloque("Voz y sonido"));
-    ficha.append(filaVel, filaOrigen, estadoFila, filaVoz, filaCampana, prueba);
+    ficha.append(filaVel, filaOrigen, estadoFila, filaVoz, filaCampana);
+    if (filaVibracion) ficha.append(filaVibracion, pruebaVibracion);
+    ficha.append(prueba);
 
     if (filasMic.length) {
       ficha.appendChild(bloque("Micrófono",
@@ -2133,7 +2176,7 @@ window.Pantallas = (function () {
           `translate(${Math.round(x - a.dx)}px, ${Math.round(y - a.dy)}px)`;
         resaltar(x, y);
         // aviso suave de que se ha cogido el picto (nativo en Android)
-        UI.vibrar(15);
+        UI.vibrar(22);
       }
 
       el.addEventListener("pointerdown", (ev) => {
@@ -4111,7 +4154,7 @@ window.Pantallas = (function () {
           if (Math.hypot(ev.clientX - arrastreP.x, ev.clientY - arrastreP.y) < 12) return;
           arrastreP.activo = true;
           b.classList.add("arrastrando");
-          UI.vibrar(15);
+          UI.vibrar(22);
         }
         resaltarPieza(ev.clientX, ev.clientY);
       });
@@ -4473,8 +4516,9 @@ window.Pantallas = (function () {
       if (b) b.classList.add("tocado");
       /* micro-vibración al seleccionar un punto: en Android va por el plugin
          nativo (VibrarPlugin.kt → UI.vibrar), porque navigator.vibrate no
-         mueve el motor en el WebView; en la web usa navigator.vibrate. */
-      UI.vibrar(18);
+         mueve el motor en el WebView; en la web usa navigator.vibrate.
+         30 ms × nivel (suave 21 · normal 30 · fuerte 45). */
+      UI.vibrar(30);
       return true;
     }
 
