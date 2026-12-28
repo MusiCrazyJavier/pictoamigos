@@ -87,6 +87,12 @@ mano. Si se pierde la clave o la contraseña, **dejan de funcionar las actualiza
 «Leer versión» (lee `tauri.conf.json`). Estuvo hardcodeada a `v-app-v0.2.2`
 y los binarios de la 0.2.3 se subieron al release viejo.
 
+**Texto del borrador del release**: el `releaseBody` de
+`.github/workflows/build.yml` es lo que se ve en el borrador hasta que corre
+«Notas del release»; se quedó con la voz vieja (MP3 de Piper /
+`es_MX-claude-high`). Mantenerlo al día: la voz es **KittenTTS2 local**, sin
+MP3 ni Piper.
+
 **Assets del release** (los nombra `tools/publicar-instaladores.sh`):
 
 ```

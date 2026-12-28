@@ -129,19 +129,20 @@ jobs:
             **Versionado:** mientras esté en beta la versión es0.x; la1.0.0 será
             el primer release maduro y estable.
 
-            Versión actual: el instalador lleva dentro TODO el contenido, para que
-            funcione sin internet sin límites: el catálogo completo de ARASAAC
-            (14.090 imágenes WebP, 107 MB) y TODA la voz incluida (9.272 audios
-            MP3 generados con Piper, 106 MB). Así el nivel Avanzado y su buscador
-            enseñan y pronuncian cualquier palabra sin red. Catálogo corregido:
-            tres erratas que publicaba ARASAAC (un pictograma llamado «:», otro
-            como «`psicomotricidad» y la hora 23:15 como «23:!5h»). Nivel de
-            contenido (Básico/Medio/Avanzado) configurable en Ajustes.
+            Versión actual: el instalador lleva dentro lo necesario para que
+            funcione sin internet: el catálogo completo de ARASAAC (14.096 imágenes
+            WebP, 137 MB) y la voz local KittenTTS2 (~10 MB, embebida en la app).
+            La voz se sintetiza en el propio dispositivo, **sin MP3 ni servicios
+            externos**. Así el nivel Avanzado y su buscador enseñan y pronuncian
+            cualquier palabra sin red. Catálogo corregido: tres erratas que publicaba
+            ARASAAC (un pictograma llamado «:», otro como «psicomotricidad» y la hora
+            23:15 como «23:!5h»). Nivel de contenido (Básico/Medio/Avanzado)
+            configurable en Ajustes.
 
             Conocido en beta:
             - El micrófono funciona en el NAVEGADOR/PWA y en la app de escritorio
-              (desde la0.1.4).
-            - La voz se genera con Piper TTS (es_MX-claude-high).
+              (desde la 0.1.4).
+            - La voz es local (KittenTTS2, modelo embebido); no usa MP3 ni Piper.
             Licencia: GPL-3.0-or-later (código) · CC BY-NC-SA (pictogramas ARASAAC).
           releaseDraft: true
           prerelease: true
