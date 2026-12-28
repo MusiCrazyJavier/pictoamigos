@@ -1211,10 +1211,21 @@ button { font-family: inherit; }
 }
 .rejilla-abc {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  /* VERTICAL: 2 columnas (petición del autor, v0.3.26): antes la rejilla se
+     salía a lo ancho (A–G) y había que hacer scroll horizontal. Con 2
+     columnas las tarjetas ganan espacio interior y el scroll es solo vertical.
+     width:100% + min-width:0: `margin-inline:auto` anula el stretch en un ítem
+     flex (misma trampa que en la lista de agendas). */
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--gap);
+  width: 100%;
+  min-width: 0;
   max-width: 900px;
   margin-inline: auto;
+}
+/* Pantallas de escritorio/tableta grande: más columnas para no hacer 14 filas */
+@media (min-width: 900px) {
+  .rejilla-abc { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
 }
 .tarjeta-letra {
   width: 100%;
@@ -1931,9 +1942,13 @@ button { font-family: inherit; }
   .cabecera { gap: 6px; }
   .cabecera .boton-icono { width: 44px; height: 44px; }
   .cabecera .boton-icono svg { width: 22px; height: 22px; }
+  /* minmax(0,1fr), NO `1fr`: `1fr` es minmax(auto,1fr) y el min-content de
+     las tarjetas agrandaba las pistas: medido en HOME a 360 px → columnas de
+     178,6+159,3+12 = 350 dentro de una rejilla de 313 → barra horizontal
+     (vista.scrollWidth 368 > clientWidth 345). Con minmax(0,1fr) caben. */
   .rejilla-niveles,
-  .rejilla-pictogramas { grid-template-columns: repeat(2, 1fr); }
-  .tarjeta-nivel { min-height: 132px; font-size: 17px; }
+  .rejilla-pictogramas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tarjeta-nivel { min-width: 0; min-height: 132px; font-size: 17px; }
   .tarjeta-pictograma { min-height: 140px; }
   .tarjeta-palabra { min-width: 88px; min-height: 108px; font-size: 18px; }
   .hueco { min-width: 80px; min-height: 88px; }

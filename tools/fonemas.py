@@ -13,7 +13,7 @@ PRECALCULAN aquí, una sola vez, y en la app solo quedan estos tokens.
 Qué escribe:  window.FONEMAS = { "<texto>": [[ids…], …], … }   (un array de
 chunks por texto; los textos largos (>350 fonemas) los parte el frontend en
 varios, igual que al generar). La FUENTE son los vocabularios (pictos,
-   cuerpo, niveles, medio, catálogo) + fonemas.js + los literales de js/ —
+   cuerpo, niveles, medio, catálogo), NOMBRES_ABECEDARIO + fonemas.js + los literales de js/ —
    NO sonidos.js: desde la E3 ese mapa está vacío y usarlo como fuente
    borraría los fonemas (ver textos_de_vocabulario).
 
@@ -63,6 +63,15 @@ import time
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SONIDOS = os.path.join(RAIZ, "js", "data", "sonidos.js")
 SALIDA = os.path.join(RAIZ, "js", "data", "fonemas.js")
+
+# Nombres que habla la pantalla ABECEDARIO (js/screens.js). No están en los
+# niveles/catálogo (o solo algunos por casualidad: «de», «jota», «ese»…) →
+# sin esta lista, letras como «be», «efe», «hache»… se quedaban SIN VOZ.
+NOMBRES_ABECEDARIO = (
+    "a", "be", "ce", "de", "e", "efe", "ge", "hache", "i", "jota", "ka",
+    "ele", "eme", "ene", "eñe", "o", "pe", "cu", "erre", "ese", "te", "u",
+    "uve", "uve doble", "equis", "ye", "zeta",
+)
 
 REPO = "KittenML/kitten-tts-2-nano"
 ESPEAK_MX = "es-419"          # español de México (el default de kittenml es "es")
@@ -157,6 +166,9 @@ def textos_de_vocabulario():
         for m in re.finditer(r'FRASES_BIENVENIDA\s*=\s*\[([^\]]*)\]', txt, re.S):
             for w in re.findall(r'"([^"]{1,80})"', m.group(1)):
                 textos.add(w)
+
+    # Nombres de las letras del Abecedario (se hablan al tocar cada letra).
+    textos.update(NOMBRES_ABECEDARIO)
 
     # Basura de los regex de escapado (p. ej. una clave "\"" que se cuela
     # desde el catálogo): una palabra NUNCA lleva barra invertida y nadie va

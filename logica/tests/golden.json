@@ -608,15 +608,15 @@
   "resumen": [
    [
     "basico",
-    "Nivel Básico: 225 palabras con su voz incluida."
+    "Nivel Básico: 226 palabras con su voz incluida."
    ],
    [
     "medio",
-    "Nivel Medio: 2009 palabras con su voz incluida (225 de siempre + 1784 nuevas) y 10 niveles nuevos."
+    "Nivel Medio: 2010 palabras con su voz incluida (226 de siempre + 1784 nuevas) y 10 niveles nuevos."
    ],
    [
     "avanzado",
-    "Nivel Avanzado: 13482 palabras, todas con su voz incluida. Solo se descargan las imágenes del catálogo que no vengan en el paquete."
+    "Nivel Avanzado: 13483 palabras, todas con su voz incluida. Solo se descargan las imágenes del catálogo que no vengan en el paquete."
    ]
   ],
   "nivelesExtra": [
@@ -650,15 +650,15 @@
   "vocabulario": [
    [
     "basico",
-    225
+    226
    ],
    [
     "medio",
-    2009
+    2010
    ],
    [
     "avanzado",
-    13482
+    13483
    ]
   ]
  },

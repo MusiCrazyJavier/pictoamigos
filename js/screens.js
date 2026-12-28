@@ -258,7 +258,7 @@ window.Pantallas = (function () {
 
       /* SECCIÓN: ABECEDARIO — sección nueva en el HOME (petición del autor). */
       rejilla.appendChild(UI.tarjetaNivel(
-        { nombre: "Abecedario", icono: "leer", color: "#EAF7EC" },
+        { nombre: "Abecedario", icono: "abecedario", color: "#EAF7EC" },
         () => ctx.irA("abecedario", {})));
 
       /* SECCIÓN: IMPRIMIR-PICTOS — en TODOS los niveles. Detrás de PUERTA DE

@@ -9,14 +9,16 @@
 # el corte (onset −30 ms) se tragaba55 ms de la explosión de la «p».
 #
 # Métrica por palabra:
-#   inicio_real  primer tramo de2,5 ms por encima del0,05 % del pico (aquí
+#   inicio_real  primer tramo de 2,5 ms por encima del 0,007 % del pico (aquí
 #                empieza lo audible). OJO: tiene que ser MÁS SENSIBLE que el
 #                umbral que se evalúa; si se usa el mismo, la auditoría es
 #                CIRCULAR y siempre dice «0 pérdidas» (así decía antes).
-#                Ancla: el ruido del silencio inicial mide máx0,0039 % del
-#                pico → el0,05 % está13× por encima y el0,1 %25×.
+#                Ancla: el ruido del silencio inicial mide máx 0,0039 % del
+#                pico → 0,007 % queda por encima y es más sensible que el umbral
+#                vigente 0,01 % (v0.3.26; hasta v0.3.25 era 0,05 %).
 #   inicio(u)    lo que detecta el algoritmo con el umbral `u` (umbrales
-#                probados:5 % y1 % = viejos,0,1 % = vigente)
+#                probados: 5 % y 1 % = viejos; 0,05 % = hasta v0.3.25;
+#                0,01 % = vigente)
 #   pérdida(u)   (inicio(u) −30 ms de margen) − inicio_real: cuántos ms de
 #                habla se cortarían. Si sale negativo, el corte empieza ANTES
 #                de la habla (sobra colchón) y no se toca nada.
@@ -41,9 +43,9 @@ RAIZ = pathlib.Path(__file__).resolve().parent.parent
 HZ = 24_000
 VENTANA = 60                     #2,5 ms — igual que voz.rs
 MARGEN_MS = 30                   # MARGEN de voz.rs
-ACTUAL = 0.0005                   # UMBRAL vigente en voz.rs (v0.3.15)
+ACTUAL = 0.0001                   # UMBRAL vigente en voz.rs (v0.3.26; antes 0.0005)
 VIEJO = 0.05                      # el que se comía la «p»
-UMBRALES = (0.05, 0.02, 0.01, 0.005, 0.002, 0.001, 0.0005)
+UMBRALES = (0.05, 0.02, 0.01, 0.005, 0.002, 0.001, 0.0005, 0.0002, 0.0001)
 
 
 def cargar_fonemas():
@@ -97,12 +99,12 @@ def envolvente(w):
 
 
 def inicio_real(e):
-    """Dónde empieza la habla audible:0,05 % del pico (MÁS sensible que
-    cualquier umbral evaluado, para que la medida no sea circular)."""
+    """Dónde empieza la habla audible:0,007 % del pico (MÁS sensible que
+    el umbral vigente 0,01 %; el ruido del silencio inicial mide máx0,0039 %)."""
     pico = e.max()
     if pico <= 0:
         return None
-    u = max(1e-5, pico * 0.0005)
+    u = max(1e-5, pico * 0.00007)
     for i in range(len(e) - 1):
         if e[i] > u and e[i + 1] > u:
             return i * 2.5

@@ -8,7 +8,7 @@
    Flujo (el contrato EXACTO está documentado en tools/fonemas.py):
      JS (FONEMAS) → chunks de tokens [0]+ids+[10,0] → este módulo →
      ONNX int4 (input_ids/speed/style) → waveform + durations →
-     recorte por durations + fades + pausa entre chunks → WAV 16 bits.
+     recorte por energía + fades + pausa entre chunks → WAV 16 bits.
 
    Por qué así:
    - Los fonemas van PRECALCULADOS en js/data/fonemas.js (espeak-ng es-419
@@ -45,8 +45,10 @@ const VENTANA: usize = HZ * 25 / 1000;
 /// «habla audible» tiene que ser MÁS SENSIBLE que el umbral que se evalúa,
 /// o la auditoría es circular y siempre dice «0 palabras» (así pasó: con el
 /// patrón en0,5 % —el mismo que se evaluaba— el resumen decía0).
-/// Patrón actual:0,05 % del pico, que está13× por encima del ruido del
-/// silencio inicial del modelo (medido: máx0,0039 %).
+/// Patrón de la auditoría: en v0.3.15–v0.3.25 era 0,05 % (13× sobre el
+/// ruido); desde v0.3.26 es 0,007 % (`0.00007`), que sigue por encima del
+/// ruido del silencio inicial del modelo (medido: máx0,0039 %) y es más
+/// sensible que el umbral vigente.
 ///   ·5 % (lo viejo): se perdía el arranque en143 palabras (30 %), hasta
 ///     170 ms — y los peores eran las «f» (fuerte170, fuego165, fruta165),
 ///     porque la «f» es fricativa y arranca despacio. «perro» perdía55 ms de
@@ -55,12 +57,16 @@ const VENTANA: usize = HZ * 25 / 1000;
 ///     de su /s/ y sonaba igual que «tú» (reportado por el autor).
 ///   ·0,1 %: todavía dañaba94 palabras (19,9 %), hasta90 ms («él»): el arranque
 ///     de las vocales es muy tranquilo y ese umbral se lo comía.
-///   ·0,05 % (= el patrón): **0 palabras** por construcción, y sigue13× por
-///     encima del ruido del silencio (máx0,0039 %) → sigue recortando el
-///     silencio, pero sin tocar ni un ms de habla. Al bajar el umbral el corte
-///     se hace ANTES: se quita MÁS silencio inicial (el habla llega antes) y se
-///     conserva el arranque completo.
-const UMBRAL: f32 = 0.0005;
+///   ·0,05 % (v0.3.15–v0.3.25, con el patrón de entonces): daba 0 pérdidas
+///     frente al habla «audible», pero en las letras sueltas aún se comía el
+///     ataque suave (ver abajo).
+///   ·0,01 % (v0.3.26; antes 0,05 % = 0,0005): en las LETRAS SUELTAS del
+///     Abecedario el modelo arranca con un ataque/aire suave de 0,02–0,1 %
+///     del pico durante 80–180 ms (medido: «pe»/«te»/«equis» lo tenían debajo
+///     del 0,05 % y se perdía → «se corta mucho en las letras simples»). Con
+///     0,01 % queda 2,56× por encima del ruido máximo (0,0039 %) y se conserva
+///     ese arranque.
+const UMBRAL: f32 = 0.0001;
 /// Respiro que se conserva antes y después del habla:30 ms.
 const MARGEN: usize = HZ * 3 / 100;
 /// Nivel de voz: media objetivo en dBFS. Medido con ffmpeg sobre los MP3 de
@@ -158,8 +164,8 @@ fn chunk(sesion: &mut Session, tok: &[i64], velocidad: f32) -> Result<Vec<f32>, 
 
 /// `[inicio, fin)` de la franja donde HAY HABLA, medida por energía.
 ///
-/// Se buscan las primeras y últimas ventanas de2,5 ms cuyo RMS supera el5 %
-/// del pico (exigiendo DOS ventanas seguidas al empezar, para no confundir un
+/// Se buscan las primeras y últimas ventanas de 2,5 ms cuyo RMS supera
+/// `UMBRAL` del pico (exigiendo DOS ventanas seguidas al empezar, para no confundir un
 /// clic suelto con el arranque de la palabra). Si no hay nada por encima del
 /// umbral (silencio puro) se devuelve el audio entero.
 fn limite_habla(w: &[f32]) -> (usize, usize) {
@@ -401,6 +407,33 @@ mod pruebas {
         assert!(w.len() < wav.len() - 300 * HZ / 1000, "no cortó la cola");
     }
 
+    /// v0.3.26: en las letras simples el modelo arranca con un ataque suave
+    /// (0,02–0,1 % del pico durante 80–180 ms). Con UMBRAL 0,05 % se cortaba
+    /// («se corta mucho en las letras simples»); con 0,01 % debe conservarse.
+    #[test]
+    fn postproceso_conserva_el_arranque_suave() {
+        let (silencio, suave, fuerte) = (100 * HZ / 1000, 100 * HZ / 1000, 200 * HZ / 1000);
+        let mut wav = vec![0.0f32; silencio + suave + fuerte + 200 * HZ / 1000];
+        for (i, s) in wav[silencio..silencio + suave].iter_mut().enumerate() {
+            *s = 0.0002 * (i as f32 * 0.2).sin();
+        }
+        for (i, s) in wav[silencio + suave..silencio + suave + fuerte].iter_mut().enumerate() {
+            *s = 0.4 * (i as f32 * 0.15).sin();
+        }
+        let w = postproceso(&wav);
+        // El preludio suave va del 100 al 200 ms del audio crudo; con el viejo
+        // 0,05 % el corte empezaba en 170 ms y se perdía casi entero. Ahora
+        // empieza en 70 ms: en el tramo 50..100 ms del recortado tiene que
+        // estar el preludio suave, NO ya el golpe fuerte (que entra a 130 ms).
+        let ini = 50 * HZ / 1000;
+        let fin = 100 * HZ / 1000;
+        let r = rms(&w[ini..fin]);
+        assert!(r > 0.00005 && r < 0.005,
+                "arranque suave perdido (rms {r})");
+        assert!(rms(&w[150 * HZ / 1000..250 * HZ / 1000]) > 0.05,
+                "el golpe fuerte no está donde toca");
+    }
+
     #[test]
     fn normaliza_al_nivel_objetivo_sin_saturar() {
         // tono tranquilo: la ganancia no toca la rodilla → nivel exacto
@@ -439,12 +472,13 @@ mod pruebas {
         let w = voz
             .con_sesion(|s| chunk(s, &azul, 0.95))
             .expect("el ONNX debe sintetizar «azul»");
-        // Medido: en crudo la «a» empieza a310 ms; con MARGEN de30 ms el
-        // arranque del audio queda en silencio y la letra aparece en <100 ms.
+        // Medido: en crudo la «a» empieza a310 ms y con el UMBRAL de 0,01 %
+        // (v0.3.26) el recorte arranca antes y conserva el ataque suave: la
+        // parte fuerte aparece dentro del primer cuarto de segundo.
         assert!(rms(&w[..HZ / 50]) < 0.01, "sin respiro: podría haber comido la «a»");
         assert!(
-            rms(&w[HZ / 50..HZ / 5]) > 0.01,
-            "la «a» de azul no aparece en el primer centésimo ({} mues.)",
+            rms(&w[HZ / 50..HZ / 4]) > 0.01,
+            "la «a» de azul no aparece en el primer cuarto de segundo ({} mues.)",
             w.len()
         );
         let pico = w.iter().fold(0f32, |a, b| a.max(b.abs()));

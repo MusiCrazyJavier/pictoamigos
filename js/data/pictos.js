@@ -205,5 +205,15 @@ window.PICTOS = {
      espaldas sin hacer nada), así que se reutiliza el picto de "peinado".
      Está en el mapa para que el BUSCADOR encuentre el verbo, pero NO en el
      nivel: en Higiene saldrían dos tarjetas con la misma imagen. */
-  "peinarse": 16331
+  "peinarse": 16331,
+
+  /* ==========================================================================
+     SECCIÓN: PICTOS-PROPIOS
+     ---------------------------------------------------------------------------
+     «abecedario» (990010) es el picto de la tarjeta ABECEDARIO del HOME: tres
+     bloques A · B · C de colores sobre fondo transparente. No existe en
+     ARASAAC; lo dibuja tools/generar-picto-abecedario.py. Id reservado 990000+
+     (los de ARASAAC van por debajo de 40000), sin cita de ARASAAC.
+     ========================================================================== */
+  "abecedario": 990010
 };

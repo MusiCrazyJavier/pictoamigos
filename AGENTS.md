@@ -377,20 +377,30 @@ bash tools/medir-ci.sh
   vocabulario y compara umbrales).
   **OJO: la propia auditoría puede mentir si es circular.** El patrón «habla
   audible» (`inicio_real`) tiene que ser MÁS SENSIBLE que el umbral que se
-  evalúa; mientras usaba el mismo0,5 % que evaluaba, el resumen decía «0
-  pérdidas» **por construcción** (así estuvo escrito en AGENTS). Corregido el
-  patrón a **0,05 %** (medido: el ruido del silencio inicial es máx0,0039 %
-  del pico → ese patrón está13× por encima y sigue siendo señal):
+  evalúa; si usas el mismo, el resumen dice «0 pérdidas» por construcción.
+  Patrón actual **0,007 %** (`0.00007`; el ruido máximo del silencio inicial
+  medido es 0,0039 % del pico → sigue por encima del ruido y es más sensible
+  que el umbral vigente 0,01 %):
     ·0,5 % dañaba **20/473** (hasta57,5 ms; **«su»47,5 ms**) — el autor
       reportó que «su» y «tú» sonaban igual y **era cierto**: a «su» se le
       comía la /s/ y quedaba como «tú».
     ·0,1 % todavía dañaba **94/473** (hasta90 ms; «él», «abajo», «ayuda»:
       las vocales arrancan muy tranquilo).
-  Por eso `UMBRAL` está en **0,0005** (v0.3.15):0 pérdidas, y el ruido sigue
-  **13× por debajo**, así que el recorte sigue recortando (y al bajar el
-  umbral el corte se hace ANTES: se quita más silencio y el habla llega
-  antes). Si cambias `UMBRAL`: pasa la auditoría **y** actualiza `ACTUAL` en
-  la herramienta, o el resumen seguirá etiquetando otro umbral como «vigente».
+    ·0,05 % (`0,0005`, hasta v0.3.25) aún **cortaba el ataque suave de las
+      letras sueltas** del Abecedario («pe», «te», «equis»…): el modelo arranca
+      con 80–180 ms de aire/ataque a 0,02–0,1 % del pico; se reportó «se corta
+      mucho en las letras simples y no se entiende». En v0.3.26 `UMBRAL` bajó a
+      **0,0001** (0,01 %): conserva ese arranque y sigue 2,56× por encima del
+      ruido.
+  Si cambias `UMBRAL`: pasa la auditoría **y** actualiza `ACTUAL` y el patrón
+  de `tools/auditar-recorte.py`, o el resumen mentirá.
+- **Las letras del Abecedario tienen que estar en `tools/fonemas.py`**: sus
+  nombres (`NOMBRES_ABECEDARIO`: «be», «efe», «hache», «eñe»…) no salen de los
+  niveles/catálogo (solo 8 coincidían por casualidad con palabras) → sin esa
+  lista, al regenerar `fonemas.js` las demás quedan sin voz y el móvil dice
+  «Esta palabra aún no tiene voz incluida». Si cambia un nombre de letra,
+  actualiza `NOMBRES_ABECEDARIO` y regenera con
+  `uv run --with kittenml python tools/fonemas.py`.
 - **`navigator.vibrate()` NO funciona en el WebView de Android** (se queda
   silencioso aunque esté `VIBRATE` en el manifiesto y haya gesto): para la
   vibración de Atención/Pizarra/Puzzle/acierto la app llama a `UI.vibrar(ms)`
@@ -467,6 +477,13 @@ bash tools/medir-ci.sh
 - **Iconos**: `python3 tools/generar-iconos.py <png cuadrado>` genera los de
   Tauri **y** los web (favicon/192/512). Sin argumento dibuja el logo antiguo.
   El oficial ahora es el arcoíris de neurodiversidad.
+- **`repeat(2, 1fr)` desborda en el HOME a 360 px**: `1fr` es `minmax(auto,1fr)`
+  y el min-content de las tarjetas agrandaba las pistas (medido con el iframe a
+  360: columnas de 178,6 + 159,3 + 12 de gap = 350 dentro de una rejilla de
+  313 → `#vista.scrollWidth` 368 > 345, barra horizontal). La media query
+  `@media (max-width:380px)` de `.rejilla-niveles/.rejilla-pictogramas` usa
+  ahora `repeat(2, minmax(0,1fr))` + `.tarjeta-nivel { min-width:0 }`. Mismo
+  criterio que `.rejilla-abc` (2 columnas con `minmax(0,1fr)`).
 - **`auto-fill` con `minmax(148px, 180px)` cuenta las columnas con el MÁXIMO**:
   en el móvil343 px solo cabía UNA columna (parecía que el CSS no se aplicaba).
   El tope de ancho de las tarjetas va en la **REJILLA** (`max-width: 900px;
