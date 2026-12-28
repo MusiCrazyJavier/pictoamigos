@@ -1603,7 +1603,13 @@ button { font-family: inherit; }
 
 .ficha-ajustes {
   display: grid;
+  /* minmax(0,1fr) + min-width:0 en los hijos: sin esto una fila con un
+     control ancho (p. ej. los 4 segmentos de Vibración) agranda la pista
+     de la rejilla por su «min-content» y TODA la tarjeta se sale a lo
+     ancho en un móvil de360 px (medido: scrollWidth365 en vista de345). */
+  grid-template-columns: minmax(0, 1fr);
   gap: 20px;
+  width: 100%;
   max-width: 560px;
   /* Centrada: sin esto la tarjeta iba a la izquierda y la leyenda
      (centrada en pantalla) se veía descuadrada respecto a ella. */
@@ -1614,13 +1620,32 @@ button { font-family: inherit; }
   border-radius: var(--radio-tarjeta);
   box-shadow: var(--sombra);
 }
+.ficha-ajustes > * { min-width: 0; }
 .fila-ajuste {
   display: flex;
   flex-direction: column;
   gap: 8px;
+  min-width: 0;
   font-size: 17px;
   font-weight: 600;
 }
+/* SECCIÓN: VIBRACION-ANDROID — la fila de 4 niveles (Apagada/Suave/Normal/
+   Fuerte) no cabe con el padding/fuente de los segmentos de 3: se reparte en
+   4 columnas iguales y se compacta para que quepa en 360 px sin desbordar. */
+.fila-vibracion .segmentos {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  width: 100%;
+  min-width: 0;
+}
+.fila-vibracion .segmento {
+  min-width: 0;
+  padding: 8px 1px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.fila-vibracion .segmento + .segmento { margin-left: 0; }
 .fila-ajuste input[type="range"] {
   width: 100%;
   height: 36px;

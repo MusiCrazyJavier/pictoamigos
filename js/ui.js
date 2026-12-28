@@ -437,7 +437,8 @@ window.UI = (function () {
     try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) {}
   }
 
-  /** Botón «Probar vibración»: devuelve un texto legible con el resultado. */
+  /** Botón «Probar vibración»: devuelve un texto legible con el resultado
+      y el estado del sistema (háptica/vibración/ahorro/silencio). */
   async function probarVibracion() {
     const nivel = vibracionNivel();
     if (nivel === "off") return "Vibración apagada";
@@ -450,7 +451,21 @@ window.UI = (function () {
     if (p) {
       try {
         await p;
-        return "Vibración nativa enviada (" + cfg.nombre.toLowerCase() + ", " + ms + " ms)";
+        let extra = "";
+        try {
+          const TI = window.__TAURI_INTERNALS__;
+          const st = TI && TI.invoke ? await TI.invoke("plugin:vibrar|estado") : null;
+          if (st) {
+            if (st.sdk) extra = " · Android " + st.sdk;
+            const avisos = [];
+            if (st.tieneVibrador === false) avisos.push("el móvil dice que no tiene vibrador");
+            if (st.haptica === false) avisos.push("vibración táctil del sistema desactivada");
+            if (st.vibrar === false) avisos.push("vibración del sistema desactivada");
+            if (st.ahorro) avisos.push("ahorro de batería activo");
+            if (avisos.length) extra += " · " + avisos.join(", ");
+          }
+        } catch (_) {}
+        return "Vibración nativa enviada (" + cfg.nombre.toLowerCase() + ", " + ms + " ms)" + extra;
       } catch (e) {
         return "No se pudo vibrar: " + textoError(e);
       }

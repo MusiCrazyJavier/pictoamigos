@@ -30,7 +30,7 @@ fn main() {
             // en RUNTIME (no al compilar).
             "vibrar",
             tauri_build::InlinedPlugin::new()
-                .commands(&["tick"])
+                .commands(&["tick", "estado"])
                 .default_permission(tauri_build::DefaultPermissionRule::AllowAllCommands),
         );
     tauri_build::try_build(atributos).expect("failed to run tauri-build");

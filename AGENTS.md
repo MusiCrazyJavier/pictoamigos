@@ -400,10 +400,22 @@ bash tools/medir-ci.sh
   `navigator.vibrate` de respaldo. El nivel sale de Ajustes → «Vibración al
   tocar» (`localStorage`: `pictoamigos.vibracion`: off/suave/normal/fuerte) y
   el botón «Probar vibración» muestra el resultado/error real del plugin. La
-  detección nativa usa el userAgent Android (no `Voz.movil`). Si alguien dice
-  que no vibra: pedirle el texto que sale al pulsar «Probar vibración» (dice
-  si el plugin respondió o el error exacto) y recordar que el móvil puede
-  tener la vibración del sistema desactivada.
+  detección nativa usa el userAgent Android (no `Voz.movil`). **En Android 13+
+  se pasa `VibrationAttributes` con `USAGE_ACCESSIBILITY`** (y con ahorro de
+  batería `USAGE_HARDWARE_FEEDBACK`): AOSP deja `USAGE_TOUCH` en intensidad OFF
+  si `HAPTIC_FEEDBACK_ENABLED=0` e ignora todo uso salvo ACCESSIBILITY si
+  `VIBRATE_ON=0`; la intensidad de accesibilidad no la apaga ningún ajuste de
+  háptica. Antes de eso, el APK podía responder «enviada» y el motor no moverse
+  en un Xiaomi con la vibración táctil apagada. El comando `estado` devuelve
+  SDK/háptica/vibración/ahorro/silencio para el mensaje de «Probar vibración».
+  Si aun así no vibra: pedir el texto completo del botón (ahora incluye
+  «Android NN» y avisos del sistema) y comprobar hardware con otra app.
+- **La fila de 4 segmentos de Vibración desbordaba Ajustes a 360 px**: un
+  `.ficha-ajustes` (CSS grid) agrandaba su pista al «min-content» de la fila y
+  la tarjeta entera se salía (scrollWidth365 en vista345; los botones quedaban
+  cortados por la derecha). Arreglo: `grid-template-columns: minmax(0,1fr)` +
+  `min-width:0` en los hijos y `.fila-vibracion` con 4 columnas iguales y
+  fuente 13 px. Medir Ajustes siempre a 360 y 390.
 - **Cada plugin de Android necesita SU `Builder::new("<nombre>")` en `lib.rs`**.
   `api.register_android_plugin(pkg, clase)` carga la clase de Kotlin bajo
   **`self.name`** —el nombre del plugin RUSTO donde se invoca— (tauri

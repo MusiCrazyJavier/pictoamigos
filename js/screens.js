@@ -1218,7 +1218,7 @@ window.Pantallas = (function () {
     let pruebaVibracion = null;
     if (UI.vibracionDisponible()) {
       filaVibracion = document.createElement("div");
-      filaVibracion.className = "fila-ajuste";
+      filaVibracion.className = "fila-ajuste fila-vibracion";
       const tituloVibracion = document.createElement("span");
       tituloVibracion.textContent = "Vibración al tocar";
       const ayudaVibracion = document.createElement("span");
@@ -1227,7 +1227,7 @@ window.Pantallas = (function () {
       const pintarAyuda = () => {
         ayudaVibracion.textContent =
           "Nivel: " + nombres[UI.vibracionNivel()].toLowerCase() +
-          ". En Android vibra al tocar los puntos de Atención y al arrastrar en Pizarra/Puzzle. " +
+          ". Vibra al tocar los puntos de Atención y al arrastrar en Pizarra/Puzzle. " +
           "Si no lo notas, elige «Fuerte» o pulsa «Probar vibración».";
       };
       const segVibracion = crearSegmentos(
@@ -1246,7 +1246,9 @@ window.Pantallas = (function () {
         ayudaVibracion.textContent = "Probando vibración…";
         const resultado = await UI.probarVibracion();
         ayudaVibracion.textContent = resultado;
-        UI.mostrarAviso(resultado);
+        UI.mostrarAviso(resultado.startsWith("Vibración nativa enviada") ||
+                        resultado.startsWith("Vibración web enviada")
+          ? "Vibración enviada" : resultado);
         UI.anunciar(resultado);
       });
     }
