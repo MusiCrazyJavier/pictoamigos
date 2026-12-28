@@ -20,7 +20,7 @@ varios, igual que al generar). La FUENTE son los vocabularios (pictos,
 PORTADORES (v0.3.27): las letras y palabras de UNA sílaba se sintetizan mal
 aisladas (el modelo alucina una consonante: «a» → «ma», «ka» → «ja»…) pero
 bien dentro de una frase corta con pausa. Para ellas se guardan los tokens de
-una frase portadora — «la letra, X» (letras) o «dime... X» (palabras) — y se
+una frase portadora — «la letra... X» (letras) o «dime... X» (palabras) — y se
 añade su texto a `window.PORTADORES`. La app (voz.rs::recorte_portador) y la
 web (voz-worker.js::recortePortador) recortan el último bloque de habla tras
 la pausa y reproducen solo X. Las de DOS sílabas (efe, erre, casa…) suenan
@@ -83,7 +83,7 @@ NOMBRES_ABECEDARIO = (
 )
 
 # Letras que usan PORTADOR (ver cabecera). Las 15 de una sílaba que se
-# probaron: sin portador el modelo alucina consonante inicial; con «la letra, X»
+# probaron: sin portador el modelo alucina consonante inicial; con «la letra... X»
 # y el recorte del último bloque suenan bien. Las demás (efe, hache, erre…) ya
 # suenan bien aisladas.
 LETRAS_PORTADOR = (
@@ -170,7 +170,7 @@ def silabas(texto):
 
 def es_portador(texto):
     """¿El texto se sintetiza con frase portadora + recorte?
-    · letras de una sílaba (LETRAS_PORTADOR) → «la letra, X»;
+    · letras de una sílaba (LETRAS_PORTADOR) → «la letra... X»;
     · palabras de una sílaba del vocabulario → «dime... X».
     Se excluyen las letras de dos sílabas (ya suenan bien), las siglas (2+
     mayúsculas: espeak las deletrea), lo que no sea solo letras españolas
@@ -192,8 +192,13 @@ def es_portador(texto):
 
 
 def texto_portador(texto):
-    """La frase que se sintetiza para un texto portador."""
-    return f"la letra, {texto}" if texto in LETRAS_PORTADOR else f"dime... {texto}"
+    """La frase que se sintetiza para un texto portador.
+    Las letras también llevan PUNTOS SUSPENSIVOS (v0.3.27/0.3.28): con coma la
+    pausa de «la letra, ce» era de solo 30 ms (el preludio de la /s/ se la
+    comía) y el corte se remontaba hasta «tra» → sonaba «tra ce»; con «...» la
+    pausa es de ~240 ms y separa la letra a cualquier velocidad (comprobado
+    0,8–1,2×; con coma fallaban ce/ge/be)."""
+    return f"la letra... {texto}" if texto in LETRAS_PORTADOR else f"dime... {texto}"
 
 
 def textos_de_vocabulario():

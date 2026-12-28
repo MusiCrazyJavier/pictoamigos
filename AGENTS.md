@@ -404,7 +404,7 @@ bash tools/medir-ci.sh
 - **Letras y palabras de UNA sílaba: frase portadora + recorte** (v0.3.27):
   KittenTTS2 alucina una consonante inicial al sintetizar utterances de una
   sílaba aislados («a» → «ma», «ka» → «ja», «pe» → «fe»…) y la G salía «que»;
-  dentro de «la letra, X» / «dime... X» (el mismo modelo) suenan bien.
+  dentro de «la letra... X» / «dime... X» (el mismo modelo) suenan bien.
   `tools/fonemas.py` guarda para esos textos los tokens de la frase portadora y
   escribe `window.PORTADORES` (169 textos: las 15 letras de `LETRAS_PORTADOR` +
   154 palabras de una sílaba según `es_portador()`/`silabas()`, que excluye
@@ -425,6 +425,11 @@ bash tools/medir-ci.sh
   se cambian a la vez en `voz.rs` y `voz-worker.js`. `window.PORTADORES` va
   como array después de `window.FONEMAS` para no romper a los parsers que leen
   los fonemas hasta la última llave.
+  **v0.3.28**: las letras usan también **puntos suspensivos** («la letra... X»):
+  con coma la pausa de «ce» medía solo 30 ms (el preludio de la /s/ se la
+  comía) y el corte se remontaba hasta «tra» → sonaba «tra ce»; con «...» la
+  pausa es de ~240 ms y la letra queda aislada a TODAS las velocidades (a
+  1,1–1,2× también fallaban ge y be con coma). Tests Rust para «ge» y «ce».
 - **`navigator.vibrate()` NO funciona en el WebView de Android** (se queda
   silencioso aunque esté `VIBRATE` en el manifiesto y haya gesto): para la
   vibración de Atención/Pizarra/Puzzle/acierto la app llama a `UI.vibrar(ms)`

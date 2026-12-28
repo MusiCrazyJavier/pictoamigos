@@ -518,13 +518,13 @@ mod pruebas {
                 "el golpe fuerte no está donde toca");
     }
 
-    /// v0.3.27: «ge» dentro de «la letra, ge» → el recorte del portador deja
-    /// solo la letra (tras la pausa de la coma) y conserva la fricativa /x/
-    /// porque el umbral es 1 % del pico (no el 4 % que sonaba «que»).
+    /// v0.3.27: «ge» dentro de «la letra... ge» → el recorte del portador
+    /// deja solo la letra (tras la pausa) y conserva la fricativa /x/ porque
+    /// el umbral es 1 % del pico (no el 4 % que sonaba «que»).
     #[test]
     fn recorte_portador_deja_solo_la_letra_ge() {
-        const LETRA_GE: [i64; 17] = [0, 54, 43, 16, 54, 156, 47, 62, 125, 43,
-                                      3, 16, 66, 156, 47, 10, 0];
+        const LETRA_GE: [i64; 19] = [0, 54, 43, 16, 54, 156, 47, 62, 125, 43,
+                                      4, 4, 4, 16, 66, 156, 47, 10, 0];
         let voz = VozLocal::nueva();
         let w = voz
             .con_sesion(|s| chunk(s, &LETRA_GE, 1.0))
@@ -533,8 +533,29 @@ mod pruebas {
         let r = recorte_portador(&w);
         let despues = r.len() / 24;
         assert!(antes > 1200, "frase portadora demasiado corta: {antes} ms");
-        assert!(despues > 150 && despues < 700,
+        assert!(despues > 150 && despues < 520,
                 "el corte debería ser solo la letra: {despues} ms");
+        assert!(r.iter().all(|x| x.is_finite()));
+    }
+
+    /// v0.3.28: «ce» dentro de «la letra... ce». Con coma la pausa era de solo
+    /// 30 ms (el preludio de la /s/ se la comía) y el corte se remontaba hasta
+    /// «tra» → sonaba «tra ce»; con puntos suspensivos la pausa es de ~240 ms
+    /// y el corte queda en solo «ce» (~440 ms) a cualquier velocidad.
+    #[test]
+    fn recorte_portador_deja_solo_la_letra_ce() {
+        const LETRA_CE: [i64; 19] = [0, 54, 43, 16, 54, 156, 47, 62, 125, 43,
+                                      4, 4, 4, 16, 61, 156, 47, 10, 0];
+        let voz = VozLocal::nueva();
+        let w = voz
+            .con_sesion(|s| chunk(s, &LETRA_CE, 1.0))
+            .expect("sintetizar la frase portadora");
+        let antes = w.len() / 24;
+        let r = recorte_portador(&w);
+        let despues = r.len() / 24;
+        assert!(antes > 1200, "frase portadora demasiado corta: {antes} ms");
+        assert!(despues > 150 && despues < 520,
+                "el corte debería ser solo «ce»: {despues} ms");
         assert!(r.iter().all(|x| x.is_finite()));
     }
 
@@ -612,4 +633,5 @@ mod pruebas {
         let pico = w.iter().fold(0f32, |a, b| a.max(b.abs()));
         assert!(pico <= TECHO + 1e-3, "pico {pico}: el nivel no se limitó");
     }
+
 }
