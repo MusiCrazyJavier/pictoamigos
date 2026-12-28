@@ -2,8 +2,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.INTERNET" />
     <!-- SECCIÓN: VIBRACION-ATENCION — vibración corta al tocar los puntos del
-         ejercicio de Atención (navigator.vibrate en el WebView). Es un permiso
-         NORMAL: se concede al instalar, sin diálogo. -->
+         ejercicio de Atención (VibrarPlugin.kt → Vibrator del sistema; en el
+         WebView navigator.vibrate no mueve el motor). Es un permiso NORMAL:
+         se concede al instalar, sin diálogo. -->
     <uses-permission android:name="android.permission.VIBRATE" />
     <!-- Práctica de pronunciación: micrófono (SECCIÓN: MICRÓFONO-PRACTICA).
          Solo se usa en el propio dispositivo para comparar la palabra; no se

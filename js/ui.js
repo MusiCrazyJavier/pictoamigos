@@ -357,6 +357,27 @@ window.UI = (function () {
   }
 
   /* ==========================================================================
+     SECCIÓN: VIBRACION-ANDROID — micro-vibración (nativa en la app Android)
+     ---------------------------------------------------------------------------
+     En el WebView de Android `navigator.vibrate` no mueve el motor (se queda
+     silencioso aunque esté el permiso VIBRATE). En la APP Android se llama al
+     plugin Kotlin `vibrar` (VibrarPlugin.kt → Vibrator del sistema); en la web
+     normal se usa navigator.vibrate como respaldo. En escritorio no hace nada.
+     ========================================================================== */
+  function vibrar(duracion) {
+    const ms = Math.max(1, Math.min(80, Math.round(duracion || 16)));
+    const TI = window.__TAURI_INTERNALS__;
+    if (TI && typeof TI.invoke === "function" && window.Voz && Voz.movil) {
+      try {
+        const p = TI.invoke("plugin:vibrar|tick", { duracion: ms });
+        if (p && p.catch) p.catch(() => {});
+        return;
+      } catch (e) { /* cae al respaldo web */ }
+    }
+    try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) {}
+  }
+
+  /* ==========================================================================
      SECCIÓN: PUERTA-DE-ADULTO  (js/ui.js)
      ---------------------------------------------------------------------------
      Panel con una multiplicación aleatoria que hay que acertar antes de activar
@@ -431,5 +452,5 @@ window.UI = (function () {
 
   return { urlPicto, imagenPicto, tarjetaPictograma, tarjetaPalabra, tarjetaNivel,
            boton, botonMic, barajar, anunciar, mostrarAviso, felicitar, burbuja,
-           puertaAdulto };
+           vibrar, puertaAdulto };
 })();

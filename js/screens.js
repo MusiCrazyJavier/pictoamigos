@@ -365,7 +365,7 @@ window.Pantallas = (function () {
           boton.classList.add("exito");
           UI.felicitar(envoltura, "¡Muy bien!");
           Voz.hablar("¡Muy bien!");
-          if (navigator.vibrate) { try { navigator.vibrate(70); } catch (e) {} }
+          UI.vibrar(70);
           UI.anunciar("¡Muy bien! Has dicho " + palabra);
           setTimeout(() => boton.classList.remove("exito"), 2200);
         } else {
@@ -2132,8 +2132,8 @@ window.Pantallas = (function () {
         a.fantasma.style.transform =
           `translate(${Math.round(x - a.dx)}px, ${Math.round(y - a.dy)}px)`;
         resaltar(x, y);
-        // aviso suave de que se ha cogido el picto (solo Android/WebView)
-        try { if (navigator.vibrate) navigator.vibrate(12); } catch (e) {}
+        // aviso suave de que se ha cogido el picto (nativo en Android)
+        UI.vibrar(15);
       }
 
       el.addEventListener("pointerdown", (ev) => {
@@ -4111,7 +4111,7 @@ window.Pantallas = (function () {
           if (Math.hypot(ev.clientX - arrastreP.x, ev.clientY - arrastreP.y) < 12) return;
           arrastreP.activo = true;
           b.classList.add("arrastrando");
-          try { if (navigator.vibrate) navigator.vibrate(10); } catch (e) {}
+          UI.vibrar(15);
         }
         resaltarPieza(ev.clientX, ev.clientY);
       });
@@ -4471,9 +4471,10 @@ window.Pantallas = (function () {
       pintarTrazo(marcoNino, mio);
       const b = marcoNino.querySelector('.punto-patron[data-pos="' + i + '"]');
       if (b) b.classList.add("tocado");
-      /* micro-vibración al seleccionar un punto (Android; en escritorio no
-         existe navigator.vibrate). Necesita el permiso VIBRATE del manifiesto. */
-      try { if (navigator.vibrate) navigator.vibrate(8); } catch (e) {}
+      /* micro-vibración al seleccionar un punto: en Android va por el plugin
+         nativo (VibrarPlugin.kt → UI.vibrar), porque navigator.vibrate no
+         mueve el motor en el WebView; en la web usa navigator.vibrate. */
+      UI.vibrar(18);
       return true;
     }
 

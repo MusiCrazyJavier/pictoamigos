@@ -23,6 +23,15 @@ fn main() {
             tauri_build::InlinedPlugin::new()
                 .commands(&["completa"])
                 .default_permission(tauri_build::DefaultPermissionRule::AllowAllCommands),
+        )
+        .plugin(
+            // SECCIÓN: VIBRACION-ANDROID — micro-vibración nativa (ver
+            // VibrarPlugin.kt). Sin declararlo aquí, el ACL rechaza el comando
+            // en RUNTIME (no al compilar).
+            "vibrar",
+            tauri_build::InlinedPlugin::new()
+                .commands(&["tick"])
+                .default_permission(tauri_build::DefaultPermissionRule::AllowAllCommands),
         );
     tauri_build::try_build(atributos).expect("failed to run tauri-build");
 

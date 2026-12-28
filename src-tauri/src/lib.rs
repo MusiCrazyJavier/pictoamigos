@@ -123,6 +123,24 @@ pub fn run() {
                 })
                 .build(),
         )
+        // SECCIÓN: VIBRACION-ANDROID — micro-vibración nativa (VibrarPlugin.kt).
+        // Va en SU propio Builder::new("vibrar"): register_android_plugin usa
+        // self.name (el nombre del plugin RUSTO), así que meterlo en otro
+        // builder pisaría el plugin de aquel (ver trampa en AGENTS).
+        .plugin(
+            tauri::plugin::Builder::new("vibrar")
+                .setup(|_app, api: tauri::plugin::PluginApi<tauri::Wry, ()>| {
+                    #[cfg(target_os = "android")]
+                    api.register_android_plugin(
+                        "com.franciscojavier.pictoamigos",
+                        "VibrarPlugin",
+                    )?;
+                    #[cfg(not(target_os = "android"))]
+                    let _ = &api;
+                    Ok(())
+                })
+                .build(),
+        )
         // Concede el micrófono: necesario para "practicar la pronunciación".
         // (Sin este handler, wry/WebKitGTK deniega por defecto.)
         .on_permission_request(|_webview, kind| match kind {

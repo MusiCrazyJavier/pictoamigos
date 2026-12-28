@@ -26,3 +26,11 @@
     public <methods>;
 }
 -keep class com.franciscojavier.pictoamigos.ImprimirArgs { *; }
+
+# SECCIÓN: VIBRACION-ANDROID — mismo motivo: R8 borraría VibrarPlugin/VibrarArgs
+# por reflexión y el fallo solo saldría en el teléfono.
+-keep class com.franciscojavier.pictoamigos.VibrarPlugin {
+    public <init>(android.app.Activity);
+    public <methods>;
+}
+-keep class com.franciscojavier.pictoamigos.VibrarArgs { *; }

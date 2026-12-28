@@ -139,7 +139,7 @@ js/screens.js         TODAS las pantallas (home, nivel, frases, catalogo,
 js/contenido.js       niveles, vocabulario(), idDe(), buscar(), SIN_PICTO,
                       y además MODO (alumno/docente) y DENSIDAD de tarjetas
                       (las3 preferencias que viven en localStorage)
-js/ui.js              tarjetaPictograma(), boton(), imagenPicto(), avisos
+js/ui.js              tarjetaPictograma(), boton(), imagenPicto(), avisos, vibrar()
 js/audio.js           Voz: hablar(), hablarSecuencia() (palabra por palabra) y el origen
                       «kitten» (voz local con el modelo empaquetado, Fase E)
 js/mic.js             práctica de pronunciación
@@ -375,6 +375,12 @@ bash tools/medir-ci.sh
   umbral el corte se hace ANTES: se quita más silencio y el habla llega
   antes). Si cambias `UMBRAL`: pasa la auditoría **y** actualiza `ACTUAL` en
   la herramienta, o el resumen seguirá etiquetando otro umbral como «vigente».
+- **`navigator.vibrate()` NO funciona en el WebView de Android** (se queda
+  silencioso aunque esté `VIBRATE` en el manifiesto y haya gesto): para la
+  vibración de Atención/Pizarra/Puzzle/acierto la app llama a `UI.vibrar(ms)`
+  → `plugin:vibrar|tick` (Kotlin `VibrarPlugin.kt` + `InlinedPlugin` en
+  `build.rs` + `Builder::new("vibrar")` en `lib.rs` + `vibrar:default` +
+  `-keep` en `.pro`); en la web normal se usa `navigator.vibrate` de respaldo.
 - **Cada plugin de Android necesita SU `Builder::new("<nombre>")` en `lib.rs`**.
   `api.register_android_plugin(pkg, clase)` carga la clase de Kotlin bajo
   **`self.name`** —el nombre del plugin RUSTO donde se invoca— (tauri
