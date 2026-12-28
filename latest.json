@@ -1,31 +1,31 @@
 {
-  "notes": "PictoAmigos 0.3.27 (alpha) — mejoras y correcciones.",
+  "notes": "PictoAmigos 0.3.28 (alpha) — mejoras y correcciones.",
   "platforms": {
     "darwin-aarch64-app": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSNFVldVQ2Q3lPbzVrWmJhUkpZbFJHYUtBZmhjWi9ZSitpRzV0bFNDOGYwUlV5eHdidis1YWc2SjhVbzF3TElsazl4bFQvRmxIN2dmTUowUGg3aE15ZEo5dlBGY1Arb3dBPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NDkyNjk3CWZpbGU6UGljdG9BbWlnb3MuYXBwLnRhci5negl2ZXJzaW9uOjAuMy4yNwp5bGlNcGtEd2Y2eEhLdCtBdWdQRmhqVS8zVWdTVFJjelBmOUhKNmM5aHF1MDlwUlN1Z0tZbzc1TXlRdm0zY3VQbEVzbklBdzdCL1hmcUdRTlYrRHVBZz09Cg==",
-      "url": "https://github.com/MusiCrazyJavier/pictoamigos/releases/download/v-app-v0.3.27/8-PictoAmigos-0.3.27.tar.gz"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSNFVldVQ2Q3lPby9DWWkrLzZNUTdDaWVncWY0ZlA5WDB0RXBoa2pjbEtTTWt6dyt6cEYvRWt2d2VGOFFoRmF3YmxuOTZkc1JIMzdZYmNGcFc3Ui9WUFgrM3djZWswUkFjPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NDk2Nzc0CWZpbGU6UGljdG9BbWlnb3MuYXBwLnRhci5negl2ZXJzaW9uOjAuMy4yOApsOGd1RFEyZk43OVJ3UUE2Uzh6SjAxYVByRlVjWlRycTNuMHRkS0FjT3laenlCU0wvQUlrUE5td1o3UFlTK2gxV1ZkMGgySUQ2REdzMkdXd3FqMk9BZz09Cg==",
+      "url": "https://github.com/MusiCrazyJavier/pictoamigos/releases/download/v-app-v0.3.28/8-PictoAmigos-0.3.28.tar.gz"
     },
     "linux-x86_64-appimage": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSNFVldVQ2Q3lPb3k0QTh4eGlJZ3VXeU5tcnJucXNBTjg3Ry9WK1NjeGFxVW5vOS9rZHpDOXQrNHVHemxhZ0xKUU04YkE2ZzMxQmxzUUJMMk5VazhKdnhVK3VNWG81bHc4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NDkxMzA3CWZpbGU6UGljdG9BbWlnb3NfMC4zLjI3X2FtZDY0LkFwcEltYWdlCXZlcnNpb246MC4zLjI3CldXQnpweVJBVFdNUDFWMkdCRnQ4TkQ4cVRhWkhLZXZXZ0J1NXV2ZHJwUy9ya1ArOUJoeXpKVXNzdUpTeThmdjFoSUlZRllEWjRTakxSaGphZ1h0dEN3PT0K",
-      "url": "https://github.com/MusiCrazyJavier/pictoamigos/releases/download/v-app-v0.3.27/4-PictoAmigos-0.3.27-Linux.AppImage"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSNFVldVQ2Q3lPbysxZG4xQWNwd0dRNm5vU1p1eVNTSXJjd1d1WkgyZlZtN0IybXREeGpBTmx5d1J1U1Z0dUdWaGFRNUpxZDg4R1JIT1ozYzNweGVWU0tnbzAzS2ROZmdrPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NDk1MzgxCWZpbGU6UGljdG9BbWlnb3NfMC4zLjI4X2FtZDY0LkFwcEltYWdlCXZlcnNpb246MC4zLjI4ClhNWHlrZ0hoQkgzajRvQk9oVGRpcnUxem1Gay83bEUwUFJKU3F4cGxIZEVlNllmN2ZDUlhLYk9acWRXVllQUm04cURiWWtVZFA3c1kyeGcrYTZCM0JBPT0K",
+      "url": "https://github.com/MusiCrazyJavier/pictoamigos/releases/download/v-app-v0.3.28/4-PictoAmigos-0.3.28-Linux.AppImage"
     },
     "linux-x86_64-deb": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSNFVldVQ2Q3lPbzB2QzFGLzBrZU1HUm4xVi9RRlpqN3lqRnBsRTMrQjkzaExvTjV0cE0wOHlVL3lPZGY3QzIyU092emwxNWtzTXBJTUtZTUkxb0NlU3dnaDJXdkdhSkF3PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NDkxMzA3CWZpbGU6UGljdG9BbWlnb3NfMC4zLjI3X2FtZDY0LmRlYgl2ZXJzaW9uOjAuMy4yNwpRSXJoWE13M0I4Vyt4c25xeGxZWnFhL3dSMWtya0xsSEJPM2JnUVhGTFZVZkpZVTJSQWg1Qk1RZUFUbEhLMjdwMzlKYmMvUUxESGpGbGlaU0JFQ2FEUT09Cg==",
-      "url": "https://github.com/MusiCrazyJavier/pictoamigos/releases/download/v-app-v0.3.27/5-PictoAmigos-0.3.27-Linux.deb"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSNFVldVQ2Q3lPbzhKc0hzcjNpMmxKZm5UTG1HSHpoMnc5Nm5Da3dRVUFCcDU1TGJOSmdlekFVRXdXZUJ3UkUwUjdVR3R5Y2ZmekF1eEwvdXNJaWNsRTlQZWpJVHBqR2dVPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NDk1MzgxCWZpbGU6UGljdG9BbWlnb3NfMC4zLjI4X2FtZDY0LmRlYgl2ZXJzaW9uOjAuMy4yOApTWndnS09HUHRmZ01xbEhNTWFuZzBFdWhtdFhHMkFrU2lGVGhUQlhjS3JHcVUwVEViN1cvVUNpbFgzSEpOTVVVWWJMQk5Mb0tKT0hvYnplc3l2bDlEZz09Cg==",
+      "url": "https://github.com/MusiCrazyJavier/pictoamigos/releases/download/v-app-v0.3.28/5-PictoAmigos-0.3.28-Linux.deb"
     },
     "linux-x86_64-rpm": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSNFVldVQ2Q3lPbzA3TDN4bUZWNWtMVmNDblJBUjB3WnZKbWtDSzc2bkNTR3d4elptTlptM2hTYng4NS9EeFVEem9Wc200d2xOd2FVRUpmNGtkV1pUSFpxVmtBQWNmSkE0PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NDkxMzA3CWZpbGU6UGljdG9BbWlnb3MtMC4zLjI3LTEueDg2XzY0LnJwbQl2ZXJzaW9uOjAuMy4yNwp0YXFBS09EanBGTzZyUzhXSlp4VHkraDJndGpDYm9qdy9EeUVZV3ZiMTNYODFLOGxuQXVGNm5WMWhLSWYrT1o2U1FwKy9RLzhuYStWYm9zQmdLM3NEZz09Cg==",
-      "url": "https://github.com/MusiCrazyJavier/pictoamigos/releases/download/v-app-v0.3.27/6-PictoAmigos-0.3.27-Linux.rpm"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSNFVldVQ2Q3lPbysyL1cvRnA2SS9XRm0xTlgzNnlia2RjL29SZzU4ODNZaG82NldQYkJjTjRiY3FJcU9hTmI0Z1BSeW5oeEFORU4rU04wSDJJcWxMQnpIWjFQK0dIdVFzPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NDk1MzgxCWZpbGU6UGljdG9BbWlnb3MtMC4zLjI4LTEueDg2XzY0LnJwbQl2ZXJzaW9uOjAuMy4yOAp1bDhYVjNIeG5vVkM2c1V1TDRQZUFLOHplSDNUcnB4bWtvZGZaa0JrTXR1SGRwQnBzQkpSZlV2VTIrNkFocVBlR3dZSC9uVGM4dEJWVFFxUmFUVERCUT09Cg==",
+      "url": "https://github.com/MusiCrazyJavier/pictoamigos/releases/download/v-app-v0.3.28/6-PictoAmigos-0.3.28-Linux.rpm"
     },
     "windows-x86_64-msi": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSNFVldVQ2Q3lPbzhXbDZRZkhXOVE1cGY0cE5KNWxUR1BVSk9teGs3eUhaL04xd3BNYi8vUXN3Y1l3OTZZMXBoNjBQR0xYei9CZGxOSTBTOEtBWkRJa3FqK3FUeW1CNGdJPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NDkyMTMxCWZpbGU6UGljdG9BbWlnb3NfMC4zLjI3X3g2NF9lbi1VUy5tc2kJdmVyc2lvbjowLjMuMjcKWjlsSlhtK08vbWdjVW92VC9UaEpnL1oxV1BpajNOd1M3bGpLeHZFZXh4QjZEc2JWekE1ekx3cG8yTG00d1JVZXc2YVRKSXdLWTVxaURoaFkzM1FPQVE9PQo=",
-      "url": "https://github.com/MusiCrazyJavier/pictoamigos/releases/download/v-app-v0.3.27/2-PictoAmigos-0.3.27-Windows.msi"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSNFVldVQ2Q3lPb3k1M21zVUtnYW54N3RsUWZKeGdLaGxBRXZKZVA0MkZTMGp2NjFUZEJoUTVmcFZzMnFYUHhOcS9kYjZKUXpTUG9jSzZvVU5xdEFCN3ZoMzh6REMvVndBPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NDk2MTA5CWZpbGU6UGljdG9BbWlnb3NfMC4zLjI4X3g2NF9lbi1VUy5tc2kJdmVyc2lvbjowLjMuMjgKUXI4YWM0TVNZYWN3eUVtVllnNVNRblRMeUxrMDBOUGFvWXpjWDdXd3Z3bmpZSGQvbUMyRHVjVUhjaVhWS3NZVDFhc1lLRHBEL3h4UkZYUE9xSUUxQ3c9PQo=",
+      "url": "https://github.com/MusiCrazyJavier/pictoamigos/releases/download/v-app-v0.3.28/2-PictoAmigos-0.3.28-Windows.msi"
     },
     "windows-x86_64-nsis": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSNFVldVQ2Q3lPby9YVDdOWkhTTyt6QVgzTkFiWnZKNDZaRXVEZXozUnZMVml0bDdWU0VHUjFwMFplY2Vkdlh4WlFwNmtCaDJRYkV2a2lNeUJkeFRkNWxnbzF5enNnZ0FFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NDkyMTMyCWZpbGU6UGljdG9BbWlnb3NfMC4zLjI3X3g2NC1zZXR1cC5leGUJdmVyc2lvbjowLjMuMjcKWG5kL21wd3paT0RmeFZBQ0o0R29RL1pXNFpwcFdyS3JKOUpodlVYUTNmNHFpV0RCczJ2WFRSQU9ueHJQVS9CR2puY0dvK3hmQ01zNFAwenZFd3cwQWc9PQo=",
-      "url": "https://github.com/MusiCrazyJavier/pictoamigos/releases/download/v-app-v0.3.27/1-PictoAmigos-0.3.27-Windows.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSNFVldVQ2Q3lPbzJsVm5iUkVEaTNkL3RvYS9PZSt3YWt3dm9OYXRaajFmdUNudEc0b3o3RWYvK28veitwRVJ6MDF5bE5WdlJ5My9Hb1AvOTkvMytuMmlzeU5adnhLM3dJPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NDk2MTA5CWZpbGU6UGljdG9BbWlnb3NfMC4zLjI4X3g2NC1zZXR1cC5leGUJdmVyc2lvbjowLjMuMjgKRmhFY3lEVmwrTk0wNlJhVnZ6WjV2Ym14U1hoQlgvOXBLc0dwWGhZN3ZUTTZrZHFic3VNa3JPTjB2RzVjV2p0QTJOazg1Y2UrNU5XcmJDWUt3bVNyQ0E9PQo=",
+      "url": "https://github.com/MusiCrazyJavier/pictoamigos/releases/download/v-app-v0.3.28/1-PictoAmigos-0.3.28-Windows.exe"
     }
   },
-  "pub_date": "2026-12-28T21:21:32Z",
-  "version": "0.3.27"
+  "pub_date": "2026-12-28T22:29:52Z",
+  "version": "0.3.28"
 }
