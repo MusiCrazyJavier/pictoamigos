@@ -112,7 +112,7 @@ REGLAS A RESPETAR:
 | **PANTALLA-AJUSTES** | Agrupado en **6 bloques con título** (**BLOQUES-DE-AJUSTES**): Modo de uso · Contenido · Secciones con supervisión de adulto · Voz y sonido · Micrófono · Acerca de. Dentro van el nivel (Básico/Medio/Avanzado), la densidad de tarjetas, la velocidad y el **origen de la voz** (en la app: **Voz local KittenTTS, defecto** · Voz del dispositivo; en la web: Automática · Voz local (si el navegador soporta Worker+WASM) · Voz del dispositivo), el micrófono, el sonido y **Vibración al tocar** (solo si el dispositivo puede vibrar: Apagada/Suave/Normal/Fuerte + «Probar vibración»). |
 | **AJUSTE-DE-CONTENIDO** | Pastilla dividida en tres (**Básico · Medio · Avanzado**) al principio de Ajustes: cuántas palabras enseña la app. Básico viene elegido por defecto y se guarda en el dispositivo. |
 | **BUSCADOR-DE-CATALOGO** | Pantalla «catalogo»: caja de texto + rejilla con las palabras del catálogo de ARASAAC que empiezan igual. Solo aparece en el nivel **Avanzado**. |
-| **PANTALLA-CREDITOS** | Autoría (Francisco Javier Fuentes Rodriguez), licencia GPL-3.0, pictogramas ARASAAC (CC BY-NC-SA), voz Kitten TTS 2 Nano · Sofia (Apache-2.0) + espeak-ng, Vosk y **CREDITOS-DE-IA** (Kitten TTS 2, Vosk/Kaldi, Vosk-Browser, SDXL; usados para crear: MiMo, Qwen3.8 Flash Next, OpenCode). Botón «Créditos y licencias» al final de Ajustes. |
+| **PANTALLA-CREDITOS** | Fichas: «¿Encontró una falla?» (enlace al issue fijado #4, ver REPORTAR-FALLAS), Autoría (Francisco Javier Fuentes Rodriguez), Licencia de la app (GPL-3.0 o superior; `LICENSE` incluido en el paquete) con aviso de que los pictogramas ARASAAC son CC BY-NC-SA (no comercial), Pictogramas ARASAAC con cita obligatoria + nota de los pictos propios (5 IA 990001–990005, dedos 1–10, ABC 990010), Voz (Kitten TTS 2 Nano int4 · Sofia, Apache-2.0, ~9,4 MB; espeak-ng GPL-3.0 solo al compilar; ONNX Runtime Web en la web; Piper/MP3 histórico), Reconocimiento de voz (Vosk/Kaldi + `vosk-model-small-es-0.3` y Vosk-Browser, Apache-2.0), Imágenes con IA (SDXL base 1.0, CreativeML Open RAIL++-M sin derechos sobre las salidas: 12 escenas + 5 pictos propios con ComfyUI; La Catrina de Posada como referencia), Programas y bibliotecas (ONNX Runtime MIT, Tauri 2 + plugins MIT/Apache-2.0, jsPDF MIT, espeak-ng solo al compilar, ARASAAC API; herramientas de creación: Rust, wasm-bindgen, Python, ComfyUI, Pillow, ffmpeg/LAME histórico, GitHub Actions), y Agradecimientos (@auroraelizondo760827). **Los modelos de IA que ayudaron a crear la app (MiMo, Qwen3.8 Flash Next, DeepSeek V4.1 Flash, OpenCode) van SOLO en git (README y este doc), no en la pantalla.** **v0.3.29**: actualizados (antes faltaban ONNX Runtime, Tauri, jsPDF y los 5 pictos IA; espeak-ng ya no es «voz de respaldo» y ffmpeg/LAME ya no se usan). Botón «Créditos y licencias» y botón «¿Algo no funciona? Reportar una falla» al final de Ajustes. |
 | **REPORTAR-FALLAS** | README + `.github/ISSUE_TEMPLATE/falla.md` + `js/screens.js` + issue fijado [#4](https://github.com/MusiCrazyJavier/pictoamigos/issues/4) | **v0.3.29**: guía con ejemplo para reportar fallas, fijada arriba en GitHub (issue #4) y plantilla al abrir un issue nuevo. En la app se enlaza desde Ajustes → «Acerca de» → botón «¿Algo no funciona? Reportar una falla» y desde Créditos (ficha «¿Encontró una falla?» con el ejemplo). `FALLAS = REPO + "/issues/4"` en `js/screens.js`; el enlace abre el navegador (plugin opener, `target="_blank"`). Si cambia el número del issue, actualizar README, AGENTS, DOCUMENTACION y `screens.js`. |
 | **PUERTA-DE-ADULTO** | Componente ÚNICO en **`js/ui.js` → `UI.puertaAdulto()`**: pregunta de adulto (multiplicación) que hay que acertar antes de activar algo. Lo usan **los5 sitios**: los dos interruptores de Ajustes (*Autocuidado* y *Temas sensibles*, apagados por defecto), el **Modo Docente**, **Imprimir Pictos** y **crear/editar agendas** (PANTALLA-AGENDAS). Antes había3 copias del panel; ahora solo una. |
 | **AJUSTES-DEL-MICRÓFONO** | Interruptor del micrófono, exigencia (fácil/normal/estricto), motor y descarga sin conexión. |
@@ -393,9 +393,24 @@ Archivo: **PANTALLA-CREDITOS** (`js/screens.js`).
 - **Nunca borrar ni reformular la cita de ARASAAC**: es obligatoria por licencia
   CC BY-NC-SA (ver `docs/INVESTIGACION.md` §5).
 - Para añadir un componente nuevo, añadir su ficha con: nombre, autoría, licencia y enlace.
-- La **SECCIÓN: CREDITOS-DE-IA** lista los modelos usados por la app (Kitten TTS 2,
-  Vosk/Kaldi, Vosk-Browser, SDXL) y los usados para crearla (MiMo, Qwen3.8 Flash Next,
-  OpenCode): si se añade otro modelo, añadirlo ahí.
+- Fichas actuales (v0.3.29): ver **PANTALLA-CREDITOS**. Resumen:
+  - Modelos de la app: Kitten TTS 2 Nano (voz) · Vosk/Kaldi + `vosk-model-small-es-0.3`
+    y Vosk-Browser (ASR) · Stable Diffusion XL base 1.0 (12 escenas + 5 pictos propios;
+    *La Catrina* de Posada como referencia; el modelo no se distribuye).
+  - Programas y bibliotecas: ONNX Runtime (MIT), Tauri 2 y plugins (MIT/Apache-2.0),
+    jsPDF (MIT), espeak-ng (GPL-3.0, solo al compilar), ARASAAC API. Herramientas de
+    creación (no van en la app): Rust, wasm-bindgen, Python, ComfyUI, Pillow,
+    ffmpeg/LAME (histórico) y GitHub Actions.
+  - Modelos de IA para crear la app — **solo en el repositorio (README/docs), NO en la
+    pantalla de Créditos ni repetidos en cada lanzamiento**: DeepSeek V4.1 Flash
+    (opencode-go) en 0.3.26–0.3.29; MiMo (opencode-go) y Qwen3.8 Flash Next (Strata)
+    en versiones anteriores; OpenCode (entorno). En las notas de cada release se cita
+    solo lo que ayudó en ESA versión.
+  - **No** presentar ffmpeg/LAME ni espeak-ng como «voz de respaldo» actual: ya no se usan
+    (solo histórico de Piper / compilación de fonemas).
+  - Pictos propios (no ARASAAC): 5 IA (990001–990005), dedos 1–10 y ABC (990010).
+  Si se añade un componente, modelo o picto propio, actualizar `creditos()` en
+  `js/screens.js`, el README y esta fila.
 
 ### 14. Compilar la versión de escritorio / móvil (Tauri)
 Archivo: **EMPACADO-TAURI** (`src-tauri/`) + `tools/picto-tools/src/bin/preparar-dist.rs`.

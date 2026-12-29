@@ -1657,7 +1657,7 @@ window.Pantallas = (function () {
         <h3>Licencia de la app</h3>
         <p><strong>PictoAmigos — software libre gratuito.</strong>
         Licencia del código: <strong>GNU GPL-3.0 o superior</strong> (texto completo en el
-        fichero <code>LICENSE</code> del proyecto).</p>
+        fichero <code>LICENSE</code>, incluido en la app y en el repositorio).</p>
         <p class="nota-ajustes">Los pictogramas ARASAAC mantienen su licencia
         <strong>CC BY-NC-SA</strong> (uso no comercial + atribución), por lo que la app
         completa no puede usarse con fines comerciales.</p>
@@ -1669,7 +1669,7 @@ window.Pantallas = (function () {
 
       <div class="ficha-credito">
         <h3>Pictogramas — ARASAAC</h3>
-        <p>Los símbolos pictográficos utilizados son propiedad del Gobierno de Aragón
+        <p>Los símbolos pictográficos de ARASAAC utilizados son propiedad del Gobierno de Aragón
         y han sido creados por <strong>Sergio Palao</strong> para
         <strong>ARASAAC</strong> (arasaac.org), que los distribuye bajo licencia
         <strong>Creative Commons BY-NC-SA</strong>.</p>
@@ -1679,53 +1679,88 @@ window.Pantallas = (function () {
           <li><a href="https://arasaac.org" target="_blank" rel="noopener">arasaac.org</a></li>
           <li><a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">Licencia CC BY-NC-SA 4.0</a></li>
         </ul>
-        <p class="nota-ajustes">Uso no comercial. Cualquier material derivado debe
+        <p class="nota-ajustes"><strong>No son de ARASAAC</strong> (son propios del proyecto,
+        GPL-3.0): los 5 pictogramas generados con IA (frijoles, agua de sabor, Día de Muertos,
+        colación y tianguis; ids reservados 990001–990005), los dibujos de contar con los dedos
+        (1–10) y el picto ABC de la tarjeta Abecedario (990010).</p>
+        <p class="nota-ajustes">Uso no comercial. Cualquier material derivado de ARASAAC debe
         compartirse con la misma licencia y citando la fuente.</p>
       </div>
 
       <div class="ficha-credito">
-          <h3>Voz de la app</h3>
-          <p>La voz se sintetiza <strong>en el dispositivo</strong> con
-          <strong>Kitten TTS 2 Nano · Sofia</strong> — pesos <em>Apache-2.0</em>
-          (© Kitten ML), incluidos en el instalador (~10 MB). Los fonemas
-          (español de México, es-419) se precalcularon con
-          <strong>espeak-ng</strong> (GPL-3.0) al compilar la app:
-          espeak-ng <strong>no se distribuye</strong> con ella.</p>
-          <p class="nota-ajustes">La versión web usa la voz del dispositivo.
-          Históricamente la voz venía en MP3 generados con <strong>Piper
-          TTS</strong> (es_MX-claude-high, dataset <em>apache-2.0</em>): se
-          retiraron en la Fase E3 y Piper sigue como herramienta en
-          <code>tools/generar-audios.py</code>.</p>
-        </div>
-
-      <div class="ficha-credito">
-        <h3>Modelos de inteligencia artificial</h3>
-        <p class="subtitulo">Usados por la app:</p>
-        <ul class="lista-credito">
-          <li><strong>Kitten TTS 2 Nano int4 · Sofia</strong> (Kitten ML) —
-              síntesis de voz neuronal en el dispositivo (TTS) · <em>Apache-2.0</em>.</li>
-          <li><strong>Vosk / Kaldi · vosk-model-small-es-0.3</strong> — reconocimiento de voz (ASR) · Apache 2.0.</li>
-          <li><strong>Vosk-Browser</strong> — compilación WebAssembly de Vosk · Apache 2.0 (Ciaran O'Reilly; bindings WASM originales de Denis Treskunov).</li>
-          <li><strong>Stable Diffusion XL base 1.0</strong> (Stability AI) — generó las12
-            escenas de «Formar Frases» (SECCIÓN: GENERADOR-DE-ESCENAS). La licencia
-            <em>CreativeML Open RAIL++-M</em> <strong>no reclama derechos sobre las
-            salidas</strong>, así que las imágenes se distribuyen con la app (GPL-3.0).</li>
-        </ul>
-        <p class="subtitulo">Usados para crear esta app:</p>
-        <ul class="lista-credito">
-          <li><strong>MiMo</strong> (opencode-go) — modelo de IA que asistió el desarrollo.</li>
-          <li><strong>Qwen3.8 Flash Next</strong> (Strata) — modelo de IA usado también en el desarrollo.</li>
-          <li><strong>OpenCode</strong> — entorno de programación con IA.</li>
+        <h3>Voz de la app — Kitten TTS 2</h3>
+        <p>La voz se sintetiza <strong>en el dispositivo</strong> con
+        <strong>Kitten TTS 2 Nano int4 · voz Sofia</strong> — pesos <em>Apache-2.0</em>
+        (© Kitten ML), incluidos en el instalador (~9,4 MB). Los fonemas
+        (español de México, es-419) se precalcularon al compilar con
+        <strong>espeak-ng</strong> (GPL-3.0): espeak-ng <strong>no se distribuye</strong>
+        con la app.</p>
+        <p class="nota-ajustes">En la web se usa la voz del dispositivo por defecto; si no
+        hay voz en español o se elige «Voz local», el mismo modelo se ejecuta en el
+        navegador con <strong>ONNX Runtime Web</strong>. Históricamente la voz venía en MP3
+        generados con <strong>Piper TTS</strong> (es_MX-claude-high, <em>apache-2.0</em>):
+        se retiraron en la Fase E3 y ya no se usan.</p>
+        <ul class="enlaces">
+          <li><a href="https://huggingface.co/KittenML/kitten-tts-2-nano" target="_blank" rel="noopener">Kitten TTS 2 (Kitten ML)</a></li>
+          <li><a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener">Licencia Apache-2.0</a></li>
         </ul>
       </div>
 
       <div class="ficha-credito">
-        <h3>Otras herramientas</h3>
-        <ul class="lista-credito">
-          <li><strong>ffmpeg / LAME</strong> — conversión de audio a MP3.</li>
-          <li><strong>espeak-ng</strong> — motor de voz de respaldo · GPL-3.0.</li>
-          <li><strong>ARASAAC API</strong> — consulta de pictogramas (api.arasaac.org).</li>
+        <h3>Reconocimiento de voz — Vosk</h3>
+        <p>La práctica de pronunciación usa <strong>Vosk</strong> con el modelo
+        <strong>vosk-model-small-es-0.3</strong> y <strong>Kaldi</strong> · <em>Apache-2.0</em>.
+        En la web se ejecuta con <strong>Vosk-Browser</strong> (Apache-2.0, Ciaran O'Reilly;
+        bindings WASM originales de Denis Treskunov); en la app el modelo va incluido.</p>
+        <ul class="enlaces">
+          <li><a href="https://alphacephei.com/vosk/" target="_blank" rel="noopener">Vosk (Alpha Cephei)</a></li>
+          <li><a href="https://github.com/ccoreilly/vosk-browser" target="_blank" rel="noopener">Vosk-Browser</a></li>
+          <li><a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener">Licencia Apache-2.0</a></li>
         </ul>
+      </div>
+
+      <div class="ficha-credito">
+        <h3>Imágenes generadas con IA — Stable Diffusion XL</h3>
+        <p><strong>Stable Diffusion XL base 1.0</strong> (Stability AI) generó las
+        <strong>12 escenas</strong> de «Formar Frases» y <strong>5 pictogramas propios</strong>
+        (frijoles, agua de sabor, Día de Muertos, colación y tianguis; ids 990001–990005),
+        con <strong>ComfyUI</strong>. La licencia <em>CreativeML Open RAIL++-M</em>
+        <strong>no reclama derechos sobre las salidas</strong>, así que las imágenes se
+        distribuyen con la app (GPL-3.0). El modelo (6,9 GB) no se distribuye.</p>
+        <p class="nota-ajustes">El pictograma del <em>Día de Muertos</em> se generó con una
+        referencia inspirada en <em>La Catrina</em> de José Guadalupe Posada (dominio público,
+        Wikimedia Commons).</p>
+        <ul class="enlaces">
+          <li><a href="https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0" target="_blank" rel="noopener">Stable Diffusion XL base 1.0</a></li>
+          <li><a href="https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0/blob/main/LICENSE.md" target="_blank" rel="noopener">CreativeML Open RAIL++-M</a></li>
+        </ul>
+      </div>
+
+      <div class="ficha-credito">
+        <h3>Programas y bibliotecas de la app</h3>
+        <ul class="lista-credito">
+          <li><strong>ONNX Runtime</strong> (Microsoft, MIT) — ejecuta los modelos de voz en la app (Rust) y en la web (ONNX Runtime Web).</li>
+          <li><strong>Tauri 2</strong> y sus plugins (opener, dialog, fs, updater) — MIT / Apache-2.0 — empaquetan la app de escritorio y Android.</li>
+          <li><strong>jsPDF 2.5.2</strong> (MIT) — exportar las hojas de pictogramas en PDF.</li>
+          <li><strong>espeak-ng</strong> (GPL-3.0) — solo al compilar los fonemas; no se distribuye.</li>
+          <li><strong>ARASAAC API</strong> — consulta del catálogo de pictogramas (api.arasaac.org).</li>
+        </ul>
+        <p class="nota-ajustes">Herramientas de creación (no van en la app): Rust, WebAssembly
+        (wasm-bindgen), Python, ComfyUI, Pillow, ffmpeg/LAME (histórico: solo para los MP3
+        antiguos de Piper) y GitHub Actions.</p>
+        <ul class="enlaces">
+          <li><a href="https://onnxruntime.ai" target="_blank" rel="noopener">ONNX Runtime (MIT)</a></li>
+          <li><a href="https://tauri.app" target="_blank" rel="noopener">Tauri (MIT / Apache-2.0)</a></li>
+          <li><a href="https://github.com/parallax/jsPDF" target="_blank" rel="noopener">jsPDF (MIT)</a></li>
+        </ul>
+      </div>
+
+      <div class="ficha-credito">
+        <h3>Agradecimientos</h3>
+        <p>Gracias a <strong>@auroraelizondo760827</strong>
+        (<a href="https://github.com/auroraelizondo760827" target="_blank" rel="noopener">GitHub</a>)
+        por probar las versiones, reportar fallas y enviar sugerencias que han ayudado a
+        mejorar PictoAmigos.</p>
       </div>
     `;
     return raiz;

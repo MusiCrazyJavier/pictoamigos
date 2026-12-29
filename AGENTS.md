@@ -591,9 +591,13 @@ gh run list --limit 1       # y vigilar hasta verde
 ```
 
 Release notes = **solo diferencias** con la versión anterior + los **detalles
-técnicos** de esas diferencias (qué y por qué) + **crédito y agradecimiento** a
-quien contribuyó (quien reportó, probó o aportó). Nada estático largo (lo demás
-vive en los commits y en `docs/DOCUMENTACION.md`). OJO: el lenguaje de los
+técnicos** de esas diferencias (qué y por qué) + **créditos y agradecimientos
+solo de quien/lo que ayudó en ESA versión** (quien reportó, probó o aportó; o
+el modelo de IA que asistió en ese lanzamiento). **No repetir en cada
+lanzamiento nombres de personas ni de modelos de IA de versiones anteriores.**
+Nada estático largo (lo demás vive en los commits y en
+`docs/DOCUMENTACION.md`). El registro histórico de modelos de IA del
+desarrollo vive en git (README/docs), no en la app. OJO: el lenguaje de los
 **comentarios en los issues** es distinto — sin tecnicismos: ver sección9.
 
 
@@ -636,3 +640,16 @@ Reportar una falla») y en **Créditos** (ficha «¿Encontró una falla?»), con
 `FALLAS` en `js/screens.js`. Si se crea otra guía o cambia el número de issue,
 actualizar README, AGENTS, DOCUMENTACION y `FALLAS`. **Nunca** pedir datos
 personales del niño.
+
+**Créditos al día (v0.3.29)**: la pantalla Créditos (`js/screens.js`) tiene
+fichas de: ARASAAC con la cita obligatoria + pictos propios (5 IA 990001–990005,
+dedos 1–10, ABC 990010), Kitten TTS 2 (Apache-2.0), espeak-ng solo al compilar
+(GPL-3.0), Vosk/Kaldi + `vosk-model-small-es-0.3` + Vosk-Browser (Apache-2.0),
+SDXL base 1.0 (12 escenas + 5 pictos IA; *La Catrina* de Posada), ONNX Runtime
+(MIT), Tauri 2 + plugins (MIT/Apache-2.0), jsPDF (MIT), ARASAAC API y
+agradecimientos (@auroraelizondo760827). **Los modelos de IA que ayudaron a
+crear la app (MiMo, Qwen3.8 Flash Next, DeepSeek V4.1 Flash, OpenCode) van
+SOLO en git (README/DOCUMENTACION), no en la pantalla de Créditos.** **No** presentar
+ffmpeg/LAME ni espeak-ng como voz de respaldo actual (histórico / solo al
+compilar). Al añadir un componente, modelo o picto propio, actualizar
+`creditos()` en `js/screens.js`, el README y `docs/DOCUMENTACION.md`.

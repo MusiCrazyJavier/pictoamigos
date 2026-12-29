@@ -289,6 +289,7 @@ misma licencia. Ver `docs/INVESTIGACION.md` §5.
 | Voz local (Kitten TTS 2 Nano · Sofia) | **Apache-2.0** (© Kitten ML): los pesos (~9,4 MB) van incluidos en el binario; los fonemas es-419 se generaron con **espeak-ng** (GPL-3.0) solo al compilar y **no se distribuye** |
 | Escenas de «Formar Frases» | generadas con **Stable Diffusion XL base 1.0** (Stability AI) bajo *CreativeML Open RAIL++-M*: esa licencia **no reclama derechos sobre las salidas**, así que las imágenes van con la app (GPL-3.0). El modelo (6,9 GB) **no se distribuye** |
 | Pictogramas generados con IA | 5 imágenes de **SDXL** (ver arriba), generadas con `tools/generar-pictos-ia.py` para palabras que ARASAAC no tiene (frijoles, agua de sabor, Día de Muertos, colación, tianguis). **No son de ARASAAC**: usan ids **reservados 990000+**, no llevan su cita y el *Día de Muertos* se generó con una **referencia** de *La Catrina* de José Guadalupe Posada (**dominio público**, Wikimedia Commons, en `tools/referencias/`); se distinguen en `js/data/pictos.js` (bloque PICTOS-GENERADOS-CON-IA). «Peinarse» reutiliza el picto de ARASAAC «peinado» (16331), los **dedos 1–10** del modo Dedos los dibuja `tools/generar-dedos.py` y el picto **ABC** de la tarjeta Abecedario (`990010`) lo dibuja `tools/generar-picto-abecedario.py` (propios, no ARASAAC) |
+| Programas y bibliotecas de la app | ONNX Runtime (MIT) · Tauri 2 y plugins (MIT/Apache-2.0) · jsPDF (MIT); ARASAAC API |
 | Vosk / Kaldi (modelo `vosk-model-small-es-0.3`) · Vosk-Browser | Apache-2.0 |
 | espeak-ng (solo al compilar los fonemas; no se distribuye) | GPL-3.0 |
 | Créditos completos | **Ajustes → «Créditos y licencias»** en la app |
@@ -516,13 +517,16 @@ mata el proceso (ver `docs/DOCUMENTACION.md`).
 
 En **Ajustes → «Créditos y licencias»** (último botón) está la pantalla **PANTALLA-CREDITOS**:
 
-- **Autoría:** Francisco Javier Fuentes Rodriguez.
-- **Licencia:** GNU GPL-3.0 o superior.
-- **Pictogramas:** cita obligatoria de ARASAAC (CC BY-NC-SA) con enlaces.
-- **Voz:** **Kitten TTS 2 Nano · Sofia** (Apache-2.0, © Kitten ML), pesos incluidos en el instalador (~10 MB); los fonemas es-419 se precalcularon con **espeak-ng** (GPL-3.0, no se distribuye).
-- **Modelos de IA usados por la app:** Kitten TTS 2, Vosk/Kaldi (`vosk-model-small-es-0.3`), Vosk-Browser y Stable Diffusion XL (escenas de Formar Frases).
-- **Usados para crear la app:** MiMo (opencode-go), Qwen3.8 Flash Next (Strata) y OpenCode.
-- **Otras herramientas:** ARASAAC API, Vosk, espeak-ng (y ffmpeg/LAME para conversiones históricas de audio).
+- **Autoría:** Francisco Javier Fuentes Rodriguez. **Agradecimientos:** @auroraelizondo760827 (pruebas, reportes de fallas y sugerencias).
+- **Licencia:** GNU GPL-3.0 o superior (el fichero `LICENSE` va incluido en la app).
+- **Pictogramas:** cita obligatoria de ARASAAC (CC BY-NC-SA) con enlaces. **No son de ARASAAC** (propios, GPL-3.0): los 5 pictogramas generados con IA (frijoles, agua de sabor, Día de Muertos, colación y tianguis; ids 990001–990005), los dibujos de contar con los dedos (1–10) y el picto ABC (990010).
+- **Voz:** **Kitten TTS 2 Nano int4 · Sofia** (Apache-2.0, © Kitten ML), pesos incluidos en el instalador (~9,4 MB); los fonemas es-419 se precalcularon al compilar con **espeak-ng** (GPL-3.0, no se distribuye); en la web el mismo modelo corre con ONNX Runtime Web.
+- **Reconocimiento de voz:** **Vosk/Kaldi** con `vosk-model-small-es-0.3` (Apache-2.0) y **Vosk-Browser** (Apache-2.0).
+- **Imágenes generadas con IA:** **Stable Diffusion XL base 1.0** (Stability AI, *CreativeML Open RAIL++-M*, que no reclama derechos sobre las salidas) con ComfyUI: **12 escenas** de «Formar Frases» y **5 pictogramas propios**. El pictograma del Día de Muertos usó como referencia *La Catrina* de José Guadalupe Posada (dominio público). El modelo (6,9 GB) no se distribuye.
+- **Programas y bibliotecas:** ONNX Runtime (MIT), Tauri 2 y plugins (MIT/Apache-2.0), jsPDF (MIT), espeak-ng (GPL-3.0, solo al compilar), ARASAAC API.
+- **Herramientas de creación (no van en la app):** Rust, wasm-bindgen, Python, ComfyUI, Pillow, ffmpeg/LAME (histórico: solo para los MP3 antiguos de Piper) y GitHub Actions.
+
+**Solo en el repositorio (no en la pantalla de la app) — IA que ayudó en cada lanzamiento:** **DeepSeek V4.1 Flash** (opencode-go) en las versiones 0.3.26–0.3.29; **MiMo** (opencode-go) y **Qwen3.8 Flash Next** (Strata) en versiones anteriores; entorno: **OpenCode**. En las notas de cada lanzamiento solo se cita lo que ayudó **en esa versión** (no se repiten nombres de otros lanzamientos).
 
 ## 🔊 Solucionar: «no se escucha la voz»
 
