@@ -692,6 +692,11 @@ un botón directo a Créditos (`#boton-creditos` en `index.html`/`js/main.js`); 
 impresas y los PDF ya llevan la cita al pie. **La app NO llama a `api.arasaac.org` en tiempo
 de ejecución**: los pictogramas y el catálogo van incluidos; solo si falta una imagen local
 se prueba `static.arasaac.org` (CDN de imágenes). La API pública se usó solo en herramientas
-de generación (`tools/catalogo-arasaac.py`). ARASAAC avisó (29/12/2026) de que la API tendrá
-autenticación; el CDN no se ha confirmado que cambie. Al añadir un componente, modelo o picto propio, actualizar
+de generación (`tools/catalogo-arasaac.py`). **ARASAAC respondió (29/12/2026)**: no incluyen apps
+de terceros en su catálogo/Aula Abierta; confirmaron la compatibilidad con CC BY-NC-SA; la
+futura autenticación afectará **a la API y también al CDN de imágenes** (avisarán plazos) y
+PictoAmigos quedó en su **lista de aplicaciones usuarias**. Recomendaron usar API + caché en
+lugar de empaquetar el catálogo, pero es opcional (la licencia permite copias locales):
+los 9.851 IDs usados tienen su `300.webp` local (14.085 imágenes en total), así que el CDN
+es solo respaldo si faltara una imagen. Al añadir un componente, modelo o picto propio, actualizar
 `creditos()` en `js/screens.js`, el README y `docs/DOCUMENTACION.md`.
