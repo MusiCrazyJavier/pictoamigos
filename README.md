@@ -12,7 +12,7 @@
 
 # 🧩 PictoAmigos — Pictogramas con voz para niños autistas
 
-🌍 **Idioma:** Español · [English](README.en.md)
+🌍 **Idioma:** Español · [English](README.en.md) — *la app está solo en español de México; el README en inglés es un resumen para desarrolladores y revisores.*
 
 App de **comunicación aumentativa y alternativa (AAC)** pensada para niños con TEA:
 niveles de pictogramas que **suenan al tocarlos** y una sección para **armar frases de 3 a 4 palabras**.

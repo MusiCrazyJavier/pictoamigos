@@ -132,6 +132,10 @@ ahora» NO funciona**, aunque `latest.json` ya diga la versión nueva:
      coge la primera publicada (prerelease incluida), porque
      `/releases/latest/download/...` NO sirve aquí (todos los releases son
      pre-release y los assets llevan número y versión);
+   · **Fastlane** (`fastlane/metadata/android/{es-MX,en-US}/changelogs/`):
+     añadir el changelog con el `versionCode` de Android (p. ej. `3030.txt`);
+   · **AUR** (si el paquete ya está publicado): subir `pkgver`, los dos
+     `sha256` de `packaging/aur/PKGBUILD` y regenerar `.SRCINFO`;
 4. comprobar: `latest.json` responde200, **las6 URLs de plataformas200** y
    **la firma verifica** — la clave pública está en
    `tauri.conf → plugins.updater.pubkey` (¿coincide con `~/.tauri/*.pub`?):
@@ -181,8 +185,11 @@ tools/*.py|.mjs|.sh   el resto de generadores (audios, pictos, escenas, release)
                        esos no se pueden portar, necesitan el motor de JS
 docs/DOCUMENTACION.md recetas paso a paso (añadir nivel, cambiar voz…)
 docs/DIFUSION.md      canales de difusión y textos listos (ARASAAC, IzzyOnDroid, AUR…)
+docs/pr/*.md          borradores de PR para awesome-accessibility y awesome-autism-tech
 docs/descargar.html   página de descargas dinámica (última release vía API de GitHub)
 docs/capturas/        18 capturas del README (390×844, todo activo)
+fastlane/metadata/android/{es-MX,en-US}/  metadatos de tienda (F-Droid / IzzyOnDroid)
+packaging/aur/        PKGBUILD + .SRCINFO de pictoamigos-bin (AUR)
 README.md · README.en.md  README en español y resumen en inglés (botones de descarga con la versión actual)
 ```
 

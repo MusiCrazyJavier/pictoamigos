@@ -1,0 +1,4 @@
+v0.3.29 (beta)
+· Guía «¿Encontró una falla?» en Créditos y botón «Reportar una falla» en Ajustes.
+· Créditos y licencias actualizados (ONNX Runtime, Tauri, jsPDF, pictogramas propios).
+· Incluye las correcciones de voz de 0.3.27–0.3.28 (Abecedario, palabras de una sílaba, C, G, cruz, tres y no).

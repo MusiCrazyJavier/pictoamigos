@@ -24,6 +24,11 @@ on:
       - "**.md"
       - "docs/**"
       - "LICENSE"
+      # SECCIÓN: CI-AHORRO-2 — metadatos de tienda/AUR: no cambian la app y no
+      # necesitan compilar (sin esto, tocar fastlane/ o packaging/ lanzaba una
+      # build de ~40 min que además re-sube assets al release en curso).
+      - "fastlane/**"
+      - "packaging/**"
   workflow_dispatch:
 
 # SECCIÓN: CI-SERIE — solo UNA build de este workflow a la vez. Sin esto, dos

@@ -1,0 +1,14 @@
+PictoAmigos es una app gratuita y sin anuncios de comunicación aumentativa y alternativa (AAC) para niños con TEA, en español de México. Los pictogramas de ARASAAC suenan al tocarlos y se pueden combinar para formar frases.
+
+• Niveles de pictogramas con voz (Comunicación, Familia, Necesidades, Colores, Formas, Números, Animales, Comidas, Emociones, Ropa, Escuela…).
+• Formar Frases: arma frases de 3 a 4 palabras y escúchalas.
+• Abecedario con las 27 letras y su nombre hablado.
+• Práctica de pronunciación con el micrófono, con reconocimiento de voz en el dispositivo (sin internet).
+• Juegos: Memorama, Puzzle, Busca la letra y Atención.
+• Agendas visuales «Primero – Después», impresión de hojas de pictogramas (2×3, 3×4, 4×6) y exportación a PDF.
+• Pizarra de comunicación con buscador de pictogramas y sección de emociones.
+• Buscador del catálogo completo de ARASAAC (nivel Avanzado).
+
+La voz se sintetiza en el dispositivo (modelo local Kitten TTS 2, sin nube) y el catálogo de voz y pictogramas va incluido: funciona sin conexión a internet. No requiere registro, no tiene anuncios y no recoge datos personales: los ajustes se guardan solo en el dispositivo.
+
+Código libre (GPL-3.0 o superior). Pictogramas de ARASAAC (CC BY-NC-SA, autor Sergio Palao). Web: https://musicrazyjavier.github.io/pictoamigos/ · Código: https://github.com/MusiCrazyJavier/pictoamigos

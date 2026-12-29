@@ -1,0 +1,5 @@
+v0.3.29 (beta)
+· In-app “report a problem” guide in Credits and a button in Settings.
+· Updated credits and licences (ONNX Runtime, Tauri, jsPDF, own pictograms).
+· Includes the 0.3.27–0.3.28 voice fixes (alphabet, one-syllable words, C, G, cruz, tres, no).
+Interface in Spanish (Mexico).

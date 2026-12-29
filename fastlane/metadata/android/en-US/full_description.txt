@@ -1,0 +1,14 @@
+PictoAmigos is a free, ad-free augmentative and alternative communication (AAC) app for autistic children. The interface and voice are in Spanish (Mexico).
+
+• Pictogram levels with on-device speech (Communication, Family, Needs, Colours, Shapes, Numbers, Animals, Food, Emotions, Clothing, School…).
+• Sentence building (3–4 words) with the sentence read aloud.
+• Alphabet with all 27 Spanish letters spoken.
+• Pronunciation practice with the microphone, using on-device speech recognition (works offline).
+• Games: Memory, Puzzle, Find the Letter, Attention paths.
+• Visual schedules (“First – Then”), printable pictogram sheets (2×3, 3×4, 4×6) and PDF export.
+• Communication board (Pizarra) with pictogram search, and an emotions section.
+• Search the full ARASAAC pictogram catalogue (Advanced content).
+
+Speech is synthesised on-device (local Kitten TTS 2 model, no cloud) and content is bundled: works offline. No account, no ads, no tracking; settings stay on the device.
+
+Free software (GPL-3.0-or-later). ARASAAC pictograms (CC BY-NC-SA, author Sergio Palao). Web: https://musicrazyjavier.github.io/pictoamigos/ · Source: https://github.com/MusiCrazyJavier/pictoamigos

@@ -1,0 +1,24 @@
+# Maintainer: Francisco Javier Fuentes Rodriguez
+pkgname=pictoamigos-bin
+pkgver=0.3.29
+pkgrel=1
+pkgdesc="Pictogramas con voz offline para niños con TEA (AAC)"
+arch=('x86_64')
+url="https://github.com/MusiCrazyJavier/pictoamigos"
+license=('GPL-3.0-or-later')
+depends=('gtk3' 'webkit2gtk-4.1')
+provides=('pictoamigos')
+conflicts=('pictoamigos')
+options=('!strip' '!debug')
+# El .deb se desempaqueta a mano en package() (es un archivo ar con data.tar.gz)
+noextract=("5-PictoAmigos-${pkgver}-Linux.deb")
+source=("${url}/releases/download/v-app-v${pkgver}/5-PictoAmigos-${pkgver}-Linux.deb"
+        "https://raw.githubusercontent.com/MusiCrazyJavier/pictoamigos/refs/tags/v-app-v${pkgver}/LICENSE")
+sha256sums=('dad82dc4991cab3822882343c5aae6445f668b07b9b5815ca2475110535faeb6'
+            '3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986')
+
+package() {
+  bsdtar -xf "$srcdir/5-PictoAmigos-${pkgver}-Linux.deb" -C "$srcdir" data.tar.gz
+  bsdtar -xf "$srcdir/data.tar.gz" -C "$pkgdir"
+  install -Dm644 "$srcdir/LICENSE" "$pkgdir/usr/share/licenses/${pkgname}/LICENSE"
+}

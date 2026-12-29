@@ -5,7 +5,7 @@
 
 # 🧩 PictoAmigos — AAC pictograms with voice for autistic children
 
-🌍 **Language:** [Español](README.md) · English
+🌍 **Language:** [Español](README.md) · English — *the app itself is only in Spanish (Mexico); this English README is a summary for international contributors and reviewers.*
 
 PictoAmigos is a **free, ad-free augmentative and alternative communication (AAC)** app for
 autistic children, built in **Spanish (Mexico, es-419)**. Children tap pictogram cards that

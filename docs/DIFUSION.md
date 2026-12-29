@@ -3,8 +3,8 @@
 *Actualizado: 29/12/2026 · versión 0.3.29 (beta).*
 
 Esta guía separa lo que **ya está hecho en el repositorio** de lo que **requiere una acción
-externa** (cuentas, formularios, comunidades). Toda la parte técnica del proyecto ya cumple los
-requisitos habituales de las tiendas y listas de software libre.
+externa** (cuentas, formularios, comunidades). El repositorio ya trae preparado todo lo que
+se puede preparar sin usar cuentas de terceros.
 
 ## 1. Ya hecho (no requiere nada más)
 
@@ -19,8 +19,11 @@ requisitos habituales de las tiendas y listas de software libre.
 | README | Español + resumen en **inglés** (`README.en.md`) con selector de idioma |
 | Capturas | 18, en vista de móvil (390×844) en `docs/capturas/` |
 | Metadatos del repo | Descripción, homepage y 16 *topics* (`aac`, `arasaac`, `assistive-technology`, `autism`, `tauri`, `pwa`, `offline-first`…) |
+| **Metadatos Android (Fastlane)** | `fastlane/metadata/android/es-MX/` y `en-US/`: título, descripción corta y larga, icono 512×512, 8 capturas 390×844 y changelog `3029.txt`. Sirven para **F-Droid e IzzyOnDroid** |
+| **AUR (Arch Linux)** | `packaging/aur/PKGBUILD` + `.SRCINFO` para `pictoamigos-bin 0.3.29`, con los `sha256` reales del `.deb` y de `LICENSE`; empaqueta el `.deb` oficial sin recompilar |
+| **Borradores de PR** | `docs/pr/awesome-accessibility.md` y `docs/pr/awesome-autism-tech.md`, con la línea exacta, el texto del PR y los pasos |
 | Atención de usuarios | Guía **fijada (pinned)** para reportar fallas: issue [#4](https://github.com/MusiCrazyJavier/pictoamigos/issues/4) + plantilla `.github/ISSUE_TEMPLATE/falla.md` |
-| Topics/difusión | `docs/DIFUSION.md` (este archivo) |
+| Guía de difusión | `docs/DIFUSION.md` (este archivo) |
 
 ### Por qué no se usan URLs `/releases/latest/download/...`
 
@@ -31,23 +34,27 @@ las URLs exactas de la versión actual en ambos README (se actualizan al subir v
 **página de descargas** (`docs/descargar.html`), que consulta
 `/releases?per_page=10` y enlaza los assets de la primera release publicada.
 
-## 2. Lo que falta (acciones externas)
+## 2. Lo que falta (acciones externas, con tu cuenta)
 
-| Canal | Estado | Qué falta / requisitos |
+| Canal | Estado | Quién lo hace / qué falta |
 |---|---|---|
-| **Catálogo de software de ARASAAC** | Pendiente | Enviar el texto de la sección 3 por el formulario de contacto de <https://arasaac.org> pidiendo incluir PictoAmigos en su listado de software. Ya cumple: gratuito, no comercial, usa pictogramas con la cita obligatoria. |
-| **IzzyOnDroid** (Android) | Pendiente | Solicitar inclusión en <https://izzyondroid.org> (repositorio de solicitudes de IzzySoft). Cumple: GPL-3.0, sin rastreadores ni analytics, APK firmado por el autor en Releases, código y releases públicos. Ver datos en la sección 3. |
-| **F-Droid** | Pendiente | Requisitos: metadatos *Fastlane* en `fastlane/metadata/android/es-419/` (título, descripciones, capturas, icono), build desde fuentes (Tauri + Rust), y declarar la conexión a `api.github.com` (comprobación de versión en Ajustes) como *NonFreeNet* o retirarla en Android. Alternativa más rápida: **IzzyOnDroid**. |
-| **AUR** (Arch Linux) | Pendiente | Crear `PKGBUILD` de `pictoamigos-bin` (empaqueta el `.deb` o el `.tar.gz` del release), probarlo en Arch y subirlo con cuenta AUR. Ver esbozo en la sección 4. |
-| **Flathub** | Pendiente | Requiere manifest Flatpak (runtime GNOME) y revisión; más laborioso. El AppImage, el `.deb`, `.rpm` y AUR lo cubren mientras tanto. |
-| **Awesome lists** (PRs) | Pendiente | Entradas sugeridas en la sección 3. Listas: *awesome-tauri*, *awesome-accessibility*, *awesome-aac* / *awesome-autism*, *awesome-selfhosted* (la PWA es auto-alojable). Respetar `CONTRIBUTING` de cada lista, orden alfabético y una línea por app. |
-| **Comunidades** (difusión) | Pendiente | Publicar el texto de la sección 3 en grupos y foros (respetando sus normas): Reddit (`r/autism`, `r/Autism_Parenting`, `r/slp`, `r/specialeducation`, `r/Teachers`, `r/tauri`, `r/rust`, `r/linux`, `r/opensource`), Mastodon/Fediverso (#AAC #autismo #TEA #accesibilidad #Tauri #softwarelibre), grupos de Facebook y Telegram de familias, docentes de educación especial y terapeutas de lenguaje en México y Latinoamérica, y foros de la Nueva Escuela Mexicana (incluye sus Campos Formativos y vocabulario local). |
+| **Catálogo de software de ARASAAC** | Pendiente | **Tú**, con tu nombre y correo, desde el formulario de contacto <https://arasaac.org/contact-us> (texto listo en §3.1). ARASAAC tiene una sección llamada «AAC Apps» (<https://arasaac.org/aac-apps>) con aplicaciones gratuitas que usan sus pictogramas; el formulario es la vía oficial para pedir que incluyan PictoAmigos. No es automático: ellos leen el mensaje y deciden si lo publican. |
+| **IzzyOnDroid** (Android) | Pendiente | **Tú**, con una cuenta de **Codeberg** (gratuita), abriendo un issue en <https://codeberg.org/IzzyOnDroid/repodata/issues> con la plantilla **«App Inclusion Request»** (texto en §3.2). La metadata Fastlane que piden ya está en el repo; ellos escanean el APK firmado de Releases y revisan que no haya rastreadores. |
+| **F-Droid** | Pendiente | **Receta de compilación** (lo más laborioso). La metadata Fastlane ya está. F-Droid compila desde fuentes: haría falta una receta en `fdroiddata` con Tauri + Rust + Android NDK, declarar la consulta a `api.github.com` (Ajustes → actualizar) como *NonFreeNet* o quitarla en Android, y revisar las imágenes ARASAAC (CC BY-NC-SA no es licencia libre para software). Recomendación: probar primero **IzzyOnDroid**. |
+| **AUR** (Arch Linux) | Pendiente | **Tú**, con una cuenta AUR y una clave SSH, tras probar el paquete en Arch (`makepkg -si` + `namcap`) y subir `packaging/aur/PKGBUILD` y `.SRCINFO` (ver §4). Aquí no hay Arch para probarlo. |
+| **Flathub** | Pendiente | **Sin preparar**: requiere manifest Flatpak (runtime GNOME) y revisión. El AppImage, el `.deb`, el `.rpm` y AUR cubren Linux mientras tanto. |
+| **Awesome lists** (PRs) | Pendiente | **Tú**, con tu cuenta de GitHub: los borradores están en `docs/pr/` para **awesome-accessibility** (sección *Speech and AAC*) y **awesome-autism-tech** (sección *Open Source*). Ver §5. |
+| **Comunidades** (difusión) | Pendiente | **Tú**, desde tus cuentas (texto en §3.4), respetando las normas de cada grupo: Reddit (`r/autism`, `r/Autism_Parenting`, `r/slp`, `r/specialeducation`, `r/Teachers`, `r/tauri`, `r/rust`, `r/linux`, `r/opensource`), Mastodon/Fediverso (#AAC #autismo #TEA #accesibilidad #Tauri #softwarelibre), grupos de Facebook y Telegram de familias, docentes de educación especial y terapeutas de lenguaje en México y Latinoamérica, y foros de la Nueva Escuela Mexicana. |
 
 ## 3. Textos listos para copiar
 
 ### 3.1. Presentación para ARASAAC (español, sin tecnicismos)
 
-> **Asunto:** Solicitud de inclusión de PictoAmigos en su listado de software
+**Cómo enviarla:** entra a <https://arasaac.org/contact-us>, escribe tu nombre y tu correo, pon
+el asunto y pega el mensaje. Responde la pregunta antifraude («¿cuántos dedos?») y pulsa *Enviar*.
+Te contestan por correo.
+
+> **Asunto:** Solicitud de inclusión de PictoAmigos en su listado de aplicaciones (AAC Apps)
 >
 > Buenas tardes:
 >
@@ -62,8 +69,8 @@ las URLs exactas de la versión actual en ambos README (se actualizan al subir v
 > abecedario, agendas visuales «Primero – Después» y búsqueda en el catálogo de ARASAAC.
 > No recoge datos personales.
 >
-> Me gustaría pedirles incluirla en su listado de software gratuito para familias y escuelas.
-> El código y las descargas están aquí:
+> Me gustaría pedirles incluirla en su listado de aplicaciones («AAC Apps») para familias y
+> escuelas. El código y las descargas están aquí:
 > https://github.com/MusiCrazyJavier/pictoamigos
 >
 > Muchas gracias por su trabajo y por ARASAAC.
@@ -72,11 +79,17 @@ las URLs exactas de la versión actual en ambos README (se actualizan al subir v
 
 ### 3.2. Solicitud para IzzyOnDroid (inglés breve)
 
+**Cómo enviarla:** crea una cuenta en <https://codeberg.org> (si no tienes), abre un issue nuevo
+en <https://codeberg.org/IzzyOnDroid/repodata/issues>, elige la plantilla **App Inclusion
+Request** (o *New issue* → *App Inclusion Request*) y pega estos datos. El título del issue
+suele ser `[AppRequest] PictoAmigos`.
+
 > **App:** PictoAmigos
 > **Package ID:** `com.franciscojavier.pictoamigos`
-> **Version:** 0.3.29 (beta, published as pre-release)
+> **Version:** 0.3.29 (beta; released as pre-release, tag `v-app-v0.3.29`)
 > **License:** GPL-3.0-or-later (FOSS)
 > **Source code:** https://github.com/MusiCrazyJavier/pictoamigos
+> **Fastlane metadata:** `fastlane/metadata/android/` (`es-MX` and `en-US`)
 > **Release / APK (arm64, universal):**
 > https://github.com/MusiCrazyJavier/pictoamigos/releases/download/v-app-v0.3.29/3-PictoAmigos-0.3.29-Android.apk
 > **minSdk 24 / targetSdk 37**, built with Tauri 2 + Rust; WebView-based.
@@ -84,21 +97,24 @@ las URLs exactas de la versión actual en ambos README (se actualizan al subir v
 > `localStorage`. The only network uses are optional: GitHub API to check for a newer version
 > (opens the repo to download; no silent self-update on Android) and the public ARASAAC API to
 > fetch pictograms not bundled in the app. Speech recognition (Vosk) and TTS (KittenTTS2 ONNX)
-> run on-device.
+> run on-device. The interface and voice are in Spanish (Mexico).
 > **Screenshots:** https://github.com/MusiCrazyJavier/pictoamigos/tree/main/docs/capturas
 > **Issue tracker:** https://github.com/MusiCrazyJavier/pictoamigos/issues
 >
-> Please consider adding PictoAmigos to IzzyOnDroid. Thank you!
+> I am the developer of the app. Please consider adding PictoAmigos to IzzyOnDroid. Thank you!
 
 ### 3.3. Entradas para *awesome lists* (inglés)
 
-- **awesome-tauri** (Apps section):
-  `[PictoAmigos](https://github.com/MusiCrazyJavier/pictoamigos) — Free, ad-free AAC app for autistic children with offline KittenTTS2 voice, Vosk speech practice and ARASAAC pictograms (Spanish; Windows, Android, Linux, macOS, PWA).`
-- **awesome-accessibility** / **awesome-aac** / **awesome-autism**:
-  `[PictoAmigos](https://github.com/MusiCrazyJavier/pictoamigos) — AAC pictogram app with on-device voice in Spanish (Mexico) for autistic children; 1.000+ pictograms, sentence building, offline pronunciation practice, visual schedules; GPL-3.0, no tracking; Android/Windows/Linux/macOS/PWA.`
-- **awesome-selfhosted** (si acepta PWA estáticas; revisar sus criterios):
-  `[PictoAmigos](https://github.com/MusiCrazyJavier/pictoamigos) — Free AAC app with pictograms and offline on-device voice (Spanish); installable PWA (static hosting) and desktop/Android builds. ([Demo](https://musicrazyjavier.github.io/pictoamigos/), [Source Code](https://github.com/MusiCrazyJavier/pictoamigos)) \`GPL-3.0-or-later\` \`Rust\` \`Docker?\`/static`
-  *(Para awesome-selfhosted confirmar antes que la PWA estática encaja en sus criterios; si no, omitir esa lista.)*
+Los borradores completos (línea exacta, título, cuerpo del PR y pasos) están en:
+
+- **`docs/pr/awesome-accessibility.md`** — `lukeslp/awesome-accessibility`, sección
+  *Assistive technology → Speech and AAC*.
+- **`docs/pr/awesome-autism-tech.md`** — `hbcondo/awesome-autism-tech`, sección *Open Source*.
+
+Listas descartadas (para no perder tiempo): **awesome-tauri** ya no tiene sección de
+aplicaciones (solo guías, plantillas, plugins e integraciones), **awesome-autism**
+(`aspergirl-git`) no se actualiza desde 2022 y **awesome-selfhosted** es para servicios
+autoalojables, no para una app de escritorio/PWA.
 
 ### 3.4. Publicación para familias y docentes (español)
 
@@ -117,33 +133,57 @@ las URLs exactas de la versión actual en ambos README (se actualizan al subir v
 > Es un proyecto en beta: si algo falla, se agradece el aviso desde la guía de reportes
 > https://github.com/MusiCrazyJavier/pictoamigos/issues/4
 
-## 4. Esbozo de PKGBUILD (AUR)
+## 4. AUR: paquete listo, solo falta probarlo en Arch y subirlo
 
-> Solo como punto de partida; comprobar dependencias reales con `dpkg-deb -I
-> 5-PictoAmigos-0.3.29-Linux.deb` y probar en Arch antes de subirlo (`namcap`).
+Los archivos están en **`packaging/aur/`**:
+
+- `PKGBUILD` — `pictoamigos-bin 0.3.29-1`, `x86_64`, depende de `gtk3` y `webkit2gtk-4.1`
+  (los mismos que pide el `.deb`), descarga el `.deb` oficial del release y lo desempaqueta con
+  `bsdtar` (no recompila); instala `LICENSE` en `/usr/share/licenses/pictoamigos-bin/`.
+- `.SRCINFO` — generado a mano con los mismos datos; en Arch conviene regenerarlo con
+  `makepkg --printsrcinfo > .SRCINFO`.
+
+Los `sha256` ya están comprobados contra los archivos reales de la 0.3.29:
+
+- `5-PictoAmigos-0.3.29-Linux.deb` → `dad82dc4991cab3822882343c5aae6445f668b07b9b5815ca2475110535faeb6`
+- `LICENSE` (tag `v-app-v0.3.29`) → `3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986`
+
+**Pasos en Arch (con tu cuenta):**
 
 ```bash
-# Maintainer: Francisco Javier Fuentes Rodriguez <...>
-pkgname=pictoamigos-bin
-pkgver=0.3.29
-pkgrel=1
-pkgdesc="AAC pictogramas con voz offline para niños con TEA (Tauri)"
-arch=('x86_64')
-url="https://github.com/MusiCrazyJavier/pictoamigos"
-license=('GPL-3.0-or-later')
-depends=('gtk3' 'webkit2gtk-4.1' 'alsa-lib' 'libayatana-appindicator')   # confirmar con dpkg-deb -I
-provides=('pictoamigos')
-conflicts=('pictoamigos')
-source=("${url}/releases/download/v-app-v${pkgver}/5-PictoAmigos-${pkgver}-Linux.deb")
-sha256sums=('REEMPLAZAR_CON_sha256sum')
-package() {
-  bsdtar -xf "$srcdir/5-PictoAmigos-${pkgver}-Linux.deb" -C "$srcdir"
-  # extraer data.tar.* y copiar usr/ a $pkgdir (ver helpers de Arch: bsdtar -xf data.tar.*)
-  ...
-}
+cd packaging/aur
+makepkg --printsrcinfo > .SRCINFO   # comprobar que coincide
+makepkg -si                          # construye e instala desde el .deb oficial
+namcap PKGBUILD pictoamigos-bin-*.pkg.tar.zst   # revisar avisos
 ```
 
-## 5. Checklist para futuras versiones
+Si todo va bien, subirlo a AUR (hace falta cuenta en <https://aur.archlinux.org> y la clave SSH
+pública cargada en tu perfil):
+
+```bash
+git clone ssh://aur@aur.archlinux.org/pictoamigos-bin.git
+cp PKGBUILD .SRCINFO pictoamigos-bin/
+cd pictoamigos-bin
+git add PKGBUILD .SRCINFO
+git commit -m "Initial upload: pictoamigos-bin 0.3.29"
+git push
+```
+
+## 5. Cómo enviar los PR de las *awesome lists*
+
+1. Abre el borrador que corresponda: `docs/pr/awesome-accessibility.md` o
+   `docs/pr/awesome-autism-tech.md`.
+2. Entra al repositorio en GitHub y pulsa **Fork** (necesitas tu cuenta de GitHub).
+3. En tu fork, abre el README, pulsa el lápiz (**Edit**) y añade la línea en el lugar indicado
+   (en *awesome-accessibility* va en orden alfabético; en *awesome-autism-tech* al final de la
+   sección *Open Source*).
+4. *Commit changes* con un mensaje como `Add PictoAmigos to Speech and AAC`.
+5. Pulsa **Compare & pull request**, copia el título y la descripción del borrador y pulsa
+   **Create pull request**.
+6. En *awesome-accessibility* se ejecutan dos comprobaciones automáticas (enlaces y formato);
+   si alguna se queja, se corrige en el mismo PR.
+
+## 6. Checklist para futuras versiones
 
 1. Subir la versión en los 4 sitios (`tauri.conf.json` + `index.html?v=`, `Cargo.toml`,
    `version.js`) y publicar el release **quitando el borrador** (`gh release edit --draft=false`).
@@ -151,5 +191,9 @@ package() {
    (las URLs llevan `v-app-vX.Y.Z/…-X.Y.Z-…`). La página `docs/descargar.html` no se toca: coge
    sola la última release publicada.
 3. Mantener al día `README.en.md` (resumen) y `docs/capturas/` si cambia alguna pantalla.
-4. Comprobar que las 6 URLs de `latest.json`, las 8 de assets, la firma minisign y Pagés siguen
+4. **Fastlane**: añadir `fastlane/metadata/android/es-MX/changelogs/<versionCode>.txt` y
+   `en-US/…` con el número de versión de Android (`versionCode`, p. ej. `3030.txt`).
+5. **AUR** (si ya está publicado): actualizar `pkgver` y los dos `sha256` en
+   `packaging/aur/PKGBUILD`, regenerar `.SRCINFO` y subir el cambio.
+6. Comprobar que las 6 URLs de `latest.json`, las 8 de assets, la firma minisign y Pages siguen
    respondiendo.
