@@ -292,6 +292,16 @@ bash tools/medir-ci.sh
 5. Las pruebas de los juegos se hacen **jugando**: clic real en el tablero y
    comprobar la clase resultante (`.elegida`, `.acertada`, `.pareja`), no solo
    que el elemento exista.
+6. **Capturas del README** (`docs/capturas/NN-*.png`): TODAS en **vista de
+   celular 390×844** y con la configuración activa (**contenido Avanzado** +
+   **todas las secciones de adulto**: Mi cuerpo e Higiene, Público y privado,
+   Límites y seguridad, Pubertad y Emergencias). Son 15: 01 Inicio, 02 Ajustes,
+   03 Formar Frases, 04 Comunicación, 05 Pizarra, 06 Imprimir 3×4, 07
+   Abecedario, 08 Memorama, 09 Puzzle, 10 Busca la letra, 11 Atención, 12
+   Emociones, 13 Herramientas, 14 Créditos, 15 Buscar palabras. Se generan con
+   el servidor local y un iframe de 390×844 (barras de scroll ocultas),
+   recortando a 390×844. Si se actualiza una captura, mantener el mismo tamaño
+   y estado (la versión visible en la cabecera es la actual).
 
 ---
 

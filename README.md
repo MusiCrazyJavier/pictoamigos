@@ -18,35 +18,80 @@ Funciona en **móvil, tablet y PC**, con **navegación de un solo botón** (la c
 
 ## 📸 Capturas de pantalla
 
-**Haz clic en cualquier imagen para verla a tamaño completo.**
+**Haz clic en cualquier imagen para verla a tamaño completo.** Todas están tomadas en
+**vista de celular (390×844)** con la versión actual (0.3.29), el contenido en nivel
+**Avanzado** y **todas las secciones activas** (Mi cuerpo, Higiene, Público y privado,
+Límites y seguridad, Pubertad y Emergencias).
 
 <table align="center">
   <tr>
     <td align="center" valign="top">
-      <a href="docs/capturas/01-home.png"><img src="docs/capturas/01-home.png" width="300" alt="Pantalla de inicio con los niveles"><br>
-      <sub><b>🏠 Home</b></sub></a>
+      <a href="docs/capturas/01-home.png"><img src="docs/capturas/01-home.png" width="200" alt="Inicio con los niveles y la zona de juegos"><br>
+      <sub><b>🏠 Inicio</b></sub></a>
     </td>
     <td align="center" valign="top">
-      <a href="docs/capturas/02-ajustes.png"><img src="docs/capturas/02-ajustes.png" width="300" alt="Pantalla de Ajustes"><br>
+      <a href="docs/capturas/02-ajustes.png"><img src="docs/capturas/02-ajustes.png" width="200" alt="Ajustes: modo de uso, contenido, densidad y secciones de adulto"><br>
       <sub><b>⚙️ Ajustes</b></sub></a>
     </td>
     <td align="center" valign="top">
-      <a href="docs/capturas/03-frases.png"><img src="docs/capturas/03-frases.png" width="300" alt="Sección Formar Frases"><br>
+      <a href="docs/capturas/03-frases.png"><img src="docs/capturas/03-frases.png" width="200" alt="Formar Frases: escena, huecos y palabras para ordenar"><br>
       <sub><b>🧩 Formar Frases</b></sub></a>
     </td>
   </tr>
   <tr>
     <td align="center" valign="top">
-      <a href="docs/capturas/04-comunicacion-muy-bien.png"><img src="docs/capturas/04-comunicacion-muy-bien.png" width="300" alt="Nivel Comunicación con la felicitación ¡Muy bien!"><br>
+      <a href="docs/capturas/04-comunicacion-muy-bien.png"><img src="docs/capturas/04-comunicacion-muy-bien.png" width="200" alt="Nivel Comunicación con la felicitación ¡Muy bien!"><br>
       <sub><b>✅ Comunicación · ¡Muy bien!</b></sub></a>
     </td>
     <td align="center" valign="top">
-      <a href="docs/capturas/05-pizarra.png"><img src="docs/capturas/05-pizarra.png" width="300" alt="Pizarra con pictogramas colocados"><br>
+      <a href="docs/capturas/05-pizarra.png"><img src="docs/capturas/05-pizarra.png" width="200" alt="Pizarra con pictogramas colocados"><br>
       <sub><b>📝 Pizarra</b></sub></a>
     </td>
     <td align="center" valign="top">
-      <a href="docs/capturas/06-imprimir-3x4.png"><img src="docs/capturas/06-imprimir-3x4.png" width="300" alt="Imprimir Pictos en3×4 con varios pictogramas elegidos"><br>
+      <a href="docs/capturas/06-imprimir-3x4.png"><img src="docs/capturas/06-imprimir-3x4.png" width="200" alt="Imprimir Pictos en 3×4 con pictogramas elegidos"><br>
       <sub><b>🖨️ Imprimir Pictos (3×4)</b></sub></a>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" valign="top">
+      <a href="docs/capturas/07-abecedario.png"><img src="docs/capturas/07-abecedario.png" width="200" alt="Abecedario: las 27 letras en dos columnas"><br>
+      <sub><b>🔤 Abecedario</b></sub></a>
+    </td>
+    <td align="center" valign="top">
+      <a href="docs/capturas/08-memorama.png"><img src="docs/capturas/08-memorama.png" width="200" alt="Memorama: cartas boca abajo"><br>
+      <sub><b>🃏 Memorama</b></sub></a>
+    </td>
+    <td align="center" valign="top">
+      <a href="docs/capturas/09-puzzle.png"><img src="docs/capturas/09-puzzle.png" width="200" alt="Puzzle: imagen partida en piezas"><br>
+      <sub><b>🧩 Puzzle</b></sub></a>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" valign="top">
+      <a href="docs/capturas/10-busca-la-letra.png"><img src="docs/capturas/10-busca-la-letra.png" width="200" alt="Busca la letra: rejilla de letras"><br>
+      <sub><b>🔎 Busca la letra</b></sub></a>
+    </td>
+    <td align="center" valign="top">
+      <a href="docs/capturas/11-atencion.png"><img src="docs/capturas/11-atencion.png" width="200" alt="Atención: patrón de puntos y trazo"><br>
+      <sub><b>🎯 Atención</b></sub></a>
+    </td>
+    <td align="center" valign="top">
+      <a href="docs/capturas/12-emociones.png"><img src="docs/capturas/12-emociones.png" width="200" alt="¿Cómo me siento?: caras de emociones"><br>
+      <sub><b>😊 ¿Cómo me siento?</b></sub></a>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" valign="top">
+      <a href="docs/capturas/13-herramientas.png"><img src="docs/capturas/13-herramientas.png" width="200" alt="Herramientas: Pizarra, Primero – Después, Imprimir Pictos"><br>
+      <sub><b>🧰 Herramientas</b></sub></a>
+    </td>
+    <td align="center" valign="top">
+      <a href="docs/capturas/14-creditos.png"><img src="docs/capturas/14-creditos.png" width="200" alt="Créditos y licencias: cómo reportar una falla"><br>
+      <sub><b>📜 Créditos y licencias</b></sub></a>
+    </td>
+    <td align="center" valign="top">
+      <a href="docs/capturas/15-buscar-palabras.png"><img src="docs/capturas/15-buscar-palabras.png" width="200" alt="Buscar palabras: catálogo con el resultado de perro"><br>
+      <sub><b>🔍 Buscar palabras</b></sub></a>
     </td>
   </tr>
 </table>
