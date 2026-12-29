@@ -126,6 +126,12 @@ ahora» NO funciona**, aunque `latest.json` ya diga la versión nueva:
 3. **`gh release edit v-app-vX.Y.Z --draft=false`** — sin esto, las URLs de
    descarga de `latest.json` dan **404** y la **API de releases** (que es la
    que consulta la web y Android) **no ve los borradores**;
+   · y **actualizar los botones de descarga** de `README.md` y `README.en.md`
+     a la nueva versión (las URLs llevan `v-app-vX.Y.Z/…-X.Y.Z-…`). La página
+     **`docs/descargar.html`** no se toca: consulta `/releases?per_page=10` y
+     coge la primera publicada (prerelease incluida), porque
+     `/releases/latest/download/...` NO sirve aquí (todos los releases son
+     pre-release y los assets llevan número y versión);
 4. comprobar: `latest.json` responde200, **las6 URLs de plataformas200** y
    **la firma verifica** — la clave pública está en
    `tauri.conf → plugins.updater.pubkey` (¿coincide con `~/.tauri/*.pub`?):
@@ -174,6 +180,10 @@ tools/*.py|.mjs|.sh   el resto de generadores (audios, pictos, escenas, release)
                        y los que EJECUTAN JavaScript (datos-json, paridad):
                        esos no se pueden portar, necesitan el motor de JS
 docs/DOCUMENTACION.md recetas paso a paso (añadir nivel, cambiar voz…)
+docs/DIFUSION.md      canales de difusión y textos listos (ARASAAC, IzzyOnDroid, AUR…)
+docs/descargar.html   página de descargas dinámica (última release vía API de GitHub)
+docs/capturas/        18 capturas del README (390×844, todo activo)
+README.md · README.en.md  README en español y resumen en inglés (botones de descarga con la versión actual)
 ```
 
 **Convención:** cada bloque relevante lleva un comentario

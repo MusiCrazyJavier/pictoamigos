@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Descargar PictoAmigos — AAC gratuita para niños con TEA</title>
+<meta name="description" content="Descargue PictoAmigos gratis: Android, Windows, Linux, macOS o en el navegador. Sin anuncios, sin registro y funciona sin conexión.">
+<link rel="icon" href="../icons/favicon-arcoiris.png">
+<style>
+  :root {
+    --fondo: #FFFDF9;
+    --superficie: #FFFFFF;
+    --tinta: #1F2A37;
+    --tinta-suave: #5B6775;
+    --linea: #E4E9F0;
+    --primaria: #2F6FED;
+    --primaria-osc: #1E4FB8;
+    --exito: #2E9E5B;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--fondo);
+    color: var(--tinta);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.5;
+  }
+  main { max-width: 860px; margin: 0 auto; padding: 28px 18px 48px; }
+  header { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+  header img { width: 64px; height: 64px; }
+  h1 { margin: 0; font-size: 28px; line-height: 1.15; }
+  .beta { margin: 2px 0 0; color: var(--tinta-suave); font-size: 15px; }
+  .intro { font-size: 18px; margin: 0 0 16px; }
+  .estado {
+    display: inline-block; margin: 0 0 18px; padding: 8px 14px;
+    background: #EEF4FF; border: 1px solid #D6E3FF; border-radius: 999px;
+    color: var(--primaria-osc); font-weight: 700; font-size: 15px;
+  }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
+  .btn {
+    display: flex; align-items: center; gap: 14px;
+    padding: 16px 18px; background: var(--superficie);
+    border: 2px solid var(--linea); border-radius: 18px;
+    color: var(--tinta); text-decoration: none;
+    box-shadow: 0 2px 8px rgba(31, 42, 55, .06);
+  }
+  .btn:hover, .btn:focus { border-color: var(--primaria); }
+  .btn .ic { font-size: 34px; line-height: 1; }
+  .btn b { display: block; font-size: 19px; }
+  .btn small { color: var(--tinta-suave); font-size: 14px; }
+  .extra { margin: 6px 0 0 12px; font-size: 14px; }
+  .extra a { color: var(--primaria); font-weight: 600; margin-right: 10px; }
+  .web {
+    display: block; margin: 22px 0 20px; padding: 16px 18px;
+    background: var(--primaria); color: #fff; text-decoration: none;
+    border-radius: 18px; text-align: center; font-size: 18px; font-weight: 700;
+  }
+  .web:hover { background: var(--primaria-osc); }
+  .notas { margin: 18px 0 0; padding: 0 0 0 20px; color: var(--tinta); }
+  .notas li { margin-bottom: 8px; }
+  .respaldo { margin: 0 0 18px; padding: 14px 16px; border-radius: 14px; background: #FFF6E5; border: 1px solid #F1DDB0; }
+  .respaldo a { color: var(--primaria); font-weight: 700; }
+  footer { margin-top: 34px; padding-top: 16px; border-top: 1px solid var(--linea); color: var(--tinta-suave); font-size: 14px; }
+  footer a { color: var(--primaria); }
+  .cita { font-size: 13px; color: var(--tinta-suave); margin-top: 14px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="../icons/icon-192-arcoiris.png" alt="">
+    <div>
+      <h1>Descargar PictoAmigos</h1>
+      <p class="beta">Beta · gratis · sin anuncios · sin registro · funciona sin conexión</p>
+    </div>
+  </header>
+
+  <p class="intro">PictoAmigos es una app de <strong>pictogramas con voz</strong> para niños con TEA
+  (comunicación aumentativa y alternativa). Elija su dispositivo y pulse el botón: la descarga
+  empieza directamente. Lleva todo el catálogo y la voz local dentro.</p>
+
+  <p class="estado" id="estado">Buscando la última versión publicada…</p>
+
+  <div class="respaldo" id="respaldo" hidden>
+    No se pudo consultar la última versión en este momento.
+    <a href="https://github.com/MusiCrazyJavier/pictoamigos/releases">Vea todas las descargas en GitHub</a>.
+  </div>
+
+  <div class="grid" id="botones" hidden></div>
+  <div id="extras"></div>
+
+  <a class="web" href="../">🌐 Probarla ahora en el navegador (sin instalar nada)</a>
+
+  <ul class="notas">
+    <li><strong>Android:</strong> APK para teléfonos <strong>arm64</strong> (la mayoría), Android 7.0 o superior. Al instalarlo, permita «orígenes desconocidos» en el gestor de archivos.</li>
+    <li><strong>Windows / Linux / macOS:</strong> instaladores de escritorio. En Linux también hay AppImage (no se instala), .deb y .rpm.</li>
+    <li><strong>Todos los datos quedan en su dispositivo</strong>: sin cuentas, sin anuncios y sin recogida de datos.</li>
+    <li>¿Algo no funciona? <a href="https://github.com/MusiCrazyJavier/pictoamigos/issues/4">Cuéntenos qué pasó</a> (hay un ejemplo de cómo reportar).</li>
+  </ul>
+
+  <footer>
+    <p><strong>PictoAmigos — software libre gratuito</strong> · código GPL-3.0 o superior ·
+    <a href="https://github.com/MusiCrazyJavier/pictoamigos">repositorio en GitHub</a> ·
+    <a href="https://github.com/MusiCrazyJavier/pictoamigos/releases">todas las versiones</a> ·
+    <a href="https://github.com/MusiCrazyJavier/pictoamigos/issues/4">reportar una falla</a></p>
+    <p class="cita">Pictogramas: autor Sergio Palao · Origen ARASAAC (arasaac.org) · Licencia CC (BY-NC-SA) ·
+    Propiedad Gobierno de Aragón (España). Los pictogramas propios y los generados con IA se detallan en
+    Créditos y licencias dentro de la app.</p>
+  </footer>
+</main>
+
+<script>
+(async function () {
+  "use strict";
+  const API = "https://api.github.com/repos/MusiCrazyJavier/pictoamigos/releases?per_page=10";
+  const REPO = "https://github.com/MusiCrazyJavier/pictoamigos";
+  const estado = document.getElementById("estado");
+  const botones = document.getElementById("botones");
+  const extras = document.getElementById("extras");
+  const respaldo = document.getElementById("respaldo");
+
+  function crear(tag, clase, texto) {
+    const e = document.createElement(tag);
+    if (clase) e.className = clase;
+    if (texto != null) e.textContent = texto;
+    return e;
+  }
+
+  function botonDescarga(icono, titulo, sub, href) {
+    const a = crear("a", "btn");
+    a.href = href;
+    a.setAttribute("download", "");
+    a.appendChild(crear("span", "ic", icono));
+    const caja = crear("span");
+    caja.appendChild(crear("b", null, titulo));
+    caja.appendChild(crear("small", null, sub));
+    a.appendChild(caja);
+    return a;
+  }
+
+  function enlacesExtra(lista) {
+    const p = crear("p", "extra");
+    lista.forEach(function (par, i) {
+      if (!par[1]) return;
+      if (i) p.appendChild(document.createTextNode(" · "));
+      const a = crear("a", null, par[0]);
+      a.href = par[1];
+      a.setAttribute("download", "");
+      p.appendChild(a);
+    });
+    return p;
+  }
+
+  try {
+    const r = await fetch(API, { headers: { Accept: "application/vnd.github+json" } });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    const rels = await r.json();
+    const rel = (rels || []).find(function (x) {
+      return x && !x.draft && Array.isArray(x.assets) && x.assets.length;
+    });
+    if (!rel) throw new Error("sin versiones publicadas");
+
+    const ver = String(rel.tag_name || "").replace(/^v-app-v?/, "") || "";
+    let fecha = "";
+    try {
+      fecha = new Date(rel.published_at).toLocaleDateString("es-MX",
+        { year: "numeric", month: "long", day: "numeric" });
+    } catch (e) {}
+    estado.textContent = "Última versión publicada: " + ver + (fecha ? " · " + fecha : "") + " (beta)";
+
+    const url = function (re) {
+      const a = rel.assets.find(function (x) { return re.test(x.name); });
+      return a ? a.browser_download_url : null;
+    };
+    const android = url(/-Android\.apk$/i);
+    const winExe = url(/-Windows\.exe$/i);
+    const winMsi = url(/-Windows\.msi$/i);
+    const appimg = url(/-Linux\.AppImage$/i);
+    const deb = url(/-Linux\.deb$/i);
+    const rpm = url(/-Linux\.rpm$/i);
+    const dmg = url(/-macOS\.dmg$/i);
+
+    if (android) botones.appendChild(botonDescarga("🤖", "Android", "APK · arm64 · Android 7+", android));
+    if (winExe) {
+      botones.appendChild(botonDescarga("🪟", "Windows", "Instalador (.exe)", winExe));
+      if (winMsi) extras.appendChild(enlacesExtra([["También en .msi para Windows", winMsi]]));
+    }
+    if (appimg || deb || rpm) {
+      botones.appendChild(botonDescarga("🐧", "Linux", "AppImage · .deb · .rpm",
+        appimg || deb || rpm));
+      const ex = [];
+      if (appimg) ex.push(["AppImage (sin instalar)", appimg]);
+      if (deb) ex.push([".deb (Debian/Ubuntu)", deb]);
+      if (rpm) ex.push([".rpm (Fedora/openSUSE)", rpm]);
+      if (ex.length > 1) extras.appendChild(enlacesExtra(ex));
+    }
+    if (dmg) botones.appendChild(botonDescarga("🍎", "macOS", "Disco .dmg", dmg));
+
+    botones.hidden = false;
+    estado.hidden = false;
+  } catch (e) {
+    estado.hidden = true;
+    respaldo.hidden = false;
+  }
+})();
+</script>
+</body>
+</html>

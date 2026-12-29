@@ -12,6 +12,8 @@
 
 # 🧩 PictoAmigos — Pictogramas con voz para niños autistas
 
+🌍 **Idioma:** Español · [English](README.en.md)
+
 App de **comunicación aumentativa y alternativa (AAC)** pensada para niños con TEA:
 niveles de pictogramas que **suenan al tocarlos** y una sección para **armar frases de 3 a 4 palabras**.
 Funciona en **móvil, tablet y PC**, con **navegación de un solo botón** (la casita vuelve al menú) y **modo sin conexión**.
@@ -124,6 +126,21 @@ Límites y seguridad, Pubertad y Emergencias).
 
 🌐 **¿Probarla sin instalar?** → **[PictoAmigos en el navegador](https://musicrazyjavier.github.io/pictoamigos/)**
 (publicada con GitHub Pages: PWA con el catálogo completo, voz y micrófono de práctica).
+
+### ⬇️ Descargar (beta 0.3.29) — un clic, sin pasar por Releases
+
+<p align="center">
+  <a href="https://github.com/MusiCrazyJavier/pictoamigos/releases/download/v-app-v0.3.29/3-PictoAmigos-0.3.29-Android.apk"><img src="https://img.shields.io/badge/Android-APK%20(arm64)-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Descargar APK para Android"></a>
+  <a href="https://github.com/MusiCrazyJavier/pictoamigos/releases/download/v-app-v0.3.29/1-PictoAmigos-0.3.29-Windows.exe"><img src="https://img.shields.io/badge/Windows-Instalador-0078D6?style=for-the-badge&logo=windows&logoColor=white" alt="Descargar instalador para Windows"></a>
+  <a href="https://github.com/MusiCrazyJavier/pictoamigos/releases/download/v-app-v0.3.29/4-PictoAmigos-0.3.29-Linux.AppImage"><img src="https://img.shields.io/badge/Linux-AppImage%20%2F%20deb%20%2F%20rpm-FCC624?style=for-the-badge&logo=linux&logoColor=black" alt="Descargar para Linux"></a>
+  <a href="https://github.com/MusiCrazyJavier/pictoamigos/releases/download/v-app-v0.3.29/7-PictoAmigos-0.3.29-macOS.dmg"><img src="https://img.shields.io/badge/macOS-DMG-000000?style=for-the-badge&logo=apple&logoColor=white" alt="Descargar para macOS"></a>
+</p>
+
+<p align="center"><sub>
+Botones directos de la versión <strong>0.3.29</strong> ·
+<a href="https://musicrazyjavier.github.io/pictoamigos/docs/descargar.html"><strong>Página de descargas</strong></a> (siempre da la última versión publicada: Android, Windows, Linux y macOS) ·
+<a href="https://github.com/MusiCrazyJavier/pictoamigos/releases">todas las versiones</a> · <a href="#instalar-la-app">cómo instalar</a>
+</sub></p>
 
 ### 📄 El resto del README
 
@@ -484,8 +501,9 @@ con TEA: nombres del cuerpo, higiene, público/privado, límites y pubertad.
 
 La app es 100 % web, pero se **empaqueta** con **Tauri v2**: usa el WebView del
 sistema (no lleva Chrome dentro), así que pesa mucho menos que con Electron
-(~180 MB). Todos los instaladores están en **[Releases](https://github.com/MusiCrazyJavier/pictoamigos/releases)** y la
-CI los publica solos en cada compilación; **el nombre dice de qué sistema son**:
+(~180 MB). Todos los instaladores están en **[Releases](https://github.com/MusiCrazyJavier/pictoamigos/releases)** y en la
+[**página de descargas**](https://musicrazyjavier.github.io/pictoamigos/docs/descargar.html) (que da siempre la última versión publicada); la CI los
+publica solos en cada compilación y **el nombre dice de qué sistema son**:
 
 | Sistema | Fichero en Releases |
 |---|---|
