@@ -1,12 +1,15 @@
 pkgbase = pictoamigos-bin
-	pkgdesc = Pictogramas con voz offline para niños con TEA (AAC)
+	pkgdesc = Offline AAC pictogram app with on-device voice for autistic children
 	pkgver = 0.3.30
 	pkgrel = 1
 	url = https://github.com/MusiCrazyJavier/pictoamigos
 	arch = x86_64
 	license = GPL-3.0-or-later
+	license = CC-BY-NC-SA-4.0
 	depends = gtk3
 	depends = webkit2gtk-4.1
+	depends = gst-plugins-base
+	depends = gst-plugins-good
 	provides = pictoamigos
 	conflicts = pictoamigos
 	noextract = 5-PictoAmigos-0.3.30-Linux.deb

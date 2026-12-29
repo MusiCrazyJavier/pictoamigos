@@ -2,15 +2,15 @@
 pkgname=pictoamigos-bin
 pkgver=0.3.30
 pkgrel=1
-pkgdesc="Pictogramas con voz offline para niños con TEA (AAC)"
+pkgdesc="Offline AAC pictogram app with on-device voice for autistic children"
 arch=('x86_64')
 url="https://github.com/MusiCrazyJavier/pictoamigos"
-license=('GPL-3.0-or-later')
-depends=('gtk3' 'webkit2gtk-4.1')
+license=('GPL-3.0-or-later' 'CC-BY-NC-SA-4.0')
+depends=('gtk3' 'webkit2gtk-4.1' 'gst-plugins-base' 'gst-plugins-good')
 provides=('pictoamigos')
 conflicts=('pictoamigos')
 options=('!strip' '!debug')
-# El .deb se desempaqueta a mano en package() (es un archivo ar con data.tar.gz)
+# El .deb se desempaqueta a mano en package() (es un archivo ar con data.tar.*)
 noextract=("5-PictoAmigos-${pkgver}-Linux.deb")
 source=("${url}/releases/download/v-app-v${pkgver}/5-PictoAmigos-${pkgver}-Linux.deb"
         "https://raw.githubusercontent.com/MusiCrazyJavier/pictoamigos/refs/tags/v-app-v${pkgver}/LICENSE")
@@ -18,7 +18,9 @@ sha256sums=('9962c7a713ba397f2ae24b32afa349156c9cf976328e28002bb8c3b6e17c8325'
             '3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986')
 
 package() {
-  bsdtar -xf "$srcdir/5-PictoAmigos-${pkgver}-Linux.deb" -C "$srcdir" data.tar.gz
-  bsdtar -xf "$srcdir/data.tar.gz" -C "$pkgdir"
+  rm -f "$srcdir"/data.tar.*
+  bsdtar -xf "$srcdir/5-PictoAmigos-${pkgver}-Linux.deb" -C "$srcdir" "data.tar.*"
+  bsdtar -xf "$srcdir"/data.tar.* -C "$pkgdir"
   install -Dm644 "$srcdir/LICENSE" "$pkgdir/usr/share/licenses/${pkgname}/LICENSE"
+  chmod -R go-w "$pkgdir"
 }

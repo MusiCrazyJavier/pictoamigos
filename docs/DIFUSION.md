@@ -141,9 +141,12 @@ autoalojables, no para una app de escritorio/PWA.
 
 Los archivos están en **`packaging/aur/`**:
 
-- `PKGBUILD` — `pictoamigos-bin 0.3.30-1`, `x86_64`, depende de `gtk3` y `webkit2gtk-4.1`
-  (los mismos que pide el `.deb`), descarga el `.deb` oficial del release y lo desempaqueta con
-  `bsdtar` (no recompila); instala `LICENSE` en `/usr/share/licenses/pictoamigos-bin/`.
+- `PKGBUILD` — `pictoamigos-bin 0.3.30-1`, `x86_64`, `pkgdesc` en inglés (68 caracteres, regla
+  del AUR), licencias `GPL-3.0-or-later` y `CC-BY-NC-SA-4.0` (código + pictogramas ARASAAC),
+  depende de `gtk3`, `webkit2gtk-4.1`, `gst-plugins-base` y `gst-plugins-good` (audio de
+  WebKitGTK), descarga el `.deb` oficial del release y lo desempaqueta con `bsdtar` usando el
+  comodín `data.tar.*` (no recompila); instala `LICENSE` en `/usr/share/licenses/pictoamigos-bin/`
+  y aplica `chmod -R go-w "$pkgdir"`.
 - `.SRCINFO` — generado a mano con los mismos datos; en Arch conviene regenerarlo con
   `makepkg --printsrcinfo > .SRCINFO`.
 
@@ -157,6 +160,9 @@ y generó `pictoamigos-bin-0.3.30-1-x86_64.pkg.tar.zst` (170 MB; incluye `usr/bi
 el `.desktop` y `LICENSE` en `/usr/share/licenses/`). Falta `namcap` y subirlo con tu cuenta.
 
 **Pasos en Arch (con tu cuenta):**
+
+*(`namcap` no está instalado en este equipo; conviene pasar `namcap PKGBUILD` y
+`namcap pictoamigos-bin-*.pkg.tar.zst` antes de subir.)*
 
 ```bash
 cd packaging/aur
