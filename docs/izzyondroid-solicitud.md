@@ -98,7 +98,7 @@
 
 ```text
 - Interface and voice are in Spanish (Mexico) only.
-- Releases are GitHub pre-releases tagged `v-app-vX.Y.Z`; the APK asset is `3-PictoAmigos-<version>-Android.apk` (arm64; versionCode 3029 for 0.3.29).
+- Releases are GitHub pre-releases tagged `v-app-vX.Y.Z`; the APK asset is `3-PictoAmigos-<version>-Android.apk` (arm64; versionCode 3030 for 0.3.30).
 - Network use is optional only: GitHub API (`api.github.com`) for the version check and the ARASAAC image CDN (`static.arasaac.org`) as a fallback for missing bundled pictograms (no ARASAAC API calls at runtime).
 - Bundled ARASAAC pictograms are CC BY-NC-SA 4.0 (attribution: Sergio Palao, ARASAAC, Gobierno de Aragón); the app is free and non-commercial. Five AI-generated pictograms and 12 SDXL scenes are own assets listed in the in-app credits.
 - I am the developer of the app.

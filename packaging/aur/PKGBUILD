@@ -1,6 +1,6 @@
 # Maintainer: Francisco Javier Fuentes Rodriguez
 pkgname=pictoamigos-bin
-pkgver=0.3.29
+pkgver=0.3.30
 pkgrel=1
 pkgdesc="Pictogramas con voz offline para niños con TEA (AAC)"
 arch=('x86_64')
@@ -14,7 +14,7 @@ options=('!strip' '!debug')
 noextract=("5-PictoAmigos-${pkgver}-Linux.deb")
 source=("${url}/releases/download/v-app-v${pkgver}/5-PictoAmigos-${pkgver}-Linux.deb"
         "https://raw.githubusercontent.com/MusiCrazyJavier/pictoamigos/refs/tags/v-app-v${pkgver}/LICENSE")
-sha256sums=('dad82dc4991cab3822882343c5aae6445f668b07b9b5815ca2475110535faeb6'
+sha256sums=('9962c7a713ba397f2ae24b32afa349156c9cf976328e28002bb8c3b6e17c8325'
             '3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986')
 
 package() {
