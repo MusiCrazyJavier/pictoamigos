@@ -94,6 +94,20 @@ Límites y seguridad, Pubertad y Emergencias).
       <sub><b>🔍 Buscar palabras</b></sub></a>
     </td>
   </tr>
+  <tr>
+    <td align="center" valign="top">
+      <a href="docs/capturas/16-agendas.png"><img src="docs/capturas/16-agendas.png" width="200" alt="Primero – Después: lista de agendas (Rutina de la mañana, de la noche, comer y jugar, baño, escuela)"><br>
+      <sub><b>🗓️ Primero – Después (agendas)</b></sub></a>
+    </td>
+    <td align="center" valign="top">
+      <a href="docs/capturas/17-agenda.png"><img src="docs/capturas/17-agenda.png" width="200" alt="Agenda Rutina de la mañana: pasos Primero y Después, con el primero hecho"><br>
+      <sub><b>📋 Rutina de la mañana (pasos)</b></sub></a>
+    </td>
+    <td align="center" valign="top">
+      <a href="docs/capturas/18-editor-agenda.png"><img src="docs/capturas/18-editor-agenda.png" width="200" alt="Crear o borrar agendas: nombre, pasos y buscador de pictogramas"><br>
+      <sub><b>✏️ Crear o borrar agendas</b></sub></a>
+    </td>
+  </tr>
 </table>
 ---
 

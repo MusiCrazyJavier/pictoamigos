@@ -295,10 +295,12 @@ bash tools/medir-ci.sh
 6. **Capturas del README** (`docs/capturas/NN-*.png`): TODAS en **vista de
    celular 390×844** y con la configuración activa (**contenido Avanzado** +
    **todas las secciones de adulto**: Mi cuerpo e Higiene, Público y privado,
-   Límites y seguridad, Pubertad y Emergencias). Son 15: 01 Inicio, 02 Ajustes,
+   Límites y seguridad, Pubertad y Emergencias). Son 18: 01 Inicio, 02 Ajustes,
    03 Formar Frases, 04 Comunicación, 05 Pizarra, 06 Imprimir 3×4, 07
    Abecedario, 08 Memorama, 09 Puzzle, 10 Busca la letra, 11 Atención, 12
-   Emociones, 13 Herramientas, 14 Créditos, 15 Buscar palabras. Se generan con
+   Emociones, 13 Herramientas, 14 Créditos, 15 Buscar palabras, 16 Agendas
+   («Primero – Después»), 17 Agenda abierta (Rutina de la mañana con 1 paso
+   hecho), 18 Editor de agenda. Se generan con
    el servidor local y un iframe de 390×844 (barras de scroll ocultas),
    recortando a 390×844. Si se actualiza una captura, mantener el mismo tamaño
    y estado (la versión visible en la cabecera es la actual).
