@@ -39,7 +39,7 @@ las URLs exactas de la versión actual en ambos README (se actualizan al subir v
 | Canal | Estado | Quién lo hace / qué falta |
 |---|---|---|
 | **Catálogo de software de ARASAAC** | Pendiente | **Tú**, con tu nombre y correo, desde el formulario de contacto <https://arasaac.org/contact-us> (texto listo en §3.1). ARASAAC tiene una sección llamada «AAC Apps» (<https://arasaac.org/aac-apps>) con aplicaciones gratuitas que usan sus pictogramas; el formulario es la vía oficial para pedir que incluyan PictoAmigos. No es automático: ellos leen el mensaje y deciden si lo publican. |
-| **IzzyOnDroid** (Android) | Pendiente | **Tú**, con una cuenta de **Codeberg** (gratuita), abriendo un issue en <https://codeberg.org/IzzyOnDroid/repodata/issues> con la plantilla **«App Inclusion Request»** (texto en §3.2). La metadata Fastlane que piden ya está en el repo; ellos escanean el APK firmado de Releases y revisan que no haya rastreadores. |
+| **IzzyOnDroid** (Android) | Pendiente | **Tú**, con una cuenta de **Codeberg** (gratuita), abriendo un issue en <https://codeberg.org/IzzyOnDroid/repodata/issues/new/choose> con la plantilla **«App Inclusion Request»** (respuestas listas en §3.2 y en `docs/izzyondroid-solicitud.md`). El botón normal «Nueva incidencia» abre un formulario en blanco; la lista de plantillas está en `/issues/new/choose`. La metadata Fastlane que piden ya está en el repo; ellos escanean el APK firmado de Releases y revisan que no haya rastreadores. |
 | **F-Droid** | Pendiente | **Receta de compilación** (lo más laborioso). La metadata Fastlane ya está. F-Droid compila desde fuentes: haría falta una receta en `fdroiddata` con Tauri + Rust + Android NDK, declarar la consulta a `api.github.com` (Ajustes → actualizar) como *NonFreeNet* o quitarla en Android, y revisar las imágenes ARASAAC (CC BY-NC-SA no es licencia libre para software). Recomendación: probar primero **IzzyOnDroid**. |
 | **AUR** (Arch Linux) | Pendiente | **Tú**, con una cuenta AUR y una clave SSH, tras probar el paquete en Arch (`makepkg -si` + `namcap`) y subir `packaging/aur/PKGBUILD` y `.SRCINFO` (ver §4). Aquí no hay Arch para probarlo. |
 | **Flathub** | Pendiente | **Sin preparar**: requiere manifest Flatpak (runtime GNOME) y revisión. El AppImage, el `.deb`, el `.rpm` y AUR cubren Linux mientras tanto. |
@@ -77,12 +77,15 @@ Te contestan por correo.
 > Un saludo cordial,
 > Francisco Javier Fuentes Rodríguez
 
-### 3.2. Solicitud para IzzyOnDroid (inglés breve)
+### 3.2. Solicitud para IzzyOnDroid (inglés)
 
-**Cómo enviarla:** crea una cuenta en <https://codeberg.org> (si no tienes), abre un issue nuevo
-en <https://codeberg.org/IzzyOnDroid/repodata/issues>, elige la plantilla **App Inclusion
-Request** (o *New issue* → *App Inclusion Request*) y pega estos datos. El título del issue
-suele ser `[AppRequest] PictoAmigos`.
+**Cómo enviarla:** crea una cuenta gratuita en <https://codeberg.org> (si no tienes) y confirma
+el correo. Entra a <https://codeberg.org/IzzyOnDroid/repodata/issues/new/choose>, elige la
+plantilla **App Inclusion Request** y rellena el formulario. Las respuestas completas para cada
+campo (resumen, descripción, instrucciones de compilación, uso de IA y avisos) están en
+**`docs/izzyondroid-solicitud.md`**; el título es `[AppRequest] PictoAmigos`.
+
+Resumen de los datos principales:
 
 > **App:** PictoAmigos
 > **Package ID:** `com.franciscojavier.pictoamigos`
