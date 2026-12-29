@@ -76,6 +76,7 @@ Funciona en **móvil, tablet y PC**, con **navegación de un solo botón** (la c
   [«el micrófono no me oye»](#-solucionar-el-micrófono-no-me-oye-o-siempre-dice-otra-vez) ·
   [«se cierra sola»](#-solucionar-la-app-de-escritorio-se-cierra-sola-al-pasar-el-ratón) ·
   [«se traba en el primer clic»](#-solucionar-la-app-de-escritorio-se-traba-en-el-primer-clic)
+- **¿Algo no funciona?** → [Cómo reportar una falla (con ejemplo)](https://github.com/MusiCrazyJavier/pictoamigos/issues/4)
 - Documentación: [`docs/DOCUMENTACION.md`](docs/DOCUMENTACION.md) ·
   [Seguridad y cómo reportar una vulnerabilidad](SECURITY.md) ·
   [`docs/INVESTIGACION.md`](docs/INVESTIGACION.md)
@@ -107,7 +108,8 @@ familias en esta situación, y por eso **me comprometo públicamente** a que est
 > desarrollando **únicamente a partir de los consejos de algunos profesionales con
 > los que he tratado en el acompañamiento de mi hijo**. **Antes de usarla con un
 > niño, consulta con su equipo terapéutico.** Si detectas un error o algo que pueda
-> perjudicar a un usuario, escríbeme y lo corregiré con prioridad.
+> perjudicar a un usuario, escríbeme y lo corregiré con prioridad. Para fallas,
+> hay una guía con ejemplo: [Cómo reportar una falla](https://github.com/MusiCrazyJavier/pictoamigos/issues/4).
 
 ---
 

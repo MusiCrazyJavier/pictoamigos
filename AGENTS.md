@@ -626,3 +626,13 @@ se cuentan los detalles (qué se cambió, por qué y con qué herramientas) y se
 **crédito y agradecimiento a quien contribuyó** (quien reportó, quien probó,
 quien aportó código). Los mensajes de commit y `docs/DOCUMENTACION.md` siguen
 siendo el registro técnico completo.
+
+**Guía de reporte de fallas**: el issue **#4**
+(`https://github.com/MusiCrazyJavier/pictoamigos/issues/4`) está fijado
+(pinned) con los datos que hay que contar y un ejemplo real («la C decía
+“tra ce”»); la plantilla está en `.github/ISSUE_TEMPLATE/falla.md`. La app
+enlaza a la guía en **Ajustes → Acerca de** (botón «¿Algo no funciona?
+Reportar una falla») y en **Créditos** (ficha «¿Encontró una falla?»), con
+`FALLAS` en `js/screens.js`. Si se crea otra guía o cambia el número de issue,
+actualizar README, AGENTS, DOCUMENTACION y `FALLAS`. **Nunca** pedir datos
+personales del niño.
