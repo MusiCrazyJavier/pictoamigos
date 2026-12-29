@@ -702,7 +702,5 @@ con el almacenamiento local mientras se respete CC BY-NC-SA; avisarán de los ca
 autenticación (API y CDN) para revisar lo que dependa del CDN. Datos actuales: los 9.851
 IDs usados tienen su `300.webp` local (14.085 imágenes en total) y las 11 imágenes `500.webp`
 de las frases también están; el CDN `static.arasaac.org` es solo respaldo si faltara una
-imagen.
-los 9.851 IDs usados tienen su `300.webp` local (14.085 imágenes en total), así que el CDN
-es solo respaldo si faltara una imagen. Al añadir un componente, modelo o picto propio, actualizar
+imagen. Al añadir un componente, modelo o picto propio, actualizar
 `creditos()` en `js/screens.js`, el README y `docs/DOCUMENTACION.md`.
