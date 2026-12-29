@@ -1,6 +1,6 @@
 # Difusión de PictoAmigos — estado y textos listos
 
-*Actualizado: 29/12/2026 · versión 0.3.29 (beta).*
+*Actualizado: 29/12/2026 · versión 0.3.30 (beta).*
 
 Esta guía separa lo que **ya está hecho en el repositorio** de lo que **requiere una acción
 externa** (cuentas, formularios, comunidades). El repositorio ya trae preparado todo lo que
@@ -98,8 +98,9 @@ Resumen de los datos principales:
 > **minSdk 24 / targetSdk 37**, built with Tauri 2 + Rust; WebView-based.
 > **No ads, no analytics, no trackers, no accounts, no Google Play Services.** Settings stay in
 > `localStorage`. The only network uses are optional: GitHub API to check for a newer version
-> (opens the repo to download; no silent self-update on Android) and the public ARASAAC API to
-> fetch pictograms not bundled in the app. Speech recognition (Vosk) and TTS (KittenTTS2 ONNX)
+> (opens the repo to download; no silent self-update on Android) and the public ARASAAC image
+> CDN (static.arasaac.org) as a fallback when a bundled pictogram is missing (the app does not
+> call the ARASAAC API at runtime). Speech recognition (Vosk) and TTS (KittenTTS2 ONNX)
 > run on-device. The interface and voice are in Spanish (Mexico).
 > **Screenshots:** https://github.com/MusiCrazyJavier/pictoamigos/tree/main/docs/capturas
 > **Issue tracker:** https://github.com/MusiCrazyJavier/pictoamigos/issues

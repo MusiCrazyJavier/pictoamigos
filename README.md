@@ -21,7 +21,7 @@ Funciona en **móvil, tablet y PC**, con **navegación de un solo botón** (la c
 ## 📸 Capturas de pantalla
 
 **Haz clic en cualquier imagen para verla a tamaño completo.** Todas están tomadas en
-**vista de celular (390×844)** con la versión actual (0.3.29), el contenido en nivel
+**vista de celular (390×844)** con la versión 0.3.29, el contenido en nivel
 **Avanzado** y **todas las secciones activas** (Mi cuerpo, Higiene, Público y privado,
 Límites y seguridad, Pubertad y Emergencias).
 
@@ -127,17 +127,17 @@ Límites y seguridad, Pubertad y Emergencias).
 🌐 **¿Probarla sin instalar?** → **[PictoAmigos en el navegador](https://musicrazyjavier.github.io/pictoamigos/)**
 (publicada con GitHub Pages: PWA con el catálogo completo, voz y micrófono de práctica).
 
-### ⬇️ Descargar (beta 0.3.29) — un clic, sin pasar por Releases
+### ⬇️ Descargar (beta 0.3.30) — un clic, sin pasar por Releases
 
 <p align="center">
-  <a href="https://github.com/MusiCrazyJavier/pictoamigos/releases/download/v-app-v0.3.29/3-PictoAmigos-0.3.29-Android.apk"><img src="https://img.shields.io/badge/Android-APK%20(arm64)-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Descargar APK para Android"></a>
-  <a href="https://github.com/MusiCrazyJavier/pictoamigos/releases/download/v-app-v0.3.29/1-PictoAmigos-0.3.29-Windows.exe"><img src="https://img.shields.io/badge/Windows-Instalador-0078D6?style=for-the-badge&logo=windows&logoColor=white" alt="Descargar instalador para Windows"></a>
-  <a href="https://github.com/MusiCrazyJavier/pictoamigos/releases/download/v-app-v0.3.29/4-PictoAmigos-0.3.29-Linux.AppImage"><img src="https://img.shields.io/badge/Linux-AppImage%20%2F%20deb%20%2F%20rpm-FCC624?style=for-the-badge&logo=linux&logoColor=black" alt="Descargar para Linux"></a>
-  <a href="https://github.com/MusiCrazyJavier/pictoamigos/releases/download/v-app-v0.3.29/7-PictoAmigos-0.3.29-macOS.dmg"><img src="https://img.shields.io/badge/macOS-DMG-000000?style=for-the-badge&logo=apple&logoColor=white" alt="Descargar para macOS"></a>
+  <a href="https://github.com/MusiCrazyJavier/pictoamigos/releases/download/v-app-v0.3.30/3-PictoAmigos-0.3.30-Android.apk"><img src="https://img.shields.io/badge/Android-APK%20(arm64)-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Descargar APK para Android"></a>
+  <a href="https://github.com/MusiCrazyJavier/pictoamigos/releases/download/v-app-v0.3.30/1-PictoAmigos-0.3.30-Windows.exe"><img src="https://img.shields.io/badge/Windows-Instalador-0078D6?style=for-the-badge&logo=windows&logoColor=white" alt="Descargar instalador para Windows"></a>
+  <a href="https://github.com/MusiCrazyJavier/pictoamigos/releases/download/v-app-v0.3.30/4-PictoAmigos-0.3.30-Linux.AppImage"><img src="https://img.shields.io/badge/Linux-AppImage%20%2F%20deb%20%2F%20rpm-FCC624?style=for-the-badge&logo=linux&logoColor=black" alt="Descargar para Linux"></a>
+  <a href="https://github.com/MusiCrazyJavier/pictoamigos/releases/download/v-app-v0.3.30/7-PictoAmigos-0.3.30-macOS.dmg"><img src="https://img.shields.io/badge/macOS-DMG-000000?style=for-the-badge&logo=apple&logoColor=white" alt="Descargar para macOS"></a>
 </p>
 
 <p align="center"><sub>
-Botones directos de la versión <strong>0.3.29</strong> ·
+Botones directos de la versión <strong>0.3.30</strong> ·
 <a href="https://musicrazyjavier.github.io/pictoamigos/docs/descargar.html"><strong>Página de descargas</strong></a> (siempre da la última versión publicada: Android, Windows, Linux y macOS) ·
 <a href="https://github.com/MusiCrazyJavier/pictoamigos/releases">todas las versiones</a> · <a href="#instalar-la-app">cómo instalar</a>
 </sub></p>
@@ -335,7 +335,7 @@ Ejemplo de petición de cambio:
 ## 🛠 Tecnología
 
 - **HTML + CSS + JavaScript puro** (sin frameworks ni build) → fácil de modificar y de alojar.
-- **Pictogramas**: ARASAAC (API pública `api.arasaac.org`), IDs verificados uno a uno.
+- **Pictogramas**: ARASAAC (catálogo de pictogramas, IDs verificados uno a uno; la API pública solo se usó al generar los datos, la app no la consulta al usarse).
 - **Sonido**: modelo local **KittenTTS2** (ONNX en Rust en la app; WASM en la web si se elige «Voz local»), voz del dispositivo (Web Speech API), micrófono con **Vosk** y campanita suave con WebAudio.
 - **Vibración Android**: plugin nativo Kotlin `VibrarPlugin` para la micro-vibración de Atención, Pizarra y Puzzle.
 - **Lógica en Rust**: `logica/` compilada a WASM (`js/wasm/`) para niveles, buscador, comparador de voz y Atención; JS solo pinta el DOM.
@@ -356,7 +356,7 @@ creados por **Sergio Palao**, licencia **Creative Commons BY-NC-SA**:
 
 Por eso la app **no puede usarse con fines comerciales** (venderla, monetizarla ni meterle
 publicidad), hay que **citar siempre la fuente** y las obras derivadas se comparten con la
-misma licencia. Ver `docs/INVESTIGACION.md` §5.
+misma licencia. Ver `docs/INVESTIGACION.md` §5. La app muestra la cita de ARASAAC al pie del Inicio, en el menú superior derecho y en Ajustes → «Créditos y licencias»; también va al pie de las hojas impresas y de los PDF.
 
 | Parte | Licencia |
 |---|---|
@@ -365,10 +365,10 @@ misma licencia. Ver `docs/INVESTIGACION.md` §5.
 | Voz local (Kitten TTS 2 Nano · Sofia) | **Apache-2.0** (© Kitten ML): los pesos (~9,4 MB) van incluidos en el binario; los fonemas es-419 se generaron con **espeak-ng** (GPL-3.0) solo al compilar y **no se distribuye** |
 | Escenas de «Formar Frases» | generadas con **Stable Diffusion XL base 1.0** (Stability AI) bajo *CreativeML Open RAIL++-M*: esa licencia **no reclama derechos sobre las salidas**, así que las imágenes van con la app (GPL-3.0). El modelo (6,9 GB) **no se distribuye** |
 | Pictogramas generados con IA | 5 imágenes de **SDXL** (ver arriba), generadas con `tools/generar-pictos-ia.py` para palabras que ARASAAC no tiene (frijoles, agua de sabor, Día de Muertos, colación, tianguis). **No son de ARASAAC**: usan ids **reservados 990000+**, no llevan su cita y el *Día de Muertos* se generó con una **referencia** de *La Catrina* de José Guadalupe Posada (**dominio público**, Wikimedia Commons, en `tools/referencias/`); se distinguen en `js/data/pictos.js` (bloque PICTOS-GENERADOS-CON-IA). «Peinarse» reutiliza el picto de ARASAAC «peinado» (16331), los **dedos 1–10** del modo Dedos los dibuja `tools/generar-dedos.py` y el picto **ABC** de la tarjeta Abecedario (`990010`) lo dibuja `tools/generar-picto-abecedario.py` (propios, no ARASAAC) |
-| Programas y bibliotecas de la app | ONNX Runtime (MIT) · Tauri 2 y plugins (MIT/Apache-2.0) · jsPDF (MIT); ARASAAC API |
+| Programas y bibliotecas de la app | ONNX Runtime (MIT) · Tauri 2 y plugins (MIT/Apache-2.0) · jsPDF (MIT) · ARASAAC (pictogramas y catálogo; la app no consulta su API) |
 | Vosk / Kaldi (modelo `vosk-model-small-es-0.3`) · Vosk-Browser | Apache-2.0 |
 | espeak-ng (solo al compilar los fonemas; no se distribuye) | GPL-3.0 |
-| Créditos completos | **Ajustes → «Créditos y licencias»** en la app |
+| Créditos completos | **Ajustes → «Créditos y licencias»**, el **menú de arriba a la derecha** o el enlace **al pie del Inicio** |
 
 Al redistribuir la app, incluye este `README`, el `LICENSE` y no elimines la cita de ARASAAC.
 
@@ -600,10 +600,10 @@ En **Ajustes → «Créditos y licencias»** (último botón) está la pantalla 
 - **Voz:** **Kitten TTS 2 Nano int4 · Sofia** (Apache-2.0, © Kitten ML), pesos incluidos en el instalador (~9,4 MB); los fonemas es-419 se precalcularon al compilar con **espeak-ng** (GPL-3.0, no se distribuye); en la web el mismo modelo corre con ONNX Runtime Web.
 - **Reconocimiento de voz:** **Vosk/Kaldi** con `vosk-model-small-es-0.3` (Apache-2.0) y **Vosk-Browser** (Apache-2.0).
 - **Imágenes generadas con IA:** **Stable Diffusion XL base 1.0** (Stability AI, *CreativeML Open RAIL++-M*, que no reclama derechos sobre las salidas) con ComfyUI: **12 escenas** de «Formar Frases» y **5 pictogramas propios**. El pictograma del Día de Muertos usó como referencia *La Catrina* de José Guadalupe Posada (dominio público). El modelo (6,9 GB) no se distribuye.
-- **Programas y bibliotecas:** ONNX Runtime (MIT), Tauri 2 y plugins (MIT/Apache-2.0), jsPDF (MIT), espeak-ng (GPL-3.0, solo al compilar), ARASAAC API.
-- **Herramientas de creación (no van en la app):** Rust, wasm-bindgen, Python, ComfyUI, Pillow, ffmpeg/LAME (histórico: solo para los MP3 antiguos de Piper) y GitHub Actions.
+- **Programas y bibliotecas:** ONNX Runtime (MIT), Tauri 2 y plugins (MIT/Apache-2.0), jsPDF (MIT), espeak-ng (GPL-3.0, solo al compilar). ARASAAC: se usan sus pictogramas y catálogo locales; la API pública solo se usó al generarlos y la app no la consulta.
+- **Herramientas de creación (no van en la app):** Rust, wasm-bindgen, Python, ComfyUI, Pillow, la API pública de ARASAAC (solo al generar el catálogo), ffmpeg/LAME (histórico: solo para los MP3 antiguos de Piper) y GitHub Actions.
 
-**Solo en el repositorio (no en la pantalla de la app) — IA que ayudó a crear el programa:** **DeepSeek V4.1 Flash** (opencode-go) en las versiones 0.3.26–0.3.29; **MiMo** (opencode-go) y **Qwen3.8 Flash Next** (Strata) en versiones anteriores; entorno: **OpenCode**. Sus créditos se incluyen en las notas de los lanzamientos; el agradecimiento personal a una misma persona solo se repite en los lanzamientos en que ayudó.
+**Solo en el repositorio (no en la pantalla de la app) — IA que ayudó a crear el programa:** **DeepSeek V4.1 Flash** (opencode-go) en las versiones 0.3.26–0.3.30; **MiMo** (opencode-go) y **Qwen3.8 Flash Next** (Strata) en versiones anteriores; entorno: **OpenCode**. Sus créditos se incluyen en las notas de los lanzamientos; el agradecimiento personal a una misma persona solo se repite en los lanzamientos en que ayudó.
 
 ## 🔊 Solucionar: «no se escucha la voz»
 

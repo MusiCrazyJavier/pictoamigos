@@ -1,0 +1,3 @@
+v0.3.30 (beta)
+· ARASAAC credits are easier to find: attribution at the bottom of Home and a shortcut in the app menu.
+· Credits: clarified that ARASAAC is used via bundled pictograms and catalogue (no API calls at runtime).

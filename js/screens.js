@@ -283,6 +283,19 @@ window.Pantallas = (function () {
     pista.textContent = "Toca una tarjeta para empezar";
     raiz.appendChild(pista);
 
+    /* SECCIÓN: CREDITO-ARASAAC — cita de atribución VISIBLE al pie del Inicio
+       (sugerencia de ARASAAC, v0.3.30): además de Créditos y del menú, la
+       cita completa queda a la vista; al tocarla se abren Créditos y licencias. */
+    const credito = document.createElement("button");
+    credito.type = "button";
+    credito.className = "credito-arasaac";
+    credito.textContent = "Pictogramas: Sergio Palao · ARASAAC (arasaac.org) · Licencia CC BY-NC-SA";
+    credito.title = "Créditos y licencias";
+    credito.setAttribute("aria-label",
+      "Créditos de los pictogramas: Sergio Palao, ARASAAC, licencia CC BY-NC-SA. Ver créditos y licencias");
+    credito.addEventListener("click", () => ctx.irA("creditos", {}));
+    raiz.appendChild(credito);
+
     return raiz;
   }
 
@@ -1743,11 +1756,11 @@ window.Pantallas = (function () {
           <li><strong>Tauri 2</strong> y sus plugins (opener, dialog, fs, updater) — MIT / Apache-2.0 — empaquetan la app de escritorio y Android.</li>
           <li><strong>jsPDF 2.5.2</strong> (MIT) — exportar las hojas de pictogramas en PDF.</li>
           <li><strong>espeak-ng</strong> (GPL-3.0) — solo al compilar los fonemas; no se distribuye.</li>
-          <li><strong>ARASAAC API</strong> — consulta del catálogo de pictogramas (api.arasaac.org).</li>
+          <li><strong>ARASAAC</strong> — pictogramas y catálogo (arasaac.org); las imágenes y los datos van incluidos en la app (no se consulta su API al usarla).</li>
         </ul>
         <p class="nota-ajustes">Herramientas de creación (no van en la app): Rust, WebAssembly
-        (wasm-bindgen), Python, ComfyUI, Pillow, ffmpeg/LAME (histórico: solo para los MP3
-        antiguos de Piper) y GitHub Actions.</p>
+        (wasm-bindgen), Python, ComfyUI, Pillow, la API pública de ARASAAC (solo al generar el
+        catálogo), ffmpeg/LAME (histórico: solo para los MP3 antiguos de Piper) y GitHub Actions.</p>
         <ul class="enlaces">
           <li><a href="https://onnxruntime.ai" target="_blank" rel="noopener">ONNX Runtime (MIT)</a></li>
           <li><a href="https://tauri.app" target="_blank" rel="noopener">Tauri (MIT / Apache-2.0)</a></li>

@@ -565,9 +565,17 @@
     document.getElementById("boton-ajustes").addEventListener("click", () => {
       if (estado.pantalla !== "ajustes") irA("ajustes");
     });
+    /* SECCIÓN: CREDITO-ARASAAC — el botón del menú de cabecera abre Créditos
+       y licencias (v0.3.30, sugerencia de ARASAAC). */
+    const botonCreditos = document.getElementById("boton-creditos");
+    if (botonCreditos) {
+      botonCreditos.addEventListener("click", () => {
+        if (estado.pantalla !== "creditos") irA("creditos");
+      });
+    }
     /* ======================================================================
        SECCIÓN: MENU-CABECERA — las3 rayitas abren/cierran el desplegable que
-       contiene Herramientas y Ajustes (están DENTRO en el HTML: mismos id y
+       contiene Herramientas, Ajustes y Créditos ARASAAC (están DENTRO en el HTML: mismos id y
        mismos manejadores; mover un nodo por el DOM NO pierde los listeners).
        Se cierra al tocar fuera, con Escape y al elegir una opción.
        ==================================================================== */

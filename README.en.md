@@ -16,13 +16,13 @@ tablets and desktops**, with single-button navigation and **offline** support.
 **No accounts, no ads, no tracking, no telemetry.** Everything (settings, schedules, progress)
 stays in the device's local storage; the app does not collect or send personal data.
 
-## ⬇️ Download (beta 0.3.29)
+## ⬇️ Download (beta 0.3.30)
 
 <p align="center">
-  <a href="https://github.com/MusiCrazyJavier/pictoamigos/releases/download/v-app-v0.3.29/3-PictoAmigos-0.3.29-Android.apk"><img src="https://img.shields.io/badge/Android-APK%20(arm64)-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Download Android APK"></a>
-  <a href="https://github.com/MusiCrazyJavier/pictoamigos/releases/download/v-app-v0.3.29/1-PictoAmigos-0.3.29-Windows.exe"><img src="https://img.shields.io/badge/Windows-Installer-0078D6?style=for-the-badge&logo=windows&logoColor=white" alt="Download Windows installer"></a>
-  <a href="https://github.com/MusiCrazyJavier/pictoamigos/releases/download/v-app-v0.3.29/4-PictoAmigos-0.3.29-Linux.AppImage"><img src="https://img.shields.io/badge/Linux-AppImage%20%2F%20deb%20%2F%20rpm-FCC624?style=for-the-badge&logo=linux&logoColor=black" alt="Download for Linux"></a>
-  <a href="https://github.com/MusiCrazyJavier/pictoamigos/releases/download/v-app-v0.3.29/7-PictoAmigos-0.3.29-macOS.dmg"><img src="https://img.shields.io/badge/macOS-DMG-000000?style=for-the-badge&logo=apple&logoColor=white" alt="Download for macOS"></a>
+  <a href="https://github.com/MusiCrazyJavier/pictoamigos/releases/download/v-app-v0.3.30/3-PictoAmigos-0.3.30-Android.apk"><img src="https://img.shields.io/badge/Android-APK%20(arm64)-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Download Android APK"></a>
+  <a href="https://github.com/MusiCrazyJavier/pictoamigos/releases/download/v-app-v0.3.30/1-PictoAmigos-0.3.30-Windows.exe"><img src="https://img.shields.io/badge/Windows-Installer-0078D6?style=for-the-badge&logo=windows&logoColor=white" alt="Download Windows installer"></a>
+  <a href="https://github.com/MusiCrazyJavier/pictoamigos/releases/download/v-app-v0.3.30/4-PictoAmigos-0.3.30-Linux.AppImage"><img src="https://img.shields.io/badge/Linux-AppImage%20%2F%20deb%20%2F%20rpm-FCC624?style=for-the-badge&logo=linux&logoColor=black" alt="Download for Linux"></a>
+  <a href="https://github.com/MusiCrazyJavier/pictoamigos/releases/download/v-app-v0.3.30/7-PictoAmigos-0.3.30-macOS.dmg"><img src="https://img.shields.io/badge/macOS-DMG-000000?style=for-the-badge&logo=apple&logoColor=white" alt="Download for macOS"></a>
 </p>
 
 - **One-click downloads** for this version above (Android APK arm64, Windows `.exe`, Linux `.AppImage`,

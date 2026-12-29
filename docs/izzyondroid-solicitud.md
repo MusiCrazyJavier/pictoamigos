@@ -43,7 +43,7 @@
   - Search of the full ARASAAC catalogue (Advanced content).
   - All speech is synthesized on-device with Kitten TTS 2 (ONNX, ~9.4 MB model bundled); no cloud TTS.
 
-  Privacy and network: no accounts, no ads, no analytics, no trackers, no Google Play Services. Settings, schedules and progress stay in localStorage on the device. The app works offline. Network access is optional only: GitHub API to check whether a newer version exists (on Android it opens the repository page to download; no silent self-update) and the public ARASAAC API to fetch pictograms not bundled/saved by the user.
+  Privacy and network: no accounts, no ads, no analytics, no trackers, no Google Play Services. Settings, schedules and progress stay in localStorage on the device. The app works offline. Network access is optional only: GitHub API to check whether a newer version exists (on Android it opens the repository page to download; no silent self-update) and the public ARASAAC image CDN (`static.arasaac.org`) as a fallback when a bundled pictogram is missing (no ARASAAC API calls at runtime).
 
   License: GPL-3.0-or-later. Built with Tauri 2 and Rust; dependencies are free/open source (Rust crates, ONNX Runtime MIT, Kitten TTS 2 Apache-2.0, Vosk Apache-2.0, jsPDF MIT, AndroidX). Assets: ARASAAC pictograms (CC BY-NC-SA 4.0), counting-hands drawings and the ABC pictogram (own work), 5 AI-generated pictograms and 12 SDXL-generated scene illustrations (listed in the in-app credits).
   ```
@@ -99,7 +99,7 @@
 ```text
 - Interface and voice are in Spanish (Mexico) only.
 - Releases are GitHub pre-releases tagged `v-app-vX.Y.Z`; the APK asset is `3-PictoAmigos-<version>-Android.apk` (arm64; versionCode 3029 for 0.3.29).
-- Network use is optional only: GitHub API (`api.github.com`) for the version check and the ARASAAC public API (`api.arasaac.org`) for pictogram search/fetch.
+- Network use is optional only: GitHub API (`api.github.com`) for the version check and the ARASAAC image CDN (`static.arasaac.org`) as a fallback for missing bundled pictograms (no ARASAAC API calls at runtime).
 - Bundled ARASAAC pictograms are CC BY-NC-SA 4.0 (attribution: Sergio Palao, ARASAAC, Gobierno de Aragón); the app is free and non-commercial. Five AI-generated pictograms and 12 SDXL scenes are own assets listed in the in-app credits.
 - I am the developer of the app.
 ```

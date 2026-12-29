@@ -124,6 +124,31 @@ button { font-family: inherit; }
   color: var(--tinta-suave);
 }
 
+/* SECCIÓN: CREDITO-ARASAAC — atribución visible al pie del Inicio (v0.3.30,
+   sugerencia de ARASAAC). Es un botón que abre Créditos y licencias; texto
+   discreto para no recargar el menú del niño, pero siempre a la vista. */
+.credito-arasaac {
+  display: block;
+  margin: 14px auto 0;
+  padding: 10px 14px;
+  min-height: 44px;
+  max-width: 100%;
+  background: transparent;
+  border: 1px dashed var(--linea);
+  border-radius: 12px;
+  color: var(--tinta-suave);
+  font: inherit;
+  font-size: 12.5px;
+  line-height: 1.35;
+  text-align: center;
+  cursor: pointer;
+}
+.credito-arasaac:hover,
+.credito-arasaac:focus-visible {
+  border-color: var(--primaria);
+  color: var(--tinta);
+}
+
 .contador {
   font-size: 15px;
   font-weight: 600;

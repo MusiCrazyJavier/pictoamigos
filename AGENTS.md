@@ -673,12 +673,12 @@ Reportar una falla») y en **Créditos** (ficha «¿Encontró una falla?»), con
 actualizar README, AGENTS, DOCUMENTACION y `FALLAS`. **Nunca** pedir datos
 personales del niño.
 
-**Créditos al día (v0.3.29)**: la pantalla Créditos (`js/screens.js`) tiene
+**Créditos al día (v0.3.30)**: la pantalla Créditos (`js/screens.js`) tiene
 fichas de: ARASAAC con la cita obligatoria + pictos propios (5 IA 990001–990005,
 dedos 1–10, ABC 990010), Kitten TTS 2 (Apache-2.0), espeak-ng solo al compilar
 (GPL-3.0), Vosk/Kaldi + `vosk-model-small-es-0.3` + Vosk-Browser (Apache-2.0),
 SDXL base 1.0 (12 escenas + 5 pictos IA; *La Catrina* de Posada), ONNX Runtime
-(MIT), Tauri 2 + plugins (MIT/Apache-2.0), jsPDF (MIT), ARASAAC API y
+(MIT), Tauri 2 + plugins (MIT/Apache-2.0), jsPDF (MIT), ARASAAC (pictogramas y catálogo; la app no consulta su API en tiempo de ejecución) y
 agradecimientos (@auroraelizondo760827). **Los modelos de IA que ayudaron a
 crear la app (MiMo, Qwen3.8 Flash Next, DeepSeek V4.1 Flash, OpenCode) van
 SOLO en git (README/DOCUMENTACION), no en la pantalla de Créditos; sus
@@ -686,5 +686,12 @@ créditos SÍ se incluyen en las notas de los lanzamientos, pero el
 agradecimiento personal a una misma persona solo se repite en los
 lanzamientos en que ayudó.** **No** presentar
 ffmpeg/LAME ni espeak-ng como voz de respaldo actual (histórico / solo al
-compilar). Al añadir un componente, modelo o picto propio, actualizar
+compilar). **v0.3.30** (sugerencia de ARASAAC): la cita de ARASAAC también se ve al pie del
+Inicio (`CREDITO-ARASAAC`: `js/screens.js` + `css/styles.css`) y el menú de cabecera tiene
+un botón directo a Créditos (`#boton-creditos` en `index.html`/`js/main.js`); las hojas
+impresas y los PDF ya llevan la cita al pie. **La app NO llama a `api.arasaac.org` en tiempo
+de ejecución**: los pictogramas y el catálogo van incluidos; solo si falta una imagen local
+se prueba `static.arasaac.org` (CDN de imágenes). La API pública se usó solo en herramientas
+de generación (`tools/catalogo-arasaac.py`). ARASAAC avisó (29/12/2026) de que la API tendrá
+autenticación; el CDN no se ha confirmado que cambie. Al añadir un componente, modelo o picto propio, actualizar
 `creditos()` en `js/screens.js`, el README y `docs/DOCUMENTACION.md`.
