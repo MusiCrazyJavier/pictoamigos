@@ -695,8 +695,14 @@ se prueba `static.arasaac.org` (CDN de imágenes). La API pública se usó solo 
 de generación (`tools/catalogo-arasaac.py`). **ARASAAC respondió (29/12/2026)**: no incluyen apps
 de terceros en su catálogo/Aula Abierta; confirmaron la compatibilidad con CC BY-NC-SA; la
 futura autenticación afectará **a la API y también al CDN de imágenes** (avisarán plazos) y
-PictoAmigos quedó en su **lista de aplicaciones usuarias**. Recomendaron usar API + caché en
-lugar de empaquetar el catálogo, pero es opcional (la licencia permite copias locales):
+PictoAmigos quedó en su **lista de aplicaciones usuarias**. Aclararon (29/12/2026, segundo
+correo) que su recomendación de usar API + caché en vez de empaquetar el catálogo es **solo
+una sugerencia técnica, no una exigencia de la licencia**, y que **no tienen inconveniente**
+con el almacenamiento local mientras se respete CC BY-NC-SA; avisarán de los cambios de
+autenticación (API y CDN) para revisar lo que dependa del CDN. Datos actuales: los 9.851
+IDs usados tienen su `300.webp` local (14.085 imágenes en total) y las 11 imágenes `500.webp`
+de las frases también están; el CDN `static.arasaac.org` es solo respaldo si faltara una
+imagen.
 los 9.851 IDs usados tienen su `300.webp` local (14.085 imágenes en total), así que el CDN
 es solo respaldo si faltara una imagen. Al añadir un componente, modelo o picto propio, actualizar
 `creditos()` en `js/screens.js`, el README y `docs/DOCUMENTACION.md`.
