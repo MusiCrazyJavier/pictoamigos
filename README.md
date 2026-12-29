@@ -526,7 +526,7 @@ En **Ajustes → «Créditos y licencias»** (último botón) está la pantalla 
 - **Programas y bibliotecas:** ONNX Runtime (MIT), Tauri 2 y plugins (MIT/Apache-2.0), jsPDF (MIT), espeak-ng (GPL-3.0, solo al compilar), ARASAAC API.
 - **Herramientas de creación (no van en la app):** Rust, wasm-bindgen, Python, ComfyUI, Pillow, ffmpeg/LAME (histórico: solo para los MP3 antiguos de Piper) y GitHub Actions.
 
-**Solo en el repositorio (no en la pantalla de la app) — IA que ayudó en cada lanzamiento:** **DeepSeek V4.1 Flash** (opencode-go) en las versiones 0.3.26–0.3.29; **MiMo** (opencode-go) y **Qwen3.8 Flash Next** (Strata) en versiones anteriores; entorno: **OpenCode**. En las notas de cada lanzamiento solo se cita lo que ayudó **en esa versión** (no se repiten nombres de otros lanzamientos).
+**Solo en el repositorio (no en la pantalla de la app) — IA que ayudó a crear el programa:** **DeepSeek V4.1 Flash** (opencode-go) en las versiones 0.3.26–0.3.29; **MiMo** (opencode-go) y **Qwen3.8 Flash Next** (Strata) en versiones anteriores; entorno: **OpenCode**. Sus créditos se incluyen en las notas de los lanzamientos; el agradecimiento personal a una misma persona solo se repite en los lanzamientos en que ayudó.
 
 ## 🔊 Solucionar: «no se escucha la voz»
 

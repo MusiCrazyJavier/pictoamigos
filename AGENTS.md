@@ -591,14 +591,17 @@ gh run list --limit 1       # y vigilar hasta verde
 ```
 
 Release notes = **solo diferencias** con la versión anterior + los **detalles
-técnicos** de esas diferencias (qué y por qué) + **créditos y agradecimientos
-solo de quien/lo que ayudó en ESA versión** (quien reportó, probó o aportó; o
-el modelo de IA que asistió en ese lanzamiento). **No repetir en cada
-lanzamiento nombres de personas ni de modelos de IA de versiones anteriores.**
-Nada estático largo (lo demás vive en los commits y en
-`docs/DOCUMENTACION.md`). El registro histórico de modelos de IA del
-desarrollo vive en git (README/docs), no en la app. OJO: el lenguaje de los
-**comentarios en los issues** es distinto — sin tecnicismos: ver sección9.
+técnicos** de esas diferencias (qué y por qué) + **crédito y agradecimiento
+personal solo de quien ayudó en ESA versión** (quien reportó, probó o aportó:
+no repetir en cada lanzamiento el agradecimiento a la misma persona; p. ej.
+@auroraelizondo760827 solo en los lanzamientos en que ayudó). **Los créditos de
+los modelos de IA con los que se ha hecho el programa SÍ van en las notas**
+(lista en README/docs). Nada estático largo (lo demás vive en los commits y en
+`docs/DOCUMENTACION.md`). Los modelos de IA que ayudaron a crear la app se
+documentan solo en git (README/docs), no en la pantalla de Créditos de la app
+(la app lista los modelos que usa: Kitten TTS, Vosk, SDXL). OJO: el lenguaje
+de los **comentarios en los issues** es distinto — sin tecnicismos: ver
+sección9.
 
 
 ## 9. Con quién hablamos y cómo (issues y notas del lanzamiento)
@@ -649,7 +652,10 @@ SDXL base 1.0 (12 escenas + 5 pictos IA; *La Catrina* de Posada), ONNX Runtime
 (MIT), Tauri 2 + plugins (MIT/Apache-2.0), jsPDF (MIT), ARASAAC API y
 agradecimientos (@auroraelizondo760827). **Los modelos de IA que ayudaron a
 crear la app (MiMo, Qwen3.8 Flash Next, DeepSeek V4.1 Flash, OpenCode) van
-SOLO en git (README/DOCUMENTACION), no en la pantalla de Créditos.** **No** presentar
+SOLO en git (README/DOCUMENTACION), no en la pantalla de Créditos; sus
+créditos SÍ se incluyen en las notas de los lanzamientos, pero el
+agradecimiento personal a una misma persona solo se repite en los
+lanzamientos en que ayudó.** **No** presentar
 ffmpeg/LAME ni espeak-ng como voz de respaldo actual (histórico / solo al
 compilar). Al añadir un componente, modelo o picto propio, actualizar
 `creditos()` en `js/screens.js`, el README y `docs/DOCUMENTACION.md`.

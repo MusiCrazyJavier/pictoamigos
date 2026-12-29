@@ -402,10 +402,11 @@ Archivo: **PANTALLA-CREDITOS** (`js/screens.js`).
     creación (no van en la app): Rust, wasm-bindgen, Python, ComfyUI, Pillow,
     ffmpeg/LAME (histórico) y GitHub Actions.
   - Modelos de IA para crear la app — **solo en el repositorio (README/docs), NO en la
-    pantalla de Créditos ni repetidos en cada lanzamiento**: DeepSeek V4.1 Flash
-    (opencode-go) en 0.3.26–0.3.29; MiMo (opencode-go) y Qwen3.8 Flash Next (Strata)
-    en versiones anteriores; OpenCode (entorno). En las notas de cada release se cita
-    solo lo que ayudó en ESA versión.
+    pantalla de Créditos**: DeepSeek V4.1 Flash (opencode-go) en 0.3.26–0.3.29; MiMo
+    (opencode-go) y Qwen3.8 Flash Next (Strata) en versiones anteriores; OpenCode
+    (entorno). Sus créditos **sí se incluyen en las notas de los lanzamientos**; lo
+    que no se repite en cada lanzamiento es el agradecimiento personal a la misma
+    persona (p. ej. @auroraelizondo760827 solo en los lanzamientos en que ayudó).
   - **No** presentar ffmpeg/LAME ni espeak-ng como «voz de respaldo» actual: ya no se usan
     (solo histórico de Piper / compilación de fonemas).
   - Pictos propios (no ARASAAC): 5 IA (990001–990005), dedos 1–10 y ABC (990010).
