@@ -152,6 +152,10 @@ Los `sha256` ya están comprobados contra los archivos reales de la 0.3.30:
 - `5-PictoAmigos-0.3.30-Linux.deb` → `9962c7a713ba397f2ae24b32afa349156c9cf976328e28002bb8c3b6e17c8325`
 - `LICENSE` (tag `v-app-v0.3.30`) → `3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986`
 
+**Probado en Arch (29/12/2026):** `makepkg -f` verificó los dos `sha256`, desempaquetó el `.deb`
+y generó `pictoamigos-bin-0.3.30-1-x86_64.pkg.tar.zst` (170 MB; incluye `usr/bin/pictoamigos`,
+el `.desktop` y `LICENSE` en `/usr/share/licenses/`). Falta `namcap` y subirlo con tu cuenta.
+
 **Pasos en Arch (con tu cuenta):**
 
 ```bash
