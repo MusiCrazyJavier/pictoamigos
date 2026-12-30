@@ -20,7 +20,7 @@ se puede preparar sin usar cuentas de terceros.
 | Capturas | 18, en vista de móvil (390×844) en `docs/capturas/` |
 | Metadatos del repo | Descripción, homepage y 16 *topics* (`aac`, `arasaac`, `assistive-technology`, `autism`, `tauri`, `pwa`, `offline-first`…) |
 | **Metadatos Android (Fastlane)** | `fastlane/metadata/android/es-MX/` y `en-US/`: título, descripción corta y larga, icono 512×512, 8 capturas 390×844 y changelog `3029.txt`. Sirven para **F-Droid e IzzyOnDroid** |
-| **AUR (Arch Linux)** | `packaging/aur/PKGBUILD` + `.SRCINFO` para `pictoamigos-bin 0.3.30`, con los `sha256` reales del `.deb` y de `LICENSE`; empaqueta el `.deb` oficial sin recompilar |
+| **AUR (Arch Linux)** | `packaging/aur/PKGBUILD` + `.SRCINFO` para `pictoamigos-bin 0.3.31`, con los `sha256` reales del `.deb` y de `LICENSE`; empaqueta el `.deb` oficial sin recompilar |
 | **Borradores de PR** | `docs/pr/awesome-accessibility.md` y `docs/pr/awesome-autism-tech.md`, con la línea exacta, el texto del PR y los pasos |
 | Atención de usuarios | Guía **fijada (pinned)** para reportar fallas: issue [#4](https://github.com/MusiCrazyJavier/pictoamigos/issues/4) + plantilla `.github/ISSUE_TEMPLATE/falla.md` |
 | Guía de difusión | `docs/DIFUSION.md` (este archivo) |
@@ -89,12 +89,12 @@ Resumen de los datos principales:
 
 > **App:** PictoAmigos
 > **Package ID:** `com.franciscojavier.pictoamigos`
-> **Version:** 0.3.30 (beta; released as pre-release, tag `v-app-v0.3.30`)
+> **Version:** 0.3.31 (beta; released as pre-release, tag `v-app-v0.3.31`)
 > **License:** GPL-3.0-or-later (FOSS)
 > **Source code:** https://github.com/MusiCrazyJavier/pictoamigos
 > **Fastlane metadata:** `fastlane/metadata/android/` (`es-MX` and `en-US`)
 > **Release / APK (arm64, universal):**
-> https://github.com/MusiCrazyJavier/pictoamigos/releases/download/v-app-v0.3.30/3-PictoAmigos-0.3.30-Android.apk
+> https://github.com/MusiCrazyJavier/pictoamigos/releases/download/v-app-v0.3.31/3-PictoAmigos-0.3.31-Android.apk
 > **minSdk 24 / targetSdk 37**, built with Tauri 2 + Rust; WebView-based.
 > **No ads, no analytics, no trackers, no accounts, no Google Play Services.** Settings stay in
 > `localStorage`. The only network uses are optional: GitHub API to check for a newer version
@@ -141,7 +141,7 @@ autoalojables, no para una app de escritorio/PWA.
 
 Los archivos están en **`packaging/aur/`**:
 
-- `PKGBUILD` — `pictoamigos-bin 0.3.30-1`, `x86_64`, `pkgdesc` en inglés (68 caracteres, regla
+- `PKGBUILD` — `pictoamigos-bin 0.3.31-1`, `x86_64`, `pkgdesc` en inglés (68 caracteres, regla
   del AUR), licencias `GPL-3.0-or-later` y `CC-BY-NC-SA-4.0` (código + pictogramas ARASAAC),
   depende de `gtk3`, `webkit2gtk-4.1`, `gst-plugins-base` y `gst-plugins-good` (audio de
   WebKitGTK), descarga el `.deb` oficial del release y lo desempaqueta con `bsdtar` usando el
@@ -150,13 +150,13 @@ Los archivos están en **`packaging/aur/`**:
 - `.SRCINFO` — generado a mano con los mismos datos; en Arch conviene regenerarlo con
   `makepkg --printsrcinfo > .SRCINFO`.
 
-Los `sha256` ya están comprobados contra los archivos reales de la 0.3.30:
+Los `sha256` ya están comprobados contra los archivos reales de la 0.3.31:
 
-- `5-PictoAmigos-0.3.30-Linux.deb` → `9962c7a713ba397f2ae24b32afa349156c9cf976328e28002bb8c3b6e17c8325`
-- `LICENSE` (tag `v-app-v0.3.30`) → `3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986`
+- `5-PictoAmigos-0.3.31-Linux.deb` → `788b1e2bc5526269e77c9382efd3cf06faf02125c8dab1ff8c1eca3d49643484`
+- `LICENSE` (tag `v-app-v0.3.31`) → `3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986`
 
-**Probado en Arch (29/12/2026):** `makepkg -f` verificó los dos `sha256`, desempaquetó el `.deb`
-y generó `pictoamigos-bin-0.3.30-1-x86_64.pkg.tar.zst` (170 MB; incluye `usr/bin/pictoamigos`,
+**Probado en Arch (30/12/2026):** `makepkg -f` verificó los dos `sha256`, desempaquetó el `.deb`
+y generó `pictoamigos-bin-0.3.31-1-x86_64.pkg.tar.zst` (170 MB; incluye `usr/bin/pictoamigos`,
 el `.desktop` y `LICENSE` en `/usr/share/licenses/`). Falta `namcap` y subirlo con tu cuenta.
 
 **Pasos en Arch (con tu cuenta):**
@@ -179,7 +179,7 @@ git clone ssh://aur@aur.archlinux.org/pictoamigos-bin.git
 cp PKGBUILD .SRCINFO pictoamigos-bin/
 cd pictoamigos-bin
 git add PKGBUILD .SRCINFO
-git commit -m "Initial upload: pictoamigos-bin 0.3.30"
+git commit -m "Initial upload: pictoamigos-bin 0.3.31"
 git push
 ```
 
