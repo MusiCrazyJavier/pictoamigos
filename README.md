@@ -127,17 +127,17 @@ Límites y seguridad, Pubertad y Emergencias).
 🌐 **¿Probarla sin instalar?** → **[PictoAmigos en el navegador](https://musicrazyjavier.github.io/pictoamigos/)**
 (publicada con GitHub Pages: PWA con el catálogo completo, voz y micrófono de práctica).
 
-### ⬇️ Descargar (beta 0.3.30) — un clic, sin pasar por Releases
+### ⬇️ Descargar (beta 0.3.31) — un clic, sin pasar por Releases
 
 <p align="center">
-  <a href="https://github.com/MusiCrazyJavier/pictoamigos/releases/download/v-app-v0.3.30/3-PictoAmigos-0.3.30-Android.apk"><img src="https://img.shields.io/badge/Android-APK%20(arm64)-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Descargar APK para Android"></a>
-  <a href="https://github.com/MusiCrazyJavier/pictoamigos/releases/download/v-app-v0.3.30/1-PictoAmigos-0.3.30-Windows.exe"><img src="https://img.shields.io/badge/Windows-Instalador-0078D6?style=for-the-badge&logo=windows&logoColor=white" alt="Descargar instalador para Windows"></a>
-  <a href="https://github.com/MusiCrazyJavier/pictoamigos/releases/download/v-app-v0.3.30/4-PictoAmigos-0.3.30-Linux.AppImage"><img src="https://img.shields.io/badge/Linux-AppImage%20%2F%20deb%20%2F%20rpm-FCC624?style=for-the-badge&logo=linux&logoColor=black" alt="Descargar para Linux"></a>
-  <a href="https://github.com/MusiCrazyJavier/pictoamigos/releases/download/v-app-v0.3.30/7-PictoAmigos-0.3.30-macOS.dmg"><img src="https://img.shields.io/badge/macOS-DMG-000000?style=for-the-badge&logo=apple&logoColor=white" alt="Descargar para macOS"></a>
+  <a href="https://github.com/MusiCrazyJavier/pictoamigos/releases/download/v-app-v0.3.31/3-PictoAmigos-0.3.31-Android.apk"><img src="https://img.shields.io/badge/Android-APK%20(arm64)-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Descargar APK para Android"></a>
+  <a href="https://github.com/MusiCrazyJavier/pictoamigos/releases/download/v-app-v0.3.31/1-PictoAmigos-0.3.31-Windows.exe"><img src="https://img.shields.io/badge/Windows-Instalador-0078D6?style=for-the-badge&logo=windows&logoColor=white" alt="Descargar instalador para Windows"></a>
+  <a href="https://github.com/MusiCrazyJavier/pictoamigos/releases/download/v-app-v0.3.31/4-PictoAmigos-0.3.31-Linux.AppImage"><img src="https://img.shields.io/badge/Linux-AppImage%20%2F%20deb%20%2F%20rpm-FCC624?style=for-the-badge&logo=linux&logoColor=black" alt="Descargar para Linux"></a>
+  <a href="https://github.com/MusiCrazyJavier/pictoamigos/releases/download/v-app-v0.3.31/7-PictoAmigos-0.3.31-macOS.dmg"><img src="https://img.shields.io/badge/macOS-DMG-000000?style=for-the-badge&logo=apple&logoColor=white" alt="Descargar para macOS"></a>
 </p>
 
 <p align="center"><sub>
-Botones directos de la versión <strong>0.3.30</strong> ·
+Botones directos de la versión <strong>0.3.31</strong> ·
 <a href="https://musicrazyjavier.github.io/pictoamigos/docs/descargar.html"><strong>Página de descargas</strong></a> (siempre da la última versión publicada: Android, Windows, Linux y macOS) ·
 <a href="https://github.com/MusiCrazyJavier/pictoamigos/releases">todas las versiones</a> · <a href="#instalar-la-app">cómo instalar</a>
 </sub></p>
@@ -603,7 +603,7 @@ En **Ajustes → «Créditos y licencias»** (último botón) está la pantalla 
 - **Programas y bibliotecas:** ONNX Runtime (MIT), Tauri 2 y plugins (MIT/Apache-2.0), jsPDF (MIT), espeak-ng (GPL-3.0, solo al compilar). ARASAAC: se usan sus pictogramas y catálogo locales; la API pública solo se usó al generarlos y la app no la consulta.
 - **Herramientas de creación (no van en la app):** Rust, wasm-bindgen, Python, ComfyUI, Pillow, la API pública de ARASAAC (solo al generar el catálogo), ffmpeg/LAME (histórico: solo para los MP3 antiguos de Piper) y GitHub Actions.
 
-**Solo en el repositorio (no en la pantalla de la app) — IA que ayudó a crear el programa:** **DeepSeek V4.1 Flash** (opencode-go) en las versiones 0.3.26–0.3.30; **MiMo** (opencode-go) y **Qwen3.8 Flash Next** (Strata) en versiones anteriores; entorno: **OpenCode**. Sus créditos se incluyen en las notas de los lanzamientos; el agradecimiento personal a una misma persona solo se repite en los lanzamientos en que ayudó.
+**Solo en el repositorio (no en la pantalla de la app) — IA que ayudó a crear el programa:** **DeepSeek V4.1 Flash** (opencode-go) en las versiones 0.3.26–0.3.31; **MiMo** (opencode-go) y **Qwen3.8 Flash Next** (Strata) en versiones anteriores; entorno: **OpenCode**. Sus créditos se incluyen en las notas de los lanzamientos; el agradecimiento personal a una misma persona solo se repite en los lanzamientos en que ayudó.
 
 ## 🔊 Solucionar: «no se escucha la voz»
 

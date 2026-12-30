@@ -1,6 +1,6 @@
 # Difusión de PictoAmigos — estado y textos listos
 
-*Actualizado: 29/12/2026 · versión 0.3.30 (beta).*
+*Actualizado: 30/12/2026 · versión 0.3.31 (beta).*
 
 Esta guía separa lo que **ya está hecho en el repositorio** de lo que **requiere una acción
 externa** (cuentas, formularios, comunidades). El repositorio ya trae preparado todo lo que

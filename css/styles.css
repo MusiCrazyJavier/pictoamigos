@@ -971,14 +971,26 @@ button { font-family: inherit; }
   background: var(--superficie);
   border: 3px solid #C9D4E3;
   transform: rotateY(180deg);
+  z-index: 1;
 }
 .cara-atras {
   background: linear-gradient(155deg, #5A87F2, #2F55C9);
   border: 3px solid #2A4BAB;
+  z-index: 2;
 }
-/* Carta descubierta: la cara da la vuelta y la otra se va por detrás */
-.carta-memorama.boca-arriba .cara-frente { transform: rotateY(0deg); }
-.carta-memorama.boca-arriba .cara-atras { transform: rotateY(180deg); }
+/* Carta descubierta: la cara da la vuelta y la otra se va por detrás.
+   El z-index explícito es OBLIGATORIO en WebKitGTK (Linux): con z-index
+   automático la cara de atrás seguía pintándose encima al girar aunque
+   tuviera transform rotateY(180); con el orden explícito se ve el picto.
+   (Probado con WebKit2 4.1: antes no aparecía el picto, ahora sí.) */
+.carta-memorama.boca-arriba .cara-frente {
+  transform: rotateY(0deg);
+  z-index: 2;
+}
+.carta-memorama.boca-arriba .cara-atras {
+  transform: rotateY(180deg);
+  z-index: 1;
+}
 .cara-atras::after {
   content: "?";
   font-size: clamp(24px, 6vw, 40px);

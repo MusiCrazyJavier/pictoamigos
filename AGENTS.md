@@ -331,6 +331,12 @@ bash tools/medir-ci.sh
   documento y se escapan del recorte.
 - **`cs.text-align`** en JS se lee como resta (`cs.text - align`) →
   `cs["text-align"]`.
+- **WebKitGTK no respeta bien `backface-visibility` con `z-index: auto`**: en
+  el Memorama, en la app Linux la cara de atrás seguía tapando a la de frente
+  al girar y no se veía el picto (en Chromium sí se veía). Arreglo v0.3.31:
+  `z-index` explícito en `.cara-frente` (1→2 al girar) y `.cara-atras` (2→1).
+  Las animaciones 3D del juego hay que probarlas en WebKitGTK, no solo en el
+  navegador.
 - **`window.print()` en Android es un no-op** (wry: `fn print(&self) -> Result<()> { Ok(()) }`) →
   «Imprimir ahora» no daba error y no imprimía (issue #3). En **escritorio sí imprime**: Tauri
   reescribe `window.print()` con `plugin:webview|print` (nativo). No se arregla con `<a download>`:
