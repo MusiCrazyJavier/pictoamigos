@@ -6,13 +6,13 @@ pkgdesc="Offline AAC pictogram app with on-device voice for autistic children"
 arch=('x86_64')
 url="https://github.com/MusiCrazyJavier/pictoamigos"
 license=('GPL-3.0-or-later' 'CC-BY-NC-SA-4.0')
-# gst-plugins-base/good: plugins que WebKitGTK carga en tiempo de ejecución para el audio.
-# namcap avisa «may not be needed» porque no son librerías enlazadas, pero sí hacen falta.
+# gst-plugins-base/good: plugins loaded by WebKitGTK at runtime for audio playback.
+# namcap reports "may not be needed" because they are not linked libraries, but they are required.
 depends=('gtk3' 'webkit2gtk-4.1' 'gst-plugins-base' 'gst-plugins-good')
 provides=('pictoamigos')
 conflicts=('pictoamigos')
 options=('!strip' '!debug')
-# El .deb se desempaqueta a mano en package() (es un archivo ar con data.tar.*)
+# The .deb is unpacked manually in package() (it is an ar archive with data.tar.*)
 noextract=("5-PictoAmigos-${pkgver}-Linux.deb")
 source=("${url}/releases/download/v-app-v${pkgver}/5-PictoAmigos-${pkgver}-Linux.deb"
         "https://raw.githubusercontent.com/MusiCrazyJavier/pictoamigos/refs/tags/v-app-v${pkgver}/LICENSE")
